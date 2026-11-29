@@ -134,7 +134,7 @@ export const TaxesTabSkeleton = () => (
     </div>
 );
 
-export const TeamTabSkeleton = ({showTokens}: { showTokens: boolean }) => (
+export const TeamTabSkeleton = () => (
     <div className={`${classes.grid} ${classes.gridTop}`} aria-busy>
         <SettingsCard
             full
@@ -149,15 +149,5 @@ export const TeamTabSkeleton = ({showTokens}: { showTokens: boolean }) => (
             <Field label={t`Currency`} description={t`The default currency for your events.`} valueWidth="46%"/>
             <Field label={t`Timezone`} description={t`The default timezone for your events.`} valueWidth="40%"/>
         </SettingsCard>
-        {showTokens && (
-            <SettingsCard
-                title={t`API tokens`}
-                subtitle={t`Let another application use this API on your behalf, without sharing your password.`}
-            >
-                <Field label={t`Token name`}
-                       description={t`So you can tell them apart later, e.g. dehorsqc.com website`}/>
-                <ButtonSkeleton width={150}/>
-            </SettingsCard>
-        )}
     </div>
 );

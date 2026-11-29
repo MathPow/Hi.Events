@@ -7,6 +7,8 @@ import {OrganizationTab} from "./tabs/OrganizationTab.tsx";
 import {PaymentsTab} from "./tabs/PaymentsTab.tsx";
 import {TaxesTab} from "./tabs/TaxesTab.tsx";
 import {TeamTab} from "./tabs/TeamTab.tsx";
+import {ApiTokensTab} from "./tabs/ApiTokensTab.tsx";
+import {useCanSeeDeveloperPages, useIsCurrentUserAdmin} from "../../../../hooks/useIsCurrentUserAdmin.ts";
 import {SETTINGS_TABS, SettingsTab, settingsTabLabel, settingsTabPath} from "./settingsTabs.ts";
 import classes from "./Settings.module.scss";
 
@@ -18,6 +20,10 @@ const Settings = () => {
     const {organizerId, tab} = useParams();
     const location = useLocation();
     const tabsRef = useRef<HTMLDivElement>(null);
+    const isAdmin = useIsCurrentUserAdmin();
+    const canSeeDeveloperPages = useCanSeeDeveloperPages();
+    const canSeeTokens = isAdmin && canSeeDeveloperPages;
+    const visibleTabs = SETTINGS_TABS.filter(id => id !== 'api-tokens' || canSeeTokens);
     // Stripe brings the organizer back to /settings?stripe_return=1 at the end of its setup.
     const backFromStripe = /[?&]stripe_(return|refresh)=1/.test(location.search);
     const isKnownTab = SETTINGS_TABS.includes(tab as SettingsTab);
@@ -60,7 +66,7 @@ const Settings = () => {
 
             <div className={classes.tabsSticky}>
                 <nav className={classes.tabsBar} ref={tabsRef} aria-label={t`Settings`}>
-                    {SETTINGS_TABS.map(id => (
+                    {visibleTabs.map(id => (
                         <Link
                             key={id}
                             to={settingsTabPath(organizerId, id)}
@@ -77,6 +83,7 @@ const Settings = () => {
             {active === 'payments' && <PaymentsTab key={organizerId} organizerId={organizerId}/>}
             {active === 'taxes' && <TaxesTab key={organizerId} organizerId={organizerId}/>}
             {active === 'team' && <TeamTab/>}
+            {active === 'api-tokens' && canSeeTokens && <ApiTokensTab/>}
         </div>
     );
 };

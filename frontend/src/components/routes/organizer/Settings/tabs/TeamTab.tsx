@@ -1,21 +1,19 @@
 import {t} from "@lingui/macro";
 import {useGetAccount} from "../../../../../queries/useGetAccount.ts";
-import {useCanSeeDeveloperPages, useIsCurrentUserAdmin} from "../../../../../hooks/useIsCurrentUserAdmin.ts";
+import {useIsCurrentUserAdmin} from "../../../../../hooks/useIsCurrentUserAdmin.ts";
 import {MembersCard} from "../team/MembersCard.tsx";
 import {AccountCard} from "../team/AccountCard.tsx";
-import {ApiTokensCard} from "../team/ApiTokensCard.tsx";
 import {SettingsCard} from "../SettingsUi.tsx";
 import {TeamTabSkeleton} from "./TabSkeletons.tsx";
 import classes from "../Settings.module.scss";
 
-// « Équipe »: the people of the account and their roles, the account itself, and the API tokens.
+// « Équipe »: the people of the account and their roles, and the account itself. The API tokens have their own tab.
 export const TeamTab = () => {
     const {data: account} = useGetAccount();
     const isAdmin = useIsCurrentUserAdmin();
-    const canSeeDeveloperPages = useCanSeeDeveloperPages();
 
     if (!account) {
-        return <TeamTabSkeleton showTokens={isAdmin && canSeeDeveloperPages}/>;
+        return <TeamTabSkeleton/>;
     }
 
     return (
@@ -26,7 +24,6 @@ export const TeamTab = () => {
                 </SettingsCard>
             )}
             <AccountCard account={account} isAdmin={isAdmin}/>
-            {isAdmin && canSeeDeveloperPages && <ApiTokensCard/>}
         </div>
     );
 };

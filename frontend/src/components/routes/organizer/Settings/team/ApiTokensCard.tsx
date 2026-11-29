@@ -30,7 +30,7 @@ const CopyLink = ({value}: { value: string }) => (
 );
 
 // « Jetons d'API »: another application using the API on the account's behalf. Developers only.
-export const ApiTokensCard = () => {
+export const ApiTokensCard = ({full}: { full?: boolean }) => {
     const queryClient = useQueryClient();
     const [name, setName] = useState('');
     // Kept in memory only, while it is copied.
@@ -71,6 +71,7 @@ export const ApiTokensCard = () => {
 
     return (
         <SettingsCard
+            full={full}
             title={t`API tokens`}
             subtitle={t`Let another application use this API on your behalf, without sharing your password.`}
         >

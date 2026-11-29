@@ -7,7 +7,6 @@ const TAB_OF_SECTION: Record<string, SettingsTab> = {
     ...Object.fromEntries(SETTINGS_TABS.map(tab => [tab, tab])),
     'settings': 'team',
     'users': 'team',
-    'api-tokens': 'team',
     'taxes-and-fees': 'taxes',
     'payment': 'payments',
     'event-defaults': 'organization',
