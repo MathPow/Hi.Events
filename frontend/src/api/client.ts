@@ -26,6 +26,8 @@ const ALLOWED_UNAUTHENTICATED_PATHS = [
     'check-in',
     '/events/',
     'my-tickets',
+    // The captain's team invite link.
+    '/equipe/',
 ];
 
 // The router says which addresses lead to a page. One that leads nowhere shows the 404,
