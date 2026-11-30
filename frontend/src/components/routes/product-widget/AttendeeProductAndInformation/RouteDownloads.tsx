@@ -8,7 +8,7 @@ import print from "../PrintOrder/PrintOrder.module.scss";
 import classes from './AttendeeProductAndInformation.module.scss';
 
 // « Parcours »: the event's GPX courses, one download each, under the ticket. Nothing without any.
-export const RouteDownloads = ({eventId}: { eventId: IdParam }) => {
+export const RouteDownloads = ({eventId, className}: { eventId: IdParam, className?: string }) => {
     const {data: routeFiles} = useGetEventRouteFilesPublic(eventId);
 
     if (!routeFiles?.length) {
@@ -16,7 +16,7 @@ export const RouteDownloads = ({eventId}: { eventId: IdParam }) => {
     }
 
     return (
-        <section id="parcours" className={`${classes.routeCard} ${print.screenOnly}`} data-rough>
+        <section id="parcours" className={`${classes.routeCard} ${print.screenOnly} ${className ?? ''}`} data-rough>
             <h2 className={classes.routeTitle}>{t`Route`}</h2>
             <p className={classes.routeIntro}>{t`Load it into your watch or phone before the start.`}</p>
             <div className={classes.routeButtons}>

@@ -157,7 +157,13 @@ const MyTeam = ({eventId, data, team, busy, change}: TeamProps) => {
  * « Mon équipe » beside the ticket, for a ticket offered in teams: the participant creates the team
  * and sends its link, or joins the team of the link they received (kept from the invite page).
  */
-export const TeamCard = ({eventId, attendeeShortId}: { eventId: IdParam, attendeeShortId: string }) => {
+export const TeamCard = ({eventId, attendeeShortId, holderName, className}: {
+    eventId: IdParam,
+    attendeeShortId: string,
+    // On the confirmation of an order with several tickets: whose team this is.
+    holderName?: string,
+    className?: string,
+}) => {
     const {data} = useGetAttendeeTeamPublic(eventId, attendeeShortId);
     const mutation = useChangeAttendeeTeam(eventId, attendeeShortId);
     const errorHandler = useFormErrorResponseHandler();
@@ -203,8 +209,11 @@ export const TeamCard = ({eventId, attendeeShortId}: { eventId: IdParam, attende
             : t`This ticket is for a team: each member has their own ticket and runs under the team's name.`);
 
     return (
-        <section id="equipe" className={`${classes.routeCard} ${print.screenOnly}`} data-rough>
-            <h2 className={classes.routeTitle}>{data.team_type === 'RELAY' ? t`My relay team` : t`My team`}</h2>
+        <section id="equipe" className={`${classes.routeCard} ${print.screenOnly} ${className ?? ''}`} data-rough>
+            <h2 className={classes.routeTitle}>
+                {data.team_type === 'RELAY' ? t`My relay team` : t`My team`}
+                {holderName && <span className={classes.teamHolder}> · {holderName}</span>}
+            </h2>
 
             {data.team ? (
                 <MyTeam eventId={eventId} data={data} team={data.team} busy={mutation.isPending} change={change}/>

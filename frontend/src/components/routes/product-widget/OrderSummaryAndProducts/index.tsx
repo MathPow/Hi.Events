@@ -7,7 +7,7 @@ import {useQueryClient} from "@tanstack/react-query";
 
 import {GET_ORDER_PUBLIC_QUERY_KEY, isOrderLapsed, isOrderSettled, useGetOrderPublic} from "../../../../queries/useGetOrderPublic.ts";
 import {eventCheckoutPath, eventHomepageUrl} from "../../../../utilites/urlHelper.ts";
-import {isSsr} from "../../../../utilites/helpers.ts";
+import {getProductsFromEvent, isSsr} from "../../../../utilites/helpers.ts";
 import {eventLocation, formatAddress, isAddressSet} from "../../../../utilites/addressUtilities.ts";
 import {formatCurrency} from "../../../../utilites/currency.ts";
 import {computeThemeVariables, publicHighlightCss, validateThemeSettings} from "../../../../utilites/themeUtils.ts";
@@ -27,6 +27,7 @@ import {PublicIcon, PublicIconName} from "../../../common/PublicIcon";
 import {platformSupportLabel} from "../../../common/PlatformSupportInput";
 import {EditAttendeeModal} from "./EditAttendeeModal";
 import {RouteDownloads} from "../AttendeeProductAndInformation/RouteDownloads.tsx";
+import {TeamCard} from "../AttendeeProductAndInformation/TeamCard.tsx";
 import {EditOrderModal} from "./EditOrderModal";
 import {isTransferWindowOpen, TransferTicketModal} from "../../../modals/TransferTicketModal";
 import {ConfirmationTicket} from "./ConfirmationTicket";
@@ -588,6 +589,12 @@ export const OrderSummaryAndProducts = () => {
     const isAwaitingPayment = order.status === 'AWAITING_OFFLINE_PAYMENT';
     const attendees = order.attendees || [];
     const hasTickets = attendees.length > 0;
+    // The tickets offered in teams or relay: their « Mon équipe » card follows the event's.
+    const teamProductIds = new Set((getProductsFromEvent(event) ?? [])
+        .filter((product) => !!product.team_type)
+        .map((product) => product.id));
+    const teamAttendees = attendees.filter((attendee) =>
+        attendee.status !== 'CANCELLED' && teamProductIds.has(attendee.product_id) && !!attendee.short_id);
     const activeAttendees = attendees.filter((attendee) => attendee.status !== 'CANCELLED');
     const venue = eventLocation(event);
     const ticketsUrl = hasTickets ? `/order/${eventId}/${orderShortId}/print` : null;
@@ -754,7 +761,6 @@ export const OrderSummaryAndProducts = () => {
                                 {attendees.map((attendee) => (
                                     <ConfirmationTicket key={attendee.id} attendee={attendee} event={event}/>
                                 ))}
-                                {!isCancelled && <RouteDownloads eventId={eventId}/>}
                             </div>
                         )}
 
@@ -798,6 +804,19 @@ export const OrderSummaryAndProducts = () => {
                                 order={order}
                                 className={hasTickets ? classes.desktopOnly : undefined}
                             />
+
+                            {/* « Mon équipe » for each ticket offered in teams: create or join it right away. */}
+                            {!isCancelled && teamAttendees.map((attendee) => (
+                                <TeamCard
+                                    key={attendee.id}
+                                    eventId={eventId!}
+                                    attendeeShortId={attendee.short_id}
+                                    holderName={teamAttendees.length > 1 ? attendee.first_name : undefined}
+                                    className={classes.sideCard}
+                                />
+                            ))}
+
+                            {!isCancelled && <RouteDownloads eventId={eventId} className={classes.sideCard}/>}
 
                             {event.settings?.is_online_event && !!event.settings.online_event_connection_details && (
                                 <HtmlCard title={t`Online Event Details`} html={event.settings.online_event_connection_details}/>
