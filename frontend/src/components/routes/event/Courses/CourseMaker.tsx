@@ -560,7 +560,9 @@ export const CourseMaker = ({eventId, eventPlace, editing, setup, savedLabel, fu
         const onDown = (event: MapMouseEvent | MapTouchEvent) => {
             const current = state.current;
             const touches = 'originalEvent' in event && 'touches' in event.originalEvent ? event.originalEvent.touches.length : 1;
-            if (!current.draft || current.picking || current.drawing || touches !== 1 || !onLine(event.point)) {
+            // A press on a point or a flag reaches the map too: that one drags itself.
+            const onMarker = !(event.originalEvent.target instanceof HTMLCanvasElement);
+            if (!current.draft || current.picking || current.drawing || onMarker || touches !== 1 || !onLine(event.point)) {
                 return;
             }
             // The map would pan instead.
