@@ -180,12 +180,12 @@ export const OrdersTab = ({event, stats, capsule}: { event: Event, stats?: Event
         label: product.title,
         count: Number(product.quantity_sold ?? 0),
     }));
-    const selectedTickets = tickets.length;
+    const selectedCount = tickets.length;
     const ticketsLabel = tickets.length === 0
         ? t`All tickets`
         : tickets.length === 1
             ? ticketProducts.find((product) => String(product.id) === tickets[0])?.title ?? t`All tickets`
-            : plural(selectedTickets, {one: '# ticket', other: '# tickets'});
+            : plural(selectedCount, {one: '# ticket', other: '# tickets'});
 
     const statusChoices: CheckChoice[] = STATUSES.map((status) => ({
         value: status,
