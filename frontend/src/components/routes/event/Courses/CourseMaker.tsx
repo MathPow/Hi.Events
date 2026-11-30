@@ -529,6 +529,7 @@ export const CourseMaker = ({eventId, eventPlace, editing, setup, savedLabel, fu
         let drag: { grabbed: LatLng; from: { x: number; y: number }; moved: boolean; marker: Marker | null; neighbours: LatLng[] } | null = null;
 
         const preview = (coordinates: number[][]) => {
+            // eslint-disable-next-line lingui/no-unlocalized-strings -- GeoJSON types
             const data = {type: 'Feature' as const, properties: {}, geometry: {type: 'LineString' as const, coordinates}};
             const source = map.getSource(DRAG_PREVIEW) as GeoJSONSource | undefined;
             if (source) {

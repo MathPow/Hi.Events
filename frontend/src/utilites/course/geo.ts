@@ -140,6 +140,19 @@ export const nearestAlong = (p: LatLng, line: LatLng[], fromIndex = 0): { index:
     return best;
 };
 
+/**
+ * Where each of the points a line was routed through falls along it, in order. The first is where the
+ * line starts: a loop ends there too, and the end would otherwise catch it and every point after it.
+ */
+export const alongInOrder = (points: LatLng[], line: LatLng[]): ReturnType<typeof nearestAlong>[] => {
+    let fromIndex = 0;
+    return points.map((p, i) => {
+        const hit = i === 0 ? {index: 0, along: 0, dist: haversine(p, line[0]), point: line[0]} : nearestAlong(p, line, fromIndex);
+        fromIndex = hit.index;
+        return hit;
+    });
+};
+
 /** Cumulative distance at each point of a line (cum[0] = 0). */
 export const cumulative = (line: LatLng[]): number[] => {
     const cum = [0];

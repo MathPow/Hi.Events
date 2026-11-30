@@ -1,4 +1,5 @@
 import {
+    alongInOrder,
     backtrackShare,
     bearing as bearingTo,
     cumulative,
@@ -6,7 +7,6 @@ import {
     findSpurs,
     haversine,
     LatLng,
-    nearestAlong,
     overlapShare,
     pointAlong,
     selfCrossings,
@@ -95,12 +95,7 @@ export const routeDraft = async (kind: CourseKind, waypoints: LatLng[], surface:
 
     // A point dropped off any path is joined from the nearest one: it moves onto the line it gave,
     // so every point to drag sits on the course.
-    let fromIndex = 0;
-    const onLine = waypoints.map((point) => {
-        const hit = nearestAlong(point, line.points, fromIndex);
-        fromIndex = hit.index;
-        return hit.point;
-    });
+    const onLine = alongInOrder(waypoints, line.points).map((hit) => hit.point);
 
     return {waypoints: onLine, line};
 };
@@ -153,11 +148,10 @@ export const withoutSpurs = async (
     }
 
     const cum = cumulative(line);
-    let fromIndex = 0;
+    const hits = alongInOrder(draft.waypoints, line);
     let moved = false;
     const waypoints = draft.waypoints.map((point, index) => {
-        const hit = nearestAlong(point, line, fromIndex);
-        fromIndex = hit.index;
+        const hit = hits[index];
         const spur = spurs.find((s) => hit.along > s.from - 20 && hit.along < s.to + 20);
         if (!spur || isFixed(index)) {
             return point;

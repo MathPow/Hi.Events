@@ -1,5 +1,5 @@
 import {useCallback, useEffect, useRef, useState} from "react";
-import {LatLng, nearestAlong} from "../../../../utilites/course/geo.ts";
+import {alongInOrder, LatLng, nearestAlong} from "../../../../utilites/course/geo.ts";
 import {CourseKind} from "../../../../utilites/course/gpx.ts";
 import {CourseSurface} from "../../../../utilites/course/routing.ts";
 import {CourseDraft, routeDraft, viaPoints, withoutSpurs} from "../../../../utilites/course/proposals.ts";
@@ -87,12 +87,7 @@ export const useCourseEditor = (kind: CourseKind, surface: CourseSurface) => {
     const insertionIndex = useCallback((current: CourseDraft, position: LatLng) => {
         const line = current.line.points;
         const via = viaPoints(kind, current.waypoints);
-        let fromIndex = 0;
-        const alongs = via.map((p) => {
-            const hit = nearestAlong(p, line, fromIndex);
-            fromIndex = hit.index;
-            return hit.along;
-        });
+        const alongs = alongInOrder(via, line).map((hit) => hit.along);
         const clicked = nearestAlong(position, line);
         let insertAt = alongs.findIndex((along, i) => i > 0 && along > clicked.along);
         if (insertAt === -1) {
