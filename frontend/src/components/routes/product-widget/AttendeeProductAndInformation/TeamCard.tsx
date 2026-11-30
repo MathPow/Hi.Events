@@ -1,5 +1,5 @@
 import {useEffect, useState} from "react";
-import {t} from "@lingui/macro";
+import {plural, t} from "@lingui/macro";
 import {useSearchParams} from "react-router";
 import {ActionIcon, CopyButton, Select, TextInput} from "@mantine/core";
 import {useForm} from "@mantine/form";
@@ -49,12 +49,13 @@ const MyTeam = ({eventId, data, team, busy, change}: TeamProps) => {
     });
 
     const spots = team.spots_left;
+    const remaining = spots ?? 0;
     const membersCount = team.members_count;
     const teamName = team.name;
     const inviteCode = team.invite_code;
     const spotsLine = spots === null
         ? t`${membersCount} members`
-        : spots === 0 ? t`The team is complete.` : t`${spots} spots left`;
+        : spots === 0 ? t`The team is complete.` : plural(remaining, {one: '# spot left', other: '# spots left'});
 
     return (
         <>

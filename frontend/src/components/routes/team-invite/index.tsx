@@ -1,5 +1,5 @@
 import {useEffect} from "react";
-import {t} from "@lingui/macro";
+import {plural, t} from "@lingui/macro";
 import {Link, useParams} from "react-router";
 import {Button} from "@mantine/core";
 import {IconUsersGroup} from "@tabler/icons-react";
@@ -45,6 +45,7 @@ const TeamInvite = () => {
     const isRelay = invite.team_type === 'RELAY';
     const full = invite.spots_left === 0;
     const spots = invite.spots_left;
+    const remaining = spots ?? 0;
     const ticketTitle = invite.product_title ?? '';
 
     return (
@@ -79,7 +80,7 @@ const TeamInvite = () => {
                     ))}
                 </ul>
                 <p className={ticket.teamSpots}>
-                    {full ? t`The team is complete.` : spots === null ? t`No limit of members.` : t`${spots} spots left`}
+                    {full ? t`The team is complete.` : spots === null ? t`No limit of members.` : plural(remaining, {one: '# spot left', other: '# spots left'})}
                 </p>
 
                 {!full && (
