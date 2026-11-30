@@ -1,12 +1,12 @@
 import {ReactNode, useEffect, useMemo, useState} from "react";
 import {Button, UnstyledButton} from "@mantine/core";
 import {useDebouncedValue, useDisclosure, useMediaQuery} from "@mantine/hooks";
-import {t} from "@lingui/macro";
+import {plural, t} from "@lingui/macro";
 import classNames from "classnames";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
-import {Event, EventStats, IdParam, Order, Product, QueryFilterFields, QueryFilterOperator, QueryFilters} from "../../../../types.ts";
+import {Event, EventStats, IdParam, Order, Product, ProductType, QueryFilterFields, QueryFilterOperator, QueryFilters} from "../../../../types.ts";
 import {useGetEventOrders} from "../../../../queries/useGetEventOrders.ts";
 import {organizerClient} from "../../../../api/organizer.client.ts";
 import {formatCurrency} from "../../../../utilites/currency.ts";
@@ -82,6 +82,7 @@ export const OrdersTab = ({event, stats, capsule}: { event: Event, stats?: Event
     const [search, setSearch] = useState('');
     const [query] = useDebouncedValue(search.trim(), 300);
     const [statuses, setStatuses] = useState<string[]>([]);
+    const [tickets, setTickets] = useState<string[]>([]);
     const [dates, setDates] = useState<DateRange>(NO_DATES);
     const [page, setPage] = useState(1);
     // On phones « Charger plus de commandes » grows the list instead of turning pages.
@@ -96,7 +97,7 @@ export const OrdersTab = ({event, stats, capsule}: { event: Event, stats?: Event
     useEffect(() => {
         setPage(1);
         setShown(PER_PAGE);
-    }, [query, statuses, dates]);
+    }, [query, statuses, tickets, dates]);
 
     const products = useMemo(
         () => new Map((getProductsFromEvent(event) ?? []).map((product) => [product.id as number, product])),
@@ -116,14 +117,19 @@ export const OrdersTab = ({event, stats, capsule}: { event: Event, stats?: Event
         return firstOrder ? dayjs.utc(firstOrder.created_at).tz(event.timezone) : dayjs();
     }, [products, firstOrder, event.timezone]);
 
-    // Search and dates: shared by the list, the status counts and the export.
+    // Tickets and dates: shared by the list, the status counts and the export.
     const baseFilters = useMemo((): QueryFilterFields => {
+        // « Billets »: the orders holding one of these tickets (OrderRepository).
+        const ticketFilter: QueryFilterFields = tickets.length
+            ? {product_id: {operator: QueryFilterOperator.In, value: tickets.join(',')}}
+            : {};
         if (!dates.start) {
-            return {};
+            return ticketFilter;
         }
         const zone = event.timezone;
         const day = (date: dayjs.Dayjs) => dayjs.tz(date.format('YYYY-MM-DD'), zone);
         return {
+            ...ticketFilter,
             created_at: [
                 {operator: QueryFilterOperator.GreaterThanOrEquals, value: day(dates.start).utc().format(API_DATE)},
                 {
@@ -132,7 +138,7 @@ export const OrdersTab = ({event, stats, capsule}: { event: Event, stats?: Event
                 },
             ],
         };
-    }, [dates, event.timezone]);
+    }, [dates, tickets, event.timezone]);
 
     const filtersFor = (displayStatuses: string[], perPage: number, pageNumber = 1): QueryFilters => ({
         pageNumber,
@@ -166,7 +172,20 @@ export const OrdersTab = ({event, stats, capsule}: { event: Event, stats?: Event
     const lastPage = Number(meta?.last_page ?? 1);
     const from = total === 0 ? 0 : (page - 1) * PER_PAGE + 1;
     const to = Math.min(page * PER_PAGE, total);
-    const filtered = !!query || statuses.length > 0 || !!dates.start;
+    const filtered = !!query || statuses.length > 0 || tickets.length > 0 || !!dates.start;
+
+    const ticketProducts = [...products.values()].filter((product) => product.product_type === ProductType.Ticket);
+    const ticketChoices: CheckChoice[] = ticketProducts.map((product) => ({
+        value: String(product.id),
+        label: product.title,
+        count: Number(product.quantity_sold ?? 0),
+    }));
+    const selectedTickets = tickets.length;
+    const ticketsLabel = tickets.length === 0
+        ? t`All tickets`
+        : tickets.length === 1
+            ? ticketProducts.find((product) => String(product.id) === tickets[0])?.title ?? t`All tickets`
+            : plural(selectedTickets, {one: '# ticket', other: '# tickets'});
 
     const statusChoices: CheckChoice[] = STATUSES.map((status) => ({
         value: status,
@@ -229,10 +248,15 @@ export const OrdersTab = ({event, stats, capsule}: { event: Event, stats?: Event
                                  placeholder={isMobile ? t`Name, email or no.` : t`Search a name, an email or an order number`}
                                  label={t`Search orders`}/>
                     <span className={classes.phoneOnly}>
-                        <FilterButton active={statuses.length > 0 || !!dates.start} onClick={sheet.open}/>
+                        <FilterButton active={statuses.length > 0 || tickets.length > 0 || !!dates.start} onClick={sheet.open}/>
                     </span>
                 </div>
                 <div className={classes.desktopMenus}>
+                    {ticketChoices.length > 1 && (
+                        <CheckMenu icon="/interface/admin/produits/billet.svg" label={ticketsLabel}
+                                   heading={t`Tickets`} choices={ticketChoices} value={tickets} onChange={setTickets}
+                                   width={340}/>
+                    )}
                     <CheckMenu icon={`${ICONS}/filtre.svg`} label={t`Status`} heading={t`Status`}
                                choices={statusChoices} value={statuses} onChange={setStatuses}/>
                     <DateRangeMenu value={dates} onChange={setDates} onSaleSince={onSaleSince}/>
@@ -316,8 +340,15 @@ export const OrdersTab = ({event, stats, capsule}: { event: Event, stats?: Event
 
             <FilterSheet opened={sheetOpen} onClose={sheet.close} onClear={() => {
                 setStatuses([]);
+                setTickets([]);
                 setDates(NO_DATES);
             }}>
+                {ticketChoices.length > 1 && (
+                    <>
+                        <h3 className={classes.sheetSection}>{t`Tickets`}</h3>
+                        <SheetChips choices={ticketChoices} value={tickets} onChange={setTickets} label={t`Tickets`}/>
+                    </>
+                )}
                 <h3 className={classes.sheetSection}>{t`Status`}</h3>
                 <SheetChips choices={statusChoices} value={statuses} onChange={setStatuses} label={t`Status`}/>
                 <h3 className={classes.sheetSection}>{t`Dates`}</h3>
