@@ -28,6 +28,8 @@ import {platformSupportLabel} from "../../../common/PlatformSupportInput";
 import {EditAttendeeModal} from "./EditAttendeeModal";
 import {RouteDownloads} from "../AttendeeProductAndInformation/RouteDownloads.tsx";
 import {TeamCard} from "../AttendeeProductAndInformation/TeamCard.tsx";
+import {useGetEventRouteFilesPublic} from "../../../../queries/useGetEventRouteFilesPublic.ts";
+import {eventRouteFileClientPublic, formatRouteFileSize} from "../../../../api/eventRouteFile.client.ts";
 import {EditOrderModal} from "./EditOrderModal";
 import {isTransferWindowOpen, TransferTicketModal} from "../../../modals/TransferTicketModal";
 import {ConfirmationTicket} from "./ConfirmationTicket";
@@ -303,6 +305,9 @@ const OrderRecap = ({order}: { order: Order }) => {
 const EventCard = ({event, order, className}: { event: Event, order: Order, className?: string }) => {
     const location = eventLocation(event);
     const isCancelled = order.status === 'CANCELLED';
+    // The event's GPX courses, a line each under the place.
+    const {data: routeFiles} = useGetEventRouteFilesPublic(event.id);
+    const routeTitle = t`Route`;
 
     return (
         <Card title={t`The event`} className={className}>
@@ -336,6 +341,24 @@ const EventCard = ({event, order, className}: { event: Event, order: Order, clas
                     </a>
                 </div>
             )}
+            {!isCancelled && routeFiles?.map((routeFile) => {
+                const size = formatRouteFileSize(routeFile.size);
+                return (
+                <div key={routeFile.id} className={classes.detail}>
+                    <span className={classes.detailIcon} data-rough><PublicIcon name={'itineraire'} size={20}/></span>
+                    <span className={classes.detailText}>
+                        <span className={classes.detailTitle}>{routeTitle} · {routeFile.label}</span>
+                        <span className={classes.detailSubtitle}>
+                            {t`GPX · ${size}`} · {t`Load it into your watch or phone before the start.`}
+                        </span>
+                    </span>
+                    <a className={classes.detailLink} href={eventRouteFileClientPublic.downloadUrl(event.id, routeFile.id)}>
+                        {t`Download`}
+                        <PublicIcon name={'fleche'} size={14}/>
+                    </a>
+                </div>
+                );
+            })}
             {event.settings?.is_online_event && (
                 <div className={classes.detail}>
                     <span className={classes.detailIcon} data-rough><PublicIcon name={'globe'} size={20}/></span>
@@ -813,7 +836,10 @@ export const OrderSummaryAndProducts = () => {
                                 />
                             ))}
 
-                            {!isCancelled && <RouteDownloads eventId={eventId} className={classes.sideCard}/>}
+                            {/* On a computer the courses are lines of « L'événement »; on a phone that card is hidden. */}
+                            {!isCancelled && hasTickets && (
+                                <RouteDownloads eventId={eventId} className={`${classes.sideCard} ${classes.mobileOnly}`}/>
+                            )}
 
                             {event.settings?.is_online_event && !!event.settings.online_event_connection_details && (
                                 <HtmlCard title={t`Online Event Details`} html={event.settings.online_event_connection_details}/>
