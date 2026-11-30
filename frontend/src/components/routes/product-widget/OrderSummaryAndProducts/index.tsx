@@ -7,7 +7,7 @@ import {useQueryClient} from "@tanstack/react-query";
 
 import {GET_ORDER_PUBLIC_QUERY_KEY, isOrderLapsed, isOrderSettled, useGetOrderPublic} from "../../../../queries/useGetOrderPublic.ts";
 import {eventCheckoutPath, eventHomepageUrl} from "../../../../utilites/urlHelper.ts";
-import {getProductsFromEvent, isSsr} from "../../../../utilites/helpers.ts";
+import {isSsr} from "../../../../utilites/helpers.ts";
 import {eventLocation, formatAddress, isAddressSet} from "../../../../utilites/addressUtilities.ts";
 import {formatCurrency} from "../../../../utilites/currency.ts";
 import {computeThemeVariables, publicHighlightCss, validateThemeSettings} from "../../../../utilites/themeUtils.ts";
@@ -589,12 +589,9 @@ export const OrderSummaryAndProducts = () => {
     const isAwaitingPayment = order.status === 'AWAITING_OFFLINE_PAYMENT';
     const attendees = order.attendees || [];
     const hasTickets = attendees.length > 0;
-    // The tickets offered in teams or relay: their « Mon équipe » card follows the event's.
-    const teamProductIds = new Set((getProductsFromEvent(event) ?? [])
-        .filter((product) => !!product.team_type)
-        .map((product) => product.id));
-    const teamAttendees = attendees.filter((attendee) =>
-        attendee.status !== 'CANCELLED' && teamProductIds.has(attendee.product_id) && !!attendee.short_id);
+    // A « Mon équipe » card per ticket: it shows only for a ticket offered in teams or relay (the
+    // order's event carries no products to tell beforehand).
+    const teamAttendees = attendees.filter((attendee) => attendee.status !== 'CANCELLED' && !!attendee.short_id);
     const activeAttendees = attendees.filter((attendee) => attendee.status !== 'CANCELLED');
     const venue = eventLocation(event);
     const ticketsUrl = hasTickets ? `/order/${eventId}/${orderShortId}/print` : null;
