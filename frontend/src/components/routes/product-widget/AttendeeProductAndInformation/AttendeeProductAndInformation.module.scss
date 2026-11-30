@@ -391,3 +391,23 @@
     font-weight: 600;
   }
 }
+
+// The way out of a card (Annuler, Quitter l'équipe): plain and underlined, beside its button.
+.cardLink {
+  align-self: center;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--dehors-brun);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+}

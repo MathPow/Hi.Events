@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
 import {t} from "@lingui/macro";
 import {useSearchParams} from "react-router";
-import {ActionIcon, Button, CopyButton, Select, TextInput} from "@mantine/core";
+import {ActionIcon, CopyButton, Select, TextInput} from "@mantine/core";
 import {useForm} from "@mantine/form";
 import {IconUsersGroup, IconX} from "@tabler/icons-react";
 import {IdParam} from "../../../../types.ts";
@@ -13,6 +13,7 @@ import {showError, showSuccess} from "../../../../utilites/notifications.tsx";
 import {getConfig} from "../../../../utilites/config.ts";
 import print from "../PrintOrder/PrintOrder.module.scss";
 import classes from './AttendeeProductAndInformation.module.scss';
+import {CardButton} from "./CardButton.tsx";
 
 const errorMessage = (error: any): string =>
     Object.values(error?.response?.data?.errors ?? {}).flat()[0] as string
@@ -60,8 +61,8 @@ const MyTeam = ({eventId, data, team, busy, change}: TeamProps) => {
             {renaming ? (
                 <div className={classes.teamRename}>
                     <TextInput value={name} maxLength={80} onChange={(event) => setName(event.currentTarget.value)} aria-label={t`Team name`}/>
-                    <Button size="sm" loading={busy} onClick={() => change({action: 'rename', name}, t`Team renamed.`)}>{t`Save`}</Button>
-                    <Button size="sm" variant="subtle" onClick={() => setRenaming(false)}>{t`Cancel`}</Button>
+                    <CardButton loading={busy} onClick={() => change({action: 'rename', name}, t`Team renamed.`)}>{t`Save`}</CardButton>
+                    <CardButton variant="link" onClick={() => setRenaming(false)}>{t`Cancel`}</CardButton>
                 </div>
             ) : (
                 <p className={classes.teamName}>
@@ -128,7 +129,7 @@ const MyTeam = ({eventId, data, team, busy, change}: TeamProps) => {
                     <div className={classes.liveButtons}>
                         <CopyButton value={link}>
                             {({copied, copy}) => (
-                                <Button variant="outline" onClick={copy}>{copied ? t`Link copied` : t`Copy the link`}</Button>
+                                <CardButton onClick={copy}>{copied ? t`Link copied` : t`Copy the link`}</CardButton>
                             )}
                         </CopyButton>
                         <span className={classes.teamCodeHint}>{t`Code: ${inviteCode}`}</span>
@@ -137,8 +138,8 @@ const MyTeam = ({eventId, data, team, busy, change}: TeamProps) => {
             )}
 
             <div className={classes.liveButtons}>
-                <Button
-                    variant="subtle"
+                <CardButton
+                    variant="link"
                     loading={busy}
                     onClick={() => {
                         if (window.confirm(t`Leave ${teamName}? Your ticket stays valid.`)) {
@@ -147,7 +148,7 @@ const MyTeam = ({eventId, data, team, busy, change}: TeamProps) => {
                     }}
                 >
                     {t`Leave the team`}
-                </Button>
+                </CardButton>
             </div>
         </>
     );
@@ -168,8 +169,14 @@ export const TeamCard = ({eventId, attendeeShortId, holderName, className}: {
     const mutation = useChangeAttendeeTeam(eventId, attendeeShortId);
     const errorHandler = useFormErrorResponseHandler();
     const [searchParams] = useSearchParams();
-    const joinForm = useForm({initialValues: {invite_code: ''}});
-    const createForm = useForm({initialValues: {name: ''}});
+    const joinForm = useForm({
+        initialValues: {invite_code: ''},
+        validate: {invite_code: (value) => value.trim() ? null : t`Enter the team code.`},
+    });
+    const createForm = useForm({
+        initialValues: {name: ''},
+        validate: {name: (value) => value.trim() ? null : t`Give your team a name.`},
+    });
 
     // The code of the invite link: in the address (?equipe=) or kept from the invite page.
     useEffect(() => {
@@ -229,7 +236,7 @@ export const TeamCard = ({eventId, attendeeShortId, holderName, className}: {
                             onChange={(event) => joinForm.setFieldValue('invite_code', event.currentTarget.value.split('/').pop() ?? '')}
                         />
                         <div className={classes.liveButtons}>
-                            <Button type="submit" loading={mutation.isPending} disabled={!joinForm.values.invite_code.trim()}>{t`Join`}</Button>
+                            <CardButton type="submit" loading={mutation.isPending}>{t`Join`}</CardButton>
                         </div>
                     </form>
                     <p className={classes.teamOr}>{t`or`}</p>
@@ -242,7 +249,7 @@ export const TeamCard = ({eventId, attendeeShortId, holderName, className}: {
                             {...createForm.getInputProps('name')}
                         />
                         <div className={classes.liveButtons}>
-                            <Button type="submit" variant="outline" loading={mutation.isPending} disabled={!createForm.values.name.trim()}>{t`Create the team`}</Button>
+                            <CardButton type="submit" loading={mutation.isPending}>{t`Create the team`}</CardButton>
                         </div>
                     </form>
                 </>

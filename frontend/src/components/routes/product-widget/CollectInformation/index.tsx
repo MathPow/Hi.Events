@@ -41,8 +41,10 @@ import {PublicOrganizerDocument} from "../../../../api/organizerDocument.client.
 import {isUnderAgeOnEventDay, WAIVER_ADULT_AGE} from "../../../../utilites/dates.ts";
 import dayjs from "dayjs";
 import {getClientLocale} from "../../../../locales.ts";
-import {isEmptyHtml} from "../../../../utilites/helpers.ts";
+import {getProductsFromEvent, isEmptyHtml} from "../../../../utilites/helpers.ts";
 import {OrderAddOns} from "./OrderAddOns";
+import {CheckoutTeamChoice, EarlierTeam, emptyTeamValue, teamPayload} from "./CheckoutTeamChoice.tsx";
+import {pendingTeamInvite} from "../../../../api/team.client.ts";
 
 const LoadingSkeleton = () =>
     (
@@ -394,6 +396,24 @@ export const CollectInformation = () => {
             });
         });
 
+        // A ticket offered in teams: the first one creates the team (or joins the one of the invite
+        // link opened before buying), the next ones of the same ticket join it.
+        const firstTeamIndex = new Map<IdParam, number>();
+        const invite = pendingTeamInvite(eventId!);
+        products.forEach((entry: any, index: number) => {
+            const teamProduct = event ? getProductsFromEvent(event)?.find(candidate => candidate.id === entry.product_id) : undefined;
+            if (!teamProduct?.team_type || teamProduct.product_type !== 'TICKET') {
+                return;
+            }
+            const first = firstTeamIndex.get(entry.product_id);
+            if (first === undefined) {
+                firstTeamIndex.set(entry.product_id, index);
+                entry.team = invite ? {...emptyTeamValue('join'), invite_code: invite} : emptyTeamValue('create');
+            } else {
+                entry.team = {...emptyTeamValue('same'), same_as: first};
+            }
+        });
+
         return products;
     }
 
@@ -451,10 +471,11 @@ export const CollectInformation = () => {
             ...values,
             order: {...orderValues, ...splitFullName(orderFullName)},
             // Le participant ne retape plus son courriel: la confirmation que l'API attend, c'est lui.
-            products: values.products.map(({full_name, ...product}: any) => ({
+            products: values.products.map(({full_name, team, ...product}: any) => ({
                 ...product,
                 email_confirmation: product.email,
                 ...splitFullName(full_name),
+                team: teamPayload(team),
             })),
         });
     };
@@ -700,18 +721,30 @@ export const CollectInformation = () => {
         return product?.product_type === 'TICKET';
     });
 
+    // The earlier tickets of the order, same ticket, that will be in a team: « With Marie ».
+    const earlierTeams = (index: number, productId: IdParam): EarlierTeam[] =>
+        (form.values.products as any[]).slice(0, index).flatMap((entry, earlierIndex) => {
+            if (entry.product_id !== productId || !entry.team || entry.team.mode === 'later') {
+                return [];
+            }
+            const name = (entry.full_name || '').trim().split(' ')[0];
+            const number = earlierIndex + 1;
+            return [{index: earlierIndex, label: name || t`participant ${number}`}];
+        });
+
     // Une fiche par billet (ou par article qui a des questions), dans l'ordre des produits du formulaire.
     const ticketIndices = getTicketAttendeeIndices();
     const attendeeCards = orderItems?.flatMap(orderItem => {
         const product = products?.find(product => product!.id === orderItem.product_id);
         const productRequiresDetails = product?.product_type === 'TICKET' && !isPerOrderCollection;
         const productHasQuestions = !!productQuestions?.some(question => question.product_ids?.includes(orderItem.product_id));
+        const isTeamProduct = product?.product_type === 'TICKET' && !!product?.team_type;
 
         if (!product) {
             return [];
         }
 
-        if (!productRequiresDetails && !productHasQuestions) {
+        if (!productRequiresDetails && !productHasQuestions && !isTeamProduct) {
             // Still increment productIndex for each item in the quantity
             // to maintain correct form field indices
             productIndex += orderItem.quantity ?? 0;
@@ -769,6 +802,15 @@ export const CollectInformation = () => {
                                 {...form.getInputProps(`products.${currentProductIndex}.email`)}
                             />
                         </div>
+                    )}
+
+                    {isTeamProduct && (
+                        <CheckoutTeamChoice
+                            form={form}
+                            index={currentProductIndex}
+                            product={product}
+                            earlier={earlierTeams(currentProductIndex, orderItem.product_id)}
+                        />
                     )}
 
                     {productHasQuestions && productQuestions && (

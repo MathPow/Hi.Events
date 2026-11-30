@@ -41,6 +41,7 @@ use Symfony\Component\Routing\Exception\ResourceNotFoundException;
 use HiEvents\DomainObjects\WaiverDomainObject;
 use HiEvents\Services\Domain\Waiver\WaiverService;
 use HiEvents\Services\Domain\Document\OrderDocumentCopyService;
+use HiEvents\Services\Domain\Team\OrderTeamAssignmentService;
 use Tests\TestCase;
 
 class CompleteOrderHandlerTest extends TestCase
@@ -101,6 +102,7 @@ class CompleteOrderHandlerTest extends TestCase
             $this->waiverService,
             $this->orderDocumentCopyService,
             new ParticipantSigningPolicy(),
+            tap(Mockery::mock(OrderTeamAssignmentService::class), fn($teams) => $teams->shouldReceive('assign')->byDefault()),
         );
     }
 

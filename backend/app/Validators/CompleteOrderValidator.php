@@ -91,6 +91,11 @@ class CompleteOrderValidator extends BaseValidator
             'order.questions' => new OrderQuestionRule($orderQuestions, $products),
             'order.email' => 'required|email',
             'order.email_confirmation' => 'required|email|same:order.email',
+            'products.*.team' => ['nullable', 'array'],
+            'products.*.team.mode' => ['required_with:products.*.team', 'in:create,join,same'],
+            'products.*.team.name' => ['nullable', 'string', 'max:80'],
+            'products.*.team.invite_code' => ['nullable', 'string', 'max:64'],
+            'products.*.team.same_as' => ['nullable', 'integer', 'min:0'],
             'products' => [
                 new ProductQuestionRule(
                     $productQuestions,

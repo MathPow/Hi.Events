@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace HiEvents\Http\Actions\Orders\Public;
 
+use HiEvents\Exceptions\OrderTeamException;
+use Illuminate\Validation\ValidationException;
 use HiEvents\Exceptions\ResourceConflictException;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Http\Request\Order\CompleteOrderRequest;
@@ -41,6 +43,8 @@ class CompleteOrderActionPublic extends BaseAction
             ]));
         } catch (ResourceConflictException $e) {
             return $this->errorResponse($e->getMessage(), Response::HTTP_CONFLICT);
+        } catch (OrderTeamException $e) {
+            throw ValidationException::withMessages(['products.' . $e->productIndex . '.team' => $e->getMessage()]);
         }
 
         return $this->resourceResponse(OrderResourcePublic::class, $order);

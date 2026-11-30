@@ -23,6 +23,8 @@ class CompleteOrderProductDataDTO extends BaseDTO
         public readonly ?array      $documents = null,
         // The date of birth asked with the documents when the participant form has none.
         public readonly ?string     $document_birth_date = null,
+        // A ticket offered in teams: {mode: create, name} | {mode: join, invite_code} | {mode: same, same_as}.
+        public readonly ?array      $team = null,
     )
     {
     }

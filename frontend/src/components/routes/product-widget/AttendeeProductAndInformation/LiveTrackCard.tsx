@@ -1,7 +1,7 @@
 import {useState} from "react";
 import {t} from "@lingui/macro";
 import {Link} from "react-router";
-import {Button, Checkbox, Textarea} from "@mantine/core";
+import {Checkbox, Textarea} from "@mantine/core";
 import {useForm} from "@mantine/form";
 import {IconBroadcast} from "@tabler/icons-react";
 import {IdParam} from "../../../../types.ts";
@@ -14,6 +14,7 @@ import {relativeDate} from "../../../../utilites/dates.ts";
 import {formatKm} from "../../../common/CourseMap/courseFormat.ts";
 import print from "../PrintOrder/PrintOrder.module.scss";
 import classes from './AttendeeProductAndInformation.module.scss';
+import {CardButton} from "./CardButton.tsx";
 
 interface ShareForm {
     link: string;
@@ -110,16 +111,16 @@ export const LiveTrackCard = ({eventId, attendeeShortId}: { eventId: IdParam, at
                         {...form.getInputProps('consent', {type: 'checkbox'})}
                     />
                     <div className={classes.liveButtons}>
-                        <Button type="submit" loading={share.isPending}>{t`Share my position`}</Button>
+                        <CardButton type="submit" loading={share.isPending}>{t`Share my position`}</CardButton>
                         {editing && (
-                            <Button variant="subtle" onClick={() => setEditing(false)}>{t`Cancel`}</Button>
+                            <CardButton variant="link" onClick={() => setEditing(false)}>{t`Cancel`}</CardButton>
                         )}
                     </div>
                 </form>
             ) : (
                 <div className={classes.liveButtons}>
-                    <Button variant="outline" onClick={() => setEditing(true)}>{t`Share a new link`}</Button>
-                    <Button variant="subtle" loading={remove.isPending} onClick={stop}>{t`Stop sharing`}</Button>
+                    <CardButton onClick={() => setEditing(true)}>{t`Share a new link`}</CardButton>
+                    <CardButton variant="link" loading={remove.isPending} onClick={stop}>{t`Stop sharing`}</CardButton>
                 </div>
             )}
         </section>

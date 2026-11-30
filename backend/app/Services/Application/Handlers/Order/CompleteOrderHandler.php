@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace HiEvents\Services\Application\Handlers\Order;
 
+use HiEvents\Services\Domain\Team\OrderTeamAssignmentService;
 use Carbon\Carbon;
 use Exception;
 use HiEvents\DomainObjects\AttendeeDomainObject;
@@ -70,6 +71,7 @@ class CompleteOrderHandler
         private readonly WaiverService                     $waiverService,
         private readonly OrderDocumentCopyService          $orderDocumentCopyService,
         private readonly ParticipantSigningPolicy          $signingPolicy,
+        private readonly OrderTeamAssignmentService        $orderTeamAssignmentService,
     )
     {
     }
@@ -222,6 +224,9 @@ class CompleteOrderHandler
             order: $order,
             productPrices: $productsPrices,
         );
+
+        // The teams chosen at checkout: created, joined with a code, or shared with an earlier ticket.
+        $this->orderTeamAssignmentService->assign($createdProductData);
 
         // Each attendee's copy of the organizer's documents: signed online, or to print.
         $this->orderDocumentCopyService->createForOrder(
