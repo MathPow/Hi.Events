@@ -18,14 +18,14 @@ msgstr ""
 msgid "Receive product updates from {appName}."
 msgstr ""
 
-#: src/components/layouts/Event/index.tsx:250
 #: src/components/layouts/Event/index.tsx:254
+#: src/components/layouts/Event/index.tsx:258
 #: src/components/layouts/OrganizerLayout/index.tsx:315
 msgid "- Click to Publish"
 msgstr "- Нажмите, чтобы опубликовать"
 
-#: src/components/layouts/Event/index.tsx:263
-#: src/components/layouts/Event/index.tsx:264
+#: src/components/layouts/Event/index.tsx:267
+#: src/components/layouts/Event/index.tsx:268
 msgid "- Click to Unpublish"
 msgstr "- Нажмите, чтобы снять с публикации"
 
@@ -352,6 +352,10 @@ msgstr ""
 msgid "{low} m to {high} m"
 msgstr ""
 
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:55
+msgid "{membersCount} members"
+msgstr ""
+
 #: src/components/routes/event/LiveTracking/liveStatus.ts:119
 msgid "{metres} m off the course"
 msgstr ""
@@ -378,7 +382,7 @@ msgstr ""
 msgid "{openCount, plural, one {Open list} other {Open lists}}"
 msgstr "{openCount, plural, one {Открытый список} few {Открытых списка} many {Открытых списков} other {Открытые списки}}"
 
-#: src/components/layouts/Event/index.tsx:217
+#: src/components/layouts/Event/index.tsx:221
 msgid "{organizerName} · All events"
 msgstr "{organizerName} · Все мероприятия"
 
@@ -468,6 +472,11 @@ msgstr ""
 msgid "{sold} tickets"
 msgstr ""
 
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:56
+#: src/components/routes/team-invite/index.tsx:82
+msgid "{spots} spots left"
+msgstr ""
+
 #: src/components/routes/event/Courses/CourseMaker.tsx:582
 msgid "{text}: drag it or use the arrow keys to move it."
 msgstr ""
@@ -500,7 +509,7 @@ msgstr ""
 msgid "{totalCount} ticket types"
 msgstr ""
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:61
+#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:62
 msgid "{transferredTo} receives the ticket by email. This link no longer works."
 msgstr ""
 
@@ -945,6 +954,7 @@ msgstr ""
 #: src/components/routes/admin/FailedJobs/index.tsx:167
 #: src/components/routes/event/CheckInLists/index.tsx:150
 #: src/components/routes/event/Deposits/index.tsx:367
+#: src/components/routes/event/Teams/index.tsx:59
 #: src/components/routes/organizer/Settings/taxes/TaxesAndFeesCard.tsx:68
 #: src/components/routes/organizer/Settings/team/MembersCard.tsx:105
 msgid "Actions"
@@ -1012,7 +1022,7 @@ msgstr "Добавить сеть"
 
 #: src/components/common/ProductsTable/index.tsx:101
 #: src/components/common/ProductsTable/index.tsx:208
-#: src/components/modals/CreateProductModal/index.tsx:89
+#: src/components/modals/CreateProductModal/index.tsx:91
 #: src/components/routes/event/products.tsx:88
 msgid "Add a product"
 msgstr "Добавить продукт"
@@ -1028,7 +1038,7 @@ msgstr ""
 #: src/components/common/EmailNotConfirmedError/index.tsx:59
 #: src/components/common/ProductsTable/index.tsx:101
 #: src/components/common/ProductsTable/index.tsx:208
-#: src/components/modals/CreateProductModal/index.tsx:89
+#: src/components/modals/CreateProductModal/index.tsx:91
 #: src/components/routes/event/EventDashboard/SetupCard.tsx:82
 #: src/components/routes/event/EventDashboard/SetupCard.tsx:159
 #: src/components/routes/event/products.tsx:91
@@ -1124,11 +1134,11 @@ msgstr ""
 msgid "Add the participant form"
 msgstr "Добавить анкету участника"
 
-#: src/components/modals/CreateProductModal/index.tsx:94
+#: src/components/modals/CreateProductModal/index.tsx:96
 msgid "Add the product"
 msgstr "Добавить продукт"
 
-#: src/components/modals/CreateProductModal/index.tsx:94
+#: src/components/modals/CreateProductModal/index.tsx:96
 msgid "Add the ticket"
 msgstr "Добавить билет"
 
@@ -1325,7 +1335,7 @@ msgstr "После оплаты"
 msgid "After that, the ticket can no longer be transferred."
 msgstr ""
 
-#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:78
+#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:79
 msgid "AI agents connect through the MCP server:"
 msgstr "ИИ-агенты подключаются через MCP-сервер:"
 
@@ -1351,14 +1361,15 @@ msgctxt "waitlist filter"
 msgid "All"
 msgstr "Все"
 
-#: src/components/routes/help/index.tsx:59
-msgctxt "help questions"
-msgid "All"
-msgstr ""
-
+#: src/components/routes/event/Teams/index.tsx:159
 #: src/components/routes/organizer/Messages/index.tsx:284
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:517
 #: src/components/routes/organizer/Reports/ReportPanel.tsx:112
+msgid "All"
+msgstr ""
+
+#: src/components/routes/help/index.tsx:59
+msgctxt "help questions"
 msgid "All"
 msgstr ""
 
@@ -1466,7 +1477,7 @@ msgstr "Все ваши мероприятия: предстоящие, заве
 msgid "Allow attendees associated with unpaid orders to check in"
 msgstr ""
 
-#: src/components/forms/ProductForm/index.tsx:459
+#: src/components/forms/ProductForm/index.tsx:501
 msgid "Allow customers to join a waitlist when this product is sold out"
 msgstr "Разрешить клиентам присоединиться к списку ожидания, когда этот продукт распродан"
 
@@ -1494,6 +1505,10 @@ msgstr ""
 
 #: src/components/routes/auth/Register/index.tsx:126
 msgid "Already have an account? <0>{0}</0>"
+msgstr ""
+
+#: src/components/routes/team-invite/index.tsx:97
+msgid "Already have your ticket? Open it from your confirmation email and join with the code {inviteCode}."
 msgstr ""
 
 #: src/components/modals/RefundOrderModal/index.tsx:85
@@ -1572,7 +1587,7 @@ msgstr ""
 msgid "An optional description of this category to display on the event page."
 msgstr ""
 
-#: src/components/forms/ProductForm/index.tsx:466
+#: src/components/forms/ProductForm/index.tsx:508
 msgid "An optional message to display on the highlighted product, e.g. \"Selling fast 🔥\" or \"Best value\""
 msgstr ""
 
@@ -1635,8 +1650,8 @@ msgstr ""
 msgid "Apartment, suite or office (optional)"
 msgstr "Квартира, офис или помещение (необязательно)"
 
-#: src/components/routes/organizer/Settings/tabs/TabSkeletons.tsx:154
-#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:74
+#: src/components/routes/organizer/Settings/settingsTabs.ts:17
+#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:75
 msgid "API tokens"
 msgstr ""
 
@@ -1781,7 +1796,7 @@ msgstr ""
 msgid "Are you sure you want to delete this configuration? This may affect accounts using it."
 msgstr ""
 
-#: src/components/modals/EditProductModal/index.tsx:150
+#: src/components/modals/EditProductModal/index.tsx:152
 msgid "Are you sure you want to delete this product? This cannot be undone."
 msgstr "Точно удалить этот продукт? Это нельзя отменить."
 
@@ -1797,11 +1812,11 @@ msgstr ""
 msgid "Are you sure you want to leave?"
 msgstr ""
 
-#: src/components/layouts/Event/index.tsx:176
+#: src/components/layouts/Event/index.tsx:180
 msgid "Are you sure you want to make this event draft? This will make the event invisible to the public"
 msgstr ""
 
-#: src/components/layouts/Event/index.tsx:177
+#: src/components/layouts/Event/index.tsx:181
 #: src/components/routes/event/EventDashboard/SetupCard.tsx:64
 msgid "Are you sure you want to make this event public? This will make the event visible to the public"
 msgstr ""
@@ -2474,6 +2489,10 @@ msgstr "Кнопки и выделенные элементы"
 msgid "Buy"
 msgstr ""
 
+#: src/components/routes/team-invite/index.tsx:88
+msgid "Buy your own ticket « {ticketTitle} »."
+msgstr ""
+
 #: src/components/routes/organizer/Settings/payments/FeesCard.tsx:104
 #: src/components/routes/organizer/Settings/tabs/TabSkeletons.tsx:98
 msgid "Buyer pays"
@@ -2566,7 +2585,7 @@ msgstr ""
 msgid "Can't find a ticket?"
 msgstr ""
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:155
+#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:159
 msgid "Can't make it?"
 msgstr ""
 
@@ -2588,6 +2607,7 @@ msgstr ""
 #: src/components/routes/event/messages.tsx:82
 #: src/components/routes/event/OrdersAndAttendees/AttendeesTab.tsx:207
 #: src/components/routes/event/Settings/cards/RouteFilesCard.tsx:91
+#: src/components/routes/event/Teams/index.tsx:46
 #: src/components/routes/organizer/Emails/AutomaticEmails.tsx:190
 #: src/components/routes/organizer/Emails/EmailMessageEditor.tsx:83
 #: src/components/routes/organizer/Messages/ReplyModal.tsx:109
@@ -2597,6 +2617,7 @@ msgstr ""
 #: src/components/routes/organizer/Settings/taxes/TaxesAndFeesCard.tsx:32
 #: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:68
 #: src/components/routes/product-widget/AttendeeProductAndInformation/LiveTrackCard.tsx:115
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:64
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:83
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:83
 #: src/utilites/confirmationDialog.tsx:20
@@ -2714,6 +2735,12 @@ msgstr ""
 msgid "Capacity Assignments"
 msgstr ""
 
+#: src/components/routes/event/Teams/index.tsx:87
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:89
+#: src/components/routes/team-invite/index.tsx:76
+msgid "captain"
+msgstr ""
+
 #: src/components/routes/help/index.tsx:55
 msgid "Categories"
 msgstr ""
@@ -2722,7 +2749,7 @@ msgstr ""
 msgid "Categories allow you to group products together. For example, you might have a category for \"Tickets\" and another for \"Merchandise\"."
 msgstr ""
 
-#: src/components/forms/ProductForm/index.tsx:402
+#: src/components/forms/ProductForm/index.tsx:444
 msgid "Categories help you organize your products. This title will be displayed on the public event page."
 msgstr ""
 
@@ -2772,7 +2799,7 @@ msgid "Changes not saved"
 msgstr ""
 
 #: src/components/layouts/AppLayout/Topbar/index.tsx:37
-#: src/components/modals/EditProductModal/index.tsx:167
+#: src/components/modals/EditProductModal/index.tsx:169
 msgid "Changes saved"
 msgstr "Изменения сохранены"
 
@@ -2833,11 +2860,11 @@ msgstr ""
 msgid "Check your inbox! If tickets are associated with this email, you'll receive a link to view them."
 msgstr ""
 
-#: src/components/layouts/Event/index.tsx:129
+#: src/components/layouts/Event/index.tsx:133
 msgid "Check-in"
 msgstr ""
 
-#: src/components/layouts/Event/index.tsx:129
+#: src/components/layouts/Event/index.tsx:133
 #: src/components/routes/event/CheckInLists/index.tsx:316
 msgid "Check-in and scanning"
 msgstr "Вход и сканирование"
@@ -2989,6 +3016,10 @@ msgstr ""
 msgid "Choose your size"
 msgstr ""
 
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:118
+msgid "Choosing a leg someone already has swaps it with them."
+msgstr ""
+
 #: src/components/common/CheckoutQuestion/index.tsx:162
 #: src/components/routes/event/Settings/cards/LocationCard.tsx:158
 #: src/components/routes/organizer/Settings/organization/AddressCard.tsx:73
@@ -3135,6 +3166,10 @@ msgstr ""
 msgid "Code must be no more than 20 characters"
 msgstr ""
 
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:134
+msgid "Code: {inviteCode}"
+msgstr ""
+
 #: src/components/routes/event/Courses/CourseMaker.tsx:903
 msgid "Collapse"
 msgstr ""
@@ -3144,7 +3179,7 @@ msgstr ""
 msgid "Collapse sidebar"
 msgstr "Свернуть боковую панель"
 
-#: src/components/forms/ProductForm/index.tsx:456
+#: src/components/forms/ProductForm/index.tsx:498
 msgid "Collapse this product when the event page is initially loaded"
 msgstr ""
 
@@ -3191,9 +3226,13 @@ msgstr "Клуб возвращений"
 msgid "Commissions"
 msgstr "Комиссии"
 
-#: src/components/layouts/Event/index.tsx:146
+#: src/components/layouts/Event/index.tsx:150
 msgid "Communication"
 msgstr "Общение"
+
+#: src/components/routes/event/Teams/index.tsx:161
+msgid "Complete"
+msgstr ""
 
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:197
 msgid "Complete or delete the unfinished questions before publishing."
@@ -3254,7 +3293,7 @@ msgstr ""
 msgid "Compose"
 msgstr ""
 
-#: src/components/layouts/Event/index.tsx:133
+#: src/components/layouts/Event/index.tsx:137
 msgid "Configuration"
 msgstr "Настройка"
 
@@ -3327,7 +3366,7 @@ msgstr ""
 msgid "Confirm your email address to customize your emails"
 msgstr "Подтвердите адрес электронной почты, чтобы настроить письма"
 
-#: src/components/layouts/Event/index.tsx:305
+#: src/components/layouts/Event/index.tsx:309
 msgid "Confirm your email to access all features."
 msgstr ""
 
@@ -3560,6 +3599,10 @@ msgstr "Скопировать данные покупателя"
 msgid "Copy the code"
 msgstr "Скопировать код"
 
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:131
+msgid "Copy the link"
+msgstr ""
+
 #: src/components/routes/admin/RegistrationInvites/index.tsx:263
 msgid "Copy this link now. It is not stored and cannot be shown again."
 msgstr ""
@@ -3568,7 +3611,7 @@ msgstr ""
 msgid "Copy this link to share it anywhere"
 msgstr ""
 
-#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:84
+#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:85
 msgid "Copy this token now. It is shown once and cannot be recovered afterwards."
 msgstr ""
 
@@ -3793,7 +3836,7 @@ msgstr ""
 msgid "Create Question"
 msgstr ""
 
-#: src/components/forms/ProductForm/index.tsx:443
+#: src/components/forms/ProductForm/index.tsx:485
 #: src/components/modals/CreateTaxOrFeeModal/index.tsx:53
 msgid "Create Tax or Fee"
 msgstr ""
@@ -3806,7 +3849,12 @@ msgstr "Создать черновик"
 msgid "Create the list"
 msgstr "Создать список"
 
-#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:110
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:229
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:236
+msgid "Create the team"
+msgstr ""
+
+#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:111
 msgid "Create token"
 msgstr ""
 
@@ -3839,7 +3887,7 @@ msgstr ""
 #: src/components/routes/admin/Messages/index.tsx:169
 #: src/components/routes/admin/Messages/index.tsx:309
 #: src/components/routes/admin/RegistrationInvites/index.tsx:126
-#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:120
+#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:121
 msgid "Created"
 msgstr ""
 
@@ -4000,7 +4048,7 @@ msgid "Dark"
 msgstr ""
 
 #: src/components/layouts/Admin/index.tsx:16
-#: src/components/layouts/Event/index.tsx:97
+#: src/components/layouts/Event/index.tsx:99
 #: src/components/layouts/OrganizerLayout/index.tsx:131
 #: src/components/routes/event/EventDashboard/index.tsx:75
 #: src/components/routes/event/EventDashboard/index.tsx:159
@@ -4095,7 +4143,7 @@ msgstr "Взносы Dehors"
 #: src/components/common/PromoCodeTable/index.tsx:74
 #: src/components/common/QuestionsTable/index.tsx:119
 #: src/components/common/TaxAndFeeList/index.tsx:78
-#: src/components/modals/EditProductModal/index.tsx:184
+#: src/components/modals/EditProductModal/index.tsx:186
 #: src/components/routes/admin/FailedJobs/index.tsx:209
 #: src/components/routes/event/Settings/cards/RouteFilesCard.tsx:91
 #: src/components/routes/event/Settings/cards/RouteFilesCard.tsx:256
@@ -4156,6 +4204,14 @@ msgstr ""
 msgid "Delete the route « {label} »? Participants will no longer be able to download it."
 msgstr ""
 
+#: src/components/routes/event/Teams/index.tsx:73
+msgid "Delete the team"
+msgstr ""
+
+#: src/components/routes/event/Teams/index.tsx:67
+msgid "Delete the team {teamName}? Its members keep their ticket, without a team."
+msgstr ""
+
 #: src/components/routes/organizer/Messages/index.tsx:118
 msgid "Delete this message?"
 msgstr ""
@@ -4205,7 +4261,7 @@ msgstr ""
 msgid "deposits"
 msgstr ""
 
-#: src/components/layouts/Event/index.tsx:123
+#: src/components/layouts/Event/index.tsx:125
 msgid "Deposits"
 msgstr ""
 
@@ -4219,7 +4275,7 @@ msgstr ""
 
 #: src/components/forms/CheckInListForm/index.tsx:63
 #: src/components/forms/ProductCategoryForm/index.tsx:29
-#: src/components/forms/ProductForm/index.tsx:392
+#: src/components/forms/ProductForm/index.tsx:434
 #: src/components/forms/TaxAndFeeForm/index.tsx:81
 #: src/components/modals/DuplicateEventModal/index.tsx:115
 #: src/components/routes/event/HomepageDesigner/index.tsx:322
@@ -4234,7 +4290,7 @@ msgstr ""
 msgid "Description"
 msgstr ""
 
-#: src/components/forms/ProductForm/index.tsx:384
+#: src/components/forms/ProductForm/index.tsx:426
 msgid "Description, taxes, deposit, display"
 msgstr "Описание, налоги, залог, отображение"
 
@@ -4409,7 +4465,7 @@ msgstr ""
 #: src/components/common/DateTimeField/index.tsx:165
 #: src/components/modals/CreateOrganizerWebhookModal/index.tsx:72
 #: src/components/modals/CreateWebhookModal/index.tsx:72
-#: src/components/modals/EditProductModal/index.tsx:187
+#: src/components/modals/EditProductModal/index.tsx:189
 #: src/components/modals/EventLiveCelebrationModal/index.tsx:127
 #: src/components/routes/admin/RegistrationInvites/index.tsx:293
 #: src/components/routes/event/EventDashboard/SetupCard.tsx:148
@@ -4489,8 +4545,8 @@ msgstr ""
 
 #: src/components/common/EventCard/index.tsx:81
 #: src/components/common/EventStatusBadge/index.tsx:16
-#: src/components/layouts/Event/index.tsx:250
 #: src/components/layouts/Event/index.tsx:254
+#: src/components/layouts/Event/index.tsx:258
 #: src/components/layouts/OrganizerLayout/index.tsx:315
 #: src/utilites/eventSales.ts:65
 msgid "Draft"
@@ -4628,6 +4684,18 @@ msgstr ""
 msgid "Each list has its own link. Share it with your volunteers: they open it on their phone and scan the tickets, with no account or app."
 msgstr "У каждого списка своя ссылка. Поделитесь ею с волонтёрами: они открывают её на телефоне и сканируют билеты, без аккаунта и приложения."
 
+#: src/components/forms/ProductForm/index.tsx:403
+msgid "Each member buys their own ticket and runs one leg. The first one creates the team from their ticket and sends the link to the others."
+msgstr ""
+
+#: src/components/forms/ProductForm/index.tsx:404
+msgid "Each member buys their own ticket and runs under the team's name. The first one creates the team from their ticket and sends the link to the others."
+msgstr ""
+
+#: src/components/routes/event/Teams/index.tsx:147
+msgid "Each member buys their own ticket, then creates or joins their team from their ticket's page. The team is in the participants export."
+msgstr ""
+
 #: src/components/routes/event/Settings/cards/DocumentsCard.tsx:109
 msgid "Each participant signs for themselves"
 msgstr ""
@@ -4754,11 +4822,11 @@ msgstr ""
 msgid "Edit the entry list"
 msgstr "Изменить список входа"
 
-#: src/components/modals/EditProductModal/index.tsx:175
+#: src/components/modals/EditProductModal/index.tsx:177
 msgid "Edit the product"
 msgstr "Изменить продукт"
 
-#: src/components/modals/EditProductModal/index.tsx:175
+#: src/components/modals/EditProductModal/index.tsx:177
 msgid "Edit the ticket"
 msgstr "Изменить билет"
 
@@ -4878,7 +4946,7 @@ msgid "Email confirmation resent"
 msgstr ""
 
 #: src/components/common/EmailNotConfirmedError/index.tsx:18
-#: src/components/layouts/Event/index.tsx:70
+#: src/components/layouts/Event/index.tsx:71
 #: src/components/layouts/OrganizerLayout/index.tsx:218
 #: src/components/routes/profile/ManageProfile/index.tsx:149
 msgid "Email confirmation resent successfully"
@@ -4976,7 +5044,7 @@ msgstr ""
 msgid "Enable this template for sending emails"
 msgstr ""
 
-#: src/components/forms/ProductForm/index.tsx:459
+#: src/components/forms/ProductForm/index.tsx:501
 msgid "Enable Waitlist"
 msgstr "Включить список ожидания"
 
@@ -5186,7 +5254,7 @@ msgstr ""
 
 #: src/components/common/AdminOrdersTable/index.tsx:72
 #: src/components/layouts/Checkout/CheckoutTopBar/index.tsx:32
-#: src/components/layouts/Event/index.tsx:212
+#: src/components/layouts/Event/index.tsx:216
 #: src/components/routes/admin/Dashboard/index.tsx:368
 #: src/components/routes/admin/Dashboard/index.tsx:419
 #: src/components/routes/admin/Messages/index.tsx:163
@@ -5282,7 +5350,7 @@ msgstr ""
 msgid "Event Not Available"
 msgstr ""
 
-#: src/components/layouts/Event/index.tsx:141
+#: src/components/layouts/Event/index.tsx:145
 #: src/components/routes/event/HomepageDesigner/index.tsx:350
 msgid "Event Page"
 msgstr ""
@@ -5297,7 +5365,7 @@ msgstr ""
 
 #: src/components/common/EventCard/index.tsx:67
 #: src/components/common/StatusToggle/index.tsx:65
-#: src/components/layouts/Event/index.tsx:192
+#: src/components/layouts/Event/index.tsx:196
 #: src/components/routes/event/EventDashboard/SetupCard.tsx:70
 #: src/components/routes/organizer/Events/index.tsx:80
 msgid "Event status update failed. Please try again later"
@@ -5305,7 +5373,7 @@ msgstr ""
 
 #: src/components/common/EventCard/index.tsx:64
 #: src/components/common/StatusToggle/index.tsx:58
-#: src/components/layouts/Event/index.tsx:188
+#: src/components/layouts/Event/index.tsx:192
 #: src/components/routes/event/EventDashboard/SetupCard.tsx:68
 #: src/components/routes/organizer/Events/index.tsx:79
 msgid "Event status updated"
@@ -5810,7 +5878,7 @@ msgstr ""
 
 #: src/components/common/InlineOrderSummary/index.tsx:211
 #: src/components/common/OrdersTable/index.tsx:474
-#: src/components/forms/ProductForm/index.tsx:438
+#: src/components/forms/ProductForm/index.tsx:480
 #: src/components/layouts/Checkout/CheckoutOrderPanel/index.tsx:168
 #: src/components/routes/event/EventDashboard/SalesChart.tsx:156
 #: src/components/routes/landing/index.tsx:105
@@ -6151,6 +6219,10 @@ msgstr ""
 msgid "Get Directions"
 msgstr ""
 
+#: src/components/routes/team-invite/index.tsx:93
+msgid "Get my ticket"
+msgstr ""
+
 #: src/components/routes/landing/index.tsx:1066
 msgid "Get paid from the presale."
 msgstr ""
@@ -6184,11 +6256,11 @@ msgstr "Отказаться"
 msgid "Give your event a name"
 msgstr "Дайте название мероприятию"
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:159
+#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:163
 msgid "Give your ticket to someone else, until {transferDeadline}."
 msgstr ""
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:160
+#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:164
 msgid "Give your ticket to someone else."
 msgstr ""
 
@@ -6393,15 +6465,15 @@ msgstr ""
 msgid "Hide Answers"
 msgstr ""
 
-#: src/components/forms/ProductForm/index.tsx:455
+#: src/components/forms/ProductForm/index.tsx:497
 msgid "Hide product after sale end date"
 msgstr ""
 
-#: src/components/forms/ProductForm/index.tsx:454
+#: src/components/forms/ProductForm/index.tsx:496
 msgid "Hide product before sale start date"
 msgstr ""
 
-#: src/components/forms/ProductForm/index.tsx:458
+#: src/components/forms/ProductForm/index.tsx:500
 msgid "Hide product when sold out"
 msgstr ""
 
@@ -6433,15 +6505,15 @@ msgstr ""
 msgid "Hiding a product will prevent users from seeing it on the event page."
 msgstr ""
 
-#: src/components/forms/ProductForm/index.tsx:465
+#: src/components/forms/ProductForm/index.tsx:507
 msgid "Highlight Message"
 msgstr ""
 
-#: src/components/forms/ProductForm/index.tsx:460
+#: src/components/forms/ProductForm/index.tsx:502
 msgid "Highlight this product"
 msgstr ""
 
-#: src/components/forms/ProductForm/index.tsx:460
+#: src/components/forms/ProductForm/index.tsx:502
 msgid "Highlighted products will have a different background color to make them stand out on the event page."
 msgstr ""
 
@@ -6739,8 +6811,20 @@ msgstr ""
 msgid "Includes completed orders made through your link."
 msgstr ""
 
+#: src/components/routes/event/Teams/index.tsx:160
+msgid "Incomplete"
+msgstr ""
+
+#: src/components/routes/event/Teams/index.tsx:154
+msgid "incomplete teams"
+msgstr ""
+
 #: src/components/routes/account/ManageAccount/sections/PaymentSettings/VatSettings/index.tsx:78
 msgid "Indicate whether you're VAT-registered in the EU"
+msgstr ""
+
+#: src/components/forms/ProductForm/index.tsx:388
+msgid "Individual"
 msgstr ""
 
 #: src/components/common/MessageList/index.tsx:39
@@ -6789,7 +6873,7 @@ msgstr ""
 msgid "Instant Payouts"
 msgstr ""
 
-#: src/components/layouts/Event/index.tsx:151
+#: src/components/layouts/Event/index.tsx:155
 #: src/components/layouts/OrganizerLayout/index.tsx:196
 msgid "Integrations"
 msgstr ""
@@ -6855,6 +6939,10 @@ msgstr ""
 
 #: src/components/modals/InviteUserModal/index.tsx:54
 msgid "Invite a team member"
+msgstr ""
+
+#: src/components/routes/event/Teams/index.tsx:112
+msgid "Invite link"
 msgstr ""
 
 #: src/components/modals/InviteUserModal/index.tsx:74
@@ -6978,6 +7066,14 @@ msgstr ""
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:137
 msgid "Johnson"
+msgstr ""
+
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:223
+msgid "Join"
+msgstr ""
+
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:216
+msgid "Join a team"
 msgstr ""
 
 #: src/components/layouts/EventHomepage/index.tsx:390
@@ -7155,7 +7251,7 @@ msgstr ""
 msgid "Last Triggered"
 msgstr ""
 
-#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:120
+#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:121
 msgid "Last used"
 msgstr ""
 
@@ -7186,6 +7282,10 @@ msgstr ""
 msgid "Leave"
 msgstr "Уйти"
 
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:144
+msgid "Leave {teamName}? Your ticket stays valid."
+msgstr ""
+
 #: src/components/routes/event/Settings/cards/InvoicingCard.tsx:135
 msgid "Leave blank to use the default word \"Invoice\""
 msgstr ""
@@ -7198,6 +7298,10 @@ msgstr "Оставьте пустым для «Продолжить»."
 msgid "Leave empty for a link that never expires."
 msgstr ""
 
+#: src/components/forms/ProductForm/index.tsx:415
+msgid "Leave empty for no limit."
+msgstr ""
+
 #: src/components/routes/organizer/Emails/EmailMessageEditor.tsx:65
 msgid "Leave empty to keep the usual subject."
 msgstr "Оставьте пустым, чтобы сохранить обычную тему."
@@ -7208,6 +7312,10 @@ msgstr ""
 
 #: src/components/forms/ProductForm/SizedProductForm.tsx:197
 msgid "Leave quantity empty for unlimited stock"
+msgstr ""
+
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:149
+msgid "Leave the team"
 msgstr ""
 
 #: src/components/routes/event/HomepageDesigner/index.tsx:100
@@ -7223,6 +7331,14 @@ msgstr ""
 msgid "Left to return"
 msgstr ""
 
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:46
+msgid "Leg {leg}"
+msgstr ""
+
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:117
+msgid "Leg saved."
+msgstr ""
+
 #: src/components/modals/EditAccountVatSettingsModal/index.tsx:141
 msgid "Legal business name for VAT purposes"
 msgstr ""
@@ -7232,8 +7348,7 @@ msgstr ""
 msgid "Legal name of the charity"
 msgstr ""
 
-#: src/components/routes/organizer/Settings/tabs/TabSkeletons.tsx:155
-#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:75
+#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:76
 msgid "Let another application use this API on your behalf, without sharing your password."
 msgstr ""
 
@@ -7257,6 +7372,10 @@ msgstr "Лимит исчерпан"
 
 #: src/components/layouts/EventHomepage/TicketsCard/index.tsx:111
 msgid "Limited spots"
+msgstr ""
+
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:131
+msgid "Link copied"
 msgstr ""
 
 #: src/components/routes/my-tickets/index.tsx:511
@@ -7326,8 +7445,8 @@ msgstr "Название списка"
 
 #: src/components/common/EventCard/index.tsx:84
 #: src/components/common/EventStatusBadge/index.tsx:14
-#: src/components/layouts/Event/index.tsx:263
-#: src/components/layouts/Event/index.tsx:264
+#: src/components/layouts/Event/index.tsx:267
+#: src/components/layouts/Event/index.tsx:268
 msgid "Live"
 msgstr ""
 
@@ -7344,7 +7463,7 @@ msgstr ""
 msgid "Live preview of your page"
 msgstr "Предпросмотр вашей страницы в реальном времени"
 
-#: src/components/layouts/Event/index.tsx:130
+#: src/components/layouts/Event/index.tsx:134
 #: src/components/routes/event/LiveTracking/index.tsx:187
 #: src/components/routes/product-widget/AttendeeProductAndInformation/LiveTrackCard.tsx:82
 msgid "Live tracking"
@@ -7681,7 +7800,7 @@ msgstr ""
 
 #: src/components/common/MessageList/index.tsx:108
 #: src/components/layouts/Admin/index.tsx:29
-#: src/components/layouts/Event/index.tsx:147
+#: src/components/layouts/Event/index.tsx:151
 #: src/components/layouts/OrganizerLayout/index.tsx:168
 #: src/components/routes/event/messages.tsx:250
 #: src/components/routes/organizer/Messages/index.tsx:267
@@ -7775,13 +7894,17 @@ msgstr "Месячный темп: стоимость за 30 дней в том
 msgid "More actions"
 msgstr ""
 
-#: src/components/forms/ProductForm/index.tsx:383
+#: src/components/forms/ProductForm/index.tsx:425
 msgid "More options"
 msgstr "Больше настроек"
 
 #: src/components/routes/event/Courses/CourseMaker.tsx:893
 #: src/components/routes/event/Courses/CourseMaker.tsx:1095
 msgid "More routes on the way…"
+msgstr ""
+
+#: src/components/forms/ProductForm/index.tsx:414
+msgid "Most members per team"
 msgstr ""
 
 #: src/components/routes/admin/Dashboard/index.tsx:407
@@ -7819,7 +7942,11 @@ msgstr ""
 msgid "Multi line text box"
 msgstr ""
 
-#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:98
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:112
+msgid "My leg"
+msgstr ""
+
+#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:99
 msgid "My other app"
 msgstr ""
 
@@ -7833,6 +7960,14 @@ msgstr "Моя страница"
 #: src/components/routes/profile/ManageProfile/index.tsx:50
 #: src/components/routes/profile/ManageProfile/index.tsx:174
 msgid "My Profile"
+msgstr ""
+
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:207
+msgid "My relay team"
+msgstr ""
+
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:207
+msgid "My team"
 msgstr ""
 
 #: src/components/common/PublicPageBar/index.tsx:61
@@ -7954,7 +8089,7 @@ msgstr "Чистые продажи"
 #: src/components/common/PromoCodeTable/index.tsx:171
 #: src/components/common/WebhookTable/WebhookList.tsx:107
 #: src/components/routes/admin/RegistrationInvites/index.tsx:134
-#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:120
+#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:121
 #: src/components/routes/organizer/Settings/team/MembersCard.tsx:21
 msgid "Never"
 msgstr ""
@@ -8250,9 +8385,14 @@ msgstr ""
 msgid "No invoice"
 msgstr ""
 
+#: src/components/forms/ProductForm/index.tsx:416
 #: src/components/routes/event/Settings/cards/WaitlistCard.tsx:70
 msgid "No limit"
 msgstr "Без ограничений"
+
+#: src/components/routes/team-invite/index.tsx:82
+msgid "No limit of members."
+msgstr ""
 
 #: src/components/modals/OrganizerWebhookLogsModal/index.tsx:163
 #: src/components/modals/WebhookLogsModal/index.tsx:177
@@ -8434,11 +8574,19 @@ msgstr ""
 msgid "No taxes: as a small supplier (under $30,000 of sales a year), you don't charge them."
 msgstr "Без налогов: как мелкий поставщик (продажи менее 30 000 $ в год) вы их не взимаете."
 
+#: src/components/routes/event/Teams/index.tsx:179
+msgid "No team matches."
+msgstr ""
+
+#: src/components/routes/event/Teams/index.tsx:180
+msgid "No team yet. Participants create their team from their ticket's page, after buying."
+msgstr ""
+
 #: src/components/common/ProductsTable/index.tsx:86
 msgid "No tickets yet."
 msgstr ""
 
-#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:114
+#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:115
 msgid "No tokens yet."
 msgstr ""
 
@@ -8556,7 +8704,7 @@ msgstr ""
 msgid "Not saved · Retry"
 msgstr ""
 
-#: src/components/modals/EditProductModal/index.tsx:168
+#: src/components/modals/EditProductModal/index.tsx:170
 msgid "Not saved: check the fields in red."
 msgstr "Не сохранено: проверь поля, выделенные красным."
 
@@ -8635,6 +8783,10 @@ msgstr ""
 
 #: src/components/routes/event/Settings/cards/InvoicingCard.tsx:153
 msgid "Number of days allowed for payment (leave blank to omit payment terms from invoices)"
+msgstr ""
+
+#: src/components/forms/ProductForm/index.tsx:414
+msgid "Number of legs"
 msgstr ""
 
 #: src/components/routes/event/Settings/cards/InvoicingCard.tsx:138
@@ -8755,7 +8907,7 @@ msgstr ""
 msgid "On Sale"
 msgstr ""
 
-#: src/components/layouts/Event/index.tsx:128
+#: src/components/layouts/Event/index.tsx:132
 msgid "On site"
 msgstr "На месте"
 
@@ -8770,6 +8922,10 @@ msgstr ""
 
 #: src/components/routes/landing/index.tsx:925
 msgid "On the DEHORS calendar"
+msgstr ""
+
+#: src/components/routes/team-invite/index.tsx:89
+msgid "On your ticket's page, under « My team », click Join: the code is already filled in."
 msgstr ""
 
 #: src/components/routes/event/Settings/cards/CheckoutCard.tsx:53
@@ -8802,6 +8958,10 @@ msgstr "Один номер на участника — на билете и в 
 
 #: src/components/forms/ProductForm/index.tsx:279
 msgid "One price, a choice of options with their own stock: sizes, distances, categories."
+msgstr ""
+
+#: src/components/forms/ProductForm/index.tsx:415
+msgid "One runner per leg."
 msgstr ""
 
 #: src/components/common/EventStatusBadge/index.tsx:31
@@ -8863,7 +9023,7 @@ msgstr "Архивировать или удалить событие могут
 msgid "Only account administrators can archive or delete an organizer."
 msgstr ""
 
-#: src/components/routes/organizer/Settings/tabs/TeamTab.tsx:25
+#: src/components/routes/organizer/Settings/tabs/TeamTab.tsx:23
 msgid "Only account administrators can invite people and change their roles."
 msgstr "Только администраторы аккаунта могут приглашать людей и менять их роли."
 
@@ -8982,7 +9142,7 @@ msgstr ""
 msgid "Optional. Only visible to you, to recognise the invitation later."
 msgstr ""
 
-#: src/components/forms/ProductForm/index.tsx:423
+#: src/components/forms/ProductForm/index.tsx:465
 msgid "Optional. Sent separately by the participant and not included in the price. You return it, or keep part of it, from the Deposits page."
 msgstr "Необязательно. Участник отправляет отдельно, в цену не входит. Ты возвращаешь его или оставляешь часть на странице «Залоги»."
 
@@ -9006,6 +9166,10 @@ msgstr ""
 
 #: src/components/forms/QuestionForm/index.tsx:28
 msgid "Options"
+msgstr ""
+
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:226
+msgid "or"
 msgstr ""
 
 #: src/components/common/Assistant/Answer.tsx:72
@@ -9176,7 +9340,7 @@ msgid "orders"
 msgstr ""
 
 #: src/components/layouts/Admin/index.tsx:26
-#: src/components/layouts/Event/index.tsx:117
+#: src/components/layouts/Event/index.tsx:119
 #: src/components/routes/admin/Attribution/index.tsx:140
 #: src/components/routes/admin/Orders/index.tsx:44
 #: src/components/routes/admin/PlatformRevenue/index.tsx:162
@@ -9236,7 +9400,7 @@ msgstr ""
 msgid "Organic Accounts"
 msgstr ""
 
-#: src/components/routes/organizer/Settings/settingsTabs.ts:12
+#: src/components/routes/organizer/Settings/settingsTabs.ts:13
 msgid "Organization"
 msgstr "Организация"
 
@@ -9277,7 +9441,7 @@ msgstr ""
 msgid "Organizer archived successfully"
 msgstr ""
 
-#: src/components/layouts/Event/index.tsx:224
+#: src/components/layouts/Event/index.tsx:228
 msgid "Organizer Dashboard"
 msgstr ""
 
@@ -9366,8 +9530,8 @@ msgid "Outside these hours, the scanner link shows « List closed »."
 msgstr "Вне этих часов ссылка сканера показывает «Список закрыт»."
 
 #: src/components/layouts/Admin/index.tsx:20
-#: src/components/layouts/Event/index.tsx:94
-#: src/components/layouts/Event/index.tsx:102
+#: src/components/layouts/Event/index.tsx:96
+#: src/components/layouts/Event/index.tsx:104
 #: src/components/layouts/OrganizerLayout/index.tsx:128
 msgid "Overview"
 msgstr ""
@@ -9520,6 +9684,10 @@ msgstr ""
 msgid "Participants download them from the event page, their ticket and their ticket email."
 msgstr ""
 
+#: src/components/routes/event/Teams/index.tsx:153
+msgid "participants in a team"
+msgstr ""
+
 #: src/components/routes/event/LiveTracking/index.tsx:189
 msgid "Participants share their Garmin LiveTrack from their ticket. See where everyone is on the course, with their watch's figures, and who has stopped, lost the signal or left the course."
 msgstr ""
@@ -9580,6 +9748,10 @@ msgstr ""
 
 #: src/components/routes/welcome/index.tsx:308
 msgid "Paste the address of your website, your Instagram or your old ticketing page. We'll use it to fill in your page."
+msgstr ""
+
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:217
+msgid "Paste the link or the code the captain sent you."
 msgstr ""
 
 #: src/components/common/WidgetEditor/index.tsx:298
@@ -9700,7 +9872,7 @@ msgid "Payment to confirm"
 msgstr "Платёж ждёт подтверждения"
 
 #: src/components/routes/landing/index.tsx:106
-#: src/components/routes/organizer/Settings/settingsTabs.ts:13
+#: src/components/routes/organizer/Settings/settingsTabs.ts:14
 msgid "Payments"
 msgstr ""
 
@@ -10089,8 +10261,8 @@ msgstr ""
 msgid "Preview checkout form"
 msgstr ""
 
-#: src/components/layouts/Event/index.tsx:277
-#: src/components/layouts/Event/index.tsx:278
+#: src/components/layouts/Event/index.tsx:281
+#: src/components/layouts/Event/index.tsx:282
 msgid "Preview Event page"
 msgstr ""
 
@@ -10202,7 +10374,7 @@ msgstr ""
 msgid "Product"
 msgstr ""
 
-#: src/components/forms/ProductForm/index.tsx:401
+#: src/components/forms/ProductForm/index.tsx:443
 msgid "Product Category"
 msgstr ""
 
@@ -10219,7 +10391,7 @@ msgid "Product Deleted"
 msgstr ""
 
 #: src/components/common/ProductsTable/ProductRow.tsx:140
-#: src/components/modals/EditProductModal/index.tsx:153
+#: src/components/modals/EditProductModal/index.tsx:155
 msgid "Product deleted successfully"
 msgstr ""
 
@@ -10315,7 +10487,7 @@ msgstr ""
 msgid "promo codes"
 msgstr ""
 
-#: src/components/layouts/Event/index.tsx:124
+#: src/components/layouts/Event/index.tsx:128
 #: src/components/modals/DuplicateEventModal/index.tsx:27
 #: src/components/routes/event/promo-codes.tsx:38
 #: src/components/routes/event/Reports/index.tsx:46
@@ -10515,7 +10687,7 @@ msgstr "Наберите {count} зарегистрированных участ
 msgid "Reactivate"
 msgstr ""
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:129
+#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:130
 msgid "Read and sign below. Without it, you sign at the entrance before being let in."
 msgstr ""
 
@@ -10765,6 +10937,11 @@ msgstr ""
 msgid "Registered"
 msgstr ""
 
+#: src/components/forms/ProductForm/index.tsx:383
+#: src/components/forms/ProductForm/index.tsx:385
+msgid "Registration"
+msgstr ""
+
 #: src/components/routes/event/Settings/index.tsx:21
 msgctxt "settings tab"
 msgid "Registration"
@@ -10775,8 +10952,12 @@ msgid "Registration Invitations"
 msgstr ""
 
 #: src/components/common/QuestionsTable/index.tsx:334
-#: src/components/layouts/Event/index.tsx:143
+#: src/components/layouts/Event/index.tsx:147
 msgid "Registration Questions"
+msgstr ""
+
+#: src/components/forms/ProductForm/index.tsx:390
+msgid "Relay"
 msgstr ""
 
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:84
@@ -10805,10 +10986,23 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
+#: src/components/routes/event/Teams/index.tsx:96
+msgid "Remove {fullName} from the team? Their ticket stays valid."
+msgstr ""
+
 #: src/components/routes/organizer/Settings/organization/SocialLinksCard.tsx:121
 #: src/components/routes/organizer/Settings/organization/SocialLinksCard.tsx:122
 msgid "Remove {label}"
 msgstr "Удалить {label}"
+
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:97
+msgid "Remove {memberName} from the team? Their ticket stays valid."
+msgstr ""
+
+#: src/components/routes/event/Teams/index.tsx:94
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:95
+msgid "Remove from the team"
+msgstr ""
 
 #: src/components/common/NumberSelector/index.tsx:90
 msgid "Remove one"
@@ -10839,6 +11033,16 @@ msgstr "Удалить промокод"
 
 #: src/components/routes/event/Courses/CourseMaker.tsx:597
 msgid "Remove this point"
+msgstr ""
+
+#: src/components/routes/event/Teams/index.tsx:98
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:98
+msgid "Removed from the team."
+msgstr ""
+
+#: src/components/routes/event/Teams/index.tsx:65
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:74
+msgid "Rename"
 msgstr ""
 
 #: src/components/modals/RepeatEventModal/index.tsx:140
@@ -10875,7 +11079,7 @@ msgstr ""
 msgid "Reply to {name}"
 msgstr "Ответить: {name}"
 
-#: src/components/layouts/Event/index.tsx:106
+#: src/components/layouts/Event/index.tsx:108
 #: src/components/layouts/OrganizerLayout/index.tsx:143
 #: src/components/routes/event/Reports/index.tsx:55
 #: src/components/routes/organizer/Reports/index.tsx:126
@@ -10917,7 +11121,7 @@ msgstr "Отправить подтверждение повторно"
 msgid "Resend Confirmation Email"
 msgstr ""
 
-#: src/components/layouts/Event/index.tsx:307
+#: src/components/layouts/Event/index.tsx:311
 msgid "Resend email"
 msgstr ""
 
@@ -11086,8 +11290,8 @@ msgid "Revenue summary"
 msgstr ""
 
 #: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:68
-#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:123
-#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:123
+#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:124
+#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:124
 msgid "Revoke"
 msgstr ""
 
@@ -11147,7 +11351,7 @@ msgstr ""
 msgid "Route saved. Participants download the new version."
 msgstr ""
 
-#: src/components/layouts/Event/index.tsx:142
+#: src/components/layouts/Event/index.tsx:146
 #: src/components/layouts/EventHomepage/EventCourses/index.tsx:174
 #: src/components/layouts/EventHomepage/EventCourses/index.tsx:176
 #: src/components/routes/event/Courses/index.tsx:120
@@ -11225,8 +11429,10 @@ msgstr "Саскачеван"
 #: src/components/common/QuestionAndAnswerList/index.tsx:142
 #: src/components/modals/EditCheckInListModal/index.tsx:95
 #: src/components/routes/admin/AssistantUsage/BudgetCard.tsx:54
+#: src/components/routes/event/Teams/index.tsx:45
 #: src/components/routes/organizer/Emails/EmailMessageEditor.tsx:86
 #: src/components/routes/product-widget/AttendeeProductAndInformation/HolderDetailsCard.tsx:49
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:63
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:86
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:86
 msgid "Save"
@@ -11276,7 +11482,7 @@ msgstr "Сохранено"
 msgid "Saved {when}"
 msgstr ""
 
-#: src/components/modals/EditProductModal/index.tsx:166
+#: src/components/modals/EditProductModal/index.tsx:168
 msgid "Saving..."
 msgstr "Сохранение..."
 
@@ -11347,6 +11553,10 @@ msgstr ""
 #: src/components/routes/event/OrdersAndAttendees/AttendeesTab.tsx:255
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:166
 msgid "Search a name, an email, an order number or a bib"
+msgstr ""
+
+#: src/components/routes/event/Teams/index.tsx:165
+msgid "Search a team or a participant"
 msgstr ""
 
 #: src/components/routes/event/Affiliates/index.tsx:73
@@ -11487,7 +11697,7 @@ msgstr ""
 msgid "Security Deposit"
 msgstr ""
 
-#: src/components/forms/ProductForm/index.tsx:422
+#: src/components/forms/ProductForm/index.tsx:464
 msgid "Security deposit (per unit)"
 msgstr ""
 
@@ -11545,7 +11755,7 @@ msgstr ""
 
 #: src/components/routes/my-tickets/index.tsx:464
 #: src/components/routes/my-tickets/index.tsx:509
-#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:111
+#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:112
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:725
 #: src/components/routes/product-widget/PrintOrder/PrintTickets.tsx:116
 msgid "See you outside!"
@@ -11600,7 +11810,7 @@ msgstr ""
 msgid "Select Camera"
 msgstr ""
 
-#: src/components/forms/ProductForm/index.tsx:403
+#: src/components/forms/ProductForm/index.tsx:445
 msgid "Select category..."
 msgstr ""
 
@@ -11678,7 +11888,7 @@ msgstr ""
 msgid "Select which fee configuration applies to this account. Fixed fees are converted to the order currency at checkout."
 msgstr ""
 
-#: src/components/forms/ProductForm/index.tsx:433
+#: src/components/forms/ProductForm/index.tsx:475
 msgid "Select..."
 msgstr ""
 
@@ -11720,7 +11930,7 @@ msgstr ""
 msgid "Sell your merch with the tickets, handed over at the event."
 msgstr ""
 
-#: src/components/forms/ProductForm/index.tsx:467
+#: src/components/forms/ProductForm/index.tsx:509
 msgid "Selling fast 🔥"
 msgstr ""
 
@@ -11790,6 +12000,10 @@ msgstr ""
 
 #: src/components/modals/SendMessageModal/index.tsx:611
 msgid "Send Test"
+msgstr ""
+
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:125
+msgid "Send this link to your teammates. They buy their own ticket, then join the team."
 msgstr ""
 
 #: src/components/routes/my-tickets/index.tsx:220
@@ -11887,15 +12101,15 @@ msgstr ""
 msgid "settings"
 msgstr ""
 
-#: src/components/layouts/Event/index.tsx:136
+#: src/components/layouts/Event/index.tsx:140
 #: src/components/layouts/OrganizerLayout/index.tsx:189
 #: src/components/modals/DuplicateEventModal/index.tsx:26
 #: src/components/routes/event/Settings/index.tsx:150
 #: src/components/routes/organizer/Documents/DocumentEditor/index.tsx:424
 #: src/components/routes/organizer/Documents/DocumentEditor/index.tsx:432
 #: src/components/routes/organizer/Documents/DocumentEditor/index.tsx:794
-#: src/components/routes/organizer/Settings/index.tsx:57
-#: src/components/routes/organizer/Settings/index.tsx:62
+#: src/components/routes/organizer/Settings/index.tsx:63
+#: src/components/routes/organizer/Settings/index.tsx:68
 msgid "Settings"
 msgstr ""
 
@@ -11905,7 +12119,7 @@ msgstr "Несколько цен на один билет: раннее бро�
 
 #: src/components/common/ShareIcon/index.tsx:31
 #: src/components/common/ShareIcon/index.tsx:113
-#: src/components/layouts/Event/index.tsx:288
+#: src/components/layouts/Event/index.tsx:292
 #: src/components/layouts/EventHomepage/index.tsx:238
 #: src/components/layouts/EventHomepage/index.tsx:238
 #: src/components/layouts/EventHomepage/index.tsx:241
@@ -11939,11 +12153,11 @@ msgstr ""
 msgid "Share Affiliate Link"
 msgstr ""
 
-#: src/components/layouts/Event/index.tsx:232
-#: src/components/layouts/Event/index.tsx:284
-#: src/components/layouts/Event/index.tsx:285
-#: src/components/layouts/Event/index.tsx:287
-#: src/components/layouts/Event/index.tsx:319
+#: src/components/layouts/Event/index.tsx:236
+#: src/components/layouts/Event/index.tsx:288
+#: src/components/layouts/Event/index.tsx:289
+#: src/components/layouts/Event/index.tsx:291
+#: src/components/layouts/Event/index.tsx:323
 #: src/components/modals/EventLiveCelebrationModal/index.tsx:104
 #: src/components/modals/EventLiveCelebrationModal/index.tsx:135
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:700
@@ -11981,7 +12195,7 @@ msgstr ""
 msgid "Show {label} on my page"
 msgstr "Показывать {label} на моей странице"
 
-#: src/components/forms/ProductForm/index.tsx:457
+#: src/components/forms/ProductForm/index.tsx:499
 msgid "Show available product quantity"
 msgstr ""
 
@@ -12082,7 +12296,7 @@ msgstr "Показывается вместе с суммой в заказе и
 msgid "Shows common address fields, including country"
 msgstr ""
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:133
+#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:134
 msgid "Sign"
 msgstr ""
 
@@ -12170,8 +12384,7 @@ msgstr "Небольшая местная команда: напиши нам в
 msgid "Snapchat"
 msgstr ""
 
-#: src/components/routes/organizer/Settings/tabs/TabSkeletons.tsx:158
-#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:97
+#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:98
 msgid "So you can tell them apart later, e.g. dehorsqc.com website"
 msgstr ""
 
@@ -12260,11 +12473,15 @@ msgstr ""
 
 #: src/components/common/EmailNotConfirmedError/index.tsx:25
 #: src/components/common/TicketLookupCard/index.tsx:29
-#: src/components/layouts/Event/index.tsx:74
+#: src/components/layouts/Event/index.tsx:75
 #: src/components/layouts/OrganizerLayout/index.tsx:222
 #: src/components/routes/event/LiveTracking/index.tsx:180
+#: src/components/routes/event/Teams/index.tsx:36
+#: src/components/routes/event/Teams/index.tsx:70
+#: src/components/routes/event/Teams/index.tsx:99
 #: src/components/routes/my-tickets/index.tsx:501
 #: src/components/routes/product-widget/AttendeeProductAndInformation/LiveTrackCard.tsx:77
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:20
 #: src/components/routes/product-widget/RefundRequest/index.tsx:68
 #: src/components/routes/profile/ManageProfile/index.tsx:139
 #: src/components/routes/profile/ManageProfile/index.tsx:153
@@ -12595,7 +12812,7 @@ msgstr ""
 msgid "Successfully created attendee"
 msgstr ""
 
-#: src/components/modals/CreateProductModal/index.tsx:63
+#: src/components/modals/CreateProductModal/index.tsx:65
 msgid "Successfully Created Product"
 msgstr ""
 
@@ -12767,7 +12984,7 @@ msgid "Tax summary"
 msgstr ""
 
 #: src/components/common/InlineOrderSummary/index.tsx:244
-#: src/components/forms/ProductForm/index.tsx:435
+#: src/components/forms/ProductForm/index.tsx:477
 #: src/components/layouts/Checkout/CheckoutOrderPanel/index.tsx:179
 #: src/components/routes/event/EventDashboard/SalesChart.tsx:155
 #: src/components/routes/event/Reports/ProductSalesReport/index.tsx:37
@@ -12788,7 +13005,7 @@ msgstr ""
 msgid "Taxes and fees"
 msgstr "Налоги и сборы"
 
-#: src/components/forms/ProductForm/index.tsx:432
+#: src/components/forms/ProductForm/index.tsx:474
 msgid "Taxes and Fees"
 msgstr ""
 
@@ -12800,7 +13017,7 @@ msgstr "Налоги и сборы включены"
 msgid "Taxes and fees separate"
 msgstr "Налоги и сборы отдельно"
 
-#: src/components/routes/organizer/Settings/settingsTabs.ts:14
+#: src/components/routes/organizer/Settings/settingsTabs.ts:15
 msgid "Taxes and receipts"
 msgstr "Налоги и квитанции"
 
@@ -12813,15 +13030,44 @@ msgstr "Собранные налоги"
 msgid "Taxes collected, grouped by type and by event."
 msgstr ""
 
-#: src/components/routes/organizer/Settings/settingsTabs.ts:15
+#: src/components/forms/ProductForm/index.tsx:389
+#: src/components/routes/organizer/Settings/settingsTabs.ts:16
 msgid "Team"
 msgstr "Команда"
 
+#: src/components/routes/event/Teams/index.tsx:69
+msgid "Team deleted."
+msgstr ""
+
 #: src/components/routes/organizer/Settings/tabs/TabSkeletons.tsx:141
-#: src/components/routes/organizer/Settings/tabs/TeamTab.tsx:24
+#: src/components/routes/organizer/Settings/tabs/TeamTab.tsx:22
 #: src/components/routes/organizer/Settings/team/MembersCard.tsx:70
 msgid "Team members"
 msgstr "Участники команды"
+
+#: src/components/routes/event/Teams/index.tsx:44
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:62
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:231
+msgid "Team name"
+msgstr ""
+
+#: src/components/routes/team-invite/index.tsx:35
+msgid "Team not found"
+msgstr ""
+
+#: src/components/routes/event/Teams/index.tsx:34
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:63
+msgid "Team renamed."
+msgstr ""
+
+#: src/components/routes/event/Teams/index.tsx:152
+msgid "teams"
+msgstr ""
+
+#: src/components/layouts/Event/index.tsx:127
+#: src/components/routes/event/Teams/index.tsx:145
+msgid "Teams"
+msgstr ""
 
 #: src/components/routes/organizer/OrganizerHomepageDesigner/socialPlatforms.ts:26
 msgid "Telegram"
@@ -12881,7 +13127,7 @@ msgstr ""
 msgid "Thank you for your understanding. We hope to see you at a future event!"
 msgstr ""
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:136
+#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:137
 msgid "Thank you, it's signed. See you at the event!"
 msgstr ""
 
@@ -13376,6 +13622,11 @@ msgstr "Настройки этого события."
 msgid "The signature could not be saved. Check your connection and try again."
 msgstr ""
 
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:56
+#: src/components/routes/team-invite/index.tsx:82
+msgid "The team is complete."
+msgstr ""
+
 #: src/components/routes/organizer/Documents/index.tsx:234
 msgid "The templates are a starting point. Make sure they suit your activity before using them."
 msgstr ""
@@ -13545,6 +13796,10 @@ msgstr ""
 msgid "This invitation link is no longer valid. Ask for a new one."
 msgstr ""
 
+#: src/components/routes/team-invite/index.tsx:36
+msgid "This invite link no longer works. Ask the captain for a new one."
+msgstr ""
+
 #: src/components/routes/organizer/Documents/index.tsx:232
 msgid "This is not legal advice"
 msgstr ""
@@ -13675,7 +13930,7 @@ msgid "This preview shows how your email will look with sample data. Actual emai
 msgstr ""
 
 #: src/components/common/ProductsTable/ProductRow.tsx:144
-#: src/components/modals/EditProductModal/index.tsx:158
+#: src/components/modals/EditProductModal/index.tsx:160
 msgid "This product cannot be deleted because it is associated with an order. You can hide it instead."
 msgstr ""
 
@@ -13693,6 +13948,18 @@ msgstr ""
 
 #: src/components/modals/TransferTicketModal/index.tsx:130
 msgid "This ticket cannot be transferred."
+msgstr ""
+
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:200
+msgid "This ticket is for a relay of {size} legs: each member has their own ticket and runs one leg."
+msgstr ""
+
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:202
+msgid "This ticket is for a team of up to {size} members: each member has their own ticket."
+msgstr ""
+
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:203
+msgid "This ticket is for a team: each member has their own ticket and runs under the team's name."
 msgstr ""
 
 #: src/components/layouts/CheckIn/index.tsx:311
@@ -13793,7 +14060,7 @@ msgstr ""
 msgid "Ticket not found"
 msgstr ""
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:70
+#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:71
 msgid "Ticket Not Found"
 msgstr ""
 
@@ -13825,11 +14092,15 @@ msgstr ""
 msgid "Ticket transfer"
 msgstr ""
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:60
+#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:61
 msgid "Ticket transferred"
 msgstr ""
 
-#: src/components/layouts/Event/index.tsx:112
+#: src/components/routes/team-invite/index.tsx:68
+msgid "Ticket: {ticketTitle}"
+msgstr ""
+
+#: src/components/layouts/Event/index.tsx:114
 #: src/components/routes/landing/index.tsx:1139
 msgid "Ticketing"
 msgstr ""
@@ -13851,7 +14122,7 @@ msgstr "Комиссии билетной платформы"
 msgid "Tickets"
 msgstr ""
 
-#: src/components/layouts/Event/index.tsx:113
+#: src/components/layouts/Event/index.tsx:115
 #: src/components/routes/event/products.tsx:112
 msgid "Tickets & Products"
 msgstr ""
@@ -13985,7 +14256,7 @@ msgstr ""
 msgid "To check"
 msgstr ""
 
-#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:87
+#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:88
 msgid "To connect an AI agent (MCP), add this server with the token as a Bearer header. For Claude Code:"
 msgstr "Чтобы подключить ИИ-агента (MCP), добавьте этот сервер с токеном в заголовке Bearer. Для Claude Code:"
 
@@ -14030,7 +14301,7 @@ msgstr "Чтобы получать платежи."
 msgid "To refund yourself"
 msgstr ""
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:127
+#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:128
 msgid "To sign before the event"
 msgstr ""
 
@@ -14054,8 +14325,7 @@ msgstr ""
 msgid "Toggle columns"
 msgstr ""
 
-#: src/components/routes/organizer/Settings/tabs/TabSkeletons.tsx:157
-#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:96
+#: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:97
 msgid "Token name"
 msgstr ""
 
@@ -14199,7 +14469,7 @@ msgstr ""
 msgid "Transfer a ticket"
 msgstr ""
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:167
+#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:171
 msgid "Transfer my ticket"
 msgstr ""
 
@@ -14324,7 +14594,7 @@ msgstr ""
 msgid "Unable to check the PIN. Please try again."
 msgstr "Не удалось проверить PIN-код. Попробуй ещё раз."
 
-#: src/components/modals/CreateProductModal/index.tsx:72
+#: src/components/modals/CreateProductModal/index.tsx:74
 msgid "Unable to create product. Please check the your details"
 msgstr ""
 
@@ -14772,7 +15042,7 @@ msgstr ""
 msgid "Verify Email"
 msgstr ""
 
-#: src/components/layouts/Event/index.tsx:304
+#: src/components/layouts/Event/index.tsx:308
 msgid "Verify your email"
 msgstr ""
 
@@ -14824,8 +15094,8 @@ msgid "View Event"
 msgstr ""
 
 #: src/components/common/EventCard/index.tsx:128
-#: src/components/layouts/Event/index.tsx:229
-#: src/components/layouts/Event/index.tsx:296
+#: src/components/layouts/Event/index.tsx:233
+#: src/components/layouts/Event/index.tsx:300
 #: src/components/routes/event/EventDashboard/index.tsx:79
 #: src/components/routes/event/EventDashboard/index.tsx:170
 msgid "View event page"
@@ -14969,7 +15239,7 @@ msgstr ""
 msgid "waitlist"
 msgstr ""
 
-#: src/components/layouts/Event/index.tsx:125
+#: src/components/layouts/Event/index.tsx:129
 #: src/components/routes/event/Settings/cards/WaitlistCard.tsx:55
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:75
 #: src/components/routes/organizer/Emails/AutomaticEmails.tsx:82
@@ -15020,7 +15290,7 @@ msgstr ""
 msgid "We couldn't find the order you're looking for. The link may have expired or the order details may have changed."
 msgstr ""
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:71
+#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:72
 msgid "We couldn't find the ticket you're looking for. The link may have expired or the ticket details may have changed."
 msgstr ""
 
@@ -15139,7 +15409,7 @@ msgid "webhooks"
 msgstr ""
 
 #: src/components/common/WebhookTable/WebhookList.tsx:86
-#: src/components/layouts/Event/index.tsx:153
+#: src/components/layouts/Event/index.tsx:157
 #: src/components/layouts/OrganizerLayout/index.tsx:197
 #: src/components/modals/DuplicateEventModal/index.tsx:32
 #: src/components/routes/event/Webhooks/index.tsx:29
@@ -15180,6 +15450,10 @@ msgstr "С возвращением, {firstName}!"
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:382
 msgid "Welcome back, {firstName}! Here's what's happening at {0}."
 msgstr "С возвращением, {firstName}! Вот что происходит в {0}."
+
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:188
+msgid "Welcome to the team!"
+msgstr ""
 
 #: src/components/routes/welcome/index.tsx:224
 msgid "Welcome, {0}!"
@@ -15445,7 +15719,7 @@ msgid "Who signs here?"
 msgstr ""
 
 #: src/components/common/WidgetEditor/index.tsx:194
-#: src/components/layouts/Event/index.tsx:152
+#: src/components/layouts/Event/index.tsx:156
 msgid "Widget Embed"
 msgstr ""
 
@@ -15580,13 +15854,17 @@ msgstr ""
 msgid "Yes, free parking is available next to the entrance."
 msgstr ""
 
-#: src/components/forms/ProductForm/index.tsx:448
+#: src/components/forms/ProductForm/index.tsx:490
 msgid "Yes, remove them"
 msgstr ""
 
 #: src/utilites/orderDate.ts:23
 msgid "Yesterday"
 msgstr "Вчера"
+
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:88
+msgid "you"
+msgstr ""
 
 #: src/components/routes/organizer/Documents/index.tsx:179
 msgid "You already have your form? The assistant rebuilds it here, ready to sign online."
@@ -15607,6 +15885,10 @@ msgstr "Вы оформляете частичный возврат. Клиен�
 #: src/components/layouts/CheckIn/index.tsx:207
 #: src/components/layouts/CheckIn/index.tsx:234
 msgid "You are offline"
+msgstr ""
+
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:230
+msgid "You become its captain and get the link to send to the others."
 msgstr ""
 
 #: src/components/routes/product-widget/AttendeeProductAndInformation/LiveTrackCard.tsx:102
@@ -15674,12 +15956,16 @@ msgstr ""
 msgid "You have run out of time to complete your order."
 msgstr ""
 
-#: src/components/forms/ProductForm/index.tsx:447
+#: src/components/forms/ProductForm/index.tsx:489
 msgid "You have taxes and fees added to a Free Product. Would you like to remove them?"
 msgstr ""
 
 #: src/components/routes/landing/FeesComparator.tsx:72
 msgid "You keep {saved} more."
+msgstr ""
+
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:145
+msgid "You left the team."
 msgstr ""
 
 #: src/components/modals/SendMessageModal/index.tsx:255
@@ -15733,6 +16019,14 @@ msgstr ""
 
 #: src/components/modals/CreateCapacityAssignmentModal/index.tsx:51
 msgid "You'll need at a product before you can create a capacity assignment."
+msgstr ""
+
+#: src/components/routes/team-invite/index.tsx:60
+msgid "You're invited to the relay"
+msgstr ""
+
+#: src/components/routes/team-invite/index.tsx:60
+msgid "You're invited to the team"
 msgstr ""
 
 #: src/components/modals/JoinWaitlistModal/index.tsx:97
@@ -15908,7 +16202,7 @@ msgstr ""
 msgid "Your orders will appear here once they start rolling in."
 msgstr ""
 
-#: src/components/routes/organizer/Settings/index.tsx:58
+#: src/components/routes/organizer/Settings/index.tsx:64
 msgid "Your organization's details, your payments, your taxes and your team."
 msgstr "Данные вашей организации, ваши платежи, ваши налоги и ваша команда."
 
@@ -15980,7 +16274,11 @@ msgstr ""
 msgid "Your sales and check-in in one tap, full screen, like an app."
 msgstr ""
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:112
+#: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:194
+msgid "Your team is created. Send the link to your teammates."
+msgstr ""
+
+#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:113
 #: src/components/routes/product-widget/PrintOrder/PrintTickets.tsx:117
 msgid "Your ticket"
 msgstr ""

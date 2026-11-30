@@ -681,6 +681,10 @@ export interface Product {
     deposit_amount?: number | null;
     /** Le titre au-dessus des options d'un produit avec options (« Choisis ta distance »). */
     option_heading?: string | null;
+    /** Inscription en équipe: a free team (TEAM) or a relay (RELAY); null for a solo ticket. */
+    team_type?: 'TEAM' | 'RELAY' | null;
+    /** The most members of a free team (none: no limit), or the number of legs of a relay. */
+    team_size?: number | null;
     has_waiting_entries?: boolean;
     waitlist_entry_count?: number;
 }

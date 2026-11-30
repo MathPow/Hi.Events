@@ -10,11 +10,13 @@ use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\ProductPriceDomainObject;
 use HiEvents\DomainObjects\QuestionAndAnswerViewDomainObject;
+use HiEvents\DomainObjects\TeamDomainObject;
 use HiEvents\Exports\AttendeesExport;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\AttendeeRepositoryInterface;
 use HiEvents\Repository\Interfaces\QuestionRepositoryInterface;
+use HiEvents\Repository\Interfaces\TeamRepositoryInterface;
 use Maatwebsite\Excel\Facades\Excel;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
@@ -23,7 +25,8 @@ class ExportAttendeesAction extends BaseAction
     public function __construct(
         private readonly AttendeesExport             $export,
         private readonly AttendeeRepositoryInterface $attendeeRepository,
-        private readonly QuestionRepositoryInterface $questionRepository
+        private readonly QuestionRepositoryInterface $questionRepository,
+        private readonly TeamRepositoryInterface     $teamRepository,
     )
     {
     }
@@ -77,11 +80,15 @@ class ExportAttendeesAction extends BaseAction
             'belongs_to' => QuestionBelongsTo::ORDER->name,
         ]);
 
+        $teamNames = $this->teamRepository
+            ->findWhere([TeamDomainObject::EVENT_ID => $eventId])
+            ->mapWithKeys(fn(TeamDomainObject $team) => [$team->getId() => $team->getName()]);
+
         // « Exporter (CSV) » of the event's Participants page asks for CSV; Excel otherwise.
         $csv = request()->input('format') === 'csv';
 
         return Excel::download(
-            $this->export->withData($attendees, $productQuestions, $orderQuestions),
+            $this->export->withData($attendees, $productQuestions, $orderQuestions)->withTeams($teamNames),
             $csv ? 'participants.csv' : 'attendees.xlsx',
             $csv ? \Maatwebsite\Excel\Excel::CSV : null,
         );

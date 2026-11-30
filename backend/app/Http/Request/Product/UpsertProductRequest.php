@@ -6,6 +6,7 @@ namespace HiEvents\Http\Request\Product;
 
 use HiEvents\DomainObjects\Enums\ProductPriceType;
 use HiEvents\DomainObjects\Enums\ProductType;
+use HiEvents\DomainObjects\Enums\TeamType;
 use HiEvents\Http\Request\BaseRequest;
 use HiEvents\Validators\Rules\RulesHelper;
 use Illuminate\Support\Facades\DB;
@@ -133,6 +134,9 @@ class UpsertProductRequest extends BaseRequest
             'deposit_amount' => ['nullable', ...RulesHelper::MONEY],
             // Le titre au-dessus des options d'un produit avec options (« Choisis ta distance »).
             'option_heading' => ['nullable', 'string', 'max:100'],
+            // Inscription en équipe : équipe libre (taille maximale facultative) ou relais (un segment par membre).
+            'team_type' => ['nullable', Rule::in(TeamType::valuesArray())],
+            'team_size' => ['nullable', 'integer', 'min:2', 'max:100', 'required_if:team_type,' . TeamType::RELAY->value],
         ];
     }
 

@@ -97,6 +97,8 @@ class CreateProductService
             'charity_amount' => $productsData->getCharityAmount(),
             'deposit_amount' => $productsData->getDepositAmount(),
             'option_heading' => $productsData->getOptionHeading(),
+            'team_type' => $productsData->getTeamType(),
+            'team_size' => $productsData->getTeamSize(),
         ]);
     }
 

@@ -25,6 +25,8 @@ class AttendeesExport implements FromCollection, WithHeadings, WithMapping, With
     private LengthAwarePaginator|Collection $data;
     private Collection $productQuestions;
     private Collection $orderQuestions;
+    /** @var Collection<int, string> The event's team names, by id. */
+    private Collection $teamNames;
 
     public function __construct(private QuestionAnswerFormatter $questionAnswerFormatter)
     {
@@ -35,6 +37,12 @@ class AttendeesExport implements FromCollection, WithHeadings, WithMapping, With
         $this->data = $data;
         $this->productQuestions = $productQuestions;
         $this->orderQuestions = $orderQuestions;
+        return $this;
+    }
+
+    public function withTeams(Collection $teamNames): AttendeesExport
+    {
+        $this->teamNames = $teamNames;
         return $this;
     }
 
@@ -67,6 +75,8 @@ class AttendeesExport implements FromCollection, WithHeadings, WithMapping, With
             __('Waiver signed at'),
             __('Waiver signed by'),
             __('Parent or guardian'),
+            __('Team'),
+            __('Relay leg'),
         ], $productQuestionTitles, $orderQuestionsTitles);
     }
 
@@ -141,6 +151,8 @@ class AttendeesExport implements FromCollection, WithHeadings, WithMapping, With
             $attendee->getWaiverSignedAt() ? Carbon::parse($attendee->getWaiverSignedAt())->format('Y-m-d H:i:s') : '',
             $attendee->getWaiverSignedName() ?? '',
             $attendee->getWaiverGuardianName() ?? '',
+            $attendee->getTeamId() ? ($this->teamNames ?? collect())->get($attendee->getTeamId(), '') : '',
+            $attendee->getTeamLeg() ?? '',
         ], $productAnswers->toArray(), $orderAnswers->toArray());
     }
 

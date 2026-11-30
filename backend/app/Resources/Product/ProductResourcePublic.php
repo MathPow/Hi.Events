@@ -56,6 +56,8 @@ class ProductResourcePublic extends JsonResource
             'waitlist_enabled' => $this->getWaitlistEnabled(),
             'deposit_amount' => $this->getDepositAmount(),
             'option_heading' => $this->getOptionHeading(),
+            'team_type' => $this->getTeamType(),
+            'team_size' => $this->getTeamSize(),
         ];
     }
 }

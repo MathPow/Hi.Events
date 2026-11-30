@@ -201,7 +201,7 @@ export const ProductForm = ({form, product}: ProductFormProps) => {
 
     // A refused field hidden under « Plus d'options » must show.
     useEffect(() => {
-        const inMain = ['title', 'type', 'product_type', 'min_per_order', 'max_per_order', 'sale_start_date', 'sale_end_date'];
+        const inMain = ['title', 'type', 'product_type', 'team_type', 'team_size', 'min_per_order', 'max_per_order', 'sale_start_date', 'sale_end_date'];
         if (Object.keys(form.errors).some(field => !inMain.includes(field) && !field.startsWith('prices'))) {
             openMore();
         }
@@ -377,6 +377,48 @@ export const ProductForm = ({form, product}: ProductFormProps) => {
                 <NumberInput className={settings.field} {...form.getInputProps('max_per_order')}
                              min={0} label={t`Maximum per order`} placeholder="10"/>
             </div>
+
+            {form.values.product_type === ProductType.Ticket && (
+                <div className={classes.group}>
+                    <p className={settings.fieldLabel}>{t`Registration`}</p>
+                    <PillChoice
+                        label={t`Registration`}
+                        value={form.values.team_type ?? 'SOLO'}
+                        options={[
+                            {value: 'SOLO', label: t`Individual`},
+                            {value: 'TEAM', label: t`Team`},
+                            {value: 'RELAY', label: t`Relay`},
+                        ]}
+                        onChange={(value) => {
+                            form.setFieldValue('team_type', value === 'SOLO' ? null : value);
+                            if (value === 'RELAY' && !form.values.team_size) {
+                                form.setFieldValue('team_size', 4);
+                            }
+                        }}
+                    />
+                    {form.values.team_type && (
+                        <>
+                            <p className={settings.hint}>
+                                {form.values.team_type === 'RELAY'
+                                    ? t`Each member buys their own ticket and runs one leg. The first one creates the team from their ticket and sends the link to the others.`
+                                    : t`Each member buys their own ticket and runs under the team's name. The first one creates the team from their ticket and sends the link to the others.`}
+                            </p>
+                            <NumberInput
+                                className={settings.field}
+                                min={2}
+                                max={100}
+                                allowDecimal={false}
+                                value={form.values.team_size ?? ''}
+                                onChange={(value) => form.setFieldValue('team_size', value === '' ? null : Number(value))}
+                                error={form.errors.team_size}
+                                label={form.values.team_type === 'RELAY' ? t`Number of legs` : t`Most members per team`}
+                                description={form.values.team_type === 'RELAY' ? t`One runner per leg.` : t`Leave empty for no limit.`}
+                                placeholder={form.values.team_type === 'RELAY' ? '4' : t`No limit`}
+                            />
+                        </>
+                    )}
+                </div>
+            )}
 
             <button type="button" className={classes.moreToggle} aria-expanded={moreOpen} onClick={toggleMore}>
                 {moreOpen ? <IconChevronUp size={16}/> : <IconChevronDown size={16}/>}

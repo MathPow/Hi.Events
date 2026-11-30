@@ -1,0 +1,235 @@
+@use "../../../../styles/mixins";
+@use "../../../../styles/admin-ui" as ui;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 1400px;
+  color: ui.$ink;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.title {
+  @include ui.page-title;
+}
+
+.subtitle {
+  @include ui.page-subtitle;
+  max-width: 52rem;
+}
+
+.counts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+
+  @include mixins.respond-below(md) {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+}
+
+.count {
+  @include ui.card(1.125rem 1.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+
+  strong {
+    font-size: 2rem;
+    line-height: 1;
+  }
+
+  span {
+    font-size: 0.875rem;
+    opacity: 0.75;
+  }
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.search {
+  flex: 0 1 20rem;
+  min-width: 12rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.team {
+  @include ui.card(1.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.teamHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.teamTitle {
+  flex: 1;
+  min-width: 0;
+
+  h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    margin: 0.125rem 0 0;
+    font-size: 0.875rem;
+    opacity: 0.75;
+  }
+}
+
+.rename {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+
+  > :first-child {
+    flex: 1 1 10rem;
+  }
+}
+
+.badge,
+.badgeDone {
+  flex: none;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.badge {
+  background: #fbe3d5;
+  color: #8a3a1c;
+}
+
+.badgeDone {
+  background: #dcefe7;
+  color: #1f5c4d;
+}
+
+.members {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.375rem 0.25rem 0.375rem 0.5rem;
+    border-radius: 0.875rem;
+
+    &:hover {
+      background: ui.$row;
+    }
+  }
+
+  em {
+    font-style: normal;
+    font-weight: 500;
+    opacity: 0.7;
+  }
+}
+
+.leg {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 999px;
+  background: ui.$ink;
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.memberMain {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+
+  strong {
+    font-size: 0.9375rem;
+  }
+
+  span {
+    overflow: hidden;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    opacity: 0.7;
+  }
+}
+
+.invite {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid ui.$separator;
+  font-size: 0.875rem;
+
+  span {
+    opacity: 0.75;
+  }
+
+  code {
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.375rem;
+    background: ui.$row;
+    font-size: 0.8125rem;
+  }
+}
+
+.empty {
+  @include ui.card(2.5rem 1.25rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+  opacity: 0.8;
+
+  p {
+    margin: 0;
+    max-width: 32rem;
+  }
+}

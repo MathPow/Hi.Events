@@ -129,6 +129,8 @@ class EditProductHandler
                 'charity_amount' => $productsData->charity_amount,
                 'deposit_amount' => $productsData->deposit_amount ?: null,
                 'option_heading' => $productsData->optionHeading(),
+                'team_type' => $productsData->teamType(),
+                'team_size' => $productsData->teamSize(),
             ],
             where: $where
         );

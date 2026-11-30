@@ -25,6 +25,7 @@ use HiEvents\Repository\Eloquent\EventRepository;
 use HiEvents\Repository\Eloquent\EventRouteFileRepository;
 use HiEvents\Repository\Eloquent\LiveTrackPointRepository;
 use HiEvents\Repository\Eloquent\LiveTrackRepository;
+use HiEvents\Repository\Eloquent\TeamRepository;
 use HiEvents\Repository\Eloquent\EventSettingsRepository;
 use HiEvents\Repository\Eloquent\EventStatisticRepository;
 use HiEvents\Repository\Eloquent\ImageRepository;
@@ -91,6 +92,7 @@ use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventRouteFileRepositoryInterface;
 use HiEvents\Repository\Interfaces\LiveTrackPointRepositoryInterface;
 use HiEvents\Repository\Interfaces\LiveTrackRepositoryInterface;
+use HiEvents\Repository\Interfaces\TeamRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventSettingsRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventStatisticRepositoryInterface;
 use HiEvents\Repository\Interfaces\ImageRepositoryInterface;
@@ -151,6 +153,7 @@ class RepositoryServiceProvider extends ServiceProvider
         EventRouteFileRepositoryInterface::class => EventRouteFileRepository::class,
         LiveTrackRepositoryInterface::class => LiveTrackRepository::class,
         LiveTrackPointRepositoryInterface::class => LiveTrackPointRepository::class,
+        TeamRepositoryInterface::class => TeamRepository::class,
         ProductRepositoryInterface::class => ProductRepository::class,
         OrderRepositoryInterface::class => OrderRepository::class,
         AttendeeRepositoryInterface::class => AttendeeRepository::class,

@@ -40,6 +40,8 @@ abstract class ProductDomainObjectAbstract extends \HiEvents\DomainObjects\Abstr
     final public const CHARITY_AMOUNT = 'charity_amount';
     final public const DEPOSIT_AMOUNT = 'deposit_amount';
     final public const OPTION_HEADING = 'option_heading';
+    final public const TEAM_TYPE = 'team_type';
+    final public const TEAM_SIZE = 'team_size';
 
     protected int $id;
     protected int $event_id;
@@ -71,6 +73,8 @@ abstract class ProductDomainObjectAbstract extends \HiEvents\DomainObjects\Abstr
     protected ?float $charity_amount = null;
     protected ?float $deposit_amount = null;
     protected ?string $option_heading = null;
+    protected ?string $team_type = null;
+    protected ?int $team_size = null;
 
     public function toArray(): array
     {
@@ -105,6 +109,8 @@ abstract class ProductDomainObjectAbstract extends \HiEvents\DomainObjects\Abstr
                     'charity_amount' => $this->charity_amount ?? null,
                     'deposit_amount' => $this->deposit_amount ?? null,
                     'option_heading' => $this->option_heading ?? null,
+                    'team_type' => $this->team_type ?? null,
+                    'team_size' => $this->team_size ?? null,
                 ];
     }
 
@@ -436,5 +442,27 @@ abstract class ProductDomainObjectAbstract extends \HiEvents\DomainObjects\Abstr
     public function getOptionHeading(): ?string
     {
         return $this->option_heading;
+    }
+
+    public function setTeamType(?string $team_type): self
+    {
+        $this->team_type = $team_type;
+        return $this;
+    }
+
+    public function getTeamType(): ?string
+    {
+        return $this->team_type;
+    }
+
+    public function setTeamSize(?int $team_size): self
+    {
+        $this->team_size = $team_size;
+        return $this;
+    }
+
+    public function getTeamSize(): ?int
+    {
+        return $this->team_size;
     }
 }

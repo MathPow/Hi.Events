@@ -19,6 +19,7 @@ import {ParticipantSigning} from "../../../common/ParticipantSigning";
 import {showSuccess} from "../../../../utilites/notifications.tsx";
 import {RouteDownloads} from "./RouteDownloads.tsx";
 import {LiveTrackCard} from "./LiveTrackCard.tsx";
+import {TeamCard} from "./TeamCard.tsx";
 import {useGetTicketTransfer} from "../../../../queries/useGetTicketTransfer.ts";
 import {transferDeadlineLabel, TransferTicketModal} from "../../../modals/TransferTicketModal";
 import {useGetTransferredHolderDetails} from "../../../../queries/useGetTransferredHolderDetails.ts";
@@ -150,6 +151,7 @@ export const AttendeeProductAndInformation = () => {
                 {/* Beside the ticket on a wide screen, under it on a phone. */}
                 <div className={classes.extras}>
                     <RouteDownloads eventId={eventId}/>
+                    <TeamCard eventId={eventId!} attendeeShortId={String(attendeeShortId)}/>
                     <LiveTrackCard eventId={eventId!} attendeeShortId={String(attendeeShortId)}/>
                     {showTransfer && (
                         <section className={`${classes.transferCard} ${print.screenOnly}`} data-rough>

@@ -69,6 +69,8 @@ class CreateProductHandler
                 ->setCharityAmount($productsData->charity_amount)
                 ->setDepositAmount($productsData->deposit_amount ?: null)
                 ->setOptionHeading($productsData->optionHeading())
+                ->setTeamType($productsData->teamType())
+                ->setTeamSize($productsData->teamSize())
                 ->setProductPrices($productPrices)
                 ->setEventId($productsData->event_id)
                 ->setProductType($productsData->product_type->name)

@@ -208,3 +208,113 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+
+// « Mon équipe »
+
+.teamName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 18px;
+}
+
+.teamRename {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+
+  > :first-child {
+    flex: 1 1 180px;
+  }
+}
+
+.teamLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.teamSpots {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.75;
+}
+
+.teamMembers {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 4px 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 36px;
+    padding: 4px 8px 4px 12px;
+    border-radius: 14px;
+    background: rgba(53, 41, 36, 0.06);
+  }
+
+  em {
+    font-style: normal;
+    opacity: 0.7;
+  }
+}
+
+.teamLeg {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: #352924;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.teamMemberName {
+  flex: 1;
+  min-width: 0;
+}
+
+.teamInvite {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.teamCode {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(53, 41, 36, 0.06);
+  font-size: 13px;
+  word-break: break-all;
+}
+
+.teamCodeHint {
+  align-self: center;
+  font-size: 14px;
+  opacity: 0.75;
+}
+
+.teamOr {
+  margin: 4px 0;
+  font-size: 14px;
+  text-align: center;
+  opacity: 0.6;
+}

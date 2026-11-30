@@ -43,6 +43,8 @@ export const CreateProductModal = ({
             highlight_message: undefined,
             waitlist_enabled: null,
             option_heading: null,
+            team_type: null,
+            team_size: null,
             type: ProductPriceType.Paid,
             product_type: productType,
             tax_and_fee_ids: undefined,

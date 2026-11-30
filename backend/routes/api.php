@@ -181,6 +181,18 @@ use HiEvents\Http\Actions\LiveTracks\GetLiveTrackPointsAction;
 use HiEvents\Http\Actions\LiveTracks\Public\DeleteAttendeeLiveTrackPublicAction;
 use HiEvents\Http\Actions\LiveTracks\Public\GetAttendeeLiveTrackPublicAction;
 use HiEvents\Http\Actions\LiveTracks\Public\ShareAttendeeLiveTrackPublicAction;
+use HiEvents\Http\Actions\Teams\DeleteTeamAction;
+use HiEvents\Http\Actions\Teams\GetEventTeamsAction;
+use HiEvents\Http\Actions\Teams\RemoveTeamMemberAction;
+use HiEvents\Http\Actions\Teams\UpdateTeamAction;
+use HiEvents\Http\Actions\Teams\Public\CreateAttendeeTeamPublicAction;
+use HiEvents\Http\Actions\Teams\Public\GetAttendeeTeamPublicAction;
+use HiEvents\Http\Actions\Teams\Public\GetTeamInvitePublicAction;
+use HiEvents\Http\Actions\Teams\Public\JoinAttendeeTeamPublicAction;
+use HiEvents\Http\Actions\Teams\Public\LeaveAttendeeTeamPublicAction;
+use HiEvents\Http\Actions\Teams\Public\RemoveAttendeeTeamMemberPublicAction;
+use HiEvents\Http\Actions\Teams\Public\RenameAttendeeTeamPublicAction;
+use HiEvents\Http\Actions\Teams\Public\SetAttendeeTeamLegPublicAction;
 use HiEvents\Http\Actions\Attendees\GetAttendeeDocumentsAction;
 use HiEvents\Http\Actions\Attendees\GetAttendeeDocumentPdfAction;
 use HiEvents\Http\Actions\Organizers\Messages\GetOrganizerUnreadMessagesCountAction;
@@ -558,6 +570,12 @@ $router->middleware(['auth:api'])->group(
         $router->get('/events/{event_id}/live-tracks', GetEventLiveTracksAction::class);
         $router->get('/events/{event_id}/live-tracks/{live_track_id}/points', GetLiveTrackPointsAction::class);
 
+        // « Équipes »: the teams of a ticket offered in teams, with their members
+        $router->get('/events/{event_id}/teams', GetEventTeamsAction::class);
+        $router->put('/events/{event_id}/teams/{team_id}', UpdateTeamAction::class);
+        $router->delete('/events/{event_id}/teams/{team_id}', DeleteTeamAction::class);
+        $router->delete('/events/{event_id}/teams/{team_id}/members/{attendee_id}', RemoveTeamMemberAction::class);
+
         // Promo Codes
         $router->post('/events/{event_id}/promo-codes', CreatePromoCodeAction::class);
         $router->put('/events/{event_id}/promo-codes/{promo_code_id}', UpdatePromoCodeAction::class);
@@ -740,6 +758,25 @@ $router->prefix('/public')->group(
             ->middleware('throttle:self-service-edit');
         $router->delete('/events/{event_id}/attendees/{attendee_short_id}/live-track', DeleteAttendeeLiveTrackPublicAction::class)
             ->middleware('throttle:self-service-edit');
+
+        // « Mon équipe »: the participant creates or joins a team from their ticket.
+        $router->get('/events/{event_id}/attendees/{attendee_short_id}/team', GetAttendeeTeamPublicAction::class)
+            ->middleware('throttle:60,1');
+        $router->post('/events/{event_id}/attendees/{attendee_short_id}/team', CreateAttendeeTeamPublicAction::class)
+            ->middleware('throttle:self-service-edit');
+        $router->put('/events/{event_id}/attendees/{attendee_short_id}/team', RenameAttendeeTeamPublicAction::class)
+            ->middleware('throttle:self-service-edit');
+        $router->delete('/events/{event_id}/attendees/{attendee_short_id}/team', LeaveAttendeeTeamPublicAction::class)
+            ->middleware('throttle:self-service-edit');
+        $router->post('/events/{event_id}/attendees/{attendee_short_id}/team/join', JoinAttendeeTeamPublicAction::class)
+            ->middleware('throttle:self-service-edit');
+        $router->put('/events/{event_id}/attendees/{attendee_short_id}/team/leg', SetAttendeeTeamLegPublicAction::class)
+            ->middleware('throttle:self-service-edit');
+        $router->delete('/events/{event_id}/attendees/{attendee_short_id}/team/members/{member_id}', RemoveAttendeeTeamMemberPublicAction::class)
+            ->middleware('throttle:self-service-edit');
+        // The page the captain's invite link opens.
+        $router->get('/events/{event_id}/teams/invite/{invite_code}', GetTeamInvitePublicAction::class)
+            ->middleware('throttle:60,1');
 
         // A postponed event: the participant who can no longer come cancels and gets refunded
         $router->get('/events/{event_id}/order/{order_short_id}/refund-request', GetRefundRequestPublicAction::class)

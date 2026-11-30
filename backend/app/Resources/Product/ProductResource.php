@@ -67,6 +67,8 @@ class ProductResource extends JsonResource
             'charity_amount' => $this->getCharityAmount(),
             'deposit_amount' => $this->getDepositAmount(),
             'option_heading' => $this->getOptionHeading(),
+            'team_type' => $this->getTeamType(),
+            'team_size' => $this->getTeamSize(),
         ];
     }
 }

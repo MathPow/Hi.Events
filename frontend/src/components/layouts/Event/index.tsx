@@ -10,6 +10,7 @@ import {
     IconShare,
     IconWebhook,
     IconShieldLock,
+    IconUsersGroup,
     IconBroadcast,
 } from "@tabler/icons-react";
 import {t} from "@lingui/macro";
@@ -78,6 +79,7 @@ const EventLayout = () => {
 
     const products = getProductsFromEvent(event);
     const hasDeposits = !!products?.some(product => (product.deposit_amount || 0) > 0);
+    const hasTeams = !!products?.some(product => !!product.team_type);
 
     // The steps of the dashboard's « Préparez votre événement »: point to the pages that still need work.
     const isSetupStatusKnown = isEventFetched && isEventImagesFetched;
@@ -121,6 +123,8 @@ const EventLayout = () => {
         },
         // Only where tickets have a deposit: the one place to return or retain it.
         ...(hasDeposits ? [{link: 'deposits', label: t`Deposits`, icon: IconShieldLock}] : []),
+        // Only where a ticket is offered in teams or relay.
+        ...(hasTeams ? [{link: 'teams', label: t`Teams`, icon: IconUsersGroup}] : []),
         {link: 'promo-codes', label: t`Promo Codes`, iconSrc: navIcon('codes-promo')},
         {link: 'sold-out-waitlist', label: t`Waitlist`, iconSrc: navIcon('liste-attente')},
 

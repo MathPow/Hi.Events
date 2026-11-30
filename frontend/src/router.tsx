@@ -462,6 +462,14 @@ const routes: RouteObject[] = [
                 }
             },
             {
+                // « Équipes »: the teams of the tickets offered in teams or relay.
+                path: "teams",
+                async lazy() {
+                    const Teams = await import("./components/routes/event/Teams");
+                    return { Component: Teams.default };
+                }
+            },
+            {
                 // « Suivi en direct »: the participants who share their Garmin LiveTrack, on the course.
                 path: "live-tracking",
                 async lazy() {
@@ -690,6 +698,14 @@ const routes: RouteObject[] = [
         async lazy() {
             const CheckIn = await import("./components/layouts/CheckIn");
             return { Component: CheckIn.default };
+        },
+        errorElement: <ErrorPage />,
+    },
+    {
+        path: "/equipe/:eventId/:inviteCode",
+        async lazy() {
+            const TeamInvite = await import("./components/routes/team-invite");
+            return { Component: TeamInvite.default };
         },
         errorElement: <ErrorPage />,
     },

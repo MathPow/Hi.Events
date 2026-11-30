@@ -83,6 +83,8 @@ export const EditProductModal = ({onClose, productId}: GenericModalProps & { pro
             charity_amount: product.charity_amount ?? null,
             deposit_amount: product.deposit_amount ?? null,
             option_heading: product.option_heading ?? null,
+            team_type: product.team_type ?? null,
+            team_size: product.team_size ?? null,
             product_type: product.product_type,
             product_category_id: String(product.product_category_id),
             prices: product.prices?.map(p => ({

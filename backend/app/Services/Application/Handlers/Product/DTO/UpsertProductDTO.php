@@ -44,6 +44,8 @@ class UpsertProductDTO extends BaseDTO
         public readonly ?float           $charity_amount = null,
         public readonly ?float           $deposit_amount = null,
         public readonly ?string          $option_heading = null,
+        public readonly ?string          $team_type = null,
+        public readonly ?int             $team_size = null,
     )
     {
     }
@@ -62,5 +64,15 @@ class UpsertProductDTO extends BaseDTO
 
         return $heading === '' ? null : $heading;
     }
-}
 
+    /** Only a ticket is offered in teams. */
+    public function teamType(): ?string
+    {
+        return $this->product_type === ProductType::TICKET && $this->team_type ? $this->team_type : null;
+    }
+
+    public function teamSize(): ?int
+    {
+        return $this->teamType() && $this->team_size ? $this->team_size : null;
+    }
+}

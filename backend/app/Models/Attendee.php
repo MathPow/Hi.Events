@@ -23,6 +23,11 @@ class Attendee extends BaseModel
         return $this->belongsTo(Order::class);
     }
 
+    public function team(): BelongsTo
+    {
+        return $this->belongsTo(Team::class);
+    }
+
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);
