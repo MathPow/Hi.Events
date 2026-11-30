@@ -17,12 +17,12 @@ import {
     IconSparkles,
     IconX,
 } from "@tabler/icons-react";
-import type {Map as MapLibreMap, MapMouseEvent, Marker, Popup} from "maplibre-gl";
+import type {GeoJSONSource, Map as MapLibreMap, MapMouseEvent, MapTouchEvent, Marker, Popup} from "maplibre-gl";
 import {IdParam} from "../../../../types.ts";
 import {boundsOf, elevationGain, haversine, LatLng, pathDistance, simplify} from "../../../../utilites/course/geo.ts";
 import {buildGpx, CourseKind, downloadGpx, gpxFileName, ParsedGpx} from "../../../../utilites/course/gpx.ts";
 import {CourseSurface} from "../../../../utilites/course/routing.ts";
-import {CourseDraft, proposeCourses} from "../../../../utilites/course/proposals.ts";
+import {CourseDraft, proposeCourses, viaPoints} from "../../../../utilites/course/proposals.ts";
 import {unansweredRoutingRequests} from "../../../../utilites/course/routing.ts";
 import {EventRouteFile} from "../../../../api/eventRouteFile.client.ts";
 import {useReplaceEventRouteFile, useUploadEventRouteFile} from "../../../../mutations/useEventRouteFileMutations.ts";
@@ -101,6 +101,7 @@ type Picking = 'start' | 'finish' | null;
 
 const colorOf = (index: number | null) => PROPOSAL_COLORS[(index ?? 0) % PROPOSAL_COLORS.length];
 const DRAWN_COLOR = '#352924';
+const DRAG_PREVIEW = 'course-drag-preview';
 
 const kmText = (km: number) => new Intl.NumberFormat(intlLocale(), {maximumFractionDigits: 1}).format(km);
 
@@ -204,7 +205,7 @@ export const CourseMaker = ({eventId, eventPlace, editing, setup, savedLabel, fu
     const generation = useRef<AbortController | null>(null);
 
     const editor = useCourseEditorFor(kind, surface, initial?.draft ?? null);
-    const {draft, load, move, remove, insertOnLine, append, rerouteAll} = editor;
+    const {draft, load, move, remove, insertOnLine, insertionIndex, dragFromLine, append, rerouteAll} = editor;
     // A proposal keeps its colour; a route drawn by hand, or a saved one, is in the page's ink.
     const color = selected === null ? DRAWN_COLOR : colorOf(selected);
     // Left at « 6, » the field holds the text « 6. »: still 6 km.
@@ -502,7 +503,7 @@ export const CourseMaker = ({eventId, eventPlace, editing, setup, savedLabel, fu
             const proposal = current.drawing ? null : proposalAt(event);
             const over = proposal !== null || hit(event, COURSE_LAYER).length > 0;
             setHovered(proposal);
-            map.getCanvas().style.cursor = current.picking || current.drawing ? 'crosshair' : over ? 'pointer' : '';
+            map.getCanvas().style.cursor = current.picking || current.drawing ? 'crosshair' : proposal !== null ? 'pointer' : over ? 'grab' : '';
         };
         const onLeave = () => setHovered(null);
 
@@ -515,6 +516,115 @@ export const CourseMaker = ({eventId, eventPlace, editing, setup, savedLabel, fu
             map.off('mouseout', onLeave);
         };
     }, [map, append, insertOnLine, placeStart, selectProposal, changeEnd]);
+
+    // The line grabbed anywhere and dropped elsewhere, like on Google Maps: a point follows the pointer,
+    // with straight dashes to the points before and after it, and the course is routed through where it
+    // lands. A press that doesn't move is a click (a point added there).
+    useEffect(() => {
+        const lib = maplibre.current;
+        if (!map || !lib) {
+            return;
+        }
+
+        let drag: { grabbed: LatLng; from: { x: number; y: number }; moved: boolean; marker: Marker | null; neighbours: LatLng[] } | null = null;
+
+        const preview = (coordinates: number[][]) => {
+            const data = {type: 'Feature' as const, properties: {}, geometry: {type: 'LineString' as const, coordinates}};
+            const source = map.getSource(DRAG_PREVIEW) as GeoJSONSource | undefined;
+            if (source) {
+                source.setData(data);
+                return;
+            }
+            map.addSource(DRAG_PREVIEW, {type: 'geojson', data});
+            map.addLayer({
+                id: DRAG_PREVIEW,
+                type: 'line',
+                source: DRAG_PREVIEW,
+                paint: {'line-color': color, 'line-width': 3, 'line-opacity': 0.7, 'line-dasharray': [2, 2]},
+            });
+        };
+        const clear = () => {
+            drag?.marker?.remove();
+            if (map.getLayer(DRAG_PREVIEW)) {
+                map.removeLayer(DRAG_PREVIEW);
+            }
+            if (map.getSource(DRAG_PREVIEW)) {
+                map.removeSource(DRAG_PREVIEW);
+            }
+            drag = null;
+        };
+
+        const onLine = (point: { x: number; y: number }) => map.getLayer(COURSE_LAYER)
+            && map.queryRenderedFeatures([[point.x - 6, point.y - 6], [point.x + 6, point.y + 6]], {layers: [COURSE_LAYER]}).length > 0;
+
+        const onDown = (event: MapMouseEvent | MapTouchEvent) => {
+            const current = state.current;
+            const touches = 'originalEvent' in event && 'touches' in event.originalEvent ? event.originalEvent.touches.length : 1;
+            if (!current.draft || current.picking || current.drawing || touches !== 1 || !onLine(event.point)) {
+                return;
+            }
+            // The map would pan instead.
+            event.preventDefault();
+            const grabbed = {lat: event.lngLat.lat, lng: event.lngLat.lng};
+            const {at} = insertionIndex(current.draft, grabbed);
+            const via = viaPoints(current.kind, current.draft.waypoints);
+            drag = {grabbed, from: event.point, moved: false, marker: null, neighbours: [via[at - 1], via[at]].filter(Boolean)};
+        };
+
+        const onMove = (event: MapMouseEvent | MapTouchEvent) => {
+            if (!drag) {
+                return;
+            }
+            if (!drag.moved && Math.hypot(event.point.x - drag.from.x, event.point.y - drag.from.y) < 4) {
+                return;
+            }
+            if (!drag.moved) {
+                drag.moved = true;
+                const element = document.createElement('div');
+                element.className = classes.handle;
+                element.dataset.dragging = '';
+                element.style.setProperty('--handle-color', color);
+                const dot = document.createElement('span');
+                dot.className = classes.handleDot;
+                element.appendChild(dot);
+                drag.marker = new lib.Marker({element}).setLngLat(event.lngLat).addTo(map);
+                map.getCanvas().style.cursor = 'grabbing';
+            }
+            drag.marker?.setLngLat(event.lngLat);
+            const [before, after] = drag.neighbours;
+            preview([before, {lat: event.lngLat.lat, lng: event.lngLat.lng}, after]
+                .filter(Boolean)
+                .map((p) => [p.lng, p.lat]));
+        };
+
+        const onUp = (event: MapMouseEvent | MapTouchEvent) => {
+            if (!drag) {
+                return;
+            }
+            const {grabbed, moved} = drag;
+            clear();
+            map.getCanvas().style.cursor = '';
+            if (moved) {
+                dragFromLine(grabbed, {lat: event.lngLat.lat, lng: event.lngLat.lng});
+            }
+        };
+
+        map.on('mousedown', onDown);
+        map.on('touchstart', onDown);
+        map.on('mousemove', onMove);
+        map.on('touchmove', onMove);
+        map.on('mouseup', onUp);
+        map.on('touchend', onUp);
+        return () => {
+            clear();
+            map.off('mousedown', onDown);
+            map.off('touchstart', onDown);
+            map.off('mousemove', onMove);
+            map.off('touchmove', onMove);
+            map.off('mouseup', onUp);
+            map.off('touchend', onUp);
+        };
+    }, [map, color, insertionIndex, dragFromLine]);
 
     // ---- markers: the start, the finish, and the points to drag ----
 
@@ -1270,7 +1380,7 @@ export const CourseMaker = ({eventId, eventPlace, editing, setup, savedLabel, fu
                     <div className={classes.legend} data-rough>
                         <ul>
                             <li><IconHandGrab size={16}/>{t`Drag a point to move it`}</li>
-                            <li><IconPlus size={16}/>{t`Click the line to add a point`}</li>
+                            <li><IconPlus size={16}/>{t`Drag the line to reroute it, or click it to add a point`}</li>
                             <li><IconX size={16}/>{t`Click a point to remove it`}</li>
                         </ul>
                         <button type="button" className={classes.legendClose} data-rough="button" aria-label={t`Hide the help`}

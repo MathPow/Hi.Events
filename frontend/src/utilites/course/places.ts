@@ -169,7 +169,7 @@ out tags geom;`;
             .filter((element) => (element.geometry?.length ?? 0) > 1)
             .map((element) => ({
                 points: (element.geometry ?? []).map((g) => ({lat: g.lat, lng: g.lon})),
-                nature: natureOf(element.tags?.highway ?? '', element.tags?.surface),
+                nature: natureOf(element.tags?.highway ?? '', element.tags?.surface, element.tags?.footway),
             }));
     } catch {
         return [];

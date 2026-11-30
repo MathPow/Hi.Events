@@ -12,9 +12,9 @@ const PROFILES: Record<CourseSurface, string> = {
     mixed: 'trekking',
     road: 'fastbike',
 };
-// Ours has a profile of its own for « Sentiers » (dehors-trail.brf next to BRouter): every metre costs
+// Ours has a profile of its own for « Sentiers » (dehors-trail-2.brf next to BRouter): every metre costs
 // 1 + 3 × (1 − natureOf), the same as the planner counts, so it follows the trails a loop was planned on.
-const OWN_PROFILES: Record<CourseSurface, string> = {...PROFILES, trail: 'dehors-trail'};
+const OWN_PROFILES: Record<CourseSurface, string> = {...PROFILES, trail: 'dehors-trail-2'};
 
 const PUBLIC_BROUTER_URL = 'https://brouter.de/brouter';
 // A point BRouter can't reach (a lake, a forest without paths) makes it search for long: give up instead.
@@ -47,8 +47,12 @@ const STREETS = ['service', 'residential', 'living_street', 'unclassified'];
 const PAVED = ['paved', 'asphalt', 'concrete', 'concrete:plates', 'concrete:lanes', 'paving_stones', 'sett', 'cobblestone', 'chipseal', 'metal'];
 
 // How much a stretch feels like a trail, 0 to 1 (dehors-trail.brf on our BRouter counts the same). Cities map their sidewalks as footways: a paved
-// footway counts as a sidewalk, an unpaved one as a trail.
-export const natureOf = (highway: string, surface: string | undefined): number => {
+// footway counts as a sidewalk, an unpaved one as a trail. A footway tagged as a sidewalk runs along a road
+// (sometimes a highway): no nature at all.
+export const natureOf = (highway: string, surface: string | undefined, footway?: string): number => {
+    if (footway === 'sidewalk') {
+        return 0;
+    }
     const paved = surface === undefined ? undefined : PAVED.includes(surface);
     if (TRAILS.includes(highway)) {
         return paved ? 0.4 : 1;
@@ -90,11 +94,12 @@ const readWays = (messages: unknown): { nature: number; busy: number } | undefin
         const tags = String(row[tagsAt] ?? '');
         const highway = /(?:^|\s)highway=([a-z_]+)/.exec(tags)?.[1] ?? '';
         const surface = /(?:^|\s)surface=([a-z_:]+)/.exec(tags)?.[1];
+        const footway = /(?:^|\s)footway=([a-z_]+)/.exec(tags)?.[1];
         if (!Number.isFinite(length) || length <= 0) {
             continue;
         }
         total += length;
-        nature += length * natureOf(highway, surface);
+        nature += length * natureOf(highway, surface, footway);
         busy += length * (BUSY[highway] ?? 0);
     }
 

@@ -136,16 +136,18 @@ const score = (draft: CourseDraft, targetM: number, surface: CourseSurface) => {
 
 // A point that BRouter could only reach at the end of a dead end (a parking lot, a cul-de-sac) makes
 // the course run there and back: the point moves back to where the dead end leaves the course, and the
-// course is routed again. The start, and a finish the organizer chose, stay where they are.
-const withoutSpurs = async (
+// course is routed again. The start, and a finish the organizer chose, stay where they are. Past
+// `maxSpurM` (one way), a dead end is taken as meant: a point placed by hand at a lookout stays there.
+export const withoutSpurs = async (
     draft: CourseDraft,
     kind: CourseKind,
     surface: CourseSurface,
     isFixed: (index: number) => boolean,
-    signal: AbortSignal,
+    signal?: AbortSignal,
+    maxSpurM = Infinity,
 ): Promise<CourseDraft> => {
     const line = draft.line.points;
-    const spurs = findSpurs(line, 60);
+    const spurs = findSpurs(line, 60).filter((spur) => (spur.to - spur.from) / 2 <= maxSpurM);
     if (spurs.length === 0) {
         return draft;
     }

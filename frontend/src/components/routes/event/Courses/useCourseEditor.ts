@@ -2,9 +2,13 @@ import {useCallback, useEffect, useRef, useState} from "react";
 import {LatLng, nearestAlong} from "../../../../utilites/course/geo.ts";
 import {CourseKind} from "../../../../utilites/course/gpx.ts";
 import {CourseSurface} from "../../../../utilites/course/routing.ts";
-import {CourseDraft, routeDraft, viaPoints} from "../../../../utilites/course/proposals.ts";
+import {CourseDraft, routeDraft, viaPoints, withoutSpurs} from "../../../../utilites/course/proposals.ts";
 
 const MAX_HISTORY = 30;
+// A point that the route can only reach up a short dead end was dropped a little off it: it moves back
+// to where the dead end leaves the course, instead of the course running there and back. Longer, the
+// dead end is taken as meant (a lookout).
+const MAX_ACCIDENTAL_SPUR_M = 250;
 
 /**
  * The course being edited: its points, the line routed through them, and every change undoable.
@@ -44,7 +48,10 @@ export const useCourseEditor = (kind: CourseKind, surface: CourseSurface) => {
         const run = ++sequence.current;
         setRouting(true);
         setFailed(false);
-        const next = await routeDraft(kind, waypoints, surface).catch(() => null);
+        const isFixed = (index: number) => index === 0 || (kind === 'line' && index === waypoints.length - 1);
+        const next = await routeDraft(kind, waypoints, surface)
+            .then((routed) => routed && withoutSpurs(routed, kind, surface, isFixed, undefined, MAX_ACCIDENTAL_SPUR_M))
+            .catch(() => null);
         if (run !== sequence.current) {
             return;
         }
@@ -76,16 +83,10 @@ export const useCourseEditor = (kind: CourseKind, surface: CourseSurface) => {
         void reroute(current.waypoints.filter((_, i) => i !== index));
     }, [reroute]);
 
-    /** A point added where the line was clicked, in the right place among the others; the line stays as it is. */
-    const insertOnLine = useCallback((position: LatLng) => {
-        const current = latest.current;
-        if (!current) {
-            return;
-        }
-
+    /** Where a point on the line goes among the others: before the first one further along. */
+    const insertionIndex = useCallback((current: CourseDraft, position: LatLng) => {
         const line = current.line.points;
         const via = viaPoints(kind, current.waypoints);
-        // How far along the line each point is: the new one goes before the first that is further.
         let fromIndex = 0;
         const alongs = via.map((p) => {
             const hit = nearestAlong(p, line, fromIndex);
@@ -99,12 +100,31 @@ export const useCourseEditor = (kind: CourseKind, surface: CourseSurface) => {
         }
         // A loop's last stop is its start again: insert among the real points.
         insertAt = Math.min(insertAt, current.waypoints.length - (kind === 'line' ? 1 : 0));
-        insertAt = Math.max(1, insertAt);
 
-        const waypoints = [...current.waypoints.slice(0, insertAt), clicked.point, ...current.waypoints.slice(insertAt)];
+        return {at: Math.max(1, insertAt), point: clicked.point};
+    }, [kind]);
+
+    /** A point added where the line was clicked, in the right place among the others; the line stays as it is. */
+    const insertOnLine = useCallback((position: LatLng) => {
+        const current = latest.current;
+        if (!current) {
+            return;
+        }
+        const {at, point} = insertionIndex(current, position);
+        const waypoints = [...current.waypoints.slice(0, at), point, ...current.waypoints.slice(at)];
         remember(current);
         setDraft({waypoints, line: current.line});
-    }, [kind, remember]);
+    }, [insertionIndex, remember]);
+
+    /** The line grabbed anywhere and dropped elsewhere, like on Google Maps: a new point there, routed through. */
+    const dragFromLine = useCallback((grabbed: LatLng, dropped: LatLng) => {
+        const current = latest.current;
+        if (!current) {
+            return;
+        }
+        const {at} = insertionIndex(current, grabbed);
+        void reroute([...current.waypoints.slice(0, at), dropped, ...current.waypoints.slice(at)]);
+    }, [insertionIndex, reroute]);
 
     /** Drawing by hand: each click is the next point (the course still comes back to its start for a loop). */
     const append = useCallback((position: LatLng, start: LatLng) => {
@@ -134,5 +154,5 @@ export const useCourseEditor = (kind: CourseKind, surface: CourseSurface) => {
         }
     }, [reroute]);
 
-    return {draft, routing, failed, canUndo: undoCount > 0, load, move, remove, insertOnLine, append, undo, rerouteAll};
+    return {draft, routing, failed, canUndo: undoCount > 0, load, move, remove, insertOnLine, insertionIndex, dragFromLine, append, undo, rerouteAll};
 };
