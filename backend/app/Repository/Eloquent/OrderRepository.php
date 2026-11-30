@@ -61,6 +61,11 @@ class OrderRepository extends BaseRepository implements OrderRepositoryInterface
             if ($displayStatuses !== []) {
                 $where[] = static fn(Builder $builder) => self::whereDisplayStatusIn($builder, $displayStatuses);
             }
+
+            $productIds = $this->productIdsFilter($params);
+            if ($productIds !== []) {
+                $where[] = static fn(Builder $builder) => self::whereHasProduct($builder, $productIds, 'orders.id');
+            }
         }
 
         $this->model = $this->model->orderBy(
@@ -92,6 +97,34 @@ class OrderRepository extends BaseRepository implements OrderRepositoryInterface
             ->unique()
             ->values()
             ->all() ?? [];
+    }
+
+    /**
+     * The « Billets » filter of the event's Commandes page: the orders holding one of these
+     * products (filter_fields[product_id][in]).
+     *
+     * @return int[]
+     */
+    private function productIdsFilter(QueryParamsDTO $params): array
+    {
+        return $params->filter_fields
+            ?->filter(static fn($field) => $field->field === 'product_id')
+            ->flatMap(static fn($field) => explode(',', (string)$field->value))
+            ->map(static fn($id) => (int)trim($id))
+            ->filter(static fn($id) => $id > 0)
+            ->unique()
+            ->values()
+            ->all() ?? [];
+    }
+
+    private static function whereHasProduct(Builder $builder, array $productIds, string $orderIdColumn): void
+    {
+        $builder->whereExists(static fn($query) => $query
+            ->select(DB::raw(1))
+            ->from('order_items')
+            ->whereColumn('order_items.order_id', $orderIdColumn)
+            ->whereIn('order_items.product_id', $productIds)
+            ->whereNull('order_items.deleted_at'));
     }
 
     private static function whereDisplayStatusIn(Builder $builder, array $statuses, string $prefix = ''): void
@@ -140,6 +173,11 @@ class OrderRepository extends BaseRepository implements OrderRepositoryInterface
             $displayStatuses = $this->displayStatusesFilter($params);
             if ($displayStatuses !== []) {
                 $where[] = static fn(Builder $builder) => self::whereDisplayStatusIn($builder, $displayStatuses, 'orders.');
+            }
+
+            $productIds = $this->productIdsFilter($params);
+            if ($productIds !== []) {
+                $where[] = static fn(Builder $builder) => self::whereHasProduct($builder, $productIds, 'orders.id');
             }
         }
 
