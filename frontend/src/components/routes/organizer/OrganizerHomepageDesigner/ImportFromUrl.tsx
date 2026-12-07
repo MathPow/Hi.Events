@@ -149,7 +149,7 @@ const EventPreview = ({event}: { event: SuggestedEvent }) => {
                 </span>
             )}
             {event.moved_to_next_year && (
-                <span className={classes.importWarning}>{t`This event is over: we put it on the same date next year. Check the date.`}</span>
+                <span className={classes.importWarning}>{t`This event is over: we moved it a year later, on the same day of the week. Check the date.`}</span>
             )}
             {(event.tickets.length === 0 || unpriced > 0) && (
                 <span className={classes.importWarning}>{t`Some prices were not found: add the tickets yourself.`}</span>
