@@ -986,3 +986,78 @@ $shadow: 0 10px 16px rgb(55 39 33 / 0.08);
   font-size: 0.875rem;
   color: var(--dehors-texte-doux);
 }
+
+.importUrls {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: 0.5rem;
+}
+
+.importAdd {
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: none;
+  color: $accent-dark;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+.importEvent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.importWarning {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: $accent-dark;
+}
+
+// La popup « Style / Infos / Les deux ».
+.importChoiceTitle {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: $ink;
+}
+
+.importChoices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.importChoice {
+  height: auto !important;
+  min-height: 4rem;
+  padding: 0.75rem 1.25rem !important;
+  justify-content: flex-start;
+
+  :global(.mantine-Button-inner) {
+    justify-content: flex-start;
+  }
+}
+
+.importChoiceText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.125rem;
+  text-align: left;
+  white-space: normal;
+}
+
+.importChoiceDetail {
+  font-size: 0.875rem;
+  font-weight: 500;
+}

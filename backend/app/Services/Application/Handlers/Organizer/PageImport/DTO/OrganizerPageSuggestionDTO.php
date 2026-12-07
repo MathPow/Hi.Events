@@ -27,6 +27,20 @@ class OrganizerPageSuggestionDTO extends BaseDataObject
         public readonly bool    $written_by_assistant,
         /** The page showed little (Instagram without an account, nearly empty site). */
         public readonly bool    $limited,
+        /** The organizer's own website among the addresses, as https://host. */
+        public readonly ?string $website_url = null,
+        /** @var array{venue: ?string, address: ?string, city: ?string, postal: ?string}|null */
+        public readonly ?array  $location = null,
+        /**
+         * The next event the pages announce, or the latest one moved to next year: a draft to check.
+         * @var array{title: string, category: string, start: string, end: ?string, moved_to_next_year: bool,
+         *     location: ?array, description: ?string,
+         *     tickets: list<array{title: string, price: ?float, description: ?string}>,
+         *     options: list<array{title: string, price: ?float, description: ?string}>}|null
+         */
+        public readonly ?array  $event = null,
+        /** @var list<array{url: string, reason: string}> addresses that could not be read */
+        public readonly array   $skipped = [],
     )
     {
     }

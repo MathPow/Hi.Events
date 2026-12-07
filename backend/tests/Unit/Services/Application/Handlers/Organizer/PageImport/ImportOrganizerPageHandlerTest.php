@@ -65,12 +65,18 @@ class ImportOrganizerPageHandlerTest extends TestCase
 
     private function import(string $url, string $html): OrganizerPageSuggestionDTO
     {
-        $this->fetcher->shouldReceive('fetch')->once()->andReturn(new FetchedWebPage(
-            url: $url,
-            contentType: 'text/html',
-            charset: 'utf-8',
-            body: $html,
-        ));
+        return $this->importAll([$url => $html]);
+    }
+
+    /** @param array<string, string|null> $pages address => HTML, null when the page cannot be read */
+    private function importAll(array $pages, bool $withTexts = true): OrganizerPageSuggestionDTO
+    {
+        foreach ($pages as $url => $html) {
+            $expectation = $this->fetcher->shouldReceive('fetch')->once()->with($url, m::any(), m::any());
+            $html === null
+                ? $expectation->andThrow(new WebPageFetchException('Page introuvable.'))
+                : $expectation->andReturn(new FetchedWebPage(url: $url, contentType: 'text/html', charset: 'utf-8', body: $html));
+        }
 
         $handler = new ImportOrganizerPageHandler(
             $this->fetcher,
@@ -82,7 +88,7 @@ class ImportOrganizerPageHandlerTest extends TestCase
             new HostingPlatforms(),
         );
 
-        return $handler->handle(new ImportOrganizerPageDTO(accountId: 1, userId: 2, url: $url));
+        return $handler->handle(new ImportOrganizerPageDTO(accountId: 1, userId: 2, urls: array_keys($pages), withTexts: $withTexts));
     }
 
     private function image(string $url): ChosenImage
@@ -117,7 +123,7 @@ class ImportOrganizerPageHandlerTest extends TestCase
         $this->textWriter->shouldReceive('isAvailable')->andReturnTrue();
         $this->textWriter->shouldReceive('write')
             ->once()
-            ->with(m::any(), 1, 2, 'Eventbrite')
+            ->with(m::on(fn(array $pages) => $pages[0]->platform === 'Eventbrite'), 1, 2)
             ->andReturn(new PageTexts(name: 'GLDN GRVS', descriptionHtml: '<p>Nous organisons des soirées.</p>', faqs: []));
         $this->imageChooser->shouldReceive('cover')->andReturnNull();
 
@@ -226,5 +232,73 @@ class ImportOrganizerPageHandlerTest extends TestCase
         $this->assertNotNull($suggestion->logo);
         $this->assertNull($suggestion->cover);
         $this->assertSame([['platform' => 'instagram', 'handle' => 'dehorsqc']], $suggestion->social_links);
+    }
+
+    public function testSeveralAddressesAreReadTogether(): void
+    {
+        $logo = $this->image('https://club.ca/logo.png');
+        $this->textWriter->shouldReceive('isAvailable')->andReturnTrue();
+        $this->textWriter->shouldReceive('write')
+            ->once()
+            ->with(m::on(fn(array $pages) => count($pages) === 2), 1, 2)
+            ->andReturn(new PageTexts(
+                name: 'Club de trail',
+                descriptionHtml: '<p>Nous courons.</p>',
+                faqs: [],
+                location: ['venue' => 'Chalet', 'address' => null, 'city' => 'Québec', 'postal' => null],
+                event: ['title' => 'Trail 2027'],
+            ));
+        $this->imageChooser->shouldReceive('logo')->once()->andReturn($logo);
+        $this->imageChooser->shouldReceive('cover')->once()->andReturn($this->image('https://club.ca/photo.jpg'));
+        $this->accentPicker->shouldReceive('pick')->once()->with('#1A7F5A', 'octets')->andReturn('#1A7F5A');
+
+        $suggestion = $this->importAll([
+            'https://www.eventbrite.ca/e/the-after-tickets-2003973066387' => self::EVENTBRITE_PAGE,
+            'https://club.ca/' => '<html><head><title>Club de trail</title><meta name="theme-color" content="#1a7f5a"><link rel="icon" href="/logo.png"></head><body>Nos sorties</body></html>',
+        ]);
+
+        $this->assertSame('platform', $suggestion->source);
+        $this->assertNull($suggestion->platform);
+        $this->assertSame('https://club.ca', $suggestion->website_url);
+        $this->assertNotNull($suggestion->logo);
+        $this->assertSame('#1A7F5A', $suggestion->accent);
+        $this->assertSame('Québec', $suggestion->location['city']);
+        $this->assertSame('Trail 2027', $suggestion->event['title']);
+        $this->assertSame([['platform' => 'instagram', 'handle' => 'gldngrvs']], $suggestion->social_links);
+    }
+
+    public function testAnAddressThatCannotBeReadIsSkipped(): void
+    {
+        $this->textWriter->shouldReceive('isAvailable')->andReturnFalse();
+        $this->imageChooser->shouldReceive('cover')->andReturnNull();
+
+        $suggestion = $this->importAll([
+            'https://club.ca/disparu' => null,
+            'https://www.eventbrite.ca/o/gldn-grvs-47130468943' => '<html><head><title>GLDN GRVS</title></head><body>Événements à venir</body></html>',
+        ]);
+
+        $this->assertSame('GLDN GRVS', $suggestion->name);
+        $this->assertSame([['url' => 'https://club.ca/disparu', 'reason' => 'Page introuvable.']], $suggestion->skipped);
+    }
+
+    public function testWhenNoAddressCanBeReadTheErrorIsGiven(): void
+    {
+        $this->expectException(WebPageFetchException::class);
+
+        $this->importAll(['https://club.ca/a' => null, 'https://club.ca/b' => null]);
+    }
+
+    public function testStyleOnlySpendsNoAssistantTurn(): void
+    {
+        $this->textWriter->shouldNotReceive('write');
+        $this->quota->shouldNotReceive('consume');
+        $this->imageChooser->shouldReceive('logo')->andReturnNull();
+        $this->imageChooser->shouldReceive('cover')->andReturnNull();
+        $this->accentPicker->shouldReceive('pick')->andReturn('#1A7F5A');
+
+        $suggestion = $this->importAll(['https://club.ca/' => '<html><head><title>Club</title><meta name="description" content="Un club."></head><body>Nos sorties</body></html>'], withTexts: false);
+
+        $this->assertNull($suggestion->description);
+        $this->assertSame('#1A7F5A', $suggestion->accent);
     }
 }

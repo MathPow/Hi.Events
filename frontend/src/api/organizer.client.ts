@@ -22,7 +22,34 @@ export interface OrganizerStripeConnection {
 }
 
 
-// What « Ma page » could take from a website or an Instagram profile (images as data: URLs).
+export interface SuggestedPlace {
+    venue: string | null;
+    address: string | null;
+    city: string | null;
+    postal: string | null;
+}
+
+export interface SuggestedProduct {
+    title: string;
+    price: number | null;
+    description: string | null;
+}
+
+// The next event the pages announce, or the latest one moved to next year: a draft to check.
+export interface SuggestedEvent {
+    title: string;
+    category: string;
+    // Local wall clock, « 2027-11-20 11:00 ».
+    start: string;
+    end: string | null;
+    moved_to_next_year: boolean;
+    location: SuggestedPlace | null;
+    description: string | null;
+    tickets: SuggestedProduct[];
+    options: SuggestedProduct[];
+}
+
+// What « Ma page » could take from up to three of the organizer's pages (images as data: URLs).
 export interface OrganizerPageSuggestion {
     source_url: string;
     source: 'website' | 'instagram' | 'platform';
@@ -36,11 +63,15 @@ export interface OrganizerPageSuggestion {
     faqs: { question: string, answer: string }[];
     written_by_assistant: boolean;
     limited: boolean;
+    website_url: string | null;
+    location: SuggestedPlace | null;
+    event: SuggestedEvent | null;
+    skipped: { url: string, reason: string }[];
 }
 
 export const organizerClient = {
-    importPage: async (organizerId: IdParam, url: string) => {
-        const response = await api.post<OrganizerPageSuggestion>(`organizers/${organizerId}/page-import`, {url});
+    importPage: async (organizerId: IdParam, urls: string[], texts: boolean = true) => {
+        const response = await api.post<OrganizerPageSuggestion>(`organizers/${organizerId}/page-import`, {urls, texts});
         return response.data;
     },
 

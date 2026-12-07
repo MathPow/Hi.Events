@@ -1,12 +1,17 @@
 import {FormEvent, useState} from "react";
-import {Button, Checkbox, TextInput} from "@mantine/core";
+import {ActionIcon, Button, Checkbox, Modal, TextInput} from "@mantine/core";
+import {IconX} from "@tabler/icons-react";
 import {t} from "@lingui/macro";
 import {IdParam} from "../../../../types.ts";
-import {OrganizerPageSuggestion} from "../../../../api/organizer.client.ts";
+import {OrganizerPageSuggestion, SuggestedEvent, SuggestedPlace} from "../../../../api/organizer.client.ts";
 import {useImportOrganizerPage} from "../../../../mutations/useImportOrganizerPage.ts";
 import {socialPlatformLabel} from "./socialPlatforms.ts";
-import {ImportPart} from "./homepageDraft.ts";
+import {INFO_PARTS, ImportPart, STYLE_PARTS} from "./homepageDraft.ts";
 import classes from "./OrganizerHomepageDesigner.module.scss";
+
+export const MAX_IMPORT_URLS = 3;
+
+const ALL_PARTS: ImportPart[] = [...INFO_PARTS, ...STYLE_PARTS, 'location', 'event'];
 
 interface ImportFromUrlProps {
     organizerId: IdParam;
@@ -16,12 +21,25 @@ interface ImportFromUrlProps {
 
 const plainText = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
-const errorMessage = (error: any): string =>
-    error?.response?.data?.errors?.url?.[0]
-    ?? error?.response?.data?.message
-    ?? t`The page could not be read. Check the address and try again.`;
+const errorMessage = (error: any): string => {
+    const errors = error?.response?.data?.errors ?? {};
+    const field = Object.keys(errors).find(key => key === 'urls' || key === 'url' || key.startsWith('urls.'));
 
-const foundParts = (result: OrganizerPageSuggestion): ImportPart[] => ([
+    return (field ? errors[field]?.[0] : undefined)
+        ?? error?.response?.data?.message
+        ?? t`The page could not be read. Check the address and try again.`;
+};
+
+const placeText = (place: SuggestedPlace | null) =>
+    place ? [place.venue, place.address, place.city].filter(Boolean).join(', ') : '';
+
+// « 2027-11-20 11:00 » is the event's wall clock: shown as is, in the reader's language.
+const wallClock = (value: string) => new Date(value.replace(' ', 'T')).toLocaleString(undefined, {
+    dateStyle: 'long',
+    timeStyle: 'short',
+});
+
+const foundParts = (result: OrganizerPageSuggestion, allowed: ImportPart[]): ImportPart[] => ([
     result.name && 'name',
     result.description && 'description',
     result.accent && 'accent',
@@ -29,24 +47,30 @@ const foundParts = (result: OrganizerPageSuggestion): ImportPart[] => ([
     result.cover && 'cover',
     result.social_links.length > 0 && 'social',
     result.faqs.length > 0 && 'faqs',
-].filter(Boolean) as ImportPart[]);
+    placeText(result.location) && 'location',
+    result.event && 'event',
+].filter((part): part is ImportPart => Boolean(part) && allowed.includes(part as ImportPart)));
 
-// The address, the server's suggestion and what the organizer keeps from it.
+// Up to three addresses, the server's suggestion and what the organizer keeps from it.
 export const useImportFromUrl = (organizerId: IdParam) => {
     const importPage = useImportOrganizerPage(organizerId);
-    const [url, setUrl] = useState('');
+    const [urls, setUrls] = useState<string[]>(['']);
     const [suggestion, setSuggestion] = useState<OrganizerPageSuggestion | null>(null);
+    const [shown, setShown] = useState<ImportPart[]>(ALL_PARTS);
     const [kept, setKept] = useState<ImportPart[]>([]);
 
-    const scan = (event: FormEvent) => {
-        event.preventDefault();
-        if (!url.trim()) {
+    const filled = urls.map(url => url.trim()).filter(Boolean);
+
+    // Images and color only need no assistant turn.
+    const analyze = (parts: ImportPart[] = ALL_PARTS) => {
+        if (filled.length === 0) {
             return;
         }
-        importPage.mutate(url.trim(), {
+        importPage.mutate({urls: filled, texts: parts.some(part => !STYLE_PARTS.includes(part))}, {
             onSuccess: (result) => {
                 setSuggestion(result);
-                setKept(foundParts(result));
+                setShown(parts);
+                setKept(foundParts(result, parts));
             },
         });
     };
@@ -55,11 +79,13 @@ export const useImportFromUrl = (organizerId: IdParam) => {
         setKept(current => current.includes(part) ? current.filter(item => item !== part) : [...current, part]);
 
     return {
-        url,
-        setUrl,
-        scan,
+        urls,
+        setUrls,
+        filled,
+        analyze,
         suggestion,
         setSuggestion,
+        shown,
         kept,
         toggle,
         isPending: importPage.isPending,
@@ -67,14 +93,80 @@ export const useImportFromUrl = (organizerId: IdParam) => {
     };
 };
 
+// One field per address, up to three: a website, an Instagram, an old ticketing page.
+export const ImportUrlFields = ({urls, onChange, disabled, error, inputClassName}: {
+    urls: string[],
+    onChange: (urls: string[]) => void,
+    disabled?: boolean,
+    error?: string,
+    inputClassName?: string,
+}) => {
+    const placeholders = [t`yourclub.com`, t`instagram.com/yourclub`, t`Your last event on Eventbrite, Zone4…`];
+
+    return (
+        <div className={classes.importUrls}>
+            {urls.map((url, index) => (
+                <TextInput
+                    key={index}
+                    className={inputClassName}
+                    value={url}
+                    onChange={(event) => onChange(urls.map((current, i) => i === index ? event.currentTarget.value : current))}
+                    placeholder={placeholders[index]}
+                    aria-label={t`Address of your website, Instagram or ticketing page`}
+                    inputMode="url"
+                    disabled={disabled}
+                    error={index === urls.length - 1 ? error : undefined}
+                    rightSection={urls.length > 1 && (
+                        <ActionIcon variant="subtle" color="gray" aria-label={t`Remove this address`} disabled={disabled}
+                                    onClick={() => onChange(urls.filter((_, i) => i !== index))}>
+                            <IconX size={16}/>
+                        </ActionIcon>
+                    )}
+                />
+            ))}
+            {urls.length < MAX_IMPORT_URLS && (
+                <button type="button" className={classes.importAdd} disabled={disabled}
+                        onClick={() => onChange([...urls, ''])}>
+                    {t`+ Add another address`}
+                </button>
+            )}
+        </div>
+    );
+};
+
+const EventPreview = ({event}: { event: SuggestedEvent }) => {
+    const priced = event.tickets.filter(ticket => ticket.price !== null).length;
+    const unpriced = event.tickets.length - priced;
+
+    return (
+        <span className={classes.importEvent}>
+            <span className={classes.importValue}><strong>{event.title}</strong></span>
+            <span className={classes.importValue}>{wallClock(event.start)}</span>
+            {placeText(event.location) && <span className={classes.importValue}>{placeText(event.location)}</span>}
+            {priced > 0 && (
+                <span className={classes.importValue}>
+                    {event.tickets.filter(ticket => ticket.price !== null).map(ticket => `${ticket.title} (${ticket.price} $)`).join(', ')}
+                </span>
+            )}
+            {event.moved_to_next_year && (
+                <span className={classes.importWarning}>{t`This event is over: we put it on the same date next year. Check the date.`}</span>
+            )}
+            {(event.tickets.length === 0 || unpriced > 0) && (
+                <span className={classes.importWarning}>{t`Some prices were not found: add the tickets yourself.`}</span>
+            )}
+        </span>
+    );
+};
+
 // What was found, a checkbox per part, and what to know about it.
-export const ImportSuggestionReview = ({suggestion, kept, onToggle}: {
+export const ImportSuggestionReview = ({suggestion, shown, kept, onToggle}: {
     suggestion: OrganizerPageSuggestion,
+    shown: ImportPart[],
     kept: ImportPart[],
     onToggle: (part: ImportPart) => void,
 }) => {
     const platform = suggestion.platform;
-    const rows = foundParts(suggestion).map(part => {
+    const rows = foundParts(suggestion, shown).map(part => {
         const labels: Record<ImportPart, string> = {
             name: t`Name`,
             description: t`Introduction`,
@@ -83,6 +175,8 @@ export const ImportSuggestionReview = ({suggestion, kept, onToggle}: {
             cover: t`Cover image`,
             social: t`Social networks`,
             faqs: t`FAQ`,
+            location: t`Location`,
+            event: t`Draft event`,
         };
         const faqCount = suggestion.faqs.length;
         const preview = {
@@ -102,6 +196,8 @@ export const ImportSuggestionReview = ({suggestion, kept, onToggle}: {
                 </span>
             ),
             faqs: <span className={classes.importValue}>{t`${faqCount} questions`}</span>,
+            location: <span className={classes.importValue}>{placeText(suggestion.location)}</span>,
+            event: suggestion.event ? <EventPreview event={suggestion.event}/> : null,
         }[part];
 
         return (
@@ -121,6 +217,9 @@ export const ImportSuggestionReview = ({suggestion, kept, onToggle}: {
                 <div className={classes.importRows}>{rows}</div>
             )}
 
+            {suggestion.skipped.map(({url, reason}) => (
+                <p key={url} className={classes.importNote}>{t`Could not read ${url}: ${reason}`}</p>
+            ))}
             {platform && (
                 <p className={classes.importNote}>
                     {t`This page is hosted by ${platform}: its logo, color and networks were left out. Complete what is missing yourself.`}
@@ -140,11 +239,52 @@ export const ImportSuggestionReview = ({suggestion, kept, onToggle}: {
     );
 };
 
-// « Remplir depuis votre site ou votre Instagram »: the server reads the page, the assistant writes
+// « Style », « Infos » or both: asked before reading, so images alone cost no assistant turn.
+const ImportChoiceModal = ({opened, onClose, onChoose}: {
+    opened: boolean,
+    onClose: () => void,
+    onChoose: (parts: ImportPart[]) => void,
+}) => {
+    const choices: { parts: ImportPart[], title: string, detail: string, filled?: boolean }[] = [
+        {parts: STYLE_PARTS, title: t`Style`, detail: t`Logo, cover image and color`},
+        {parts: INFO_PARTS, title: t`Info`, detail: t`Name, introduction, networks and FAQ`},
+        {parts: [...STYLE_PARTS, ...INFO_PARTS], title: t`Both`, detail: t`Everything we find`, filled: true},
+    ];
+
+    return (
+        <Modal opened={opened} onClose={onClose} centered size="md" radius="lg"
+               title={<span className={classes.importChoiceTitle}>{t`What should we fill in?`}</span>}>
+            <div className={classes.importChoices}>
+                {choices.map(choice => (
+                    <Button
+                        key={choice.title}
+                        className={`${classes.button} ${choice.filled ? classes.buttonFilled : classes.buttonOutline} ${classes.importChoice}`}
+                        onClick={() => onChoose(choice.parts)}
+                    >
+                        <span className={classes.importChoiceText}>
+                            <span>{choice.title}</span>
+                            <span className={classes.importChoiceDetail}>{choice.detail}</span>
+                        </span>
+                    </Button>
+                ))}
+            </div>
+        </Modal>
+    );
+};
+
+// « Remplir depuis votre site ou votre Instagram »: the server reads the pages, the assistant writes
 // the texts, and what the organizer keeps goes into the draft. Nothing is published here.
 export const ImportFromUrl = ({organizerId, disabled, onApply}: ImportFromUrlProps) => {
-    const {url, setUrl, scan, suggestion, setSuggestion, kept, toggle, isPending, error} = useImportFromUrl(organizerId);
+    const {urls, setUrls, filled, analyze, suggestion, setSuggestion, shown, kept, toggle, isPending, error} = useImportFromUrl(organizerId);
+    const [choosing, setChoosing] = useState(false);
     const [applying, setApplying] = useState(false);
+
+    const submit = (event: FormEvent) => {
+        event.preventDefault();
+        if (filled.length > 0) {
+            setChoosing(true);
+        }
+    };
 
     const apply = async () => {
         if (!suggestion) {
@@ -154,7 +294,7 @@ export const ImportFromUrl = ({organizerId, disabled, onApply}: ImportFromUrlPro
         try {
             await onApply(suggestion, kept);
             setSuggestion(null);
-            setUrl('');
+            setUrls(['']);
         } finally {
             setApplying(false);
         }
@@ -169,29 +309,21 @@ export const ImportFromUrl = ({organizerId, disabled, onApply}: ImportFromUrlPro
                 <span className={classes.sectionText}>
                     <span className={classes.sectionTitle}>{t`Fill from your website or Instagram`}</span>
                     <span className={classes.sectionSubtitle}>
-                        {t`We suggest a name, a text, a color, images and your networks. You choose what to keep.`}
+                        {t`Up to three addresses. We suggest a name, a text, a color, images and your networks. You choose what to keep.`}
                     </span>
                 </span>
             </div>
 
             <div className={classes.sectionBody}>
                 {!suggestion && (
-                    <form className={classes.importForm} onSubmit={scan}>
-                        <TextInput
-                            className={`${classes.field} ${classes.importInput}`}
-                            value={url}
-                            onChange={(event) => setUrl(event.currentTarget.value)}
-                            placeholder={t`yourclub.com`}
-                            aria-label={t`Address of your website or Instagram`}
-                            inputMode="url"
-                            disabled={disabled || isPending}
-                            error={error}
-                        />
+                    <form className={classes.importForm} onSubmit={submit}>
+                        <ImportUrlFields urls={urls} onChange={setUrls} disabled={disabled || isPending} error={error}
+                                         inputClassName={`${classes.field} ${classes.importInput}`}/>
                         <Button
                             type="submit"
                             className={`${classes.button} ${classes.buttonFilled}`}
                             loading={isPending}
-                            disabled={disabled || !url.trim()}
+                            disabled={disabled || filled.length === 0}
                         >
                             {t`Analyze`}
                         </Button>
@@ -204,7 +336,7 @@ export const ImportFromUrl = ({organizerId, disabled, onApply}: ImportFromUrlPro
 
                 {suggestion && (
                     <>
-                        <ImportSuggestionReview suggestion={suggestion} kept={kept} onToggle={toggle}/>
+                        <ImportSuggestionReview suggestion={suggestion} shown={shown} kept={kept} onToggle={toggle}/>
 
                         <div className={classes.importActions}>
                             <Button
@@ -224,6 +356,15 @@ export const ImportFromUrl = ({organizerId, disabled, onApply}: ImportFromUrlPro
                     </>
                 )}
             </div>
+
+            <ImportChoiceModal
+                opened={choosing}
+                onClose={() => setChoosing(false)}
+                onChoose={(parts) => {
+                    setChoosing(false);
+                    analyze(parts);
+                }}
+            />
         </section>
     );
 };
