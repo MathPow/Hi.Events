@@ -71,12 +71,12 @@ class PageTextWriterTest extends TestCase
         $this->assertSame(67.0, $event['options'][0]['price']);
     }
 
-    public function testAPastEventMovesToNextYear(): void
+    public function testAPastEventMovesToTheSameWeekdayNextYear(): void
     {
         $event = $this->event($this->found(['start' => '2026-11-21 11:00', 'end' => '2026-11-22 11:00']));
 
-        $this->assertSame('2027-11-21 11:00', $event['start']);
-        $this->assertSame('2027-11-22 11:00', $event['end']);
+        $this->assertSame('2027-11-20 11:00', $event['start']);
+        $this->assertSame('2027-11-21 11:00', $event['end']);
         $this->assertTrue($event['moved_to_next_year']);
     }
 

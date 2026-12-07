@@ -47,7 +47,8 @@ class PageTextWriter
           of the listed values. start and end in local Quebec time, "YYYY-MM-DD HH:MM"; when only the day is
           known, start at 09:00; end empty when unknown. Its venue fields as for location. description: two
           to five short paragraphs on this event (format, distances, schedule, what is included, rules,
-          what to bring), from the content only. tickets: the registration types or tickets, with their price
+          what to bring), from the content only, without calendar dates or weekdays: give the schedule by
+          time and by day of the event (« jour 1 », « jour 2 »). tickets: the registration types or tickets, with their price
           in dollars as digits ("95" or "42.50"), or an empty price when the content does not give it. options:
           extras sold with it (t-shirt, meal, rental), priced the same way.
         Never invent a fact, a date, a price, a place or a number that is not in the content. If the content
@@ -141,8 +142,8 @@ class PageTextWriter
     }
 
     /**
-     * Ready for a draft event. A past event is moved to the same day of the next year still to come,
-     * so the organizer only has to check the date.
+     * Ready for a draft event. A past event is moved by whole years of 52 weeks, so it stays on the same
+     * day of the week (a Saturday race stays on a Saturday); the organizer only has to check the date.
      */
     private function event(array $json): ?array
     {
@@ -158,7 +159,7 @@ class PageTextWriter
 
         $now = CarbonImmutable::now(self::TIMEZONE);
         $years = 0;
-        while ($start->addYears($years)->lessThan($now)) {
+        while ($start->addWeeks(52 * $years)->lessThan($now)) {
             $years++;
         }
 
@@ -168,8 +169,8 @@ class PageTextWriter
         return [
             'title' => $title,
             'category' => $category->value,
-            'start' => $start->addYears($years)->format('Y-m-d H:i'),
-            'end' => $end?->addYears($years)->format('Y-m-d H:i'),
+            'start' => $start->addWeeks(52 * $years)->format('Y-m-d H:i'),
+            'end' => $end?->addWeeks(52 * $years)->format('Y-m-d H:i'),
             'moved_to_next_year' => $years > 0,
             'location' => $this->location($json),
             'description' => $paragraphs === [] ? null : implode('', array_map(
