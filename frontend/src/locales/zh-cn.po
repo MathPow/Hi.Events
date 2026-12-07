@@ -274,7 +274,7 @@ msgstr "{eventCount} 个事件"
 msgid "{faqCount, plural, =0 {No questions yet} one {# question · shown at the bottom of the page} other {# questions · shown at the bottom of the page}}"
 msgstr "{faqCount, plural, =0 {还没有问题} other {# 个问题 · 显示在页面底部}}"
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:104
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:198
 msgid "{faqCount} questions"
 msgstr "{faqCount} 个问题"
 
@@ -282,7 +282,7 @@ msgstr "{faqCount} 个问题"
 msgid "{from} to {to} of {total} attendees"
 msgstr ""
 
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:303
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:327
 #: src/components/routes/organizer/Orders/index.tsx:391
 msgid "{from} to {to} of {total} orders"
 msgstr ""
@@ -373,7 +373,7 @@ msgstr ""
 msgid "{recipients, plural, one {Postpone and notify # person} other {Postpone and notify # people}}"
 msgstr ""
 
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:223
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:242
 #: src/components/routes/organizer/Reports/reportPanels.tsx:170
 msgid "{refunded} refunded"
 msgstr ""
@@ -391,6 +391,7 @@ msgid "{remaining} requests left today"
 msgstr ""
 
 #: src/components/routes/event/OrdersAndAttendees/AttendeesTab.tsx:132
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:188
 msgid "{selectedCount, plural, one {# ticket} other {# tickets}}"
 msgstr ""
 
@@ -461,6 +462,10 @@ msgstr "占总额 %"
 
 #: src/components/common/AdminAccountsTable/index.tsx:80
 msgid "+ {0} more"
+msgstr ""
+
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:130
+msgid "+ Add another address"
 msgstr ""
 
 #: src/components/routes/product-widget/SelectProducts/index.tsx:621
@@ -654,7 +659,7 @@ msgstr "多行文本输入"
 msgid "A new PIN signs out the phones already open."
 msgstr "新的 PIN 码会让已打开的手机退出登录。"
 
-#: src/components/routes/welcome/index.tsx:122
+#: src/components/routes/welcome/index.tsx:125
 msgid "A new verification code has been sent to your email"
 msgstr "新的验证码已发送到您的邮箱"
 
@@ -750,7 +755,7 @@ msgstr "自行承担费用"
 
 #: src/components/routes/event/HomepageDesigner/index.tsx:266
 #: src/components/routes/organizer/OrganizerHomepageDesigner/AccentSection.tsx:67
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:81
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:173
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:235
 msgid "Accent color"
 msgstr "强调色"
@@ -807,7 +812,7 @@ msgstr "账户"
 msgid "Account configuration updated successfully"
 msgstr "账户配置更新成功"
 
-#: src/components/routes/welcome/index.tsx:486
+#: src/components/routes/welcome/index.tsx:499
 msgid "Account created!"
 msgstr "账户已创建！"
 
@@ -928,7 +933,7 @@ msgstr ""
 msgid "Add a GPX"
 msgstr ""
 
-#: src/components/routes/welcome/index.tsx:506
+#: src/components/routes/welcome/index.tsx:521
 msgid "Add a logo and colors that match the organization."
 msgstr "添加符合组织形象的标志和颜色。"
 
@@ -1078,7 +1083,7 @@ msgstr "添加到日历"
 msgid "Add to Google Wallet"
 msgstr "添加到 Google 钱包"
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:216
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:348
 msgid "Add to my draft"
 msgstr "添加到我的草稿"
 
@@ -1149,10 +1154,10 @@ msgid "Address Line 2"
 msgstr "地址第 2 行"
 
 #: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:185
-msgid "Address of your website or Instagram"
-msgstr "您的网站或 Instagram 地址"
+#~ msgid "Address of your website or Instagram"
+#~ msgstr "您的网站或 Instagram 地址"
 
-#: src/components/routes/welcome/index.tsx:337
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:115
 msgid "Address of your website, Instagram or ticketing page"
 msgstr "您的网站、Instagram 或售票页面的地址"
 
@@ -1346,6 +1351,8 @@ msgstr ""
 
 #: src/components/routes/event/OrdersAndAttendees/AttendeesTab.tsx:129
 #: src/components/routes/event/OrdersAndAttendees/AttendeesTab.tsx:131
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:185
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:187
 msgid "All tickets"
 msgstr ""
 
@@ -1399,7 +1406,7 @@ msgstr "快完成了！我们正在等待您的付款处理。这只需要几秒
 msgid "Already cancelled"
 msgstr ""
 
-#: src/components/routes/welcome/index.tsx:306
+#: src/components/routes/welcome/index.tsx:324
 msgid "Already have a page somewhere?"
 msgstr "您已经在别处有页面了吗？"
 
@@ -1431,7 +1438,7 @@ msgstr "始终开放"
 #: src/components/common/PlatformSupportInput/index.tsx:126
 #: src/components/forms/TaxAndFeeForm/index.tsx:71
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:56
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:257
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:281
 #: src/components/routes/organizer/Orders/index.tsx:157
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:573
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:36
@@ -1499,8 +1506,8 @@ msgstr "实时更新的名单、通知参与者的邮件，以及活动当天的
 msgid "Analytics"
 msgstr "访问统计"
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:196
-#: src/components/routes/welcome/index.tsx:351
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:328
+#: src/components/routes/welcome/index.tsx:364
 msgid "Analyze"
 msgstr "分析"
 
@@ -1654,8 +1661,8 @@ msgstr "已归档的主办方"
 msgid "Archiving hides it from the public (can be restored). Deleting erases everything, for good."
 msgstr "归档会对公众隐藏（可恢复）。删除会永久清除所有内容。"
 
-#: src/components/routes/welcome/index.tsx:436
-#: src/components/routes/welcome/index.tsx:439
+#: src/components/routes/welcome/index.tsx:449
+#: src/components/routes/welcome/index.tsx:452
 msgid "Are you registered for GST and QST?"
 msgstr "您是否已登记 GST 和 QST？"
 
@@ -2093,7 +2100,7 @@ msgid "Average"
 msgstr "平均"
 
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:148
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:219
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:238
 msgid "Average order"
 msgstr ""
 
@@ -2303,6 +2310,10 @@ msgstr ""
 msgid "Bold, italic, link and list only. Also editable in My page."
 msgstr "仅支持粗体、斜体、链接和列表。也可在“我的页面”中编辑。"
 
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:251
+msgid "Both"
+msgstr ""
+
 #: src/components/common/LanguageSwitcher/index.tsx:31
 msgid "Brazilian Portuguese"
 msgstr "巴西葡萄牙语"
@@ -2482,7 +2493,7 @@ msgstr ""
 #: src/components/routes/organizer/Emails/AutomaticEmails.tsx:190
 #: src/components/routes/organizer/Emails/EmailMessageEditor.tsx:83
 #: src/components/routes/organizer/Messages/ReplyModal.tsx:109
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:220
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:352
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:370
 #: src/components/routes/organizer/Settings/payments/StripeCard.tsx:104
 #: src/components/routes/organizer/Settings/taxes/TaxesAndFeesCard.tsx:32
@@ -2705,9 +2716,13 @@ msgid "Check your connection, then try again. Your link still works."
 msgstr ""
 
 #: src/components/routes/auth/ForgotPassword/index.tsx:42
-#: src/components/routes/welcome/index.tsx:138
+#: src/components/routes/welcome/index.tsx:141
 msgid "Check your email"
 msgstr "查看您的邮箱"
+
+#: src/components/routes/welcome/index.tsx:507
+msgid "Check your first event"
+msgstr ""
 
 #: src/components/common/TicketLookupCard/index.tsx:47
 #: src/components/routes/my-tickets/index.tsx:522
@@ -3180,7 +3195,7 @@ msgid "Congratulations! Your event is now visible to the public."
 msgstr "恭喜！您的活动现已对公众可见。"
 
 #: src/components/routes/event/EventDashboard/SetupCard.tsx:98
-#: src/components/routes/welcome/index.tsx:520
+#: src/components/routes/welcome/index.tsx:535
 msgid "Connect"
 msgstr "连接"
 
@@ -3191,7 +3206,7 @@ msgstr "连接"
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:444
 #: src/components/routes/organizer/Settings/payments/StripeCard.tsx:133
 #: src/components/routes/organizer/Settings/payments/StripeCard.tsx:139
-#: src/components/routes/welcome/index.tsx:516
+#: src/components/routes/welcome/index.tsx:531
 msgid "Connect Stripe"
 msgstr "连接 Stripe"
 
@@ -3246,7 +3261,7 @@ msgid "Contact the organizer"
 msgstr "联系主办方"
 
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:55
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:256
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:280
 #: src/components/routes/organizer/Orders/index.tsx:156
 msgid "Contents"
 msgstr ""
@@ -3259,8 +3274,8 @@ msgstr ""
 #: src/components/modals/PostponeEventModal/index.tsx:213
 #: src/components/modals/TransferTicketModal/index.tsx:206
 #: src/components/routes/product-widget/SelectProducts/index.tsx:434
-#: src/components/routes/welcome/index.tsx:255
-#: src/components/routes/welcome/index.tsx:472
+#: src/components/routes/welcome/index.tsx:258
+#: src/components/routes/welcome/index.tsx:485
 msgid "Continue"
 msgstr "继续"
 
@@ -3444,6 +3459,10 @@ msgstr "无法断开 Stripe 账户。"
 msgid "Could not give the bib numbers. Please try again."
 msgstr "无法分配参赛号码，请重试。"
 
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:221
+msgid "Could not read {url}: {reason}"
+msgstr ""
+
 #: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:60
 msgid "Could not revoke the token. Please try again."
 msgstr "无法撤销令牌。请重试。"
@@ -3467,7 +3486,7 @@ msgstr "国家"
 msgid "Cover and photos"
 msgstr ""
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:83
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:175
 msgid "Cover image"
 msgstr "封面图片"
 
@@ -3500,7 +3519,7 @@ msgstr ""
 msgid "Create a custom widget to sell tickets on your site."
 msgstr "创建自定义小部件以在您的网站上销售门票。"
 
-#: src/components/routes/welcome/index.tsx:494
+#: src/components/routes/welcome/index.tsx:507
 msgid "Create a first event"
 msgstr "创建第一个活动"
 
@@ -3542,7 +3561,7 @@ msgstr "创建推广员"
 
 #: src/components/modals/CreateEventModal/index.tsx:201
 #: src/components/modals/CreateEventModal/index.tsx:227
-#: src/components/routes/welcome/index.tsx:499
+#: src/components/routes/welcome/index.tsx:514
 msgid "Create an event"
 msgstr "创建活动"
 
@@ -3746,7 +3765,7 @@ msgstr "自定义范围"
 #: src/components/common/AdminOrdersTable/index.tsx:71
 #: src/components/common/OrdersTable/index.tsx:325
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:54
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:255
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:279
 #: src/components/routes/organizer/Orders/index.tsx:154
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:570
 msgid "Customer"
@@ -3764,7 +3783,7 @@ msgstr "客户将收到确认退款的电子邮件"
 #: src/components/common/CookieConsentBanner/index.tsx:192
 #: src/components/layouts/OrganizerLayout/index.tsx:179
 #: src/components/routes/event/EventDashboard/SetupCard.tsx:91
-#: src/components/routes/welcome/index.tsx:510
+#: src/components/routes/welcome/index.tsx:525
 msgid "Customize"
 msgstr "自定义"
 
@@ -3782,7 +3801,7 @@ msgstr "自定义页面"
 msgid "Customize the questions asked during checkout to gather important information from your attendees."
 msgstr "自定义结账时提出的问题，以从参与者那里收集重要信息。"
 
-#: src/components/routes/welcome/index.tsx:505
+#: src/components/routes/welcome/index.tsx:520
 msgid "Customize the ticketing"
 msgstr "自定义票务"
 
@@ -3858,7 +3877,7 @@ msgstr ""
 #: src/components/common/EventFilters/index.tsx:120
 #: src/components/routes/event/OrdersAndAttendees/filters.tsx:122
 #: src/components/routes/event/OrdersAndAttendees/filters.tsx:349
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:323
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:354
 #: src/components/routes/organizer/Orders/index.tsx:132
 #: src/components/routes/organizer/Orders/index.tsx:136
 msgid "Dates"
@@ -4080,7 +4099,7 @@ msgstr ""
 msgid "Details"
 msgstr "详细信息"
 
-#: src/components/routes/welcome/index.tsx:175
+#: src/components/routes/welcome/index.tsx:178
 msgid "Didn't receive the code?"
 msgstr "没有收到验证码？"
 
@@ -4299,6 +4318,10 @@ msgstr "正在下载收据"
 #: src/utilites/eventSales.ts:65
 msgid "Draft"
 msgstr "草稿"
+
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:179
+msgid "Draft event"
+msgstr ""
 
 #: src/components/common/QuestionsTable/index.tsx:395
 msgid "Drag the questions to change their order."
@@ -4701,7 +4724,7 @@ msgstr ""
 msgid "Email Verification Required"
 msgstr "需要验证邮箱"
 
-#: src/components/routes/welcome/index.tsx:103
+#: src/components/routes/welcome/index.tsx:106
 msgid "Email verified successfully!"
 msgstr "邮箱验证成功！"
 
@@ -5170,6 +5193,10 @@ msgstr ""
 msgid "Everything is published"
 msgstr "全部已发布"
 
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:251
+msgid "Everything we find"
+msgstr ""
+
 #: src/components/routes/landing/index.tsx:1086
 msgid "Everything you need"
 msgstr "你需要的一切"
@@ -5241,7 +5268,7 @@ msgstr "出口"
 #: src/components/common/ReportTable/index.tsx:283
 #: src/components/routes/event/OrdersAndAttendees/AttendeesTab.tsx:224
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:123
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:209
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:228
 #: src/components/routes/organizer/Orders/index.tsx:297
 #: src/components/routes/organizer/Reports/ReportPanel.tsx:184
 msgid "Export (CSV)"
@@ -5432,7 +5459,7 @@ msgstr "重新发送门票失败"
 msgid "Failed to resend ticket email"
 msgstr "重新发送票据电子邮件失败"
 
-#: src/components/routes/welcome/index.tsx:131
+#: src/components/routes/welcome/index.tsx:134
 msgid "Failed to resend verification code"
 msgstr "重新发送验证码失败"
 
@@ -5534,7 +5561,7 @@ msgstr "上传图片失败。"
 msgid "Failed to upload image. Please try again."
 msgstr "上传图片失败。请重试。"
 
-#: src/components/routes/welcome/index.tsx:108
+#: src/components/routes/welcome/index.tsx:111
 msgid "Failed to verify email"
 msgstr "验证邮箱失败"
 
@@ -5542,7 +5569,7 @@ msgstr "验证邮箱失败"
 msgid "Fair market value of what the buyer receives."
 msgstr "买家所获物品的公平市场价值。"
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:85
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:177
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:256
 msgid "FAQ"
 msgstr "常见问题"
@@ -5613,11 +5640,11 @@ msgstr ""
 msgid "File is too large. Maximum size is 30MB."
 msgstr "文件太大。最大大小为30MB。"
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:170
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:310
 msgid "Fill from your website or Instagram"
 msgstr "从您的网站或 Instagram 填写"
 
-#: src/components/routes/welcome/index.tsx:323
+#: src/components/routes/welcome/index.tsx:341
 msgid "Fill in my page"
 msgstr "填写我的页面"
 
@@ -5991,16 +6018,16 @@ msgstr "销售总额"
 msgid "Gross Sales"
 msgstr "总销售额"
 
-#: src/components/routes/welcome/index.tsx:389
+#: src/components/routes/welcome/index.tsx:402
 msgctxt "Canadian goods and services tax"
 msgid "GST"
 msgstr "GST"
 
-#: src/components/routes/welcome/index.tsx:381
+#: src/components/routes/welcome/index.tsx:394
 msgid "GST 5% and QST 9.975% will be added to the price of your tickets."
 msgstr "5% 的 GST 和 9.975% 的 QST 将加到您的票价上。"
 
-#: src/components/routes/welcome/index.tsx:457
+#: src/components/routes/welcome/index.tsx:470
 msgid "GST number"
 msgstr "GST 号码"
 
@@ -6265,7 +6292,7 @@ msgstr ""
 msgid "I confirm this is a transactional message related to this event"
 msgstr "我确认这是与此活动相关的交易消息"
 
-#: src/components/routes/welcome/index.tsx:383
+#: src/components/routes/welcome/index.tsx:396
 msgid "I don't know"
 msgstr "我不确定"
 
@@ -6462,6 +6489,10 @@ msgstr "表明您是否在欧盟注册了增值税"
 msgid "Individual attendees"
 msgstr "个人与会者"
 
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:250
+msgid "Info"
+msgstr ""
+
 #: src/components/common/Editor/Controls/LiquidTokenControl.tsx:52
 #: src/components/routes/organizer/Emails/AutomaticEmails.tsx:321
 msgid "Info added automatically"
@@ -6495,6 +6526,10 @@ msgstr "插入图片"
 msgid "Instagram"
 msgstr "Instagram"
 
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:104
+msgid "instagram.com/yourclub"
+msgstr ""
+
 #: src/components/common/InstallAppButton/index.tsx:49
 #: src/components/common/InstallAppPrompt/index.tsx:129
 msgid "Install the app"
@@ -6513,7 +6548,7 @@ msgstr "集成"
 msgid "Interac e-Transfer, cheque or cash. You confirm the payment by hand."
 msgstr "Interac 电子转账、支票或现金。你需要手动确认付款。"
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:80
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:172
 msgid "Introduction"
 msgstr "简介"
 
@@ -6621,7 +6656,7 @@ msgstr "开具官方捐赠收据"
 msgid "Issue official donation receipts for the charitable portion of an order."
 msgstr "为订单中的慈善部分开具正式捐赠收据。"
 
-#: src/components/routes/welcome/index.tsx:437
+#: src/components/routes/welcome/index.tsx:450
 msgid "It decides whether taxes are added to the price of your tickets."
 msgstr "这决定票价是否需要加税。"
 
@@ -6865,7 +6900,7 @@ msgstr "最近使用"
 msgid "Last Used"
 msgstr "最近一次使用"
 
-#: src/components/routes/welcome/index.tsx:527
+#: src/components/routes/welcome/index.tsx:542
 msgid "Later, go to the dashboard"
 msgstr "稍后，前往控制面板"
 
@@ -7037,7 +7072,7 @@ msgstr ""
 msgid "Load more attendees"
 msgstr ""
 
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:313
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:337
 #: src/components/routes/organizer/Orders/index.tsx:403
 msgid "Load more orders"
 msgstr ""
@@ -7057,6 +7092,7 @@ msgid "Local organizers already trust us"
 msgstr "本地主办方已经信任我们"
 
 #: src/components/layouts/EventHomepage/index.tsx:428
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:178
 msgid "Location"
 msgstr "地点"
 
@@ -7087,7 +7123,7 @@ msgid "Logging in"
 msgstr "登录"
 
 #: src/components/routes/organizer/OrganizerHomepageDesigner/ImagesSection.tsx:170
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:82
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:174
 msgid "Logo"
 msgstr "标志"
 
@@ -7098,6 +7134,10 @@ msgstr "徽标和封面"
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:231
 msgid "Logo and cover image"
 msgstr "徽标和封面图片"
+
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:249
+msgid "Logo, cover image and color"
+msgstr ""
 
 #: src/components/common/GlobalMenu/index.tsx:94
 msgid "Logout"
@@ -7494,7 +7534,7 @@ msgstr "不适用"
 #: src/components/routes/admin/Configurations/index.tsx:219
 #: src/components/routes/admin/PlatformRevenue/index.tsx:209
 #: src/components/routes/event/HomepageDesigner/index.tsx:312
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:79
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:171
 msgid "Name"
 msgstr "名称"
 
@@ -7545,9 +7585,13 @@ msgid "Name, email or bib"
 msgstr ""
 
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:160
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:229
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:248
 #: src/components/routes/organizer/Orders/index.tsx:304
 msgid "Name, email or no."
+msgstr ""
+
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:250
+msgid "Name, introduction, networks and FAQ"
 msgstr ""
 
 #: src/components/routes/auth/Login/index.tsx:71
@@ -7576,7 +7620,7 @@ msgid "Net revenue"
 msgstr ""
 
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:147
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:217
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:236
 #: src/components/routes/event/Reports/DailySalesReport/index.tsx:40
 msgid "Net sales"
 msgstr "净销售额"
@@ -7694,7 +7738,7 @@ msgstr "Nice club"
 
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:305
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:332
-#: src/components/routes/welcome/index.tsx:382
+#: src/components/routes/welcome/index.tsx:395
 msgid "No"
 msgstr "否"
 
@@ -7897,7 +7941,7 @@ msgstr "无信息显示"
 msgid "No messages yet"
 msgstr ""
 
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:247
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:271
 #: src/components/routes/organizer/Orders/index.tsx:341
 msgid "No order matches these filters."
 msgstr ""
@@ -8027,7 +8071,7 @@ msgstr "没有搜索结果。"
 msgid "No taxes collected during this period."
 msgstr ""
 
-#: src/components/routes/welcome/index.tsx:383
+#: src/components/routes/welcome/index.tsx:396
 msgid "No taxes for now. You can add them at any time in the settings, under Taxes and receipts."
 msgstr "暂不收税。您可以随时在设置的“税费与收据”中添加。"
 
@@ -8036,7 +8080,7 @@ msgstr "暂不收税。您可以随时在设置的“税费与收据”中添加
 msgid "No Taxes or Fees have been added."
 msgstr "未加收任何税费。"
 
-#: src/components/routes/welcome/index.tsx:382
+#: src/components/routes/welcome/index.tsx:395
 msgid "No taxes: as a small supplier (under $30,000 of sales a year), you don't charge them."
 msgstr "不收税：作为小型供应商（年销售额低于 30,000 加元），您无需收税。"
 
@@ -8171,7 +8215,7 @@ msgstr "备注"
 msgid "Nothing collected yet"
 msgstr "暂无收入"
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:223
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:355
 msgid "Nothing is published: check the preview, then publish."
 msgstr "不会发布任何内容：请检查预览，然后发布。"
 
@@ -8188,7 +8232,7 @@ msgstr ""
 msgid "Nothing to show yet"
 msgstr "暂无显示内容"
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:119
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:215
 msgid "Nothing usable was found on this page."
 msgstr "此页面上没有找到可用的内容。"
 
@@ -8499,6 +8543,10 @@ msgstr "打开 Stripe 仪表板"
 msgid "Open the assistant"
 msgstr ""
 
+#: src/components/routes/welcome/index.tsx:514
+msgid "Open the draft"
+msgstr ""
+
 #: src/components/routes/landing/index.tsx:132
 msgid "Open the menu"
 msgstr "打开菜单"
@@ -8530,8 +8578,8 @@ msgid "Option {i}"
 msgstr "方案 {i}"
 
 #: src/components/routes/event/Settings/cards/LocationCard.tsx:170
-#: src/components/routes/welcome/index.tsx:504
-#: src/components/routes/welcome/index.tsx:515
+#: src/components/routes/welcome/index.tsx:519
+#: src/components/routes/welcome/index.tsx:530
 msgid "Optional"
 msgstr "可选"
 
@@ -8592,7 +8640,7 @@ msgstr "或填写你自己的回答…"
 #: src/components/routes/event/OrdersAndAttendees/AttendeesTab.tsx:287
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:53
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:91
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:254
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:278
 #: src/components/routes/organizer/Orders/index.tsx:153
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:287
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:731
@@ -8757,7 +8805,7 @@ msgstr ""
 #: src/components/routes/event/EventDashboard/SalesChart.tsx:158
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:139
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:219
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:212
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:231
 #: src/components/routes/organizer/Orders/index.tsx:223
 #: src/components/routes/organizer/Orders/index.tsx:288
 #: src/components/routes/organizer/Orders/index.tsx:321
@@ -9135,12 +9183,16 @@ msgid "Past Events"
 msgstr "过去的活动"
 
 #: src/components/routes/welcome/index.tsx:308
-msgid "Paste the address of your website, your Instagram or your old ticketing page. We'll use it to fill in your page."
-msgstr "粘贴您的网站、Instagram 或旧售票页面的地址。我们会用它来填写您的页面。"
+#~ msgid "Paste the address of your website, your Instagram or your old ticketing page. We'll use it to fill in your page."
+#~ msgstr "粘贴您的网站、Instagram 或旧售票页面的地址。我们会用它来填写您的页面。"
 
 #: src/components/common/WidgetEditor/index.tsx:297
 msgid "Paste this where you want the widget to appear."
 msgstr "将此粘贴到您希望小部件显示的位置。"
+
+#: src/components/routes/welcome/index.tsx:326
+msgid "Paste up to three addresses: your website, your Instagram, your last event on another ticketing site. We'll fill in your page and prepare your next event as a draft."
+msgstr ""
 
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:103
 msgid "Paste URL"
@@ -9378,7 +9430,7 @@ msgstr ""
 msgid "Photos"
 msgstr ""
 
-#: src/components/routes/welcome/index.tsx:226
+#: src/components/routes/welcome/index.tsx:229
 msgid "Pick as many as you like."
 msgstr "可多选。"
 
@@ -9481,7 +9533,7 @@ msgstr "请输入指向图像的有效图片网址。"
 msgid "Please enter a valid URL"
 msgstr "请输入有效的 URL"
 
-#: src/components/routes/welcome/index.tsx:75
+#: src/components/routes/welcome/index.tsx:78
 msgid "Please enter the 5-digit code"
 msgstr "请输入5位数验证码"
 
@@ -9525,7 +9577,7 @@ msgstr "请再试一次。"
 msgid "Please verify your email address to access all features"
 msgstr "请验证您的电子邮件地址，以访问所有功能"
 
-#: src/components/routes/welcome/index.tsx:129
+#: src/components/routes/welcome/index.tsx:132
 msgid "Please wait before requesting another code"
 msgstr "请稍候再请求新的验证码"
 
@@ -9896,7 +9948,7 @@ msgctxt "waitlist filter"
 msgid "Purchased"
 msgstr "已购买"
 
-#: src/components/routes/welcome/index.tsx:495
+#: src/components/routes/welcome/index.tsx:510
 msgid "Put free or paid tickets on sale in a few minutes."
 msgstr "几分钟内即可发售免费或付费门票。"
 
@@ -9912,12 +9964,12 @@ msgstr "二维码"
 msgid "QR Code Check-in"
 msgstr ""
 
-#: src/components/routes/welcome/index.tsx:390
+#: src/components/routes/welcome/index.tsx:403
 msgctxt "Quebec sales tax"
 msgid "QST"
 msgstr "QST"
 
-#: src/components/routes/welcome/index.tsx:459
+#: src/components/routes/welcome/index.tsx:472
 msgid "QST number"
 msgstr "QST 号码"
 
@@ -10050,8 +10102,8 @@ msgstr "阅读消息"
 msgid "Reading"
 msgstr ""
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:202
-#: src/components/routes/welcome/index.tsx:343
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:334
+#: src/components/routes/welcome/index.tsx:356
 msgid "Reading the page… This can take up to 30 seconds."
 msgstr "正在读取页面… 最多可能需要 30 秒。"
 
@@ -10096,7 +10148,7 @@ msgstr "接收票务平台的最新消息"
 msgid "Receive product updates from {0}."
 msgstr "接收 {0} 的产品更新。"
 
-#: src/components/routes/welcome/index.tsx:517
+#: src/components/routes/welcome/index.tsx:532
 msgid "Receive ticket payments directly in the Stripe account."
 msgstr "门票款项直接进入 Stripe 账户。"
 
@@ -10149,7 +10201,7 @@ msgstr "收件人在消息发送后可用"
 
 #: src/components/routes/organizer/Settings/organization/DangerZoneCard.tsx:46
 #: src/components/routes/organizer/Settings/payments/FeesCard.tsx:95
-#: src/components/routes/welcome/index.tsx:493
+#: src/components/routes/welcome/index.tsx:506
 msgid "Recommended"
 msgstr "推荐"
 
@@ -10223,11 +10275,6 @@ msgstr "退款处理中"
 msgid "Refund them from Orders, or the way they were paid. Failed refunds can be tried again from the order."
 msgstr ""
 
-#: src/components/routes/event/Settings/cards/WeatherCard.tsx:20
-msgctxt "order"
-msgid "Refunded"
-msgstr ""
-
 #: src/components/common/OrderStatusBadge/index.tsx:15
 #: src/components/common/OrderSummary/index.tsx:80
 #: src/components/common/StatBoxes/index.tsx:179
@@ -10243,13 +10290,18 @@ msgctxt "order status"
 msgid "Refunded"
 msgstr ""
 
+#: src/components/routes/event/Settings/cards/WeatherCard.tsx:20
+msgctxt "order"
+msgid "Refunded"
+msgstr ""
+
 #: src/components/common/OrdersTable/index.tsx:288
 msgid "Refunded: {0}"
 msgstr "已退款:{0}"
 
 #: src/components/routes/event/EventDashboard/SalesChart.tsx:156
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:149
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:221
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:240
 #: src/components/routes/organizer/Orders/index.tsx:48
 #: src/components/routes/organizer/Reports/reportPanels.tsx:110
 msgid "Refunds"
@@ -10352,6 +10404,10 @@ msgstr ""
 msgid "Remove promo code"
 msgstr "移除优惠码"
 
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:120
+msgid "Remove this address"
+msgstr ""
+
 #: src/components/modals/RepeatEventModal/index.tsx:140
 #: src/components/routes/event/Settings/cards/RecurringEventCard.tsx:25
 msgid "Repeat this event"
@@ -10408,7 +10464,7 @@ msgstr "必填"
 msgid "Required gear"
 msgstr "必备装备"
 
-#: src/components/routes/welcome/index.tsx:188
+#: src/components/routes/welcome/index.tsx:191
 msgid "Resend code"
 msgstr "重新发送验证码"
 
@@ -10429,7 +10485,7 @@ msgstr "重新发送邮件"
 msgid "Resend email confirmation"
 msgstr "重新发送电子邮件确认"
 
-#: src/components/routes/welcome/index.tsx:187
+#: src/components/routes/welcome/index.tsx:190
 msgid "Resend in {resendCooldown}s"
 msgstr "{resendCooldown}秒后重新发送"
 
@@ -10813,7 +10869,7 @@ msgid "Search"
 msgstr "搜索"
 
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:160
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:229
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:248
 #: src/components/routes/organizer/Orders/index.tsx:304
 msgid "Search a name, an email or an order number"
 msgstr ""
@@ -10910,7 +10966,7 @@ msgid "Search messages..."
 msgstr "搜索消息..."
 
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:161
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:230
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:249
 #: src/components/routes/organizer/Orders/index.tsx:305
 msgid "Search orders"
 msgstr ""
@@ -11498,7 +11554,7 @@ msgstr "订单付款后显示在订单摘要和门票上。"
 msgid "Shown on the payment page, the order summary and the confirmation email (e.g. where to send the Interac e-Transfer, the deadline)."
 msgstr "显示在付款页面、订单摘要和确认邮件中（例如 Interac 转账的接收地址、截止日期）。"
 
-#: src/components/routes/welcome/index.tsx:462
+#: src/components/routes/welcome/index.tsx:475
 msgid "Shown on your invoices and receipts. You can add them later."
 msgstr "将显示在您的发票和收据上。您可以稍后再添加。"
 
@@ -11601,10 +11657,10 @@ msgstr "单行文本框"
 msgid "Skip"
 msgstr "跳过"
 
-#: src/components/routes/welcome/index.tsx:252
-#: src/components/routes/welcome/index.tsx:327
-#: src/components/routes/welcome/index.tsx:348
-#: src/components/routes/welcome/index.tsx:469
+#: src/components/routes/welcome/index.tsx:255
+#: src/components/routes/welcome/index.tsx:345
+#: src/components/routes/welcome/index.tsx:361
+#: src/components/routes/welcome/index.tsx:482
 msgid "Skip this step"
 msgstr "跳过此步骤"
 
@@ -11633,7 +11689,7 @@ msgstr "便于日后区分，例如 dehorsqc.com 网站"
 msgid "Social"
 msgstr "社交"
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:84
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:176
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:249
 #: src/components/routes/organizer/Settings/organization/SocialLinksCard.tsx:97
 #: src/components/routes/organizer/Settings/tabs/TabSkeletons.tsx:60
@@ -11672,6 +11728,10 @@ msgstr "某个自动信息写错了。请更正后重试。"
 msgid "Some changes could not be published. Please try again."
 msgstr "部分更改未能发布。请重试。"
 
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:155
+msgid "Some prices were not found: add the tickets yourself."
+msgstr ""
+
 #: src/components/layouts/OrganizerLayout/index.tsx:100
 msgid "Someone wrote to you with the Contact button. Click to read it."
 msgstr ""
@@ -11685,7 +11745,7 @@ msgstr ""
 msgid "Something went wrong"
 msgstr "出了点问题"
 
-#: src/components/routes/welcome/index.tsx:600
+#: src/components/routes/welcome/index.tsx:618
 msgid "Something went wrong on our side. Your account is safe: try again in a moment."
 msgstr ""
 
@@ -11720,9 +11780,9 @@ msgstr "出了点问题。请稍后再试。"
 #: src/components/routes/product-widget/RefundRequest/index.tsx:68
 #: src/components/routes/profile/ManageProfile/index.tsx:139
 #: src/components/routes/profile/ManageProfile/index.tsx:153
-#: src/components/routes/welcome/index.tsx:218
-#: src/components/routes/welcome/index.tsx:298
-#: src/components/routes/welcome/index.tsx:428
+#: src/components/routes/welcome/index.tsx:221
+#: src/components/routes/welcome/index.tsx:316
+#: src/components/routes/welcome/index.tsx:441
 #: src/mutations/useSwitchAccount.ts:24
 msgid "Something went wrong. Please try again."
 msgstr "出错了。请重试。"
@@ -11847,11 +11907,11 @@ msgstr "统计数据基于账户创建日期"
 #: src/components/routes/admin/Messages/index.tsx:293
 #: src/components/routes/event/Deposits/index.tsx:309
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:57
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:236
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:236
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:258
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:321
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:322
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:260
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:260
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:282
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:352
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:353
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:90
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:52
 #: src/components/routes/organizer/Orders/index.tsx:158
@@ -11864,7 +11924,7 @@ msgstr "状态"
 msgid "Stay"
 msgstr "留下"
 
-#: src/components/routes/welcome/index.tsx:46
+#: src/components/routes/welcome/index.tsx:49
 msgid "Step {step} of {STEPS}"
 msgstr "第 {step} 步，共 {STEPS} 步"
 
@@ -11947,6 +12007,10 @@ msgstr "Stripe 设置待完成"
 #: src/components/routes/landing/index.tsx:1057
 msgid "Stripe,<0/>what's that?"
 msgstr "Stripe<0/>是什么？"
+
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:249
+msgid "Style"
+msgstr ""
 
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:118
 #: src/components/modals/SendMessageModal/index.tsx:489
@@ -12390,7 +12454,7 @@ msgstr "您查找的签到列表不存在。"
 msgid "The club"
 msgstr "俱乐部"
 
-#: src/components/routes/welcome/index.tsx:193
+#: src/components/routes/welcome/index.tsx:196
 msgid "The code will expire in 10 minutes. Check your spam folder if you don't see the email."
 msgstr "验证码将在10分钟后过期。如果您没有收到邮件，请检查垃圾邮件文件夹。"
 
@@ -12588,11 +12652,11 @@ msgstr "一有空位，下一位就会收到邀请。否则由你在“候补名
 
 #: src/components/routes/event/OrdersAndAttendees/AttendeesTab.tsx:217
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:129
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:202
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:221
 msgid "The orders and the attendees of this event."
 msgstr ""
 
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:193
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:212
 #: src/components/routes/organizer/Orders/index.tsx:274
 msgid "The orders could not be exported. Try again."
 msgstr ""
@@ -12626,7 +12690,7 @@ msgstr ""
 msgid "The page and the events are visible again."
 msgstr ""
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:22
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:30
 msgid "The page could not be read. Check the address and try again."
 msgstr "无法读取该页面。请检查地址后重试。"
 
@@ -12750,7 +12814,7 @@ msgstr "无法发送测试。请重试。"
 msgid "The text of the button under the tickets"
 msgstr "门票下方按钮的文字"
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:137
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:236
 msgid "The texts are taken as is from the page."
 msgstr "文字按原样取自页面。"
 
@@ -12872,6 +12936,10 @@ msgstr "此活动已归档：公众看不到它。你可以恢复它，或永久
 #: src/components/common/StatusToggle/index.tsx:85
 msgid "This event is not published yet"
 msgstr "此活动尚未发布"
+
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:152
+msgid "This event is over: we moved it a year later, on the same day of the week. Check the date."
+msgstr ""
 
 #: src/components/routes/event/Settings/cards/RecurringEventCard.tsx:31
 msgid "This event is part of a series of dates: the new ones are added to it."
@@ -13008,11 +13076,11 @@ msgstr "此主办方的销售款项直接打入其自己的 Stripe 账户 ({ownA
 msgid "This page doesn't exist, or it moved. The link may have been cut off when it was copied."
 msgstr "此页面不存在，或已被移动。链接可能在复制时被截断了。"
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:126
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:225
 msgid "This page is hosted by {platform}: its logo, color and networks were left out. Complete what is missing yourself."
 msgstr "此页面由 {platform} 托管：已略去该平台的徽标、颜色和社交网络。请自行补充缺少的内容。"
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:133
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:232
 msgid "This page shows little text: complete what is missing yourself."
 msgstr "此页面文字很少：请自行补充缺少的内容。"
 
@@ -13196,6 +13264,9 @@ msgstr "票务费用"
 #: src/components/routes/event/OrdersAndAttendees/AttendeesTab.tsx:263
 #: src/components/routes/event/OrdersAndAttendees/AttendeesTab.tsx:343
 #: src/components/routes/event/OrdersAndAttendees/AttendeesTab.tsx:344
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:257
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:348
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:349
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:572
 #: src/components/routes/organizer/Reports/reportPanels.tsx:220
 msgid "Tickets"
@@ -13567,13 +13638,13 @@ msgstr "信任与安全"
 #: src/components/common/CheckIn/PhoneScanner.tsx:139
 #: src/components/common/ErrorDisplay/index.tsx:41
 #: src/components/routes/my-tickets/index.tsx:517
-#: src/components/routes/welcome/index.tsx:609
+#: src/components/routes/welcome/index.tsx:627
 msgid "Try again"
 msgstr "重试"
 
 #: src/components/routes/welcome/index.tsx:319
-msgid "Try another address"
-msgstr "尝试其他地址"
+#~ msgid "Try another address"
+#~ msgstr "尝试其他地址"
 
 #: src/components/common/TicketLookupCard/index.tsx:52
 #: src/components/routes/my-tickets/index.tsx:527
@@ -13583,6 +13654,10 @@ msgstr "尝试其他邮箱"
 #: src/components/common/PoweredByFooter/index.tsx:55
 msgid "Try Hi.Events Free"
 msgstr "免费试用Hi.Events"
+
+#: src/components/routes/welcome/index.tsx:337
+msgid "Try other addresses"
+msgstr ""
 
 #: src/components/common/LanguageSwitcher/index.tsx:39
 msgid "Turkish"
@@ -13796,6 +13871,10 @@ msgstr ""
 
 #: src/components/routes/event/Settings/cards/RouteFilesCard.tsx:115
 msgid "Up to {MAX_ROUTE_FILES_PER_EVENT} .gpx files of 10 MB each."
+msgstr ""
+
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:312
+msgid "Up to three addresses. We suggest a name, a text, a color, images and your networks. You choose what to keep."
 msgstr ""
 
 #: src/components/common/EventsDashboardStatusButtons/index.tsx:22
@@ -14081,7 +14160,7 @@ msgstr "平台费用的增值税处理:欧盟增值税注册企业可以使用�
 msgid "VAT validation service temporarily unavailable"
 msgstr "增值税验证服务暂时不可用"
 
-#: src/components/routes/welcome/index.tsx:148
+#: src/components/routes/welcome/index.tsx:151
 msgid "Verification code"
 msgstr "验证码"
 
@@ -14090,7 +14169,7 @@ msgstr "验证码"
 msgid "Verified"
 msgstr "已验证"
 
-#: src/components/routes/welcome/index.tsx:170
+#: src/components/routes/welcome/index.tsx:173
 msgid "Verify Email"
 msgstr "验证邮箱"
 
@@ -14098,7 +14177,7 @@ msgstr "验证邮箱"
 msgid "Verify your email"
 msgstr "验证您的邮箱"
 
-#: src/components/routes/welcome/index.tsx:170
+#: src/components/routes/welcome/index.tsx:173
 msgid "Verifying..."
 msgstr "正在验证..."
 
@@ -14353,7 +14432,7 @@ msgstr ""
 msgid "We couldn't save your details. Check your connection and try again."
 msgstr ""
 
-#: src/components/routes/welcome/index.tsx:599
+#: src/components/routes/welcome/index.tsx:617
 msgid "We couldn't set up your space"
 msgstr ""
 
@@ -14361,6 +14440,10 @@ msgstr ""
 #: src/components/routes/product-widget/Payment/index.tsx:101
 msgid "We hit a snag loading this page. Please try again."
 msgstr "加载此页面时遇到问题。请重试。"
+
+#: src/components/routes/welcome/index.tsx:509
+msgid "We prepared it as a draft from your pages. Check the date, the place and the tickets, then put it online."
+msgstr ""
 
 #: src/components/routes/event/HomepageDesigner/index.tsx:297
 #: src/components/routes/organizer/OrganizerHomepageDesigner/ImagesSection.tsx:163
@@ -14376,8 +14459,8 @@ msgid "We share the ticketing platform's events on Dehors's social media. Your e
 msgstr "我们会在 Dehors 的社交媒体上转发票务平台的活动。你的活动将直接出现在一群热爱运动的人面前。"
 
 #: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:172
-msgid "We suggest a name, a text, a color, images and your networks. You choose what to keep."
-msgstr "我们会建议名称、介绍、颜色、图片和您的社交网络。由您选择保留哪些。"
+#~ msgid "We suggest a name, a text, a color, images and your networks. You choose what to keep."
+#~ msgstr "我们会建议名称、介绍、颜色、图片和您的社交网络。由您选择保留哪些。"
 
 #: src/components/common/CookieConsentBanner/index.tsx:151
 msgid "We use cookies to make the ticketing work, like keeping you logged in and remembering your language. With your OK, we also measure visits, and organizers can measure their ads."
@@ -14407,7 +14490,7 @@ msgstr "我们将在后台验证您的增值税号。如有任何问题，我们
 msgid "We're processing your order. Please wait..."
 msgstr "我们正在处理您的订单。请稍候..."
 
-#: src/components/routes/welcome/index.tsx:139
+#: src/components/routes/welcome/index.tsx:142
 msgid "We've sent a 5-digit verification code to:"
 msgstr "我们已向以下邮箱发送了5位数验证码："
 
@@ -14494,7 +14577,7 @@ msgstr "欢迎回来，{firstName}！"
 msgid "Welcome back, {firstName}! Here's what's happening at {0}."
 msgstr "欢迎回来，{firstName}！这是 {0} 的最新动态。"
 
-#: src/components/routes/welcome/index.tsx:224
+#: src/components/routes/welcome/index.tsx:227
 msgid "Welcome, {0}!"
 msgstr "欢迎，{0}！"
 
@@ -14523,7 +14606,7 @@ msgstr ""
 msgid "What is a Category?"
 msgstr "什么是类别？"
 
-#: src/components/routes/welcome/index.tsx:225
+#: src/components/routes/welcome/index.tsx:228
 msgid "What kinds of events do you organize?"
 msgstr "您组织哪些类型的活动？"
 
@@ -14542,6 +14625,10 @@ msgstr "此代码适用于哪些产品？（默认适用于所有产品）"
 #: src/components/forms/CapaciyAssigmentForm/index.tsx:48
 msgid "What products should this capacity apply to?"
 msgstr "此容量应适用于哪些产品？"
+
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:256
+msgid "What should we fill in?"
+msgstr ""
 
 #: src/components/routes/admin/AssistantUsage/index.tsx:77
 msgid "What the assistant costs the platform, estimated from Anthropic's public prices in US dollars. A call is one answer from the model: a question that reads the event first takes two or more. Model: {model} · limit of {limit} calls per account per day."
@@ -14649,7 +14736,7 @@ msgid "When an order is updated"
 msgstr "当订单被更新时"
 
 #: src/components/routes/event/EventDashboard/index.tsx:226
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:248
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:272
 #: src/components/routes/organizer/Orders/index.tsx:342
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:611
 msgid "When customers purchase tickets, their orders will appear here."
@@ -14717,7 +14804,7 @@ msgstr "地点"
 msgid "Where the money from your sales goes."
 msgstr "您的销售款项去向。"
 
-#: src/components/routes/welcome/index.tsx:488
+#: src/components/routes/welcome/index.tsx:501
 msgid "Where to start? The rest can wait."
 msgstr "从哪里开始？其余的可以稍后再做。"
 
@@ -14788,7 +14875,7 @@ msgstr "使用示例买家和您最近的活动。此邮件由您接收，无法
 msgid "Without a link, the address opens in Google Maps."
 msgstr "没有链接时，地址会在 Google 地图中打开。"
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:132
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:231
 msgid "Without an account, Instagram only shows the profile picture and the bio: complete the text yourself."
 msgstr "未登录时，Instagram 只显示头像和简介：请自行补充文字。"
 
@@ -14879,7 +14966,7 @@ msgstr "是"
 msgid "Yes - I have a valid EU VAT registration number"
 msgstr "是 - 我有有效的欧盟增值税注册号码"
 
-#: src/components/routes/welcome/index.tsx:381
+#: src/components/routes/welcome/index.tsx:394
 msgid "Yes, both"
 msgstr "是，两者都有"
 
@@ -15100,6 +15187,10 @@ msgstr "您的电子邮件"
 msgid "Your email request change to <0>{0}</0> is pending. Please check your email to confirm"
 msgstr "您要求将电子邮件更改为<0>{0}</0>的申请正在处理中。请检查您的电子邮件以确认"
 
+#: src/components/routes/welcome/index.tsx:667
+msgid "Your event could not be prepared. Create it from the dashboard."
+msgstr ""
+
 #: src/components/modals/EventLiveCelebrationModal/index.tsx:50
 msgid "Your event is live!"
 msgstr "您的活动已上线！"
@@ -15111,6 +15202,10 @@ msgstr "你的活动会出现在<0><1/></0>上，社区成员都靠它来安排�
 #: src/components/routes/landing/FeesComparator.tsx:53
 msgid "Your fees, compared with Eventbrite"
 msgstr "你的手续费与 Eventbrite 对比"
+
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:104
+msgid "Your last event on Eventbrite, Zone4…"
+msgstr ""
 
 #: src/components/routes/partner/index.tsx:226
 msgid "Your link"
@@ -15207,7 +15302,7 @@ msgstr "您的组织信息、付款、税费和团队。"
 msgid "Your own answer"
 msgstr "你自己的回答"
 
-#: src/components/routes/welcome/index.tsx:295
+#: src/components/routes/welcome/index.tsx:309
 msgid "Your page is filled in. You can change everything in My page."
 msgstr "您的页面已填写完成。您可以在“我的页面”中更改所有内容。"
 
@@ -15280,7 +15375,7 @@ msgstr ""
 msgid "Your ticketing in 4 steps"
 msgstr "4 步搭建你的票务"
 
-#: src/components/routes/welcome/index.tsx:487
+#: src/components/routes/welcome/index.tsx:500
 msgid "Your ticketing is ready!"
 msgstr "您的票务已就绪！"
 
@@ -15325,8 +15420,7 @@ msgstr "您的等候名单报价已过期，我们无法完成您的订单。请
 msgid "your-website.com"
 msgstr "your-website.com"
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:184
-#: src/components/routes/welcome/index.tsx:336
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:104
 msgid "yourclub.com"
 msgstr "yourclub.com"
 

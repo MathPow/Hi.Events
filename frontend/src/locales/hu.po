@@ -274,7 +274,7 @@ msgstr "{eventCount} esemény"
 msgid "{faqCount, plural, =0 {No questions yet} one {# question · shown at the bottom of the page} other {# questions · shown at the bottom of the page}}"
 msgstr "{faqCount, plural, =0 {Még nincs kérdés} one {# kérdés · az oldal alján jelenik meg} other {# kérdés · az oldal alján jelenik meg}}"
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:104
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:198
 msgid "{faqCount} questions"
 msgstr "{faqCount} kérdés"
 
@@ -282,7 +282,7 @@ msgstr "{faqCount} kérdés"
 msgid "{from} to {to} of {total} attendees"
 msgstr ""
 
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:303
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:327
 #: src/components/routes/organizer/Orders/index.tsx:391
 msgid "{from} to {to} of {total} orders"
 msgstr ""
@@ -373,7 +373,7 @@ msgstr ""
 msgid "{recipients, plural, one {Postpone and notify # person} other {Postpone and notify # people}}"
 msgstr ""
 
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:223
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:242
 #: src/components/routes/organizer/Reports/reportPanels.tsx:170
 msgid "{refunded} refunded"
 msgstr ""
@@ -391,6 +391,7 @@ msgid "{remaining} requests left today"
 msgstr ""
 
 #: src/components/routes/event/OrdersAndAttendees/AttendeesTab.tsx:132
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:188
 msgid "{selectedCount, plural, one {# ticket} other {# tickets}}"
 msgstr ""
 
@@ -461,6 +462,10 @@ msgstr "Az összes %-a"
 
 #: src/components/common/AdminAccountsTable/index.tsx:80
 msgid "+ {0} more"
+msgstr ""
+
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:130
+msgid "+ Add another address"
 msgstr ""
 
 #: src/components/routes/product-widget/SelectProducts/index.tsx:621
@@ -654,7 +659,7 @@ msgstr "Többsoros szövegbevitel"
 msgid "A new PIN signs out the phones already open."
 msgstr "Új PIN-kód kijelentkelteti a már megnyitott telefonokat."
 
-#: src/components/routes/welcome/index.tsx:122
+#: src/components/routes/welcome/index.tsx:125
 msgid "A new verification code has been sent to your email"
 msgstr "Új ellenőrző kód került elküldésre az e-mail címére."
 
@@ -750,7 +755,7 @@ msgstr "A díjak átvállalása"
 
 #: src/components/routes/event/HomepageDesigner/index.tsx:266
 #: src/components/routes/organizer/OrganizerHomepageDesigner/AccentSection.tsx:67
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:81
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:173
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:235
 msgid "Accent color"
 msgstr "Kiemelő szín"
@@ -807,7 +812,7 @@ msgstr "Fiók"
 msgid "Account configuration updated successfully"
 msgstr "Fiók konfiguráció sikeresen frissítve"
 
-#: src/components/routes/welcome/index.tsx:486
+#: src/components/routes/welcome/index.tsx:499
 msgid "Account created!"
 msgstr "Fiók létrehozva!"
 
@@ -928,7 +933,7 @@ msgstr ""
 msgid "Add a GPX"
 msgstr ""
 
-#: src/components/routes/welcome/index.tsx:506
+#: src/components/routes/welcome/index.tsx:521
 msgid "Add a logo and colors that match the organization."
 msgstr "Adjon hozzá logót és a szervezethez illő színeket."
 
@@ -1078,7 +1083,7 @@ msgstr "Hozzáadás a naptárhoz"
 msgid "Add to Google Wallet"
 msgstr "Hozzáadás a Google Wallethez"
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:216
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:348
 msgid "Add to my draft"
 msgstr "Hozzáadás a piszkozatomhoz"
 
@@ -1149,10 +1154,10 @@ msgid "Address Line 2"
 msgstr "Cím 2. sor"
 
 #: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:185
-msgid "Address of your website or Instagram"
-msgstr "Weboldala vagy Instagramja címe"
+#~ msgid "Address of your website or Instagram"
+#~ msgstr "Weboldala vagy Instagramja címe"
 
-#: src/components/routes/welcome/index.tsx:337
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:115
 msgid "Address of your website, Instagram or ticketing page"
 msgstr "A webhelyed, az Instagramod vagy a jegyértékesítő oldalad címe"
 
@@ -1346,6 +1351,8 @@ msgstr ""
 
 #: src/components/routes/event/OrdersAndAttendees/AttendeesTab.tsx:129
 #: src/components/routes/event/OrdersAndAttendees/AttendeesTab.tsx:131
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:185
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:187
 msgid "All tickets"
 msgstr ""
 
@@ -1399,7 +1406,7 @@ msgstr "Majdnem kész! Csak a fizetés feldolgozására várunk. Ez csak néhán
 msgid "Already cancelled"
 msgstr ""
 
-#: src/components/routes/welcome/index.tsx:306
+#: src/components/routes/welcome/index.tsx:324
 msgid "Already have a page somewhere?"
 msgstr "Van már valahol oldalad?"
 
@@ -1431,7 +1438,7 @@ msgstr "Mindig nyitva"
 #: src/components/common/PlatformSupportInput/index.tsx:126
 #: src/components/forms/TaxAndFeeForm/index.tsx:71
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:56
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:257
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:281
 #: src/components/routes/organizer/Orders/index.tsx:157
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:573
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:36
@@ -1499,8 +1506,8 @@ msgstr "Naprakész lista, e-mailek a tájékoztatáshoz és jegyolvasás az esem
 msgid "Analytics"
 msgstr "Látogatottságmérés"
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:196
-#: src/components/routes/welcome/index.tsx:351
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:328
+#: src/components/routes/welcome/index.tsx:364
 msgid "Analyze"
 msgstr "Elemzés"
 
@@ -1654,8 +1661,8 @@ msgstr "Archivált szervezők"
 msgid "Archiving hides it from the public (can be restored). Deleting erases everything, for good."
 msgstr "Az archiválás elrejti a nyilvánosság elől (visszaállítható). A törlés mindent töröl, véglegesen."
 
-#: src/components/routes/welcome/index.tsx:436
-#: src/components/routes/welcome/index.tsx:439
+#: src/components/routes/welcome/index.tsx:449
+#: src/components/routes/welcome/index.tsx:452
 msgid "Are you registered for GST and QST?"
 msgstr "Regisztrálva van GST-re és QST-re?"
 
@@ -2093,7 +2100,7 @@ msgid "Average"
 msgstr "Átlag"
 
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:148
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:219
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:238
 msgid "Average order"
 msgstr ""
 
@@ -2303,6 +2310,10 @@ msgstr ""
 msgid "Bold, italic, link and list only. Also editable in My page."
 msgstr "Csak félkövér, dőlt, hivatkozás és lista. A Saját oldal menüben is szerkeszthető."
 
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:251
+msgid "Both"
+msgstr ""
+
 #: src/components/common/LanguageSwitcher/index.tsx:31
 msgid "Brazilian Portuguese"
 msgstr "Brazíliai portugál"
@@ -2482,7 +2493,7 @@ msgstr ""
 #: src/components/routes/organizer/Emails/AutomaticEmails.tsx:190
 #: src/components/routes/organizer/Emails/EmailMessageEditor.tsx:83
 #: src/components/routes/organizer/Messages/ReplyModal.tsx:109
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:220
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:352
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:370
 #: src/components/routes/organizer/Settings/payments/StripeCard.tsx:104
 #: src/components/routes/organizer/Settings/taxes/TaxesAndFeesCard.tsx:32
@@ -2705,9 +2716,13 @@ msgid "Check your connection, then try again. Your link still works."
 msgstr ""
 
 #: src/components/routes/auth/ForgotPassword/index.tsx:42
-#: src/components/routes/welcome/index.tsx:138
+#: src/components/routes/welcome/index.tsx:141
 msgid "Check your email"
 msgstr "Ellenőrizze e-mail címét"
+
+#: src/components/routes/welcome/index.tsx:507
+msgid "Check your first event"
+msgstr ""
 
 #: src/components/common/TicketLookupCard/index.tsx:47
 #: src/components/routes/my-tickets/index.tsx:522
@@ -3180,7 +3195,7 @@ msgid "Congratulations! Your event is now visible to the public."
 msgstr "Gratulálunk! Az eseményed mostantól látható a nyilvánosság számára."
 
 #: src/components/routes/event/EventDashboard/SetupCard.tsx:98
-#: src/components/routes/welcome/index.tsx:520
+#: src/components/routes/welcome/index.tsx:535
 msgid "Connect"
 msgstr "Csatlakoztatás"
 
@@ -3191,7 +3206,7 @@ msgstr "Csatlakoztatás"
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:444
 #: src/components/routes/organizer/Settings/payments/StripeCard.tsx:133
 #: src/components/routes/organizer/Settings/payments/StripeCard.tsx:139
-#: src/components/routes/welcome/index.tsx:516
+#: src/components/routes/welcome/index.tsx:531
 msgid "Connect Stripe"
 msgstr "Stripe csatlakoztatása"
 
@@ -3246,7 +3261,7 @@ msgid "Contact the organizer"
 msgstr "Kapcsolatfelvétel a szervezővel"
 
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:55
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:256
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:280
 #: src/components/routes/organizer/Orders/index.tsx:156
 msgid "Contents"
 msgstr ""
@@ -3259,8 +3274,8 @@ msgstr ""
 #: src/components/modals/PostponeEventModal/index.tsx:213
 #: src/components/modals/TransferTicketModal/index.tsx:206
 #: src/components/routes/product-widget/SelectProducts/index.tsx:434
-#: src/components/routes/welcome/index.tsx:255
-#: src/components/routes/welcome/index.tsx:472
+#: src/components/routes/welcome/index.tsx:258
+#: src/components/routes/welcome/index.tsx:485
 msgid "Continue"
 msgstr "Folytatás"
 
@@ -3444,6 +3459,10 @@ msgstr "A Stripe-fiókot nem sikerült leválasztani."
 msgid "Could not give the bib numbers. Please try again."
 msgstr "Nem sikerült kiosztani a rajtszámokat. Kérjük, próbálja újra."
 
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:221
+msgid "Could not read {url}: {reason}"
+msgstr ""
+
 #: src/components/routes/organizer/Settings/team/ApiTokensCard.tsx:60
 msgid "Could not revoke the token. Please try again."
 msgstr "A token visszavonása nem sikerült. Próbáld újra."
@@ -3467,7 +3486,7 @@ msgstr "Ország"
 msgid "Cover and photos"
 msgstr ""
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:83
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:175
 msgid "Cover image"
 msgstr "Borítókép"
 
@@ -3500,7 +3519,7 @@ msgstr ""
 msgid "Create a custom widget to sell tickets on your site."
 msgstr "Hozzon létre egyedi widgetet jegyek értékesítéséhez a webhelyén."
 
-#: src/components/routes/welcome/index.tsx:494
+#: src/components/routes/welcome/index.tsx:507
 msgid "Create a first event"
 msgstr "Első esemény létrehozása"
 
@@ -3542,7 +3561,7 @@ msgstr "Partner létrehozása"
 
 #: src/components/modals/CreateEventModal/index.tsx:201
 #: src/components/modals/CreateEventModal/index.tsx:227
-#: src/components/routes/welcome/index.tsx:499
+#: src/components/routes/welcome/index.tsx:514
 msgid "Create an event"
 msgstr "Esemény létrehozása"
 
@@ -3746,7 +3765,7 @@ msgstr "Egyedi tartomány"
 #: src/components/common/AdminOrdersTable/index.tsx:71
 #: src/components/common/OrdersTable/index.tsx:325
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:54
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:255
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:279
 #: src/components/routes/organizer/Orders/index.tsx:154
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:570
 msgid "Customer"
@@ -3764,7 +3783,7 @@ msgstr "A vásárló e-mailt kap a visszatérítés megerősítéséről"
 #: src/components/common/CookieConsentBanner/index.tsx:192
 #: src/components/layouts/OrganizerLayout/index.tsx:179
 #: src/components/routes/event/EventDashboard/SetupCard.tsx:91
-#: src/components/routes/welcome/index.tsx:510
+#: src/components/routes/welcome/index.tsx:525
 msgid "Customize"
 msgstr "Testreszabás"
 
@@ -3782,7 +3801,7 @@ msgstr "Oldal testreszabása"
 msgid "Customize the questions asked during checkout to gather important information from your attendees."
 msgstr "Testreszabhatja a pénztárban feltett kérdéseket, hogy fontos információkat gyűjtsön a résztvevőktől."
 
-#: src/components/routes/welcome/index.tsx:505
+#: src/components/routes/welcome/index.tsx:520
 msgid "Customize the ticketing"
 msgstr "Jegyértékesítés testreszabása"
 
@@ -3858,7 +3877,7 @@ msgstr ""
 #: src/components/common/EventFilters/index.tsx:120
 #: src/components/routes/event/OrdersAndAttendees/filters.tsx:122
 #: src/components/routes/event/OrdersAndAttendees/filters.tsx:349
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:323
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:354
 #: src/components/routes/organizer/Orders/index.tsx:132
 #: src/components/routes/organizer/Orders/index.tsx:136
 msgid "Dates"
@@ -4080,7 +4099,7 @@ msgstr ""
 msgid "Details"
 msgstr "Részletek"
 
-#: src/components/routes/welcome/index.tsx:175
+#: src/components/routes/welcome/index.tsx:178
 msgid "Didn't receive the code?"
 msgstr "Nem kapta meg a kódot?"
 
@@ -4299,6 +4318,10 @@ msgstr "Igazolás letöltése"
 #: src/utilites/eventSales.ts:65
 msgid "Draft"
 msgstr "Piszkozat"
+
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:179
+msgid "Draft event"
+msgstr ""
 
 #: src/components/common/QuestionsTable/index.tsx:395
 msgid "Drag the questions to change their order."
@@ -4701,7 +4724,7 @@ msgstr ""
 msgid "Email Verification Required"
 msgstr "E-mail ellenőrzés szükséges"
 
-#: src/components/routes/welcome/index.tsx:103
+#: src/components/routes/welcome/index.tsx:106
 msgid "Email verified successfully!"
 msgstr "E-mail sikeresen ellenőrizve!"
 
@@ -5170,6 +5193,10 @@ msgstr ""
 msgid "Everything is published"
 msgstr "Minden közzé van téve"
 
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:251
+msgid "Everything we find"
+msgstr ""
+
 #: src/components/routes/landing/index.tsx:1086
 msgid "Everything you need"
 msgstr "Minden, amire szükséged van"
@@ -5241,7 +5268,7 @@ msgstr "Exportálás"
 #: src/components/common/ReportTable/index.tsx:283
 #: src/components/routes/event/OrdersAndAttendees/AttendeesTab.tsx:224
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:123
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:209
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:228
 #: src/components/routes/organizer/Orders/index.tsx:297
 #: src/components/routes/organizer/Reports/ReportPanel.tsx:184
 msgid "Export (CSV)"
@@ -5432,7 +5459,7 @@ msgstr "A jegy újraküldése sikertelen"
 msgid "Failed to resend ticket email"
 msgstr "Jegy e-mail újraküldése sikertelen"
 
-#: src/components/routes/welcome/index.tsx:131
+#: src/components/routes/welcome/index.tsx:134
 msgid "Failed to resend verification code"
 msgstr "Ellenőrző kód újraküldése sikertelen"
 
@@ -5534,7 +5561,7 @@ msgstr "Kép feltöltése sikertelen."
 msgid "Failed to upload image. Please try again."
 msgstr "Kép feltöltése sikertelen. Kérjük, próbálja újra."
 
-#: src/components/routes/welcome/index.tsx:108
+#: src/components/routes/welcome/index.tsx:111
 msgid "Failed to verify email"
 msgstr "E-mail ellenőrzése sikertelen"
 
@@ -5542,7 +5569,7 @@ msgstr "E-mail ellenőrzése sikertelen"
 msgid "Fair market value of what the buyer receives."
 msgstr "Annak piaci értéke, amit a vásárló kap."
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:85
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:177
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:256
 msgid "FAQ"
 msgstr "GYIK"
@@ -5613,11 +5640,11 @@ msgstr ""
 msgid "File is too large. Maximum size is 30MB."
 msgstr "A fájl túl nagy. Maximális méret: 30MB."
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:170
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:310
 msgid "Fill from your website or Instagram"
 msgstr "Kitöltés weboldaláról vagy Instagramjáról"
 
-#: src/components/routes/welcome/index.tsx:323
+#: src/components/routes/welcome/index.tsx:341
 msgid "Fill in my page"
 msgstr "Oldalam kitöltése"
 
@@ -5991,16 +6018,16 @@ msgstr "Bruttó értékesítés"
 msgid "Gross Sales"
 msgstr "Bruttó értékesítés"
 
-#: src/components/routes/welcome/index.tsx:389
+#: src/components/routes/welcome/index.tsx:402
 msgctxt "Canadian goods and services tax"
 msgid "GST"
 msgstr "GST"
 
-#: src/components/routes/welcome/index.tsx:381
+#: src/components/routes/welcome/index.tsx:394
 msgid "GST 5% and QST 9.975% will be added to the price of your tickets."
 msgstr "Az 5%-os GST és a 9,975%-os QST hozzáadódik a jegyek árához."
 
-#: src/components/routes/welcome/index.tsx:457
+#: src/components/routes/welcome/index.tsx:470
 msgid "GST number"
 msgstr "GST-szám"
 
@@ -6265,7 +6292,7 @@ msgstr ""
 msgid "I confirm this is a transactional message related to this event"
 msgstr "Megerősítem, hogy ez egy tranzakciós üzenet az eseményhez kapcsolódóan"
 
-#: src/components/routes/welcome/index.tsx:383
+#: src/components/routes/welcome/index.tsx:396
 msgid "I don't know"
 msgstr "Nem tudom"
 
@@ -6462,6 +6489,10 @@ msgstr "Jelölje meg, ha ÁFA-s az EU-ban"
 msgid "Individual attendees"
 msgstr "Egyéni résztvevők"
 
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:250
+msgid "Info"
+msgstr ""
+
 #: src/components/common/Editor/Controls/LiquidTokenControl.tsx:52
 #: src/components/routes/organizer/Emails/AutomaticEmails.tsx:321
 msgid "Info added automatically"
@@ -6495,6 +6526,10 @@ msgstr "Kép beszúrása"
 msgid "Instagram"
 msgstr "Instagram"
 
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:104
+msgid "instagram.com/yourclub"
+msgstr ""
+
 #: src/components/common/InstallAppButton/index.tsx:49
 #: src/components/common/InstallAppPrompt/index.tsx:129
 msgid "Install the app"
@@ -6513,7 +6548,7 @@ msgstr "Integrációk"
 msgid "Interac e-Transfer, cheque or cash. You confirm the payment by hand."
 msgstr "Interac-átutalás, csekk vagy készpénz. A fizetést te igazolod vissza kézzel."
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:80
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:172
 msgid "Introduction"
 msgstr "Bemutatkozás"
 
@@ -6621,7 +6656,7 @@ msgstr "Hivatalos adományigazolások kiállítása"
 msgid "Issue official donation receipts for the charitable portion of an order."
 msgstr "Hivatalos adományigazolás kiállítása a rendelés jótékonysági részére."
 
-#: src/components/routes/welcome/index.tsx:437
+#: src/components/routes/welcome/index.tsx:450
 msgid "It decides whether taxes are added to the price of your tickets."
 msgstr "Ettől függ, hogy adó adódik-e a jegyek árához."
 
@@ -6865,7 +6900,7 @@ msgstr "Utoljára használva"
 msgid "Last Used"
 msgstr "Utoljára használva"
 
-#: src/components/routes/welcome/index.tsx:527
+#: src/components/routes/welcome/index.tsx:542
 msgid "Later, go to the dashboard"
 msgstr "Később, irány az irányítópult"
 
@@ -7037,7 +7072,7 @@ msgstr ""
 msgid "Load more attendees"
 msgstr ""
 
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:313
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:337
 #: src/components/routes/organizer/Orders/index.tsx:403
 msgid "Load more orders"
 msgstr ""
@@ -7057,6 +7092,7 @@ msgid "Local organizers already trust us"
 msgstr "Helyi szervezők már megbíznak bennünk"
 
 #: src/components/layouts/EventHomepage/index.tsx:428
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:178
 msgid "Location"
 msgstr "Helyszín"
 
@@ -7087,7 +7123,7 @@ msgid "Logging in"
 msgstr "Bejelentkezés..."
 
 #: src/components/routes/organizer/OrganizerHomepageDesigner/ImagesSection.tsx:170
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:82
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:174
 msgid "Logo"
 msgstr "Logó"
 
@@ -7098,6 +7134,10 @@ msgstr "Logó és borító"
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:231
 msgid "Logo and cover image"
 msgstr "Logó és borítókép"
+
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:249
+msgid "Logo, cover image and color"
+msgstr ""
 
 #: src/components/common/GlobalMenu/index.tsx:94
 msgid "Logout"
@@ -7494,7 +7534,7 @@ msgstr "N/A"
 #: src/components/routes/admin/Configurations/index.tsx:219
 #: src/components/routes/admin/PlatformRevenue/index.tsx:209
 #: src/components/routes/event/HomepageDesigner/index.tsx:312
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:79
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:171
 msgid "Name"
 msgstr "Név"
 
@@ -7545,9 +7585,13 @@ msgid "Name, email or bib"
 msgstr ""
 
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:160
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:229
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:248
 #: src/components/routes/organizer/Orders/index.tsx:304
 msgid "Name, email or no."
+msgstr ""
+
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:250
+msgid "Name, introduction, networks and FAQ"
 msgstr ""
 
 #: src/components/routes/auth/Login/index.tsx:71
@@ -7576,7 +7620,7 @@ msgid "Net revenue"
 msgstr ""
 
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:147
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:217
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:236
 #: src/components/routes/event/Reports/DailySalesReport/index.tsx:40
 msgid "Net sales"
 msgstr "Nettó eladások"
@@ -7694,7 +7738,7 @@ msgstr "Nice club"
 
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:305
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:332
-#: src/components/routes/welcome/index.tsx:382
+#: src/components/routes/welcome/index.tsx:395
 msgid "No"
 msgstr "Nem"
 
@@ -7897,7 +7941,7 @@ msgstr "Nincs megjeleníthető üzenet"
 msgid "No messages yet"
 msgstr ""
 
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:247
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:271
 #: src/components/routes/organizer/Orders/index.tsx:341
 msgid "No order matches these filters."
 msgstr ""
@@ -8027,7 +8071,7 @@ msgstr "Nincs találat."
 msgid "No taxes collected during this period."
 msgstr ""
 
-#: src/components/routes/welcome/index.tsx:383
+#: src/components/routes/welcome/index.tsx:396
 msgid "No taxes for now. You can add them at any time in the settings, under Taxes and receipts."
 msgstr "Egyelőre nincs adó. Bármikor hozzáadhatja a beállításokban, az Adók és nyugták alatt."
 
@@ -8036,7 +8080,7 @@ msgstr "Egyelőre nincs adó. Bármikor hozzáadhatja a beállításokban, az Ad
 msgid "No Taxes or Fees have been added."
 msgstr "Nem adtak hozzá adókat vagy díjakat."
 
-#: src/components/routes/welcome/index.tsx:382
+#: src/components/routes/welcome/index.tsx:395
 msgid "No taxes: as a small supplier (under $30,000 of sales a year), you don't charge them."
 msgstr "Nincs adó: kis szállítóként (évi 30 000 $ alatti forgalom) nem számít fel adót."
 
@@ -8171,7 +8215,7 @@ msgstr "Jegyzetek"
 msgid "Nothing collected yet"
 msgstr "Még nem érkezett bevétel"
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:223
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:355
 msgid "Nothing is published: check the preview, then publish."
 msgstr "Semmi sem kerül közzétételre: ellenőrizze az előnézetet, majd tegye közzé."
 
@@ -8188,7 +8232,7 @@ msgstr ""
 msgid "Nothing to show yet"
 msgstr "Még nincs mit mutatni"
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:119
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:215
 msgid "Nothing usable was found on this page."
 msgstr "Ezen az oldalon nem található használható tartalom."
 
@@ -8499,6 +8543,10 @@ msgstr "Stripe irányítópult megnyitása"
 msgid "Open the assistant"
 msgstr ""
 
+#: src/components/routes/welcome/index.tsx:514
+msgid "Open the draft"
+msgstr ""
+
 #: src/components/routes/landing/index.tsx:132
 msgid "Open the menu"
 msgstr "Menü megnyitása"
@@ -8530,8 +8578,8 @@ msgid "Option {i}"
 msgstr "Opció {i}"
 
 #: src/components/routes/event/Settings/cards/LocationCard.tsx:170
-#: src/components/routes/welcome/index.tsx:504
-#: src/components/routes/welcome/index.tsx:515
+#: src/components/routes/welcome/index.tsx:519
+#: src/components/routes/welcome/index.tsx:530
 msgid "Optional"
 msgstr "Opcionális"
 
@@ -8592,7 +8640,7 @@ msgstr "Vagy írd meg a saját válaszod…"
 #: src/components/routes/event/OrdersAndAttendees/AttendeesTab.tsx:287
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:53
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:91
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:254
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:278
 #: src/components/routes/organizer/Orders/index.tsx:153
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:287
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:731
@@ -8757,7 +8805,7 @@ msgstr ""
 #: src/components/routes/event/EventDashboard/SalesChart.tsx:158
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:139
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:219
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:212
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:231
 #: src/components/routes/organizer/Orders/index.tsx:223
 #: src/components/routes/organizer/Orders/index.tsx:288
 #: src/components/routes/organizer/Orders/index.tsx:321
@@ -9135,12 +9183,16 @@ msgid "Past Events"
 msgstr "Múltbeli események"
 
 #: src/components/routes/welcome/index.tsx:308
-msgid "Paste the address of your website, your Instagram or your old ticketing page. We'll use it to fill in your page."
-msgstr "Illeszd be a webhelyed, az Instagramod vagy a korábbi jegyértékesítő oldalad címét. Ezzel töltjük ki az oldaladat."
+#~ msgid "Paste the address of your website, your Instagram or your old ticketing page. We'll use it to fill in your page."
+#~ msgstr "Illeszd be a webhelyed, az Instagramod vagy a korábbi jegyértékesítő oldalad címét. Ezzel töltjük ki az oldaladat."
 
 #: src/components/common/WidgetEditor/index.tsx:297
 msgid "Paste this where you want the widget to appear."
 msgstr "Illessze be ezt oda, ahová a widgetet szeretné."
+
+#: src/components/routes/welcome/index.tsx:326
+msgid "Paste up to three addresses: your website, your Instagram, your last event on another ticketing site. We'll fill in your page and prepare your next event as a draft."
+msgstr ""
 
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:103
 msgid "Paste URL"
@@ -9378,7 +9430,7 @@ msgstr ""
 msgid "Photos"
 msgstr ""
 
-#: src/components/routes/welcome/index.tsx:226
+#: src/components/routes/welcome/index.tsx:229
 msgid "Pick as many as you like."
 msgstr "Több is választható."
 
@@ -9481,7 +9533,7 @@ msgstr "Kérjük, adjon meg egy érvényes kép URL-t, amely egy képre mutat."
 msgid "Please enter a valid URL"
 msgstr "Kérjük, adjon meg érvényes URL-t."
 
-#: src/components/routes/welcome/index.tsx:75
+#: src/components/routes/welcome/index.tsx:78
 msgid "Please enter the 5-digit code"
 msgstr "Kérjük, adja meg az 5 jegyű kódot."
 
@@ -9525,7 +9577,7 @@ msgstr "Kérjük, próbálja újra."
 msgid "Please verify your email address to access all features"
 msgstr "Kérjük, erősítse meg e-mail címét az összes funkció eléréséhez."
 
-#: src/components/routes/welcome/index.tsx:129
+#: src/components/routes/welcome/index.tsx:132
 msgid "Please wait before requesting another code"
 msgstr "Kérjük, várjon, mielőtt újabb kódot kér."
 
@@ -9896,7 +9948,7 @@ msgctxt "waitlist filter"
 msgid "Purchased"
 msgstr "Megvásárolt"
 
-#: src/components/routes/welcome/index.tsx:495
+#: src/components/routes/welcome/index.tsx:510
 msgid "Put free or paid tickets on sale in a few minutes."
 msgstr "Ingyenes vagy fizetős jegyek értékesítése néhány perc alatt."
 
@@ -9912,12 +9964,12 @@ msgstr "QR kód"
 msgid "QR Code Check-in"
 msgstr ""
 
-#: src/components/routes/welcome/index.tsx:390
+#: src/components/routes/welcome/index.tsx:403
 msgctxt "Quebec sales tax"
 msgid "QST"
 msgstr "QST"
 
-#: src/components/routes/welcome/index.tsx:459
+#: src/components/routes/welcome/index.tsx:472
 msgid "QST number"
 msgstr "QST-szám"
 
@@ -10050,8 +10102,8 @@ msgstr "Üzenet elolvasása"
 msgid "Reading"
 msgstr ""
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:202
-#: src/components/routes/welcome/index.tsx:343
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:334
+#: src/components/routes/welcome/index.tsx:356
 msgid "Reading the page… This can take up to 30 seconds."
 msgstr "Az oldal beolvasása… Ez akár 30 másodpercig is tarthat."
 
@@ -10096,7 +10148,7 @@ msgstr "Hírek fogadása a jegyplatformtól"
 msgid "Receive product updates from {0}."
 msgstr "Termékfrissítések fogadása a {0}-től."
 
-#: src/components/routes/welcome/index.tsx:517
+#: src/components/routes/welcome/index.tsx:532
 msgid "Receive ticket payments directly in the Stripe account."
 msgstr "A jegyek bevétele közvetlenül a Stripe-fiókba érkezik."
 
@@ -10149,7 +10201,7 @@ msgstr "A címzettek a küldés után érhetők el"
 
 #: src/components/routes/organizer/Settings/organization/DangerZoneCard.tsx:46
 #: src/components/routes/organizer/Settings/payments/FeesCard.tsx:95
-#: src/components/routes/welcome/index.tsx:493
+#: src/components/routes/welcome/index.tsx:506
 msgid "Recommended"
 msgstr "Ajánlott"
 
@@ -10223,11 +10275,6 @@ msgstr "Visszatérítés függőben"
 msgid "Refund them from Orders, or the way they were paid. Failed refunds can be tried again from the order."
 msgstr ""
 
-#: src/components/routes/event/Settings/cards/WeatherCard.tsx:20
-msgctxt "order"
-msgid "Refunded"
-msgstr ""
-
 #: src/components/common/OrderStatusBadge/index.tsx:15
 #: src/components/common/OrderSummary/index.tsx:80
 #: src/components/common/StatBoxes/index.tsx:179
@@ -10243,13 +10290,18 @@ msgctxt "order status"
 msgid "Refunded"
 msgstr ""
 
+#: src/components/routes/event/Settings/cards/WeatherCard.tsx:20
+msgctxt "order"
+msgid "Refunded"
+msgstr ""
+
 #: src/components/common/OrdersTable/index.tsx:288
 msgid "Refunded: {0}"
 msgstr "Visszatérítve: {0}"
 
 #: src/components/routes/event/EventDashboard/SalesChart.tsx:156
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:149
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:221
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:240
 #: src/components/routes/organizer/Orders/index.tsx:48
 #: src/components/routes/organizer/Reports/reportPanels.tsx:110
 msgid "Refunds"
@@ -10352,6 +10404,10 @@ msgstr ""
 msgid "Remove promo code"
 msgstr "Promóciós kód eltávolítása"
 
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:120
+msgid "Remove this address"
+msgstr ""
+
 #: src/components/modals/RepeatEventModal/index.tsx:140
 #: src/components/routes/event/Settings/cards/RecurringEventCard.tsx:25
 msgid "Repeat this event"
@@ -10408,7 +10464,7 @@ msgstr "Kötelező"
 msgid "Required gear"
 msgstr "Kötelező felszerelés"
 
-#: src/components/routes/welcome/index.tsx:188
+#: src/components/routes/welcome/index.tsx:191
 msgid "Resend code"
 msgstr "Kód újraküldése"
 
@@ -10429,7 +10485,7 @@ msgstr "E-mail újraküldése"
 msgid "Resend email confirmation"
 msgstr "E-mail megerősítés újraküldése"
 
-#: src/components/routes/welcome/index.tsx:187
+#: src/components/routes/welcome/index.tsx:190
 msgid "Resend in {resendCooldown}s"
 msgstr "Újraküldés {resendCooldown} másodperc múlva"
 
@@ -10813,7 +10869,7 @@ msgid "Search"
 msgstr "Keresés"
 
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:160
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:229
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:248
 #: src/components/routes/organizer/Orders/index.tsx:304
 msgid "Search a name, an email or an order number"
 msgstr ""
@@ -10910,7 +10966,7 @@ msgid "Search messages..."
 msgstr "Üzenetek keresése..."
 
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:161
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:230
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:249
 #: src/components/routes/organizer/Orders/index.tsx:305
 msgid "Search orders"
 msgstr ""
@@ -11498,7 +11554,7 @@ msgstr "A rendelés összesítőjén és a jegyeken jelennek meg a kifizetés ut
 msgid "Shown on the payment page, the order summary and the confirmation email (e.g. where to send the Interac e-Transfer, the deadline)."
 msgstr "A fizetési oldalon, a rendelés összesítőjén és a visszaigazoló e-mailben jelenik meg (pl. hová küldjék az Interac átutalást, a határidő)."
 
-#: src/components/routes/welcome/index.tsx:462
+#: src/components/routes/welcome/index.tsx:475
 msgid "Shown on your invoices and receipts. You can add them later."
 msgstr "Megjelenik a számláin és nyugtáin. Később is megadhatja."
 
@@ -11601,10 +11657,10 @@ msgstr "Egysoros szövegmező"
 msgid "Skip"
 msgstr "Kihagyás"
 
-#: src/components/routes/welcome/index.tsx:252
-#: src/components/routes/welcome/index.tsx:327
-#: src/components/routes/welcome/index.tsx:348
-#: src/components/routes/welcome/index.tsx:469
+#: src/components/routes/welcome/index.tsx:255
+#: src/components/routes/welcome/index.tsx:345
+#: src/components/routes/welcome/index.tsx:361
+#: src/components/routes/welcome/index.tsx:482
 msgid "Skip this step"
 msgstr "Lépés kihagyása"
 
@@ -11633,7 +11689,7 @@ msgstr "Hogy később meg tudd különböztetni őket, például dehorsqc.com we
 msgid "Social"
 msgstr "Közösségi"
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:84
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:176
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:249
 #: src/components/routes/organizer/Settings/organization/SocialLinksCard.tsx:97
 #: src/components/routes/organizer/Settings/tabs/TabSkeletons.tsx:60
@@ -11672,6 +11728,10 @@ msgstr "Egy automatikus adat hibásan van megírva. Javítsa ki, és próbálja 
 msgid "Some changes could not be published. Please try again."
 msgstr "Néhány változást nem sikerült közzétenni. Kérjük, próbálja újra."
 
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:155
+msgid "Some prices were not found: add the tickets yourself."
+msgstr ""
+
 #: src/components/layouts/OrganizerLayout/index.tsx:100
 msgid "Someone wrote to you with the Contact button. Click to read it."
 msgstr ""
@@ -11685,7 +11745,7 @@ msgstr ""
 msgid "Something went wrong"
 msgstr "Valami hiba történt"
 
-#: src/components/routes/welcome/index.tsx:600
+#: src/components/routes/welcome/index.tsx:618
 msgid "Something went wrong on our side. Your account is safe: try again in a moment."
 msgstr ""
 
@@ -11720,9 +11780,9 @@ msgstr "Valami hiba történt. Kérjük, próbálja újra később."
 #: src/components/routes/product-widget/RefundRequest/index.tsx:68
 #: src/components/routes/profile/ManageProfile/index.tsx:139
 #: src/components/routes/profile/ManageProfile/index.tsx:153
-#: src/components/routes/welcome/index.tsx:218
-#: src/components/routes/welcome/index.tsx:298
-#: src/components/routes/welcome/index.tsx:428
+#: src/components/routes/welcome/index.tsx:221
+#: src/components/routes/welcome/index.tsx:316
+#: src/components/routes/welcome/index.tsx:441
 #: src/mutations/useSwitchAccount.ts:24
 msgid "Something went wrong. Please try again."
 msgstr "Valami hiba történt. Kérjük, próbálja újra."
@@ -11847,11 +11907,11 @@ msgstr "A statisztikák a fiók létrehozásának dátumán alapulnak"
 #: src/components/routes/admin/Messages/index.tsx:293
 #: src/components/routes/event/Deposits/index.tsx:309
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:57
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:236
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:236
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:258
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:321
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:322
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:260
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:260
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:282
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:352
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:353
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:90
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:52
 #: src/components/routes/organizer/Orders/index.tsx:158
@@ -11864,7 +11924,7 @@ msgstr "Állapot"
 msgid "Stay"
 msgstr "Maradok"
 
-#: src/components/routes/welcome/index.tsx:46
+#: src/components/routes/welcome/index.tsx:49
 msgid "Step {step} of {STEPS}"
 msgstr "{step}. lépés a(z) {STEPS}-ból"
 
@@ -11947,6 +12007,10 @@ msgstr "A Stripe beállítását be kell fejezni"
 #: src/components/routes/landing/index.tsx:1057
 msgid "Stripe,<0/>what's that?"
 msgstr "Stripe,<0/>mi az?"
+
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:249
+msgid "Style"
+msgstr ""
 
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:118
 #: src/components/modals/SendMessageModal/index.tsx:489
@@ -12390,7 +12454,7 @@ msgstr "A keresett bejelentkezési lista nem létezik."
 msgid "The club"
 msgstr "A klub"
 
-#: src/components/routes/welcome/index.tsx:193
+#: src/components/routes/welcome/index.tsx:196
 msgid "The code will expire in 10 minutes. Check your spam folder if you don't see the email."
 msgstr "A kód 10 percen belül lejár. Ellenőrizze a spam mappáját, ha nem látja az e-mailt."
 
@@ -12588,11 +12652,11 @@ msgstr "A következő személy az ajánlatot azonnal megkapja, amint egy hely fe
 
 #: src/components/routes/event/OrdersAndAttendees/AttendeesTab.tsx:217
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:129
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:202
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:221
 msgid "The orders and the attendees of this event."
 msgstr ""
 
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:193
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:212
 #: src/components/routes/organizer/Orders/index.tsx:274
 msgid "The orders could not be exported. Try again."
 msgstr ""
@@ -12626,7 +12690,7 @@ msgstr ""
 msgid "The page and the events are visible again."
 msgstr ""
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:22
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:30
 msgid "The page could not be read. Check the address and try again."
 msgstr "Az oldalt nem sikerült beolvasni. Ellenőrizze a címet, és próbálja újra."
 
@@ -12750,7 +12814,7 @@ msgstr "A tesztet nem sikerült elküldeni. Próbálja újra."
 msgid "The text of the button under the tickets"
 msgstr "A jegyek alatti gomb szövege"
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:137
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:236
 msgid "The texts are taken as is from the page."
 msgstr "A szövegek változtatás nélkül az oldalról származnak."
 
@@ -12872,6 +12936,10 @@ msgstr "Ez az esemény archivált: el van rejtve a nyilvánosság elől. Állít
 #: src/components/common/StatusToggle/index.tsx:85
 msgid "This event is not published yet"
 msgstr "Ez az esemény még nem került közzétételre."
+
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:152
+msgid "This event is over: we moved it a year later, on the same day of the week. Check the date."
+msgstr ""
 
 #: src/components/routes/event/Settings/cards/RecurringEventCard.tsx:31
 msgid "This event is part of a series of dates: the new ones are added to it."
@@ -13008,11 +13076,11 @@ msgstr "Ennek a szervezőnek az eladásai közvetlenül a saját Stripe-fiókjá
 msgid "This page doesn't exist, or it moved. The link may have been cut off when it was copied."
 msgstr "Ez az oldal nem létezik, vagy elköltözött. Lehet, hogy a link másoláskor megszakadt."
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:126
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:225
 msgid "This page is hosted by {platform}: its logo, color and networks were left out. Complete what is missing yourself."
 msgstr "Ezt az oldalt a(z) {platform} szolgáltatja: a logóját, színét és közösségi fiókjait kihagytuk. A hiányzó részeket töltsd ki te."
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:133
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:232
 msgid "This page shows little text: complete what is missing yourself."
 msgstr "Ezen az oldalon kevés a szöveg: egészítse ki, ami hiányzik."
 
@@ -13196,6 +13264,9 @@ msgstr "A jegyértékesítés díjai"
 #: src/components/routes/event/OrdersAndAttendees/AttendeesTab.tsx:263
 #: src/components/routes/event/OrdersAndAttendees/AttendeesTab.tsx:343
 #: src/components/routes/event/OrdersAndAttendees/AttendeesTab.tsx:344
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:257
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:348
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:349
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:572
 #: src/components/routes/organizer/Reports/reportPanels.tsx:220
 msgid "Tickets"
@@ -13567,13 +13638,13 @@ msgstr "Bizalom és biztonság"
 #: src/components/common/CheckIn/PhoneScanner.tsx:139
 #: src/components/common/ErrorDisplay/index.tsx:41
 #: src/components/routes/my-tickets/index.tsx:517
-#: src/components/routes/welcome/index.tsx:609
+#: src/components/routes/welcome/index.tsx:627
 msgid "Try again"
 msgstr "Próbáld újra"
 
 #: src/components/routes/welcome/index.tsx:319
-msgid "Try another address"
-msgstr "Másik cím kipróbálása"
+#~ msgid "Try another address"
+#~ msgstr "Másik cím kipróbálása"
 
 #: src/components/common/TicketLookupCard/index.tsx:52
 #: src/components/routes/my-tickets/index.tsx:527
@@ -13583,6 +13654,10 @@ msgstr "Próbáljon másik e-mailt"
 #: src/components/common/PoweredByFooter/index.tsx:55
 msgid "Try Hi.Events Free"
 msgstr "Próbálja ki a Hi.Events-et ingyen"
+
+#: src/components/routes/welcome/index.tsx:337
+msgid "Try other addresses"
+msgstr ""
 
 #: src/components/common/LanguageSwitcher/index.tsx:39
 msgid "Turkish"
@@ -13796,6 +13871,10 @@ msgstr ""
 
 #: src/components/routes/event/Settings/cards/RouteFilesCard.tsx:115
 msgid "Up to {MAX_ROUTE_FILES_PER_EVENT} .gpx files of 10 MB each."
+msgstr ""
+
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:312
+msgid "Up to three addresses. We suggest a name, a text, a color, images and your networks. You choose what to keep."
 msgstr ""
 
 #: src/components/common/EventsDashboardStatusButtons/index.tsx:22
@@ -14081,7 +14160,7 @@ msgstr "ÁFA kezelés a platform díjaknál: EU ÁFA-s vállalkozások használh
 msgid "VAT validation service temporarily unavailable"
 msgstr "ÁFA érvényesítési szolgáltatás átmenetileg nem elérhető"
 
-#: src/components/routes/welcome/index.tsx:148
+#: src/components/routes/welcome/index.tsx:151
 msgid "Verification code"
 msgstr "Ellenőrző kód"
 
@@ -14090,7 +14169,7 @@ msgstr "Ellenőrző kód"
 msgid "Verified"
 msgstr "Ellenőrzött"
 
-#: src/components/routes/welcome/index.tsx:170
+#: src/components/routes/welcome/index.tsx:173
 msgid "Verify Email"
 msgstr "E-mail ellenőrzése"
 
@@ -14098,7 +14177,7 @@ msgstr "E-mail ellenőrzése"
 msgid "Verify your email"
 msgstr "Ellenőrizze e-mail címét"
 
-#: src/components/routes/welcome/index.tsx:170
+#: src/components/routes/welcome/index.tsx:173
 msgid "Verifying..."
 msgstr "Ellenőrzés..."
 
@@ -14353,7 +14432,7 @@ msgstr ""
 msgid "We couldn't save your details. Check your connection and try again."
 msgstr ""
 
-#: src/components/routes/welcome/index.tsx:599
+#: src/components/routes/welcome/index.tsx:617
 msgid "We couldn't set up your space"
 msgstr ""
 
@@ -14361,6 +14440,10 @@ msgstr ""
 #: src/components/routes/product-widget/Payment/index.tsx:101
 msgid "We hit a snag loading this page. Please try again."
 msgstr "Hiba történt az oldal betöltésekor. Kérjük, próbálja újra."
+
+#: src/components/routes/welcome/index.tsx:509
+msgid "We prepared it as a draft from your pages. Check the date, the place and the tickets, then put it online."
+msgstr ""
 
 #: src/components/routes/event/HomepageDesigner/index.tsx:297
 #: src/components/routes/organizer/OrganizerHomepageDesigner/ImagesSection.tsx:163
@@ -14376,8 +14459,8 @@ msgid "We share the ticketing platform's events on Dehors's social media. Your e
 msgstr "A jegyértékesítés eseményeit megosztjuk a Dehors közösségi oldalain. Az eseményed így közvetlenül egy mozgó emberekből álló közösség elé kerül."
 
 #: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:172
-msgid "We suggest a name, a text, a color, images and your networks. You choose what to keep."
-msgstr "Javaslunk egy nevet, egy szöveget, egy színt, képeket és a közösségi oldalait. Ön dönti el, mit tart meg."
+#~ msgid "We suggest a name, a text, a color, images and your networks. You choose what to keep."
+#~ msgstr "Javaslunk egy nevet, egy szöveget, egy színt, képeket és a közösségi oldalait. Ön dönti el, mit tart meg."
 
 #: src/components/common/CookieConsentBanner/index.tsx:151
 msgid "We use cookies to make the ticketing work, like keeping you logged in and remembering your language. With your OK, we also measure visits, and organizers can measure their ads."
@@ -14407,7 +14490,7 @@ msgstr "Az ÁFA számot a háttérben érvényesítjük. Ha bármilyen probléma
 msgid "We're processing your order. Please wait..."
 msgstr "Megrendelését feldolgozzuk. Kérjük, várjon..."
 
-#: src/components/routes/welcome/index.tsx:139
+#: src/components/routes/welcome/index.tsx:142
 msgid "We've sent a 5-digit verification code to:"
 msgstr "Öt számjegyű ellenőrző kódot küldtünk ide:"
 
@@ -14494,7 +14577,7 @@ msgstr "Üdv újra, {firstName}!"
 msgid "Welcome back, {firstName}! Here's what's happening at {0}."
 msgstr "Üdv újra, {firstName}! Ez történik most itt: {0}."
 
-#: src/components/routes/welcome/index.tsx:224
+#: src/components/routes/welcome/index.tsx:227
 msgid "Welcome, {0}!"
 msgstr "Üdvözöljük, {0}!"
 
@@ -14523,7 +14606,7 @@ msgstr ""
 msgid "What is a Category?"
 msgstr "Mi az a kategória?"
 
-#: src/components/routes/welcome/index.tsx:225
+#: src/components/routes/welcome/index.tsx:228
 msgid "What kinds of events do you organize?"
 msgstr "Milyen típusú eseményeket szervez?"
 
@@ -14542,6 +14625,10 @@ msgstr "Mely termékekre vonatkozik ez a kód? (Alapértelmezés szerint mindenr
 #: src/components/forms/CapaciyAssigmentForm/index.tsx:48
 msgid "What products should this capacity apply to?"
 msgstr "Mely termékekre kell vonatkoznia ennek a kapacitásnak?"
+
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:256
+msgid "What should we fill in?"
+msgstr ""
 
 #: src/components/routes/admin/AssistantUsage/index.tsx:77
 msgid "What the assistant costs the platform, estimated from Anthropic's public prices in US dollars. A call is one answer from the model: a question that reads the event first takes two or more. Model: {model} · limit of {limit} calls per account per day."
@@ -14649,7 +14736,7 @@ msgid "When an order is updated"
 msgstr "Amikor egy megrendelés frissül"
 
 #: src/components/routes/event/EventDashboard/index.tsx:226
-#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:248
+#: src/components/routes/event/OrdersAndAttendees/OrdersTab.tsx:272
 #: src/components/routes/organizer/Orders/index.tsx:342
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:611
 msgid "When customers purchase tickets, their orders will appear here."
@@ -14717,7 +14804,7 @@ msgstr "Hol"
 msgid "Where the money from your sales goes."
 msgstr "Hová kerül az eladásaiból származó pénz."
 
-#: src/components/routes/welcome/index.tsx:488
+#: src/components/routes/welcome/index.tsx:501
 msgid "Where to start? The rest can wait."
 msgstr "Hol kezdjük? A többi ráér."
 
@@ -14788,7 +14875,7 @@ msgstr "Egy minta vásárlóval és a legutóbbi eseményével. Ezt az e-mailt �
 msgid "Without a link, the address opens in Google Maps."
 msgstr "Hivatkozás nélkül a cím a Google Térképen nyílik meg."
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:132
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:231
 msgid "Without an account, Instagram only shows the profile picture and the bio: complete the text yourself."
 msgstr "Fiók nélkül az Instagram csak a profilképet és a bemutatkozást mutatja: egészítse ki a szöveget."
 
@@ -14879,7 +14966,7 @@ msgstr "Igen"
 msgid "Yes - I have a valid EU VAT registration number"
 msgstr "Igen - Van érvényes EU ÁFA regisztrációs számom"
 
-#: src/components/routes/welcome/index.tsx:381
+#: src/components/routes/welcome/index.tsx:394
 msgid "Yes, both"
 msgstr "Igen, mindkettő"
 
@@ -15100,6 +15187,10 @@ msgstr "Az Ön e-mail címe"
 msgid "Your email request change to <0>{0}</0> is pending. Please check your email to confirm"
 msgstr "E-mail cím módosítási kérelme a következőre: <0>{0}</0> függőben. Kérjük, ellenőrizze e-mail címét a megerősítéshez."
 
+#: src/components/routes/welcome/index.tsx:667
+msgid "Your event could not be prepared. Create it from the dashboard."
+msgstr ""
+
 #: src/components/modals/EventLiveCelebrationModal/index.tsx:50
 msgid "Your event is live!"
 msgstr "Az eseményed élőben van!"
@@ -15111,6 +15202,10 @@ msgstr "Az eseményed megjelenik a <0><1/></0>, amelyből a közösség a progra
 #: src/components/routes/landing/FeesComparator.tsx:53
 msgid "Your fees, compared with Eventbrite"
 msgstr "A díjaid az Eventbrite-hoz képest"
+
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:104
+msgid "Your last event on Eventbrite, Zone4…"
+msgstr ""
 
 #: src/components/routes/partner/index.tsx:226
 msgid "Your link"
@@ -15207,7 +15302,7 @@ msgstr "A szervezete adatai, a fizetései, az adói és a csapata."
 msgid "Your own answer"
 msgstr "Saját válasz"
 
-#: src/components/routes/welcome/index.tsx:295
+#: src/components/routes/welcome/index.tsx:309
 msgid "Your page is filled in. You can change everything in My page."
 msgstr "Az oldalad ki van töltve. Mindent módosíthatsz az Oldalam menüben."
 
@@ -15280,7 +15375,7 @@ msgstr ""
 msgid "Your ticketing in 4 steps"
 msgstr "Jegyértékesítésed 4 lépésben"
 
-#: src/components/routes/welcome/index.tsx:487
+#: src/components/routes/welcome/index.tsx:500
 msgid "Your ticketing is ready!"
 msgstr "A jegyértékesítése kész!"
 
@@ -15325,8 +15420,7 @@ msgstr "Várólista ajánlata lejárt és nem tudtuk teljesíteni rendelését. 
 msgid "your-website.com"
 msgstr "az-on-oldala.hu"
 
-#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:184
-#: src/components/routes/welcome/index.tsx:336
+#: src/components/routes/organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx:104
 msgid "yourclub.com"
 msgstr "klubja.hu"
 
