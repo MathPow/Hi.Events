@@ -12,7 +12,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 
-/** Suggestions for « Ma page » from the organizer's website or Instagram; nothing is saved. */
+/** Suggestions for « Ma page » and a first event from up to three of the organizer's pages; nothing is saved. */
 class ImportOrganizerPageAction extends BaseAction
 {
     public function __construct(
@@ -29,17 +29,21 @@ class ImportOrganizerPageAction extends BaseAction
         $this->isActionAuthorized($organizerId, OrganizerDomainObject::class);
 
         $validated = $request->validate([
-            'url' => ['required', 'string', 'max:2048'],
+            'urls' => ['required_without:url', 'array', 'min:1', 'max:3'],
+            'urls.*' => ['required', 'string', 'max:2048'],
+            'url' => ['required_without:urls', 'string', 'max:2048'],
+            'texts' => ['sometimes', 'boolean'],
         ]);
 
         try {
             $suggestion = $this->handler->handle(new ImportOrganizerPageDTO(
                 accountId: $this->getAuthenticatedAccountId(),
                 userId: $this->getAuthenticatedUser()->getId(),
-                url: $validated['url'],
+                urls: $validated['urls'] ?? [$validated['url']],
+                withTexts: $validated['texts'] ?? true,
             ));
         } catch (UnsafeUrlException|WebPageFetchException $exception) {
-            throw ValidationException::withMessages(['url' => $exception->getMessage()]);
+            throw ValidationException::withMessages([isset($validated['urls']) ? 'urls' : 'url' => $exception->getMessage()]);
         }
 
         return $this->jsonResponse($suggestion->toArray());

@@ -15,11 +15,14 @@ import {useCreateOrganizer} from "../../../mutations/useCreateOrganizer.ts";
 import {useUpdateAccountEventTypes} from "../../../mutations/useUpdateAccountEventTypes.ts";
 import {useCreateTaxOrFee} from "../../../mutations/useCreateTaxOrFee.ts";
 import {useUpdateOrganizerSettings} from "../../../mutations/useUpdateOrganizerSettings.ts";
-import {useGetTaxesAndFees} from "../../../queries/useGetTaxesAndFees.ts";
+import {GET_TAXES_AND_FEES_QUERY_KEY, useGetTaxesAndFees} from "../../../queries/useGetTaxesAndFees.ts";
+import {taxAndFeeClient} from "../../../api/tax-and-fee.client.ts";
 import {GET_ORGANIZER_QUERY_KEY, useGetOrganizer} from "../../../queries/useGetOrganizer.ts";
 import {useGetOrganizerSettings} from "../../../queries/useGetOrganizerSettings.ts";
 import {queryClient} from "../../../utilites/queryClient.ts";
-import {ImportSuggestionReview, useImportFromUrl} from "../organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx";
+import {ImportSuggestionReview, ImportUrlFields, useImportFromUrl} from "../organizer/OrganizerHomepageDesigner/ImportFromUrl.tsx";
+import {createDraftEvent, venueAddress} from "./draftEvent.ts";
+import {SuggestedEvent, SuggestedPlace} from "../../../api/organizer.client.ts";
 import {mergeSuggestion, publishedDraft, suggestionImage} from "../organizer/OrganizerHomepageDesigner/homepageDraft.ts";
 import {useSaveHomepageDraft} from "../organizer/OrganizerHomepageDesigner/useSaveHomepageDraft.ts";
 import {IconClock} from "@tabler/icons-react";
@@ -259,12 +262,21 @@ const EventTypesStep = ({onDone}: { onDone: () => void }) => {
     );
 };
 
-// A website, an Instagram or an old ticketing page: what the organizer keeps fills in their page right away.
-const PageImportStep = ({organizerId, onDone}: { organizerId: IdParam, onDone: () => void }) => {
+// The event found by the page step, created once the taxes are known so its tickets carry them.
+export interface PendingEvent {
+    event: SuggestedEvent;
+    place: SuggestedPlace | null;
+    cover: File | null;
+}
+
+// A website, an Instagram or an old ticketing page, up to three: what the organizer keeps fills in
+// their page right away, and their next event waits for the end of the welcome as a draft.
+const PageImportStep = ({organizerId, onDone}: { organizerId: IdParam, onDone: (pending: PendingEvent | null) => void }) => {
     const {data: organizer} = useGetOrganizer(organizerId);
     const {data: settings} = useGetOrganizerSettings(organizerId);
     const saveDraft = useSaveHomepageDraft();
-    const {url, setUrl, scan, suggestion, setSuggestion, kept, toggle, isPending, error} = useImportFromUrl(organizerId);
+    const updateOrganizerSettings = useUpdateOrganizerSettings();
+    const {urls, setUrls, filled, analyze, suggestion, setSuggestion, shown, kept, toggle, isPending, error} = useImportFromUrl(organizerId);
     const [saving, setSaving] = useState(false);
 
     const handleUse = async () => {
@@ -287,13 +299,19 @@ const PageImportStep = ({organizerId, onDone}: { organizerId: IdParam, onDone: (
                 settings,
                 published,
                 draft,
-                website: suggestion.source === 'website' && !organizer.website
-                    ? new URL(suggestion.source_url).origin
-                    : undefined,
+                website: suggestion.website_url && !organizer.website ? suggestion.website_url : undefined,
             });
+            const place = kept.includes('location') ? venueAddress(suggestion.location) : null;
+            if (place) {
+                await updateOrganizerSettings.mutateAsync({organizerId, organizerSettings: {location_details: place}});
+            }
             await queryClient.invalidateQueries({queryKey: [GET_ORGANIZER_QUERY_KEY, organizerId]});
             showSuccess(t`Your page is filled in. You can change everything in My page.`);
-            onDone();
+            onDone(kept.includes('event') && suggestion.event ? {
+                event: suggestion.event,
+                place: kept.includes('location') ? suggestion.location : null,
+                cover: draft.cover?.kind === 'new' ? draft.cover.file : null,
+            } : null);
         } catch {
             showError(t`Something went wrong. Please try again.`);
         } finally {
@@ -305,49 +323,44 @@ const PageImportStep = ({organizerId, onDone}: { organizerId: IdParam, onDone: (
         <OnboardingCard step={2}>
             <h1 className={classes.title}>{t`Already have a page somewhere?`}</h1>
             <p className={classes.subtitle}>
-                {t`Paste the address of your website, your Instagram or your old ticketing page. We'll use it to fill in your page.`}
+                {t`Paste up to three addresses: your website, your Instagram, your last event on another ticketing site. We'll fill in your page and prepare your next event as a draft.`}
             </p>
 
             {suggestion ? (
                 <>
                     <div className={classes.importBox}>
-                        <ImportSuggestionReview suggestion={suggestion} kept={kept} onToggle={toggle}/>
+                        <ImportSuggestionReview suggestion={suggestion} shown={shown} kept={kept} onToggle={toggle}/>
                     </div>
                     <div className={classes.actions}>
                         <Button variant="outline" className={classes.outlineButton} disabled={saving}
                                 onClick={() => setSuggestion(null)}>
-                            {t`Try another address`}
+                            {t`Try other addresses`}
                         </Button>
                         <Button className={classes.darkButton} onClick={handleUse} loading={saving}
                                 disabled={kept.length === 0 || !organizer || !settings}>
                             {t`Fill in my page`}
                         </Button>
                     </div>
-                    <Button variant="subtle" size="sm" className={classes.resend} disabled={saving} onClick={onDone}>
+                    <Button variant="subtle" size="sm" className={classes.resend} disabled={saving} onClick={() => onDone(null)}>
                         {t`Skip this step`}
                     </Button>
                 </>
             ) : (
-                <form className={classes.importForm} onSubmit={scan}>
+                <form className={classes.importForm} onSubmit={(event) => {
+                    event.preventDefault();
+                    analyze();
+                }}>
                     <div className={classes.importBox}>
-                        <TextInput
-                            value={url}
-                            onChange={(event) => setUrl(event.currentTarget.value)}
-                            placeholder={t`yourclub.com`}
-                            aria-label={t`Address of your website, Instagram or ticketing page`}
-                            inputMode="url"
-                            disabled={isPending}
-                            error={error}
-                        />
+                        <ImportUrlFields urls={urls} onChange={setUrls} disabled={isPending} error={error}/>
                         {isPending && (
                             <p className={classes.importWait}>{t`Reading the page… This can take up to 30 seconds.`}</p>
                         )}
                     </div>
                     <div className={classes.actions}>
-                        <Button variant="outline" className={classes.outlineButton} disabled={isPending} onClick={onDone}>
+                        <Button variant="outline" className={classes.outlineButton} disabled={isPending} onClick={() => onDone(null)}>
                             {t`Skip this step`}
                         </Button>
-                        <Button type="submit" className={classes.darkButton} loading={isPending} disabled={!url.trim()}>
+                        <Button type="submit" className={classes.darkButton} loading={isPending} disabled={filled.length === 0}>
                             {t`Analyze`}
                         </Button>
                     </div>
@@ -478,7 +491,7 @@ const TaxesStep = ({organizerId, onDone}: { organizerId: IdParam, onDone: () => 
 
 const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c] as string);
 
-const StartStep = ({organizerId}: { organizerId: string | number }) => {
+const StartStep = ({organizerId, draftEventId}: { organizerId: string | number, draftEventId: IdParam | null }) => {
     const organizerPath = `/manage/organizer/${organizerId}`;
 
     return (
@@ -491,12 +504,14 @@ const StartStep = ({organizerId}: { organizerId: string | number }) => {
                 <div className={classes.option} data-rough data-recommended>
                     <div className={classes.optionTop}>
                         <span className={classes.badge} data-rough>{t`Recommended`}</span>
-                        <h2>{t`Create a first event`}</h2>
-                        <p>{t`Put free or paid tickets on sale in a few minutes.`}</p>
+                        <h2>{draftEventId ? t`Check your first event` : t`Create a first event`}</h2>
+                        <p>{draftEventId
+                            ? t`We prepared it as a draft from your pages. Check the date, the place and the tickets, then put it online.`
+                            : t`Put free or paid tickets on sale in a few minutes.`}</p>
                     </div>
-                    <Button component={NavLink} to={`${organizerPath}/events?create_event=1`} fullWidth
-                            className={classes.darkButton}>
-                        {t`Create an event`}
+                    <Button component={NavLink} fullWidth className={classes.darkButton}
+                            to={draftEventId ? `/manage/event/${draftEventId}/dashboard` : `${organizerPath}/events?create_event=1`}>
+                        {draftEventId ? t`Open the draft` : t`Create an event`}
                     </Button>
                 </div>
                 <div className={classes.option} data-rough>
@@ -541,6 +556,9 @@ const Welcome = () => {
     const hasTrackedSignup = useRef(false);
     const [step, setStep] = useState<'types' | 'page' | 'taxes' | 'start'>('types');
     const [organizerCreateFailed, setOrganizerCreateFailed] = useState(false);
+    const [pendingEvent, setPendingEvent] = useState<PendingEvent | null>(null);
+    const [draftEventId, setDraftEventId] = useState<IdParam | null>(null);
+    const [creatingEvent, setCreatingEvent] = useState(false);
 
     const organizer = organizersQuery.data?.data?.[0];
     const requiresVerification = me
@@ -621,12 +639,41 @@ const Welcome = () => {
         return <EventTypesStep onDone={() => setStep('page')}/>;
     }
     if (step === 'page') {
-        return <PageImportStep organizerId={organizer.id as IdParam} onDone={() => setStep('taxes')}/>;
+        return <PageImportStep organizerId={organizer.id as IdParam} onDone={(pending) => {
+            setPendingEvent(pending);
+            setStep('taxes');
+        }}/>;
     }
     if (step === 'taxes') {
-        return <TaxesStep organizerId={organizer.id as IdParam} onDone={() => setStep('start')}/>;
+        if (creatingEvent) {
+            return <LoadingOverlay visible/>;
+        }
+        return <TaxesStep organizerId={organizer.id as IdParam} onDone={async () => {
+            if (pendingEvent) {
+                setCreatingEvent(true);
+                try {
+                    const taxes = await queryClient.fetchQuery({
+                        queryKey: [GET_TAXES_AND_FEES_QUERY_KEY, me.account_id],
+                        queryFn: () => taxAndFeeClient.all(me.account_id as IdParam),
+                    });
+                    setDraftEventId(await createDraftEvent({
+                        event: pendingEvent.event,
+                        organizer,
+                        organizerPlace: pendingEvent.place,
+                        cover: pendingEvent.cover,
+                        taxes: taxes.data,
+                    }));
+                } catch {
+                    showError(t`Your event could not be prepared. Create it from the dashboard.`);
+                } finally {
+                    setPendingEvent(null);
+                    setCreatingEvent(false);
+                }
+            }
+            setStep('start');
+        }}/>;
     }
-    return <StartStep organizerId={organizer.id as string | number}/>;
+    return <StartStep organizerId={organizer.id as string | number} draftEventId={draftEventId}/>;
 }
 
 export default Welcome;

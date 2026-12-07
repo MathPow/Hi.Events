@@ -8,6 +8,7 @@ use HiEvents\Services\Domain\Assistant\AssistantQuotaService;
 use HiEvents\Services\Domain\Organizer\PageImport\AccentColorPicker;
 use HiEvents\Services\Domain\Organizer\PageImport\ChosenImage;
 use HiEvents\Services\Domain\Organizer\PageImport\HostingPlatforms;
+use HiEvents\Services\Domain\Organizer\PageImport\ImportedPage;
 use HiEvents\Services\Domain\Organizer\PageImport\PageImageChooser;
 use HiEvents\Services\Domain\Organizer\PageImport\PageTexts;
 use HiEvents\Services\Domain\Organizer\PageImport\PageTextWriter;
@@ -21,9 +22,10 @@ use Throwable;
 
 /**
  * « Remplir depuis votre site ou votre Instagram » de « Ma page » et de l'accueil
- * des nouveaux comptes : la page est lue, ses images choisies, sa couleur reprise
- * et ses textes reecrits par l'assistant. Sur une billetterie ou un reseau, seul
- * ce qui est a l'organisateur est garde. Rien n'est enregistre ici.
+ * des nouveaux comptes : jusqu'a trois pages sont lues, leurs images choisies, leur
+ * couleur reprise, et l'assistant en tire les textes, le lieu et le prochain
+ * evenement. Sur une billetterie ou un reseau, seul ce qui est a l'organisateur
+ * est garde. Rien n'est enregistre ici.
  */
 class ImportOrganizerPageHandler
 {
@@ -50,7 +52,95 @@ class ImportOrganizerPageHandler
      */
     public function handle(ImportOrganizerPageDTO $dto): OrganizerPageSuggestionDTO
     {
-        $url = $this->fetcher->normalize($dto->url);
+        $urls = array_values(array_unique(array_filter(array_map('trim', $dto->urls))));
+        $pages = [];
+        $skipped = [];
+        $firstError = null;
+
+        // Une adresse qui ne se lit pas n'empeche pas les autres ; seule, son erreur est rendue telle quelle.
+        foreach ($urls as $url) {
+            try {
+                $pages[] = $this->read($url);
+            } catch (UnsafeUrlException|WebPageFetchException $exception) {
+                if (count($urls) === 1) {
+                    throw $exception;
+                }
+                $firstError ??= $exception;
+                $skipped[] = ['url' => $url, 'reason' => $exception->getMessage()];
+            }
+        }
+        if ($pages === []) {
+            throw $firstError ?? new WebPageFetchException(__('This address is not a web page.'));
+        }
+
+        // Le logo d'un site d'abord, sinon la photo de profil Instagram ; sur une billetterie, ce sont les siens.
+        $logo = null;
+        $logoPage = null;
+        foreach ([...$this->websites($pages), ...$this->instagrams($pages)] as $page) {
+            $logo = $page->isWebsite()
+                ? $this->imageChooser->logo($page->snapshot->logoCandidates)
+                : $this->imageChooser->logo($page->snapshot->coverCandidates);
+            if ($logo !== null) {
+                $logoPage = $page;
+                break;
+            }
+        }
+
+        // Sur Instagram, l'image de la page est la photo de profil : un logo, pas une couverture.
+        $cover = null;
+        foreach ([...$this->websites($pages), ...$this->onPlatforms($pages)] as $page) {
+            $cover = $this->imageChooser->cover(array_values(array_filter(
+                $page->snapshot->coverCandidates,
+                fn(string $candidate) => $candidate !== $logo?->url
+                    && ($page->platform === null || !$this->platforms->isGenericImage($candidate)),
+            )));
+            if ($cover !== null) {
+                break;
+            }
+        }
+
+        $accent = null;
+        foreach ([...$this->websites($pages), ...$this->instagrams($pages)] as $page) {
+            $accent = $this->accentPicker->pick($page->snapshot->themeColor, $page === $logoPage ? $logo?->bytes : null);
+            if ($accent !== null) {
+                break;
+            }
+        }
+
+        $texts = $dto->withTexts ? $this->texts($pages, $dto) : null;
+        $first = $pages[0];
+        $website = $this->websites($pages)[0] ?? null;
+        $allOnPlatforms = count($this->onPlatforms($pages)) === count($pages);
+
+        return new OrganizerPageSuggestionDTO(
+            source_url: $first->snapshot->url,
+            source: $first->source,
+            platform: $allOnPlatforms ? $first->platform : null,
+            name: $texts?->name ?? $this->fallbackName($pages),
+            description: $texts?->descriptionHtml ?? ($dto->withTexts ? $this->fallbackDescription($pages) : null),
+            accent: $accent,
+            logo: $this->dataUrl($logo, 1000),
+            cover: $this->dataUrl($cover, 2400),
+            social_links: $this->socialLinks($pages),
+            faqs: $texts?->faqs ?? [],
+            written_by_assistant: $texts !== null,
+            // Sans compte, Instagram ne montre que la photo et la bio.
+            limited: array_reduce($pages, fn(bool $limited, ImportedPage $page) => $limited
+                && ($page->source === 'instagram' || mb_strlen($page->snapshot->text) < self::LIMITED_TEXT), true),
+            website_url: $website !== null ? $this->origin($website->snapshot->url) : null,
+            location: $texts?->location,
+            event: $texts?->event,
+            skipped: $skipped,
+        );
+    }
+
+    /**
+     * @throws UnsafeUrlException
+     * @throws WebPageFetchException
+     */
+    private function read(string $url): ImportedPage
+    {
+        $url = $this->fetcher->normalize($url);
         $social = $this->reader->socialLink($url);
         $isInstagram = $social !== null && $social[0] === 'instagram';
 
@@ -70,68 +160,113 @@ class ImportOrganizerPageHandler
             ? fn(string $handle) => $this->platforms->isNamedAfter($platform, $handle)
             : null);
 
-        // Sur Instagram, l'image de la page est la photo de profil : un logo, pas une couverture.
-        // Sur une billetterie, les logos trouves sont ceux de la billetterie.
-        $logo = match (true) {
-            $isInstagram => $this->imageChooser->logo($snapshot->coverCandidates),
-            $platform !== null => null,
-            default => $this->imageChooser->logo($snapshot->logoCandidates),
-        };
-        $cover = $isInstagram ? null : $this->imageChooser->cover(array_values(array_filter(
-            $snapshot->coverCandidates,
-            fn(string $candidate) => $candidate !== $logo?->url
-                && ($platform === null || !$this->platforms->isGenericImage($candidate)),
-        )));
-
-        $texts = $this->texts($snapshot, $dto, $platform);
-
-        return new OrganizerPageSuggestionDTO(
-            source_url: $page->url,
+        return new ImportedPage(
+            snapshot: $snapshot,
             source: $isInstagram ? 'instagram' : ($platform !== null ? 'platform' : 'website'),
             platform: $platform,
-            name: $texts?->name ?? ($platform !== null ? $this->organizerOnPlatform($snapshot, $platform) : $this->fallbackName($snapshot)),
-            description: $texts?->descriptionHtml ?? ($platform !== null ? null : $this->fallbackDescription($snapshot, $isInstagram)),
-            accent: $platform !== null ? null : $this->accentPicker->pick($snapshot->themeColor, $logo?->bytes),
-            logo: $this->dataUrl($logo, 1000),
-            cover: $this->dataUrl($cover, 2400),
-            social_links: $this->socialLinks($snapshot, $social),
-            faqs: $texts?->faqs ?? [],
-            written_by_assistant: $texts !== null,
-            // Sans compte, Instagram ne montre que la photo et la bio.
-            limited: $isInstagram || mb_strlen($snapshot->text) < self::LIMITED_TEXT,
+            social: $social,
         );
     }
 
-    /** Par l'assistant quand il est la et qu'il reste des tours aujourd'hui ; sinon tel quel. */
-    private function texts(WebsiteSnapshot $snapshot, ImportOrganizerPageDTO $dto, ?string $platform): ?PageTexts
+    /** @param list<ImportedPage> $pages @return list<ImportedPage> */
+    private function websites(array $pages): array
+    {
+        return array_values(array_filter($pages, fn(ImportedPage $page) => $page->isWebsite()));
+    }
+
+    /** @param list<ImportedPage> $pages @return list<ImportedPage> */
+    private function instagrams(array $pages): array
+    {
+        return array_values(array_filter($pages, fn(ImportedPage $page) => $page->source === 'instagram'));
+    }
+
+    /** @param list<ImportedPage> $pages @return list<ImportedPage> */
+    private function onPlatforms(array $pages): array
+    {
+        return array_values(array_filter($pages, fn(ImportedPage $page) => $page->platform !== null));
+    }
+
+    /**
+     * Par l'assistant quand il est la et qu'il reste des tours aujourd'hui ; sinon tel quel.
+     *
+     * @param list<ImportedPage> $pages
+     */
+    private function texts(array $pages, ImportOrganizerPageDTO $dto): ?PageTexts
     {
         // Rien a lire (Facebook sans compte) : pas de tour paye pour rien.
-        if ($snapshot->text === '' && $snapshot->descriptions === []) {
+        $readable = array_filter($pages, fn(ImportedPage $page) => $page->snapshot->text !== '' || $page->snapshot->descriptions !== []);
+        if ($readable === []) {
             return null;
         }
         if (!$this->textWriter->isAvailable() || !$this->quotaService->consume($dto->accountId)) {
             return null;
         }
 
-        return $this->textWriter->write($snapshot, $dto->accountId, $dto->userId, $platform);
+        return $this->textWriter->write($pages, $dto->accountId, $dto->userId);
     }
 
     /**
-     * Le compte colle passe en premier.
+     * Les comptes colles passent en premier, puis ceux trouves sur les pages ; un seul par reseau.
      *
-     * @param array{0: string, 1: string}|null $social
+     * @param list<ImportedPage> $pages
      * @return list<array{platform: string, handle: string}>
      */
-    private function socialLinks(WebsiteSnapshot $snapshot, ?array $social): array
+    private function socialLinks(array $pages): array
     {
-        if ($social === null) {
-            return $snapshot->socialLinks;
+        $links = [];
+        foreach ($pages as $page) {
+            if ($page->social !== null) {
+                $links[] = ['platform' => $page->social[0], 'handle' => $page->social[1]];
+            }
+        }
+        foreach ($pages as $page) {
+            array_push($links, ...$page->snapshot->socialLinks);
         }
 
-        return [
-            ['platform' => $social[0], 'handle' => $social[1]],
-            ...array_values(array_filter($snapshot->socialLinks, fn($link) => $link['platform'] !== $social[0])),
-        ];
+        $kept = [];
+        foreach ($links as $link) {
+            $kept[$link['platform']] ??= $link;
+        }
+
+        return array_values($kept);
+    }
+
+    private function origin(string $url): string
+    {
+        $parts = parse_url($url);
+
+        return ($parts['scheme'] ?? 'https') . '://' . ($parts['host'] ?? '');
+    }
+
+    /** @param list<ImportedPage> $pages */
+    private function fallbackName(array $pages): ?string
+    {
+        foreach ($pages as $page) {
+            $name = $page->platform !== null
+                ? $this->organizerOnPlatform($page->snapshot, $page->platform)
+                : $this->nameOf($page->snapshot);
+            if ($name !== null) {
+                return $name;
+            }
+        }
+
+        return null;
+    }
+
+    /** @param list<ImportedPage> $pages */
+    private function fallbackDescription(array $pages): ?string
+    {
+        foreach ($pages as $page) {
+            if ($page->platform !== null) {
+                continue;
+            }
+            $description = $this->descriptionOf($page->snapshot, $page->source === 'instagram');
+            if ($description !== null) {
+                return $description;
+            }
+        }
+
+        return null;
     }
 
     /** Sans l'assistant : l'organisateur declare, « Club X presente … » dans le titre, ou le seul nom qui n'est pas celui de la plateforme. */
@@ -152,7 +287,7 @@ class ImportOrganizerPageHandler
     }
 
     /** « Club X (@clubx) • Instagram photos and videos », « Accueil | Club X » => le nom seul. */
-    private function fallbackName(WebsiteSnapshot $snapshot): ?string
+    private function nameOf(WebsiteSnapshot $snapshot): ?string
     {
         $name = $snapshot->names[0] ?? null;
         if ($name === null) {
@@ -164,7 +299,7 @@ class ImportOrganizerPageHandler
         return trim(count($parts) > 1 && preg_match('/^(accueil|home|bienvenue|welcome)$/iu', trim($parts[0])) ? $parts[1] : $parts[0]) ?: null;
     }
 
-    private function fallbackDescription(WebsiteSnapshot $snapshot, bool $isInstagram): ?string
+    private function descriptionOf(WebsiteSnapshot $snapshot, bool $isInstagram): ?string
     {
         $description = $snapshot->descriptions[0] ?? null;
 

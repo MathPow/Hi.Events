@@ -152,7 +152,11 @@ export const draftSocialLayout = (links: DraftSocialLink[]): SocialMediaLayoutEn
 export const draftSocialHandles = (links: DraftSocialLink[]): Record<string, string> =>
     Object.fromEntries(filledLinks(links).map(({platform, handle}) => [platform, handle]));
 
-export type ImportPart = 'name' | 'description' | 'accent' | 'logo' | 'cover' | 'social' | 'faqs';
+export type ImportPart = 'name' | 'description' | 'accent' | 'logo' | 'cover' | 'social' | 'faqs' | 'location' | 'event';
+
+// « Style » and « Infos » of the import popup in « Ma page ».
+export const STYLE_PARTS: ImportPart[] = ['logo', 'cover', 'accent'];
+export const INFO_PARTS: ImportPart[] = ['name', 'description', 'social', 'faqs'];
 
 // The server sends images as data: URLs; they become files, like the ones an organizer drops.
 export const suggestionImage = async (dataUrl: string, name: string): Promise<Extract<DraftImage, { kind: 'new' }>> => {

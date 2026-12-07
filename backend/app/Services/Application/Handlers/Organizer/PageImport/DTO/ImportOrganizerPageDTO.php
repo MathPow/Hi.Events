@@ -9,7 +9,10 @@ class ImportOrganizerPageDTO extends BaseDataObject
     public function __construct(
         public readonly int    $accountId,
         public readonly ?int   $userId,
-        public readonly string $url,
+        /** @var list<string> one to three addresses */
+        public readonly array  $urls,
+        /** false: images and color only, no assistant turn (« Style » in « Ma page »). */
+        public readonly bool   $withTexts = true,
     )
     {
     }
