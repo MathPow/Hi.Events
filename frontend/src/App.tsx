@@ -109,6 +109,10 @@ export const App: FC<
                                               type="image/svg+xml"
                                               href={getConfig("VITE_APP_FAVICON", "/favicon.svg")}
                                         />
+                                        <meta property="og:site_name" content={getConfig("VITE_APP_NAME", "Hi.Events")}/>
+                                        <meta property="og:image" content={getConfig("VITE_FRONTEND_URL", "") + "/og-image.png"}/>
+                                        <meta name="twitter:image" content={getConfig("VITE_FRONTEND_URL", "") + "/og-image.png"}/>
+                                        <meta name="twitter:card" content="summary_large_image"/>
                                     </Helmet>
                                     {props.children}
                                 </ModalsProvider>
