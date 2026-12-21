@@ -23,6 +23,11 @@ export const eventsSettingsClient = {
         return response.data;
     },
 
+    setDayLicence: async (eventId: IdParam, enabled: boolean) => {
+        const response = await api.put<GenericDataResponse<EventSettings>>('events/' + eventId + '/settings/day-licence', {enabled});
+        return response.data;
+    },
+
     all: async (eventId: IdParam) => {
         const response = await api.get<GenericDataResponse<EventSettings>>('events/' + eventId + '/settings');
         return response.data;

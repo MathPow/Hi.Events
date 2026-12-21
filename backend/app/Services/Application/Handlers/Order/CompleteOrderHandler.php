@@ -39,6 +39,7 @@ use HiEvents\Services\Application\Handlers\Order\DTO\CompleteOrderOrderDTO;
 use HiEvents\Services\Application\Handlers\Order\DTO\CompleteOrderProductDataDTO;
 use HiEvents\Services\Application\Handlers\Order\DTO\CreatedProductDataDTO;
 use HiEvents\Services\Application\Handlers\Order\DTO\OrderQuestionsDTO;
+use HiEvents\Services\Domain\DayLicence\DayLicenceOrderService;
 use HiEvents\Services\Domain\Payment\Stripe\EventHandlers\PaymentIntentSucceededHandler;
 use HiEvents\Services\Domain\Product\ProductQuantityUpdateService;
 use HiEvents\Services\Domain\Waiver\WaiverService;
@@ -72,6 +73,7 @@ class CompleteOrderHandler
         private readonly OrderDocumentCopyService          $orderDocumentCopyService,
         private readonly ParticipantSigningPolicy          $signingPolicy,
         private readonly OrderTeamAssignmentService        $orderTeamAssignmentService,
+        private readonly DayLicenceOrderService            $dayLicenceOrderService,
     )
     {
     }
@@ -111,6 +113,13 @@ class CompleteOrderHandler
             if ($orderData->order->questions) {
                 $this->createOrderQuestions($orderDTO->questions, $order);
             }
+
+            $updatedOrder = $this->dayLicenceOrderService->syncParticipants(
+                order: $updatedOrder,
+                eventSettings: $eventSettings,
+                submittedProducts: $orderData->products,
+                acknowledgedAt: $orderDTO->day_licence_acknowledged ? Carbon::now() : null,
+            ) ?? $updatedOrder;
 
             /**
              * If there's no payment required, immediately update the product quantities, otherwise handle

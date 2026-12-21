@@ -2,6 +2,7 @@
 
 namespace HiEvents\Services\Application\Handlers\Order;
 
+use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\Enums\PaymentProviders;
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\Generated\OrderDomainObjectAbstract;
@@ -114,6 +115,14 @@ class TransitionOrderToOfflinePaymentHandler
 
         if (collect($settings->getPaymentProviders())->contains(PaymentProviders::OFFLINE->value) === false) {
             throw new UnauthorizedException(__('Offline payments are not enabled for this event'));
+        }
+
+        $owesLicence = $order->getOrderItems()?->contains(
+            fn(OrderItemDomainObject $item) => $item->getProductType() === ProductType::LICENCE->name && $item->getTotalGross() > 0
+        );
+
+        if ($owesLicence) {
+            throw new ResourceConflictException(__('This order includes a day licence, which can only be paid online.'));
         }
     }
 }

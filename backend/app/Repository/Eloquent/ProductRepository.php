@@ -6,6 +6,7 @@ namespace HiEvents\Repository\Eloquent;
 
 use Exception;
 use HiEvents\Constants;
+use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\CapacityAssignmentDomainObject;
 use HiEvents\DomainObjects\Generated\ProductDomainObjectAbstract;
 use HiEvents\DomainObjects\ProductDomainObject;
@@ -30,7 +31,8 @@ class ProductRepository extends BaseRepository implements ProductRepositoryInter
     public function findByEventId(int $eventId, QueryParamsDTO $params): LengthAwarePaginator
     {
         $where = [
-            [ProductDomainObjectAbstract::EVENT_ID, '=', $eventId]
+            [ProductDomainObjectAbstract::EVENT_ID, '=', $eventId],
+            [ProductDomainObjectAbstract::PRODUCT_TYPE, '!=', ProductType::LICENCE->name],
         ];
 
         if (!empty($params->query)) {

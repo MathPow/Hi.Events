@@ -5,6 +5,7 @@ namespace HiEvents\Services\Domain\Order;
 use Brick\Money\Currency;
 use HiEvents\DomainObjects\AccountConfigurationDomainObject;
 use HiEvents\DomainObjects\AccountVatSettingDomainObject;
+use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\Services\Domain\Order\DTO\ApplicationFeeValuesDTO;
 use HiEvents\Services\Domain\Order\Vat\VatRateDeterminationService;
@@ -39,7 +40,7 @@ class OrderApplicationFeeCalculationService
         $percentageFee = $accountConfiguration->getPercentageApplicationFee();
 
         $netApplicationFee = MoneyValue::fromFloat(
-            amount: ($fixedFee->toFloat() * $quantityPurchased) + ($order->getTotalGross() * $percentageFee / 100),
+            amount: ($fixedFee->toFloat() * $quantityPurchased) + ($this->getChargeableTotal($order) * $percentageFee / 100),
             currency: $currency
         );
 
@@ -79,12 +80,27 @@ class OrderApplicationFeeCalculationService
     {
         $quantityPurchased = 0;
         foreach ($order->getOrderItems() as $item) {
-            if ($item->getPrice() > 0) {
+            if ($item->getPrice() > 0 && $item->getProductType() !== ProductType::LICENCE->name) {
                 $quantityPurchased += $item->getQuantity();
             }
         }
 
         return $quantityPurchased;
+    }
+
+    /**
+     * A day licence is the federation's money: the platform takes no commission on it.
+     */
+    private function getChargeableTotal(OrderDomainObject $order): float
+    {
+        $licences = 0.0;
+        foreach ($order->getOrderItems() as $item) {
+            if ($item->getProductType() === ProductType::LICENCE->name) {
+                $licences += (float)$item->getTotalGross();
+            }
+        }
+
+        return max(0.0, $order->getTotalGross() - $licences);
     }
 
     /**

@@ -9,6 +9,7 @@ import {WaiverCard} from "../cards/WaiverCard.tsx";
 import {BibNumbersCard} from "../cards/BibNumbersCard.tsx";
 import {DocumentsCard} from "../cards/DocumentsCard.tsx";
 import {TicketTransferCard} from "../cards/TicketTransferCard.tsx";
+import {DayLicenceCard} from "../cards/DayLicenceCard.tsx";
 import classes from "../../../organizer/Settings/Settings.module.scss";
 
 // « Inscription »: the checkout, the documents to sign, the waitlist, the bibs, the messages and the
@@ -21,6 +22,7 @@ export const RegistrationTab = ({eventId, settings}: { eventId: IdParam, setting
         <div className={classes.grid}>
             <CheckoutCard eventId={eventId} settings={settings}/>
             <DocumentsCard eventId={eventId} settings={settings}/>
+            <DayLicenceCard eventId={eventId} settings={settings}/>
             <WaitlistCard eventId={eventId} settings={settings}/>
             <BibNumbersCard eventId={eventId}/>
             <TicketTransferCard eventId={eventId} settings={settings}/>

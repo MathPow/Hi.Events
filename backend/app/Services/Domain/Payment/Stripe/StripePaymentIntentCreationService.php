@@ -2,6 +2,7 @@
 
 namespace HiEvents\Services\Domain\Payment\Stripe;
 
+use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\StripeCustomerDomainObject;
 use HiEvents\Exceptions\Stripe\CreatePaymentIntentFailedException;
 use HiEvents\Values\MoneyValue;
@@ -43,6 +44,44 @@ class StripePaymentIntentCreationService
                 id: $paymentIntentId,
                 opts: $accountId ? ['stripe_account' => $accountId] : []
             )->client_secret;
+        } catch (ApiErrorException $exception) {
+            $this->logger->error("Stripe payment intent retrieval failed: {$exception->getMessage()}", [
+                'exception' => $exception,
+                'paymentIntentId' => $paymentIntentId,
+            ]);
+
+            throw new CreatePaymentIntentFailedException(
+                __('There was an error communicating with the payment provider. Please try again later.')
+            );
+        }
+    }
+
+    /**
+     * The client secret of an order's existing payment intent, when it still asks for what the
+     * order now costs. Otherwise the intent is cancelled and null is returned: the buyer went
+     * back and changed who takes part, which changes the day licences owed.
+     *
+     * @throws CreatePaymentIntentFailedException
+     */
+    public function reusablePaymentIntentClientSecretWithClient(
+        StripeClient $stripeClient,
+        string       $paymentIntentId,
+        int          $expectedAmountMinorUnit,
+        ?string      $accountId = null,
+    ): ?string
+    {
+        $opts = $accountId ? ['stripe_account' => $accountId] : [];
+
+        try {
+            $paymentIntent = $stripeClient->paymentIntents->retrieve(id: $paymentIntentId, opts: $opts);
+
+            if ($paymentIntent->amount === $expectedAmountMinorUnit) {
+                return $paymentIntent->client_secret;
+            }
+
+            $stripeClient->paymentIntents->cancel(id: $paymentIntentId, opts: $opts);
+
+            return null;
         } catch (ApiErrorException $exception) {
             $this->logger->error("Stripe payment intent retrieval failed: {$exception->getMessage()}", [
                 'exception' => $exception,
@@ -267,9 +306,27 @@ class StripePaymentIntentCreationService
             ? MoneyValue::fromFloat($contribution, $paymentIntentDTO->currencyCode)->toMinorUnit()
             : 0;
 
-        $total = $feeMinorUnit + $this->contributionNetOfProcessing($contributionMinorUnit);
+        // Les licences journalieres ne sont pas a l'organisateur: comme la contribution, elles
+        // reviennent a la plateforme, qui les remet a la federation.
+        $licenceMinorUnit = $this->dayLicenceMinorUnit($paymentIntentDTO);
+
+        $total = $feeMinorUnit + $this->contributionNetOfProcessing($contributionMinorUnit + $licenceMinorUnit);
 
         return $total > 0 ? ['application_fee_amount' => $total] : [];
+    }
+
+    private function dayLicenceMinorUnit(CreatePaymentIntentRequestDTO $paymentIntentDTO): int
+    {
+        $licences = 0.0;
+        foreach ($paymentIntentDTO->order->getOrderItems() ?? [] as $item) {
+            if ($item->getProductType() === ProductType::LICENCE->name) {
+                $licences += (float)$item->getTotalGross();
+            }
+        }
+
+        return $licences > 0
+            ? MoneyValue::fromFloat($licences, $paymentIntentDTO->currencyCode)->toMinorUnit()
+            : 0;
     }
 
     /**

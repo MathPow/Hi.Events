@@ -30,6 +30,7 @@ class AdminAccountDetailResource extends BaseResource
             'users_count' => $this->resource->users_count ?? 0,
             'platform_payments_allowed' => (bool)$this->resource->platform_payments_allowed,
             'donation_receipts_allowed' => (bool)$this->resource->donation_receipts_allowed,
+            'day_licence_allowed' => (bool)$this->resource->day_licence_allowed,
             'suspended_at' => $this->resource->suspended_at,
             'configuration' => $configuration ? [
                 'id' => $configuration->id,

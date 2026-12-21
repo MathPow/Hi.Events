@@ -3,6 +3,7 @@
 namespace HiEvents\Services\Domain\Order;
 
 use HiEvents\DomainObjects\AccountConfigurationDomainObject;
+use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\Enums\TaxCalculationType;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
@@ -19,6 +20,7 @@ use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Repository\Interfaces\ProductRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Order\DTO\ProductOrderDetailsDTO;
+use HiEvents\Services\Domain\DayLicence\DayLicenceOrderService;
 use HiEvents\Services\Domain\Product\DTO\OrderProductPriceDTO;
 use HiEvents\Services\Domain\Product\ProductPriceService;
 use HiEvents\Services\Domain\Tax\TaxAndFeeCalculationService;
@@ -39,6 +41,7 @@ class OrderItemProcessingService
         private readonly OrderProcessingFeePassThroughService $processingFeeService,
         private readonly AccountRepositoryInterface         $accountRepository,
         private readonly EventRepositoryInterface           $eventRepository,
+        private readonly DayLicenceOrderService             $dayLicenceOrderService,
     )
     {
     }
@@ -76,6 +79,11 @@ class OrderItemProcessingService
                 );
             }
 
+            // The licences follow the tickets: they are never ordered, nor replayed, on their own.
+            if ($product->getProductType() === ProductType::LICENCE->name) {
+                continue;
+            }
+
             $productOrderDetail->quantities->each(function (OrderProductPriceDTO $productPrice) use ($promoCode, $order, $orderItems, $product, $event) {
                 if ($productPrice->quantity === 0) {
                     return;
@@ -85,7 +93,7 @@ class OrderItemProcessingService
             });
         }
 
-        return $orderItems;
+        return $this->dayLicenceOrderService->addLicenceItems($order, $this->eventSettings, $orderItems);
     }
 
     private function loadPlatformFeeConfiguration(int $eventId): void

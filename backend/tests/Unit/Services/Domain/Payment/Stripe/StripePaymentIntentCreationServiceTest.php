@@ -5,6 +5,7 @@ namespace Tests\Unit\Services\Domain\Payment\Stripe;
 use HiEvents\DomainObjects\AccountConfigurationDomainObject;
 use HiEvents\DomainObjects\AccountDomainObject;
 use HiEvents\DomainObjects\OrderDomainObject;
+use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\DomainObjects\StripeCustomerDomainObject;
 use HiEvents\Repository\Interfaces\StripeCustomerRepositoryInterface;
 use HiEvents\Services\Domain\Order\DTO\ApplicationFeeValuesDTO;
@@ -70,6 +71,26 @@ class StripePaymentIntentCreationServiceTest extends TestCase
         // prend sur cette contribution, a la charge de la plateforme.
         self::assertSame(694, $this->capturedCall['params']['application_fee_amount']);
         self::assertSame(['stripe_account' => 'acct_123'], $this->capturedCall['opts']);
+    }
+
+    public function testDayLicencesGoToThePlatformNotTheOrganizer(): void
+    {
+        $this->givenSaasMode();
+        $this->givenApplicationFee(5.00);
+        $this->givenProcessingFeePercentage();
+
+        $this->createPaymentIntent(
+            contribution: 0.0,
+            stripeAccountId: 'acct_123',
+            orderItems: [
+                (new OrderItemDomainObject())->setProductType('TICKET')->setTotalGross(80.0),
+                (new OrderItemDomainObject())->setProductType('LICENCE')->setTotalGross(11.5),
+                (new OrderItemDomainObject())->setProductType('LICENCE')->setTotalGross(0.0),
+            ],
+        );
+
+        // 500 of commission + the 1150 of licences, less the 2.9% Stripe takes on them.
+        self::assertSame(500 + 1150 - 33, $this->capturedCall['params']['application_fee_amount']);
     }
 
     /**
@@ -197,6 +218,7 @@ class StripePaymentIntentCreationServiceTest extends TestCase
         ?string                           $stripeAccountId,
         ?AccountConfigurationDomainObject $configuration = null,
         float                             $amount = 50.00,
+        array                             $orderItems = [],
     ): void
     {
         $order = (new OrderDomainObject())
@@ -206,7 +228,8 @@ class StripePaymentIntentCreationServiceTest extends TestCase
             ->setEmail('buyer@example.com')
             ->setFirstName('Ada')
             ->setLastName('Lovelace')
-            ->setPlatformContribution($contribution);
+            ->setPlatformContribution($contribution)
+            ->setOrderItems(collect($orderItems));
 
         $account = (new AccountDomainObject())->setId(3);
         $account->setConfiguration($configuration ?? new AccountConfigurationDomainObject());

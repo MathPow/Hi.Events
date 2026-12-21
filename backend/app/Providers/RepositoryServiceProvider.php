@@ -34,6 +34,7 @@ use HiEvents\Repository\Eloquent\InvoiceRepository;
 use HiEvents\Repository\Eloquent\MessageRepository;
 use HiEvents\Repository\Eloquent\OrderApplicationFeeRepository;
 use HiEvents\Repository\Eloquent\OrderAuditLogRepository;
+use HiEvents\Repository\Eloquent\AttendeeDayLicenceRepository;
 use HiEvents\Repository\Eloquent\WaiverRepository;
 use HiEvents\Repository\Eloquent\OrderItemRepository;
 use HiEvents\Repository\Eloquent\OrderPaymentPlatformFeeRepository;
@@ -101,6 +102,7 @@ use HiEvents\Repository\Interfaces\InvoiceRepositoryInterface;
 use HiEvents\Repository\Interfaces\MessageRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderApplicationFeeRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderAuditLogRepositoryInterface;
+use HiEvents\Repository\Interfaces\AttendeeDayLicenceRepositoryInterface;
 use HiEvents\Repository\Interfaces\WaiverRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderItemRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderPaymentPlatformFeeRepositoryInterface;
@@ -190,6 +192,7 @@ class RepositoryServiceProvider extends ServiceProvider
         OrderApplicationFeeRepositoryInterface::class => OrderApplicationFeeRepository::class,
         OrderAuditLogRepositoryInterface::class => OrderAuditLogRepository::class,
         WaiverRepositoryInterface::class => WaiverRepository::class,
+        AttendeeDayLicenceRepositoryInterface::class => AttendeeDayLicenceRepository::class,
         OrganizerAchievementRepositoryInterface::class => OrganizerAchievementRepository::class,
         OrganizerMessageRepositoryInterface::class => OrganizerMessageRepository::class,
         OrganizerMessageReplyRepositoryInterface::class => OrganizerMessageReplyRepository::class,

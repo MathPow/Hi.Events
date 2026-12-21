@@ -64,6 +64,7 @@ class EventSettingsResource extends JsonResource
             'live_tracking_enabled' => $this->getLiveTrackingEnabled(),
             'allow_ticket_transfer' => $this->getAllowTicketTransfer(),
             'ticket_transfer_cutoff_hours' => $this->getTicketTransferCutoffHours(),
+            'day_licence_enabled' => $this->getDayLicenceEnabled(),
             'allow_orders_awaiting_offline_payment_to_check_in' => $this->getAllowOrdersAwaitingOfflinePaymentToCheckIn(),
 
             // Invoice settings

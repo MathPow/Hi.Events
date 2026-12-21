@@ -126,17 +126,26 @@ readonly class CreatePaymentIntentHandler
 
         // If we already have a Stripe session then re-fetch the client secret
         if ($order->getStripePayment() !== null) {
-            return new CreatePaymentIntentResponseDTO(
-                paymentIntentId: $order->getStripePayment()->getPaymentIntentId(),
-                clientSecret: $this->stripePaymentService->retrievePaymentIntentClientSecretWithClient(
-                    $stripeClient,
-                    $order->getStripePayment()->getPaymentIntentId(),
-                    $stripeAccountId
-                ),
-                accountId: $stripeAccountId,
-                stripePlatform: $stripePlatform,
-                publicKey: $publicKey,
+            $clientSecret = $this->stripePaymentService->reusablePaymentIntentClientSecretWithClient(
+                $stripeClient,
+                $order->getStripePayment()->getPaymentIntentId(),
+                MoneyValue::fromFloat($order->getTotalGross(), $order->getCurrency())->toMinorUnit(),
+                $stripeAccountId,
             );
+
+            if ($clientSecret !== null) {
+                return new CreatePaymentIntentResponseDTO(
+                    paymentIntentId: $order->getStripePayment()->getPaymentIntentId(),
+                    clientSecret: $clientSecret,
+                    accountId: $stripeAccountId,
+                    stripePlatform: $stripePlatform,
+                    publicKey: $publicKey,
+                );
+            }
+
+            $this->stripePaymentsRepository->deleteWhere([
+                StripePaymentDomainObjectAbstract::ORDER_ID => $order->getId(),
+            ]);
         }
 
         $description = __(':item_count item(s) for event: :event_name (Order :order_short_id)', [

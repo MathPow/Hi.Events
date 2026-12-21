@@ -4,17 +4,20 @@ declare(strict_types=1);
 
 namespace HiEvents\Validators;
 
+use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\Enums\QuestionBelongsTo;
 use HiEvents\DomainObjects\Enums\QuestionPresetKey;
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\Generated\ProductDomainObjectAbstract;
 use HiEvents\DomainObjects\Generated\QuestionDomainObjectAbstract;
+use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\ProductPriceDomainObject;
 use HiEvents\DomainObjects\QuestionDomainObject;
 use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventSettingsRepositoryInterface;
+use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Repository\Interfaces\ProductRepositoryInterface;
 use HiEvents\Repository\Interfaces\QuestionRepositoryInterface;
 use HiEvents\Validators\Rules\OrderQuestionRule;
@@ -40,6 +43,7 @@ class CompleteOrderValidator extends BaseValidator
         private readonly OrganizerDocumentRepositoryInterface $documentRepository,
         private readonly DocumentSigningService           $documentSigningService,
         private readonly ParticipantSigningPolicy         $signingPolicy,
+        private readonly OrderRepositoryInterface         $orderRepository,
     )
     {
     }
@@ -105,8 +109,27 @@ class CompleteOrderValidator extends BaseValidator
                 ...$this->waiverRules($eventSettings, $productQuestions, $products),
                 ...$this->documentRules($eventSettings, $productQuestions, $products),
             ],
+            ...$this->dayLicenceRules($eventSettings),
             ...$addressRules
         ];
+    }
+
+    /**
+     * An order that carries day licences: the buyer acknowledges the federation's notice.
+     */
+    private function dayLicenceRules(EventSettingDomainObject $eventSettings): array
+    {
+        if (!$eventSettings->getDayLicenceEnabled()) {
+            return [];
+        }
+
+        $hasLicence = $this->orderRepository
+            ->loadRelation(OrderItemDomainObject::class)
+            ->findByShortId((string)$this->route->parameter('order_short_id'))
+            ?->getOrderItems()
+            ?->contains(fn(OrderItemDomainObject $item) => $item->getProductType() === ProductType::LICENCE->name);
+
+        return $hasLicence ? ['order.day_licence_acknowledged' => ['accepted']] : [];
     }
 
     /**
@@ -182,6 +205,7 @@ class CompleteOrderValidator extends BaseValidator
             'order.email' => __('A valid email is required'),
             'order.email_confirmation.required' => __('Please confirm your email address'),
             'order.email_confirmation.same' => __('Email addresses do not match'),
+            'order.day_licence_acknowledged.accepted' => __('Please acknowledge the day licence notice.'),
             'order.address.address_line_1.required' => __('Address line 1 is required'),
             'order.address.city.required' => __('City is required'),
             'order.address.zip_or_postal_code.required' => __('Zip or postal code is required'),

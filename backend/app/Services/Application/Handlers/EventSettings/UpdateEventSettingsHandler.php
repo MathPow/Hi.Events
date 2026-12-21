@@ -2,6 +2,7 @@
 
 namespace HiEvents\Services\Application\Handlers\EventSettings;
 
+use HiEvents\DomainObjects\Enums\AttendeeDetailsCollectionMethod;
 use HiEvents\DomainObjects\Enums\CapacityChangeDirection;
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\Events\CapacityChangedEvent;
@@ -32,7 +33,7 @@ class UpdateEventSettingsHandler
 
         $wasAutoProcessEnabled = $existingSettings?->getWaitlistAutoProcess();
 
-        $result = $this->databaseManager->transaction(function () use ($settings) {
+        $result = $this->databaseManager->transaction(function () use ($settings, $existingSettings) {
             $this->eventSettingsRepository->updateWhere(
                 attributes: [
                     'post_checkout_message' => $this->purifier->purify($settings->post_checkout_message),
@@ -40,7 +41,9 @@ class UpdateEventSettingsHandler
                     'email_footer_message' => $this->purifier->purify($settings->email_footer_message),
                     'support_email' => $settings->support_email,
                     'require_attendee_details' => $settings->require_attendee_details,
-                    'attendee_details_collection_method' => $settings->attendee_details_collection_method->name,
+                    'attendee_details_collection_method' => $existingSettings?->getDayLicenceEnabled()
+                        ? AttendeeDetailsCollectionMethod::PER_TICKET->name
+                        : $settings->attendee_details_collection_method->name,
                     'continue_button_text' => trim($settings->continue_button_text),
 
                     'product_info_message' => $this->purifier->purify($settings->product_info_message),

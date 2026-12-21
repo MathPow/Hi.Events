@@ -122,7 +122,7 @@ class UpsertProductRequest extends BaseRequest
             'show_quantity_remaining' => 'boolean',
             'is_hidden_without_promo_code' => 'boolean',
             'type' => ['required', Rule::in(ProductPriceType::valuesArray())],
-            'product_type' => ['required', Rule::in(ProductType::valuesArray())],
+            'product_type' => ['required', Rule::in(ProductType::organizerValues())],
             'tax_and_fee_ids' => 'array',
             'product_category_id' => ['required', 'integer'],
             'is_highlighted' => 'boolean',

@@ -110,6 +110,26 @@ class OrderApplicationFeeCalculationServiceTest extends TestCase
         $this->assertEquals(6.50, $fee->grossApplicationFee->toFloat());
     }
 
+    public function testDayLicencesAreLeftOutOfTheCommission(): void
+    {
+        $this->config->method('get')->willReturn(true);
+
+        $licence = $this->createMock(OrderItemDomainObject::class);
+        $licence->method('getPrice')->willReturn(5.0);
+        $licence->method('getQuantity')->willReturn(2);
+        $licence->method('getProductType')->willReturn('LICENCE');
+        $licence->method('getTotalGross')->willReturn(11.5);
+
+        $order = $this->createOrderWithItems([$this->createItem(40, 2)]);
+        $order->setOrderItems(collect([...$order->getOrderItems(), $licence]));
+        $order->setTotalGross(80 + 11.5);
+
+        // 2 tickets x $2 fixed + 1% of the $80 of tickets: the licences add nothing.
+        $fee = $this->service->calculateApplicationFee($this->createAccountConfig(2.00, 1), $order);
+
+        $this->assertEquals(4.80, $fee->grossApplicationFee->toFloat());
+    }
+
     public function testCurrencyConversionForFixedFee(): void
     {
         $this->config->method('get')->willReturn(true);

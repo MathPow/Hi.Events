@@ -138,6 +138,8 @@ export interface Account {
     requires_manual_verification?: boolean;
     platform_payments_allowed?: boolean;
     donation_receipts_allowed?: boolean;
+    // A superadmin lets this account sell the federation's day licence on its events.
+    day_licence_allowed?: boolean;
     // What Stripe takes on each card payment (percent, and fixed amount in the account currency).
     stripe_processing_fees?: {
         percentage: number;
@@ -251,6 +253,8 @@ export interface EventSettings {
     /** Participants may give their ticket to someone else, until this many hours before the start. */
     allow_ticket_transfer?: boolean;
     ticket_transfer_cutoff_hours?: number;
+    // Athlétisme Québec's day licence is added to each participant of this sanctioned event.
+    day_licence_enabled?: boolean;
 
     // Payment settings
     offline_payment_instructions: string;
@@ -853,7 +857,7 @@ export interface OrderItem {
     product_id: number;
     product_price_id: number;
     item_name: string;
-    // TICKET or GENERAL (merch): « 1 billet · 1 casquette » in the order lists.
+    // TICKET, GENERAL (merch) or LICENCE (the federation's day licence, added by the system).
     product_type?: string;
     total_before_additions: number;
     total_before_discount?: number;

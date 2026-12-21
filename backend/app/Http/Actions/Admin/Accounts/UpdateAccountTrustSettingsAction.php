@@ -33,6 +33,7 @@ class UpdateAccountTrustSettingsAction extends BaseAction
         $validated = $request->validate([
             'platform_payments_allowed' => 'sometimes|boolean',
             'donation_receipts_allowed' => 'sometimes|boolean',
+            'day_licence_allowed' => 'sometimes|boolean',
             'suspended' => 'sometimes|boolean',
         ]);
 
@@ -46,6 +47,7 @@ class UpdateAccountTrustSettingsAction extends BaseAction
             accountId: $accountId,
             platformPaymentsAllowed: isset($validated['platform_payments_allowed']) ? (bool)$validated['platform_payments_allowed'] : null,
             donationReceiptsAllowed: isset($validated['donation_receipts_allowed']) ? (bool)$validated['donation_receipts_allowed'] : null,
+            dayLicenceAllowed: isset($validated['day_licence_allowed']) ? (bool)$validated['day_licence_allowed'] : null,
             suspended: isset($validated['suspended']) ? (bool)$validated['suspended'] : null,
         ));
 

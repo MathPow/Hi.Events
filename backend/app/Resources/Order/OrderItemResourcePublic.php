@@ -25,6 +25,7 @@ class OrderItemResourcePublic extends BaseResource
             'product_id' => $this->getProductId(),
             'product_price_id' => $this->getProductPriceId(),
             'item_name' => $this->getItemName(),
+            'product_type' => $this->getProductType(),
             'total_service_fee' => $this->getTotalServiceFee(),
             'total_tax' => $this->getTotalTax(),
             'total_gross' => $this->getTotalGross(),

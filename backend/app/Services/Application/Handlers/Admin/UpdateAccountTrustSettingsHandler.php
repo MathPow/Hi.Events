@@ -38,6 +38,10 @@ class UpdateAccountTrustSettingsHandler
             $attributes[AccountDomainObjectAbstract::DONATION_RECEIPTS_ALLOWED] = $dto->donationReceiptsAllowed;
         }
 
+        if ($dto->dayLicenceAllowed !== null) {
+            $attributes[AccountDomainObjectAbstract::DAY_LICENCE_ALLOWED] = $dto->dayLicenceAllowed;
+        }
+
         // On garde la date de la premiere suspension tant qu'elle dure.
         if ($dto->suspended !== null && $dto->suspended !== $account->isSuspended()) {
             $attributes[AccountDomainObjectAbstract::SUSPENDED_AT] = $dto->suspended ? now()->toDateTimeString() : null;

@@ -13,6 +13,7 @@ class UpdateAccountTrustSettingsDTO extends BaseDataObject
         public readonly ?bool $platformPaymentsAllowed = null,
         public readonly ?bool $donationReceiptsAllowed = null,
         public readonly ?bool $suspended = null,
+        public readonly ?bool $dayLicenceAllowed = null,
     )
     {
     }

@@ -24,6 +24,7 @@ class CompleteOrderOrderDTO extends BaseDTO
         public readonly ?Collection $questions,
         public readonly ?array      $address = [],
         public readonly bool        $opted_into_marketing = false,
+        public readonly bool        $day_licence_acknowledged = false,
     )
     {
     }

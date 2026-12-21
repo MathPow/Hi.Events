@@ -128,11 +128,13 @@ export interface AdminAccountDetail extends AdminAccount {
     messaging_tier?: AccountMessagingTier;
     platform_payments_allowed: boolean;
     donation_receipts_allowed: boolean;
+    day_licence_allowed: boolean;
 }
 
 export interface UpdateAccountTrustSettingsRequest {
     platform_payments_allowed?: boolean;
     donation_receipts_allowed?: boolean;
+    day_licence_allowed?: boolean;
     suspended?: boolean;
 }
 

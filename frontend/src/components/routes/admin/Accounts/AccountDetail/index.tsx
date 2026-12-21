@@ -214,6 +214,14 @@ const AccountDetail = () => {
                             />
 
                             <Switch
+                                checked={account.day_licence_allowed}
+                                onChange={(event) => handleTrustSettingChange({day_licence_allowed: event.currentTarget.checked})}
+                                disabled={updateTrustMutation.isPending}
+                                label={t`Sell the Athlétisme Québec day licence`}
+                                description={t`Lets this account turn on the $5 day licence on its sanctioned events. Each participant then pays it at checkout, and the money goes to the platform to be remitted to Athlétisme Québec.`}
+                            />
+
+                            <Switch
                                 color="red"
                                 checked={!!account.suspended_at}
                                 onChange={(event) => handleTrustSettingChange({suspended: event.currentTarget.checked})}

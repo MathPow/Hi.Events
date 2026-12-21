@@ -10,7 +10,7 @@ import {useGetEventPublic} from "../../../../queries/useGetEventPublic.ts";
 import {useGetEventQuestionsPublic} from "../../../../queries/useGetEventQuestionsPublic.ts";
 import {CheckoutOrderQuestions, CheckoutProductQuestions} from "../../../common/CheckoutQuestion";
 import {Event, IdParam, Product, Question} from "../../../../types.ts";
-import {useEffect, useRef, useState} from "react";
+import {useEffect, useMemo, useRef, useState} from "react";
 import {
     CheckoutActions,
     checkoutClasses,
@@ -83,7 +83,7 @@ export const CollectInformation = () => {
     const {
         isFetched: isOrderFetched,
         data: order,
-        data: {order_items: orderItems} = {},
+        data: {order_items: allOrderItems} = {},
         isError: isOrderError,
         error: orderError,
     } = useGetOrderPublic(eventId, orderShortId, ['event']);
@@ -100,6 +100,12 @@ export const CollectInformation = () => {
     } = useGetEventQuestionsPublic(eventId);
     // Les documents de l'organisateur lies a l'evenement (decharge, attestation...).
     const {data: eventDocuments} = useGetEventDocumentsPublic(eventId);
+    // Les licences journalieres suivent les billets: une ligne du panier, sans fiche a remplir.
+    const orderItems = useMemo(
+        () => allOrderItems?.filter(item => item.product_type !== 'LICENCE'),
+        [allOrderItems],
+    );
+    const hasDayLicence = !!allOrderItems?.some(item => item.product_type === 'LICENCE');
     const productQuestions = questions?.filter(question => question.belongs_to === "PRODUCT");
     const orderQuestions = questions?.filter(question => question.belongs_to === "ORDER");
     const products = productCategories?.flatMap(category => category.products);
@@ -137,6 +143,7 @@ export const CollectInformation = () => {
                 address: {},
                 questions: {},
                 opted_into_marketing: false,
+                day_licence_acknowledged: false,
             },
             products: [{
                 full_name: "",
@@ -1016,6 +1023,14 @@ export const CollectInformation = () => {
                         <Checkbox
                             label={t`Keep me updated on news and events from ${event?.organizer?.name || t`this organizer`}`}
                             {...form.getInputProps('order.opted_into_marketing', {type: 'checkbox'})}
+                        />
+                    )}
+
+                    {hasDayLicence && (
+                        <Checkbox
+                            required
+                            label={t`I acknowledge that a $5 day licence (+QST/GST/fees) or a regular Athlétisme Québec/Athletics Canada membership is required to take part in this event. The day licence is a one-day right of access to an event sanctioned by Athlétisme Québec and contributes to the development of running in Québec and in Canada. It includes civil liability insurance and accident insurance, and is free for children 12 and under. For any question, contact Athlétisme Québec at info@athletisme.qc.ca`}
+                            {...form.getInputProps('order.day_licence_acknowledged', {type: 'checkbox'})}
                         />
                     )}
                 </CheckoutSection>
