@@ -14,6 +14,7 @@ class AttendeeDayLicence extends BaseModel
         return [
             'amount' => 'float',
             'tax' => 'float',
+            'collected' => 'float',
             'is_under_free_age' => 'boolean',
         ];
     }

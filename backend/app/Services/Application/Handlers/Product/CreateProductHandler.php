@@ -5,10 +5,13 @@ declare(strict_types=1);
 namespace HiEvents\Services\Application\Handlers\Product;
 
 use HiEvents\DomainObjects\Enums\ProductPriceType;
+use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\Generated\ProductPriceDomainObjectAbstract;
 use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\ProductPriceDomainObject;
 use HiEvents\Services\Application\Handlers\Product\DTO\UpsertProductDTO;
+use HiEvents\Services\Domain\DayLicence\AttendeeDayLicenceService;
+use HiEvents\Services\Domain\DayLicence\DayLicenceQuestionService;
 use HiEvents\Services\Domain\Product\CreateProductService;
 use HiEvents\Services\Domain\Product\DTO\ProductPriceDTO;
 use HiEvents\Services\Domain\ProductCategory\GetProductCategoryService;
@@ -19,6 +22,8 @@ class CreateProductHandler
     public function __construct(
         private readonly CreateProductService      $productCreateService,
         private readonly GetProductCategoryService $getProductCategoryService,
+        private readonly AttendeeDayLicenceService $attendeeDayLicenceService,
+        private readonly DayLicenceQuestionService $dayLicenceQuestionService,
     )
     {
     }
@@ -46,7 +51,7 @@ class CreateProductHandler
             eventId: $productsData->event_id
         );
 
-        return $this->productCreateService->createProduct(
+        $product = $this->productCreateService->createProduct(
             product: (new ProductDomainObject())
                 ->setTitle($productsData->title)
                 ->setType($productsData->type->name)
@@ -78,5 +83,12 @@ class CreateProductHandler
             accountId: $productsData->account_id,
             taxAndFeeIds: $productsData->tax_and_fee_ids,
         );
+
+        if ($productsData->product_type === ProductType::TICKET
+            && $this->attendeeDayLicenceService->isEnabledForEvent($productsData->event_id)) {
+            $this->dayLicenceQuestionService->ensureDateOfBirthQuestion($productsData->event_id);
+        }
+
+        return $product;
     }
 }

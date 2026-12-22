@@ -169,8 +169,8 @@ class EventStatisticsCancellationService
 
         // Products sold should be the full order quantities - products don't get "uncancelled"
         // when individual attendees are cancelled, only when the entire order is cancelled
-        $productsSold = $order->getOrderItems()
-            ?->sum(fn(OrderItemDomainObject $orderItem) => $orderItem->getQuantity()) ?? 0;
+        $productsSold = $order->getOrganizerOrderItems()
+            ->sum(fn(OrderItemDomainObject $orderItem) => $orderItem->getQuantity());
 
         // Attendees registered should only be the currently active attendees
         // to avoid over-decrementing when some attendees were already cancelled individually

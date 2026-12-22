@@ -1,3 +1,4 @@
+import {DayLicenceAcknowledgement} from "../../../common/DayLicenceAcknowledgement";
 import {useMutation, useQueryClient} from "@tanstack/react-query";
 import {FinaliseOrderPayload, orderClientPublic} from "../../../../api/order.client.ts";
 import {useNavigate, useParams, useSearchParams} from "react-router";
@@ -1027,11 +1028,7 @@ export const CollectInformation = () => {
                     )}
 
                     {hasDayLicence && (
-                        <Checkbox
-                            required
-                            label={t`I acknowledge that a $5 day licence (+QST/GST/fees) or a regular Athlétisme Québec/Athletics Canada membership is required to take part in this event. The day licence is a one-day right of access to an event sanctioned by Athlétisme Québec and contributes to the development of running in Québec and in Canada. It includes civil liability insurance and accident insurance, and is free for children 12 and under. For any question, contact Athlétisme Québec at info@athletisme.qc.ca`}
-                            {...form.getInputProps('order.day_licence_acknowledged', {type: 'checkbox'})}
-                        />
+                        <DayLicenceAcknowledgement {...form.getInputProps('order.day_licence_acknowledged', {type: 'checkbox'})}/>
                     )}
                 </CheckoutSection>
 

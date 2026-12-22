@@ -24,6 +24,7 @@ abstract class AttendeeDayLicenceDomainObjectAbstract extends \HiEvents\DomainOb
     final public const ACKNOWLEDGED_AT = 'acknowledged_at';
     final public const CREATED_AT = 'created_at';
     final public const UPDATED_AT = 'updated_at';
+    final public const COLLECTED = 'collected';
 
     protected int $id;
     protected int $event_id;
@@ -39,6 +40,7 @@ abstract class AttendeeDayLicenceDomainObjectAbstract extends \HiEvents\DomainOb
     protected ?string $acknowledged_at = null;
     protected ?string $created_at = null;
     protected ?string $updated_at = null;
+    protected float $collected = 0.0;
 
     public function toArray(): array
     {
@@ -57,6 +59,7 @@ abstract class AttendeeDayLicenceDomainObjectAbstract extends \HiEvents\DomainOb
                     'acknowledged_at' => $this->acknowledged_at ?? null,
                     'created_at' => $this->created_at ?? null,
                     'updated_at' => $this->updated_at ?? null,
+                    'collected' => $this->collected ?? null,
                 ];
     }
 
@@ -212,5 +215,16 @@ abstract class AttendeeDayLicenceDomainObjectAbstract extends \HiEvents\DomainOb
     public function getUpdatedAt(): ?string
     {
         return $this->updated_at;
+    }
+
+    public function setCollected(float $collected): self
+    {
+        $this->collected = $collected;
+        return $this;
+    }
+
+    public function getCollected(): float
+    {
+        return $this->collected;
     }
 }

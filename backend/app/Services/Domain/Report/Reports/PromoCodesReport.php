@@ -2,6 +2,7 @@
 
 namespace HiEvents\Services\Domain\Report\Reports;
 
+use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\Services\Domain\Report\AbstractReportService;
 use Illuminate\Support\Carbon;
@@ -14,6 +15,8 @@ class PromoCodesReport extends AbstractReportService
         $endDateString = $endDate->format('Y-m-d H:i:s');
         $reservedString = OrderStatus::RESERVED->name;
         $completedStatus = OrderStatus::COMPLETED->name;
+
+        $licenceType = ProductType::LICENCE->name;
 
         $translatedStringMap = [
             'Expired' => __('Expired'),
@@ -28,15 +31,16 @@ class PromoCodesReport extends AbstractReportService
                         o.id as order_id,
                         o.promo_code_id,
                         o.promo_code,
-                        SUM(oi.price * oi.quantity) as original_total,
-                        SUM(oi.price_before_discount * oi.quantity) as discounted_total,
-                        o.total_gross,
+                        SUM(oi.price * oi.quantity) FILTER (WHERE oi.product_type IS DISTINCT FROM '$licenceType') as original_total,
+                        SUM(oi.price_before_discount * oi.quantity) FILTER (WHERE oi.product_type IS DISTINCT FROM '$licenceType') as discounted_total,
+                        o.total_gross - COALESCE(SUM(oi.total_gross) FILTER (WHERE oi.product_type = '$licenceType'), 0) as total_gross,
                         o.email,
                         o.created_at
                     FROM orders o
                              JOIN order_items oi ON oi.order_id = o.id
                     WHERE
                         o.deleted_at IS NULL
+                      AND oi.deleted_at IS NULL
                       AND o.status IN ('$completedStatus')
                       AND o.event_id = :event_id
                       AND o.created_at >= '$startDateString'

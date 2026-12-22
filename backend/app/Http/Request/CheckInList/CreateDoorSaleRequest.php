@@ -15,6 +15,7 @@ class CreateDoorSaleRequest extends BaseRequest
             'product_id' => ['required', 'int'],
             'product_price_id' => ['nullable', 'int'],
             'quantity' => ['required', 'int', 'min:1', 'max:10'],
+            'under_licence_free_age_quantity' => ['nullable', 'int', 'min:0', 'lte:quantity'],
             'first_name' => RulesHelper::REQUIRED_STRING,
             'last_name' => ['nullable', 'string', 'max:40'],
             'email' => ['nullable', 'email'],

@@ -18,6 +18,7 @@ use HiEvents\Repository\Interfaces\AttendeeRepositoryInterface;
 use HiEvents\Repository\Interfaces\AttendeeTransferRepositoryInterface;
 use HiEvents\Services\Domain\Attendee\SendAttendeeTicketService;
 use HiEvents\Services\Domain\Attendee\Transfer\DTO\TicketTransferRecipientDTO;
+use HiEvents\Services\Domain\DayLicence\AttendeeDayLicenceService;
 use HiEvents\Services\Domain\Document\OrderDocumentCopyService;
 use HiEvents\Services\Domain\Question\ParticipantDetailsService;
 use HiEvents\Services\Infrastructure\DomainEvents\DomainEventDispatcherService;
@@ -44,6 +45,7 @@ class TicketTransferService
         private readonly SendAttendeeTicketService           $sendAttendeeTicketService,
         private readonly DomainEventDispatcherService        $domainEventDispatcherService,
         private readonly DatabaseManager                     $databaseManager,
+        private readonly AttendeeDayLicenceService           $attendeeDayLicenceService,
     )
     {
     }
@@ -75,12 +77,16 @@ class TicketTransferService
 
             $this->participantDetailsService->eraseAnswers($attendee);
 
+            $newHolder = $this->attendeeRepository->findById($attendee->getId());
+
             $this->orderDocumentCopyService->deleteForAttendee($attendee->getId());
             $this->orderDocumentCopyService->replaceUnsignedForAttendee(
-                $this->attendeeRepository->findById($attendee->getId()),
+                $newHolder,
                 null,
                 $attendee->getLocale() ?: $order->getLocale() ?: app()->getLocale(),
             );
+
+            $this->attendeeDayLicenceService->reassessForNewHolder($newHolder);
 
             $this->attendeeTransferRepository->create([
                 AttendeeTransferDomainObjectAbstract::EVENT_ID => $attendee->getEventId(),

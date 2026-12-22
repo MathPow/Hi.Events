@@ -17,6 +17,7 @@ use HiEvents\Services\Domain\Attendee\SendAttendeeTicketService;
 use HiEvents\Services\Domain\Attendee\Transfer\DTO\TicketTransferRecipientDTO;
 use HiEvents\Services\Domain\Attendee\Transfer\TicketTransferPolicy;
 use HiEvents\Services\Domain\Attendee\Transfer\TicketTransferService;
+use HiEvents\Services\Domain\DayLicence\AttendeeDayLicenceService;
 use HiEvents\Services\Domain\Document\OrderDocumentCopyService;
 use HiEvents\Services\Domain\Question\ParticipantDetailsService;
 use HiEvents\Services\Infrastructure\DomainEvents\DomainEventDispatcherService;
@@ -37,6 +38,7 @@ class TicketTransferServiceTest extends TestCase
     private OrderDocumentCopyService|MockInterface $documentCopies;
     private SendAttendeeTicketService|MockInterface $ticketSender;
     private DomainEventDispatcherService|MockInterface $domainEvents;
+    private AttendeeDayLicenceService|MockInterface $dayLicences;
     private TicketTransferService $service;
 
     private array $updatedAttributes = [];
@@ -73,6 +75,9 @@ class TicketTransferServiceTest extends TestCase
         $this->domainEvents = Mockery::mock(DomainEventDispatcherService::class);
         $this->domainEvents->shouldReceive('dispatch')->byDefault();
 
+        $this->dayLicences = Mockery::mock(AttendeeDayLicenceService::class);
+        $this->dayLicences->shouldReceive('reassessForNewHolder')->byDefault();
+
         $database = Mockery::mock(DatabaseManager::class);
         $database->shouldReceive('transaction')->andReturnUsing(fn(callable $callback) => $callback());
 
@@ -85,6 +90,7 @@ class TicketTransferServiceTest extends TestCase
             sendAttendeeTicketService: $this->ticketSender,
             domainEventDispatcherService: $this->domainEvents,
             databaseManager: $database,
+            attendeeDayLicenceService: $this->dayLicences,
         );
     }
 
@@ -101,6 +107,15 @@ class TicketTransferServiceTest extends TestCase
         $this->assertNotSame('A-OLDQR12', $this->updatedAttributes['public_id']);
         // Only the ticket as it was read changes.
         $this->assertSame(['id' => 10, 'short_id' => 'a_oldshortid1'], $this->updatedWhere);
+    }
+
+    public function test_the_licence_is_assessed_for_the_new_holder(): void
+    {
+        $this->dayLicences->shouldReceive('reassessForNewHolder')
+            ->once()
+            ->withArgs(fn(AttendeeDomainObject $holder) => $holder->getFirstName() === 'Marie');
+
+        $this->transfer();
     }
 
     public function test_the_bib_number_and_the_product_are_kept(): void

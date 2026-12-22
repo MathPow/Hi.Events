@@ -22,7 +22,7 @@ class SaveTransferredHolderDetailsPublicAction extends BaseAction
     public function __invoke(Request $request, int $eventId, string $attendeeShortId): Response
     {
         try {
-            $this->handler->completeDetails($eventId, $attendeeShortId, $request->only('questions'));
+            $this->handler->completeDetails($eventId, $attendeeShortId, $request->only('questions', 'day_licence_acknowledged'));
         } catch (ResourceNotFoundException) {
             return $this->notFoundResponse();
         }

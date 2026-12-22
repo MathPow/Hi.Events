@@ -80,6 +80,32 @@ class CreateDoorSaleHandlerTest extends TestCase
         $this->handler()->handle($this->doorSale(checkInImmediately: false));
     }
 
+    public function test_the_children_of_the_sale_get_a_free_licence(): void
+    {
+        $this->createAttendeeCheckInService->shouldReceive('checkInAttendees');
+
+        $children = [];
+        $this->createAttendeeHandler->shouldReceive('handle')->times(3)->andReturnUsing(function (CreateAttendeeDTO $dto) use (&$children) {
+            $children[] = $dto->is_under_licence_free_age;
+
+            return $this->attendee();
+        });
+
+        $this->handler()->handle(new CreateDoorSaleDTO(
+            checkInListShortId: 'cil_1',
+            productId: 1,
+            quantity: 3,
+            firstName: 'Alex',
+            lastName: 'Roy',
+            locale: 'fr',
+            checkInUserIpAddress: '127.0.0.1',
+            productPriceId: 5,
+            underLicenceFreeAgeQuantity: 2,
+        ));
+
+        $this->assertSame([true, true, false], $children);
+    }
+
     public function test_it_refuses_to_oversell(): void
     {
         $this->quantityRemaining = 1;

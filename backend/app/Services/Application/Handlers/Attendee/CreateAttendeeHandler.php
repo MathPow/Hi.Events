@@ -27,6 +27,7 @@ use HiEvents\Repository\Interfaces\ProductRepositoryInterface;
 use HiEvents\Repository\Interfaces\TaxAndFeeRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Attendee\DTO\CreateAttendeeDTO;
 use HiEvents\Services\Application\Handlers\Attendee\DTO\CreateAttendeeTaxAndFeeDTO;
+use HiEvents\Services\Domain\DayLicence\AttendeeDayLicenceService;
 use HiEvents\Services\Domain\Order\OrderManagementService;
 use HiEvents\Services\Domain\Product\ProductQuantityUpdateService;
 use HiEvents\Services\Domain\Tax\TaxAndFeeRollupService;
@@ -51,6 +52,7 @@ class CreateAttendeeHandler
         private readonly TaxAndFeeRollupService       $taxAndFeeRollupService,
         private readonly OrderManagementService       $orderManagementService,
         private readonly DomainEventDispatcherService $domainEventDispatcherService,
+        private readonly AttendeeDayLicenceService    $attendeeDayLicenceService,
     )
     {
     }
@@ -99,6 +101,13 @@ class CreateAttendeeHandler
             $orderItem = $this->createOrderItem($attendeeDTO, $order, $product, $productPriceId);
 
             $attendee = $this->createAttendee($order, $attendeeDTO);
+
+            $this->attendeeDayLicenceService->recordForManualAttendee(
+                attendee: $attendee,
+                productPriceId: $productPriceId,
+                amountPaid: $attendeeDTO->amount_paid,
+                isUnderFreeAge: $attendeeDTO->is_under_licence_free_age,
+            );
 
             $this->orderManagementService->updateOrderTotals($order, collect([$orderItem]));
 

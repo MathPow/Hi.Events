@@ -6,6 +6,7 @@ import {useFormErrorResponseHandler} from "../../../hooks/useFormErrorResponseHa
 import {useForm} from "@mantine/form";
 import {LoadingOverlay, NumberInput, Select, Switch, TextInput} from "@mantine/core";
 import {useGetEvent} from "../../../queries/useGetEvent.ts";
+import {useGetEventSettings} from "../../../queries/useGetEventSettings.ts";
 import {CreateAttendeeRequest} from "../../../api/attendee.client.ts";
 import {useCreateAttendee} from "../../../mutations/useCreateAttendee.ts";
 import {showSuccess} from "../../../utilites/notifications.tsx";
@@ -26,6 +27,7 @@ export const CreateAttendeeModal = ({onClose}: GenericModalProps) => {
     const {eventId} = useParams();
     const errorHandler = useFormErrorResponseHandler();
     const {data: event, isFetched: isEventFetched} = useGetEvent(eventId);
+    const {data: eventSettings} = useGetEventSettings(eventId);
     const mutation = useCreateAttendee();
     const navigate = useNavigate();
     const eventProducts = getProductsFromEvent(event);
@@ -41,6 +43,7 @@ export const CreateAttendeeModal = ({onClose}: GenericModalProps) => {
             send_confirmation_email: true,
             taxes_and_fees: [],
             locale: getClientLocale() as SupportedLocales,
+            is_under_licence_free_age: false,
         },
     });
 
@@ -196,6 +199,15 @@ export const CreateAttendeeModal = ({onClose}: GenericModalProps) => {
                             />
                         )
                     }
+                )}
+
+                {eventSettings?.day_licence_enabled && Number(form.values.amount_paid) > 0 && (
+                    <Switch
+                        mt={20}
+                        label={t`Participant is 12 or under`}
+                        description={t`Otherwise, collect the Athlétisme Québec day licence ($5 plus taxes) yourself: you owe it to the federation.`}
+                        {...form.getInputProps('is_under_licence_free_age', {type: 'checkbox'})}
+                    />
                 )}
 
                 <Switch

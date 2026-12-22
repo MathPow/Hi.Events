@@ -171,7 +171,8 @@ class CreateEventService
             $eventSettings->setEventId($event->getId());
             $eventSettingsArray = $eventSettings->toArray();
 
-            unset($eventSettingsArray['id']);
+            // A sanction covers one event: its copy asks for the day licence again.
+            unset($eventSettingsArray['id'], $eventSettingsArray['day_licence_enabled']);
 
             $this->eventSettingsRepository->create($eventSettingsArray);
 

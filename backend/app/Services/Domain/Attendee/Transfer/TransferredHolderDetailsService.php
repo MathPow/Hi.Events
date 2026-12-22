@@ -10,6 +10,7 @@ use HiEvents\DomainObjects\Generated\AttendeeTransferDomainObjectAbstract;
 use HiEvents\DomainObjects\QuestionDomainObject;
 use HiEvents\DomainObjects\Status\AttendeeStatus;
 use HiEvents\Repository\Interfaces\AttendeeTransferRepositoryInterface;
+use HiEvents\Services\Domain\DayLicence\AttendeeDayLicenceService;
 use HiEvents\Services\Domain\Document\OrderDocumentCopyService;
 use HiEvents\Services\Domain\Question\ParticipantDetailsService;
 use Illuminate\Database\DatabaseManager;
@@ -29,6 +30,7 @@ class TransferredHolderDetailsService
         private readonly ParticipantDetailsService           $participantDetailsService,
         private readonly OrderDocumentCopyService            $orderDocumentCopyService,
         private readonly DatabaseManager                     $databaseManager,
+        private readonly AttendeeDayLicenceService           $attendeeDayLicenceService,
     )
     {
     }
@@ -65,14 +67,22 @@ class TransferredHolderDetailsService
             return;
         }
 
+        $needsAcknowledgement = $this->attendeeDayLicenceService->needsAcknowledgement($attendee);
+
+        if ($needsAcknowledgement && !filter_var($input['day_licence_acknowledged'] ?? false, FILTER_VALIDATE_BOOLEAN)) {
+            throw ValidationException::withMessages([
+                'day_licence_acknowledged' => __('You must acknowledge the day licence to continue.'),
+            ]);
+        }
+
         $this->databaseManager->transaction(function () use ($attendee, $questions, $input, $locale) {
             $this->participantDetailsService->saveAnswers($attendee, $questions, $input);
 
-            $this->orderDocumentCopyService->replaceUnsignedForAttendee(
-                $attendee,
-                $this->participantDetailsService->dateOfBirth($questions, $input),
-                $locale,
-            );
+            $dateOfBirth = $this->participantDetailsService->dateOfBirth($questions, $input);
+
+            $this->orderDocumentCopyService->replaceUnsignedForAttendee($attendee, $dateOfBirth, $locale);
+
+            $this->attendeeDayLicenceService->reassessForNewHolder($attendee, $dateOfBirth, now());
 
             $this->attendeeTransferRepository->updateFromArray($this->latestTransfer($attendee)->getId(), [
                 AttendeeTransferDomainObjectAbstract::DETAILS_COMPLETED_AT => now()->toDateTimeString(),

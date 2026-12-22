@@ -18,6 +18,7 @@ class EventsPerformanceReport extends AbstractOrganizerReportService
         $eventCurrencyFilter = $this->buildCurrencyFilter('e.currency', $currency);
         $eventFilter = $this->buildEventFilter('e.id');
         $ticketType = ProductType::TICKET->name;
+        $licenceType = ProductType::LICENCE->name;
 
         return <<<SQL
             WITH organizer_events AS (
@@ -25,6 +26,34 @@ class EventsPerformanceReport extends AbstractOrganizerReportService
                 FROM events
                 WHERE organizer_id = :organizer_id
                     AND deleted_at IS NULL
+            ),
+            -- Les licences journalieres ne sont pas des revenus de l'organisateur; un remboursement
+            -- les rend au prorata.
+            licence_totals AS (
+                SELECT oi.order_id, SUM(oi.total_gross) AS licence_gross
+                FROM order_items oi
+                INNER JOIN orders o ON oi.order_id = o.id
+                WHERE o.event_id IN (SELECT id FROM organizer_events)
+                    AND oi.product_type = '$licenceType'
+                    AND oi.deleted_at IS NULL
+                GROUP BY oi.order_id
+            ),
+            organizer_orders AS (
+                SELECT
+                    o.id,
+                    o.event_id,
+                    o.email,
+                    o.total_gross - COALESCE(lt.licence_gross, 0) AS total_gross,
+                    CASE
+                        WHEN COALESCE(lt.licence_gross, 0) = 0 OR o.total_gross = 0 THEN o.total_refunded
+                        ELSE ROUND(o.total_refunded * (o.total_gross - lt.licence_gross) / o.total_gross, 2)
+                    END AS total_refunded
+                FROM orders o
+                LEFT JOIN licence_totals lt ON lt.order_id = o.id
+                WHERE o.event_id IN (SELECT id FROM organizer_events)
+                    AND o.status = '$completedStatus'
+                    AND o.deleted_at IS NULL
+                    $orderCurrencyFilter
             ),
             order_stats AS (
                 SELECT
@@ -34,11 +63,7 @@ class EventsPerformanceReport extends AbstractOrganizerReportService
                     SUM(o.total_gross - o.total_refunded) AS net_revenue,
                     COUNT(DISTINCT o.id) AS total_orders,
                     COUNT(DISTINCT o.email) AS unique_customers
-                FROM orders o
-                WHERE o.event_id IN (SELECT id FROM organizer_events)
-                    AND o.status = '$completedStatus'
-                    AND o.deleted_at IS NULL
-                    $orderCurrencyFilter
+                FROM organizer_orders o
                 GROUP BY o.event_id
             ),
             product_stats AS (
@@ -51,6 +76,7 @@ class EventsPerformanceReport extends AbstractOrganizerReportService
                     AND o.status = '$completedStatus'
                     AND o.deleted_at IS NULL
                     AND oi.deleted_at IS NULL
+                    AND oi.product_type IS DISTINCT FROM '$licenceType'
                     $orderCurrencyFilter
                 GROUP BY o.event_id
             ),

@@ -42,6 +42,11 @@ class DayLicencePricingService
         return Currency::round(array_sum(array_column($this->unitTaxes($category), 'value')));
     }
 
+    public function unitTotal(DayLicenceCategory $category = DayLicenceCategory::STANDARD): float
+    {
+        return Currency::round($this->unitPrice($category) + $this->unitTax($category));
+    }
+
     /**
      * The age someone must be under, on the event's day, to get the licence free.
      */

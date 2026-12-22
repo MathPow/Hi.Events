@@ -68,11 +68,14 @@ class EventStatisticsIncrementServiceTest extends TestCase
 
         // Create mock order items
         $ticketOrderItem1 = Mockery::mock(OrderItemDomainObject::class);
+        $ticketOrderItem1->shouldReceive('getProductType')->andReturn('TICKET')->byDefault();
         $ticketOrderItem1->shouldReceive('getQuantity')->andReturn(2);
         $ticketOrderItem1->shouldReceive('getProductId')->andReturn(1);
         $ticketOrderItem1->shouldReceive('getTotalBeforeAdditions')->andReturn(100.00);
 
         $ticketOrderItem2 = Mockery::mock(OrderItemDomainObject::class);
+
+        $ticketOrderItem2->shouldReceive('getProductType')->andReturn('TICKET')->byDefault();
         $ticketOrderItem2->shouldReceive('getQuantity')->andReturn(1);
         $ticketOrderItem2->shouldReceive('getProductId')->andReturn(2);
         $ticketOrderItem2->shouldReceive('getTotalBeforeAdditions')->andReturn(50.00);
@@ -81,7 +84,7 @@ class EventStatisticsIncrementServiceTest extends TestCase
         $ticketOrderItems = new Collection([$ticketOrderItem1, $ticketOrderItem2]);
 
         // Create mock order
-        $order = Mockery::mock(OrderDomainObject::class);
+        $order = Mockery::mock(OrderDomainObject::class)->makePartial();
         $order->shouldReceive('getEventId')->andReturn($eventId);
         $order->shouldReceive('getId')->andReturn($orderId);
         $order->shouldReceive('getCreatedAt')->andReturn($orderDate);
@@ -238,6 +241,7 @@ class EventStatisticsIncrementServiceTest extends TestCase
 
         // Create mock order item
         $orderItem = Mockery::mock(OrderItemDomainObject::class);
+        $orderItem->shouldReceive('getProductType')->andReturn('TICKET')->byDefault();
         $orderItem->shouldReceive('getQuantity')->andReturn(2);
         $orderItem->shouldReceive('getProductId')->andReturn(1);
         $orderItem->shouldReceive('getTotalBeforeAdditions')->andReturn(100.00);
@@ -246,7 +250,7 @@ class EventStatisticsIncrementServiceTest extends TestCase
         $ticketOrderItems = new Collection([$orderItem]);
 
         // Create mock order
-        $order = Mockery::mock(OrderDomainObject::class);
+        $order = Mockery::mock(OrderDomainObject::class)->makePartial();
         $order->shouldReceive('getEventId')->andReturn($eventId);
         $order->shouldReceive('getId')->andReturn($orderId);
         $order->shouldReceive('getCreatedAt')->andReturn($orderDate);

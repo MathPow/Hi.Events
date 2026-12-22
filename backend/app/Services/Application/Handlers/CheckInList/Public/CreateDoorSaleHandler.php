@@ -85,6 +85,7 @@ class CreateDoorSaleHandler
                     locale: $doorSale->locale,
                     product_price_id: $price->getId(),
                     taxes_and_fees: $taxesAndFees,
+                    is_under_licence_free_age: $issued < $doorSale->underLicenceFreeAgeQuantity,
                 )));
             } catch (NoTicketsAvailableException $exception) {
                 // Another door took the last ticket between our check and this write. Tickets

@@ -2,7 +2,7 @@ import {publicApi} from "./public-client";
 import {
     Attendee,
     CheckInList,
-    DoorSaleProduct,
+    DoorSaleProductsResponse,
     DoorSaleRequest,
     GenericDataResponse,
     GenericPaginatedResponse,
@@ -54,7 +54,7 @@ export const publicCheckInClient = {
         return response.data;
     },
     getDoorSaleProducts: async (checkInListShortId: IdParam) => {
-        const response = await publicApi.get<GenericDataResponse<DoorSaleProduct[]>>(
+        const response = await publicApi.get<DoorSaleProductsResponse>(
             `/check-in-lists/${checkInListShortId}/door-sale-products`,
             {headers: checkInPinHeaders(checkInListShortId)},
         );

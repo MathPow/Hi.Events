@@ -28,6 +28,7 @@ export interface TicketTransferRecipient {
 // The new holder's own answers to the participant form, in the checkout's shape.
 export interface HolderDetailsInput {
     questions: { question_id: IdParam, response: Record<string, unknown> }[];
+    day_licence_acknowledged?: boolean;
 }
 
 export const ticketTransferClientPublic = {

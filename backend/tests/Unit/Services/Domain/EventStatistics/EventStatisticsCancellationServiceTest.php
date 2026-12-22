@@ -63,16 +63,19 @@ class EventStatisticsCancellationServiceTest extends TestCase
 
         // Create mock order items
         $ticketOrderItem1 = Mockery::mock(OrderItemDomainObject::class);
+        $ticketOrderItem1->shouldReceive('getProductType')->andReturn('TICKET')->byDefault();
         $ticketOrderItem1->shouldReceive('getQuantity')->andReturn(2);
 
         $ticketOrderItem2 = Mockery::mock(OrderItemDomainObject::class);
+
+        $ticketOrderItem2->shouldReceive('getProductType')->andReturn('TICKET')->byDefault();
         $ticketOrderItem2->shouldReceive('getQuantity')->andReturn(1);
 
         $orderItems = new Collection([$ticketOrderItem1, $ticketOrderItem2]);
         $ticketOrderItems = new Collection([$ticketOrderItem1, $ticketOrderItem2]);
 
         // Create mock order
-        $order = Mockery::mock(OrderDomainObject::class);
+        $order = Mockery::mock(OrderDomainObject::class)->makePartial();
         $order->shouldReceive('getEventId')->andReturn($eventId);
         $order->shouldReceive('getId')->andReturn($orderId);
         $order->shouldReceive('getCreatedAt')->andReturn($orderDate);
@@ -213,7 +216,7 @@ class EventStatisticsCancellationServiceTest extends TestCase
         $decrementedAt = '2024-01-15 09:00:00';
 
         // Create mock order with statistics already decremented
-        $order = Mockery::mock(OrderDomainObject::class);
+        $order = Mockery::mock(OrderDomainObject::class)->makePartial();
         $order->shouldReceive('getId')->andReturn($orderId);
         $order->shouldReceive('getEventId')->andReturn($eventId);
         $order->shouldReceive('getStatisticsDecrementedAt')->andReturn($decrementedAt);
@@ -255,7 +258,7 @@ class EventStatisticsCancellationServiceTest extends TestCase
 
     public function testAnOrderNeverCompletedLeavesTheStatisticsAlone(): void
     {
-        $order = Mockery::mock(OrderDomainObject::class);
+        $order = Mockery::mock(OrderDomainObject::class)->makePartial();
         $order->shouldReceive('getId')->andReturn(123);
         $order->shouldReceive('getEventId')->andReturn(1);
         $order->shouldReceive('getStatus')->andReturn('AWAITING_OFFLINE_PAYMENT');

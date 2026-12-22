@@ -22,7 +22,8 @@ use Illuminate\Support\Facades\DB;
  * vient de application_fee_amount, qui transporte la commission ET la
  * contribution (seul canal qui ramene de l'argent a la plateforme sur une
  * charge directe). La part contribution en est donc retiree, nette des frais de
- * traitement que la plateforme absorbe, pour ne garder que la commission.
+ * traitement que la plateforme absorbe, pour ne garder que la commission. Les
+ * licences journalieres passent par le meme canal et en sont retirees de meme.
  */
 class GetPlatformRevenueHandler
 {
@@ -36,6 +37,11 @@ class GetPlatformRevenueHandler
         AND o.payment_status = :paymentStatusPaid
         AND o.platform_contribution > 0
         AND (o.refund_status IS NULL OR o.refund_status <> :refundStatusRefunded)
+    SQL;
+
+    private const ORDER_LICENCES_TOTAL = <<<SQL
+        (SELECT COALESCE(SUM(oi.total_gross), 0) FROM order_items oi
+            WHERE oi.order_id = o.id AND oi.product_type = 'LICENCE' AND oi.deleted_at IS NULL)
     SQL;
 
     public function __construct(
@@ -172,6 +178,7 @@ class GetPlatformRevenueHandler
             : 'f.currency';
 
         $sinceCondition = $since !== null ? 'AND f.created_at >= :since' : '';
+        $licences = self::ORDER_LICENCES_TOTAL;
 
         $query = <<<SQL
             SELECT
@@ -180,7 +187,7 @@ class GetPlatformRevenueHandler
                     GREATEST(
                         f.amount - CASE
                             WHEN f.payment_method = :stripe
-                                THEN COALESCE(o.platform_contribution, 0) * :contributionRetention
+                                THEN (COALESCE(o.platform_contribution, 0) + {$licences}) * :contributionRetention
                             ELSE 0
                         END,
                         0
@@ -309,6 +316,7 @@ class GetPlatformRevenueHandler
     private function getCommissionsByEvent(?Carbon $since): array
     {
         $sinceCondition = $since !== null ? 'AND f.created_at >= :since' : '';
+        $licences = self::ORDER_LICENCES_TOTAL;
 
         $query = <<<SQL
             SELECT
@@ -318,7 +326,7 @@ class GetPlatformRevenueHandler
                     GREATEST(
                         f.amount - CASE
                             WHEN f.payment_method = :stripe
-                                THEN COALESCE(o.platform_contribution, 0) * :contributionRetention
+                                THEN (COALESCE(o.platform_contribution, 0) + {$licences}) * :contributionRetention
                             ELSE 0
                         END,
                         0

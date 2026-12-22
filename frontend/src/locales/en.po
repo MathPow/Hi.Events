@@ -58,6 +58,10 @@ msgstr "{0, plural, one {# in progress} other {# in progress}}"
 msgid "{0, plural, one {# not refunded} other {# not refunded}}"
 msgstr "{0, plural, one {# not refunded} other {# not refunded}}"
 
+#: src/components/routes/event/Settings/cards/DayLicenceSummaryTable.tsx:56
+msgid "{0, plural, one {# participant registered before the day licence was turned on and has none.} other {# participants registered before the day licence was turned on and have none.}}"
+msgstr "{0, plural, one {# participant registered before the day licence was turned on and has none.} other {# participants registered before the day licence was turned on and have none.}}"
+
 #: src/components/routes/event/Settings/cards/WeatherCard.tsx:117
 msgid "{0, plural, one {# person told by email.} other {# people told by email.}}"
 msgstr "{0, plural, one {# person told by email.} other {# people told by email.}}"
@@ -116,7 +120,7 @@ msgstr "{0} created successfully"
 msgid "{0} in the last {revenueDays} days"
 msgstr "{0} in the last {revenueDays} days"
 
-#: src/components/common/CheckIn/DoorSaleModal.tsx:142
+#: src/components/common/CheckIn/DoorSaleModal.tsx:150
 msgid "{0} left"
 msgstr "{0} left"
 
@@ -1129,7 +1133,7 @@ msgstr "Add Question"
 msgid "Add Tax or Fee"
 msgstr "Add Tax or Fee"
 
-#: src/components/routes/event/Settings/cards/DayLicenceCard.tsx:37
+#: src/components/routes/event/Settings/cards/DayLicenceCard.tsx:38
 msgid "Add the Athlétisme Québec day licence"
 msgstr "Add the Athlétisme Québec day licence"
 
@@ -1236,8 +1240,8 @@ msgstr "Address"
 msgid "Address line 1"
 msgstr "Address line 1"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:957
 #: src/components/routes/product-widget/CollectInformation/index.tsx:958
+#: src/components/routes/product-widget/CollectInformation/index.tsx:959
 msgid "Address Line 1"
 msgstr "Address Line 1"
 
@@ -1245,8 +1249,8 @@ msgstr "Address Line 1"
 msgid "Address line 2"
 msgstr "Address line 2"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:962
 #: src/components/routes/product-widget/CollectInformation/index.tsx:963
+#: src/components/routes/product-widget/CollectInformation/index.tsx:964
 msgid "Address Line 2"
 msgstr "Address Line 2"
 
@@ -1350,7 +1354,7 @@ msgstr "Aid Station"
 msgid "Alberta"
 msgstr "Alberta"
 
-#: src/components/common/CheckIn/DoorSaleModal.tsx:157
+#: src/components/common/CheckIn/DoorSaleModal.tsx:180
 msgid "Alex"
 msgstr "Alex"
 
@@ -1524,6 +1528,10 @@ msgstr "Already Refunded"
 msgid "Also cancel this order"
 msgstr "Also cancel this order"
 
+#: src/components/common/CheckIn/DoorSaleModal.tsx:172
+msgid "Also collect {licenceTotal} for the Athlétisme Québec day licence. The organizer hands it over to the federation."
+msgstr "Also collect {licenceTotal} for the Athlétisme Québec day licence. The organizer hands it over to the federation."
+
 #: src/components/modals/CancelOrderModal/index.tsx:76
 msgid "Also refund this order"
 msgstr "Also refund this order"
@@ -1551,7 +1559,7 @@ msgstr "Always open"
 msgid "Amount"
 msgstr "Amount"
 
-#: src/components/modals/CreateAttendeeModal/index.tsx:176
+#: src/components/modals/CreateAttendeeModal/index.tsx:179
 msgid "Amount paid ({0})"
 msgstr "Amount paid ({0})"
 
@@ -2020,7 +2028,7 @@ msgstr "Attendance and check-ins"
 #: src/components/modals/ManageAttendeeModal/index.tsx:207
 #: src/components/routes/event/OrdersAndAttendees/AttendeesTab.tsx:285
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:89
-#: src/components/routes/product-widget/CollectInformation/index.tsx:766
+#: src/components/routes/product-widget/CollectInformation/index.tsx:767
 msgid "Attendee"
 msgstr "Attendee"
 
@@ -2119,7 +2127,7 @@ msgstr "attendees"
 #: src/components/routes/organizer/Reports/index.tsx:164
 #: src/components/routes/organizer/Reports/index.tsx:190
 #: src/components/routes/organizer/Reports/reportPanels.tsx:340
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1041
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1038
 #: src/components/routes/product-widget/Payment/index.tsx:177
 msgid "Attendees"
 msgstr "Attendees"
@@ -2267,9 +2275,9 @@ msgid "Back to documents"
 msgstr "Back to documents"
 
 #: src/components/layouts/Checkout/CheckoutTopBar/index.tsx:31
-#: src/components/routes/product-widget/CollectInformation/index.tsx:653
-#: src/components/routes/product-widget/CollectInformation/index.tsx:683
-#: src/components/routes/product-widget/CollectInformation/index.tsx:712
+#: src/components/routes/product-widget/CollectInformation/index.tsx:654
+#: src/components/routes/product-widget/CollectInformation/index.tsx:684
+#: src/components/routes/product-widget/CollectInformation/index.tsx:713
 #: src/components/routes/product-widget/Payment/index.tsx:103
 #: src/components/routes/product-widget/Payment/index.tsx:136
 msgid "Back to Event"
@@ -2381,7 +2389,7 @@ msgstr "Billetterie Dehors: 2.5% + Stripe 2.9% + $0.30. Eventbrite in Canada, ac
 msgid "Billing"
 msgstr "Billing"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:951
+#: src/components/routes/product-widget/CollectInformation/index.tsx:952
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:297
 msgid "Billing Address"
 msgstr "Billing Address"
@@ -2523,7 +2531,7 @@ msgstr "By account"
 msgid "By age"
 msgstr "By age"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1090
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1087
 #: src/components/routes/product-widget/Payment/index.tsx:274
 msgid "By continuing, you agree to the <0>{0} Terms of Service</0>"
 msgstr "By continuing, you agree to the <0>{0} Terms of Service</0>"
@@ -2598,7 +2606,7 @@ msgstr "Campaign"
 msgid "Can't find a ticket?"
 msgstr "Can't find a ticket?"
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:159
+#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:160
 msgid "Can't make it?"
 msgstr "Can't make it?"
 
@@ -2833,7 +2841,7 @@ msgstr "Check in {0} {1}"
 msgid "Check in and mark order as paid"
 msgstr "Check in and mark order as paid"
 
-#: src/components/common/CheckIn/DoorSaleModal.tsx:174
+#: src/components/common/CheckIn/DoorSaleModal.tsx:197
 msgid "Check in immediately"
 msgstr "Check in immediately"
 
@@ -3041,8 +3049,8 @@ msgstr "Choosing a leg someone already has swaps it with them."
 #: src/components/routes/event/Settings/cards/LocationCard.tsx:158
 #: src/components/routes/organizer/Settings/organization/AddressCard.tsx:73
 #: src/components/routes/organizer/Settings/tabs/TabSkeletons.tsx:56
-#: src/components/routes/product-widget/CollectInformation/index.tsx:968
 #: src/components/routes/product-widget/CollectInformation/index.tsx:969
+#: src/components/routes/product-widget/CollectInformation/index.tsx:970
 msgid "City"
 msgstr "City"
 
@@ -3208,6 +3216,10 @@ msgstr "Collected"
 msgid "Collected by the ticketing platform"
 msgstr "Collected by the ticketing platform"
 
+#: src/components/routes/event/Settings/cards/DayLicenceSummaryTable.tsx:38
+msgid "Collected online"
+msgstr "Collected online"
+
 #: src/components/routes/organizer/OrganizerHomepageDesigner/AccentSection.tsx:74
 msgid "Color code"
 msgstr "Color code"
@@ -3251,11 +3263,11 @@ msgstr "Complete"
 msgid "Complete or delete the unfinished questions before publishing."
 msgstr "Complete or delete the unfinished questions before publishing."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1086
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1083
 msgid "Complete Order"
 msgstr "Complete Order"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:663
+#: src/components/routes/product-widget/CollectInformation/index.tsx:664
 #: src/components/routes/product-widget/Payment/index.tsx:260
 msgid "Complete Payment"
 msgstr "Complete Payment"
@@ -3264,11 +3276,11 @@ msgstr "Complete Payment"
 msgid "Complete Stripe Setup"
 msgstr "Complete Stripe Setup"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:905
+#: src/components/routes/product-widget/CollectInformation/index.tsx:906
 msgid "Complete your order to secure your tickets. This offer is time-limited, so don't wait too long."
 msgstr "Complete your order to secure your tickets. This offer is time-limited, so don't wait too long."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:661
+#: src/components/routes/product-widget/CollectInformation/index.tsx:662
 msgid "Complete your payment to secure your tickets."
 msgstr "Complete your payment to secure your tickets."
 
@@ -3344,7 +3356,7 @@ msgid "Confirm"
 msgstr "Confirm"
 
 #: src/components/modals/TransferTicketModal/index.tsx:198
-#: src/components/routes/product-widget/CollectInformation/index.tsx:939
+#: src/components/routes/product-widget/CollectInformation/index.tsx:940
 msgid "Confirm email"
 msgstr "Confirm email"
 
@@ -3501,7 +3513,7 @@ msgstr "Continue to Checkout"
 msgid "Continue to event creation"
 msgstr "Continue to event creation"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1086
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1083
 msgid "Continue to Payment"
 msgstr "Continue to Payment"
 
@@ -3691,7 +3703,7 @@ msgstr "Could not update the deposit"
 #: src/components/common/CheckoutQuestion/index.tsx:174
 #: src/components/routes/event/Settings/cards/LocationCard.tsx:163
 #: src/components/routes/organizer/Settings/organization/AddressCard.tsx:78
-#: src/components/routes/product-widget/CollectInformation/index.tsx:985
+#: src/components/routes/product-widget/CollectInformation/index.tsx:986
 msgid "Country"
 msgstr "Country"
 
@@ -3778,7 +3790,7 @@ msgstr "Create an event"
 msgid "Create an organizer account"
 msgstr "Create an organizer account"
 
-#: src/components/modals/CreateAttendeeModal/index.tsx:207
+#: src/components/modals/CreateAttendeeModal/index.tsx:219
 msgid "Create Attendee"
 msgstr "Create Attendee"
 
@@ -4116,7 +4128,7 @@ msgstr "Dates to create"
 msgid "Day"
 msgstr "Day"
 
-#: src/components/routes/event/Settings/cards/DayLicenceCard.tsx:33
+#: src/components/routes/event/Settings/cards/DayLicenceCard.tsx:34
 msgid "Day licence"
 msgstr "Day licence"
 
@@ -4722,7 +4734,7 @@ msgstr "Each member buys their own ticket and runs under the team's name. The fi
 msgid "Each member buys their own ticket, then creates or joins their team from their ticket's page. The team is in the participants export."
 msgstr "Each member buys their own ticket, then creates or joins their team from their ticket's page. The team is in the participants export."
 
-#: src/components/routes/event/Settings/cards/DayLicenceCard.tsx:38
+#: src/components/routes/event/Settings/cards/DayLicenceCard.tsx:39
 msgid "Each participant pays a $5 licence (plus taxes) at checkout, shown on its own line. It is free for children 12 and under and for free registrations. The money goes to Athlétisme Québec, not to you. Each participant fills in their own form, with their date of birth."
 msgstr "Each participant pays a $5 licence (plus taxes) at checkout, shown on its own line. It is free for children 12 and under and for free registrations. The money goes to Athlétisme Québec, not to you. Each participant fills in their own form, with their date of birth."
 
@@ -4922,7 +4934,7 @@ msgid "Eligible for an official tax receipt."
 msgstr "Eligible for an official tax receipt."
 
 #: src/components/common/AttendeeDetails/index.tsx:37
-#: src/components/common/CheckIn/DoorSaleModal.tsx:168
+#: src/components/common/CheckIn/DoorSaleModal.tsx:191
 #: src/components/common/OrderDetails/index.tsx:31
 #: src/components/common/QuestionsTable/index.tsx:217
 #: src/components/common/ShareIcon/index.tsx:80
@@ -4940,15 +4952,15 @@ msgstr "Eligible for an official tax receipt."
 #: src/components/routes/auth/Login/index.tsx:70
 #: src/components/routes/auth/Register/index.tsx:156
 #: src/components/routes/my-tickets/index.tsx:539
-#: src/components/routes/product-widget/CollectInformation/index.tsx:803
-#: src/components/routes/product-widget/CollectInformation/index.tsx:929
+#: src/components/routes/product-widget/CollectInformation/index.tsx:804
+#: src/components/routes/product-widget/CollectInformation/index.tsx:930
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:66
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:66
 #: src/components/routes/profile/ManageProfile/index.tsx:188
 msgid "Email"
 msgstr "Email"
 
-#: src/components/modals/CreateAttendeeModal/index.tsx:143
+#: src/components/modals/CreateAttendeeModal/index.tsx:146
 #: src/components/modals/ManageAttendeeModal/index.tsx:114
 #: src/components/modals/ManageOrderModal/index.tsx:158
 #: src/components/routes/admin/RegistrationInvites/index.tsx:221
@@ -4959,7 +4971,7 @@ msgstr "Email address"
 msgid "Email address copied to clipboard"
 msgstr "Email address copied to clipboard"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:160
+#: src/components/routes/product-widget/CollectInformation/index.tsx:161
 msgid "Email addresses do not match"
 msgstr "Email addresses do not match"
 
@@ -5128,7 +5140,7 @@ msgstr "Ends"
 
 #: src/components/common/LanguageSwitcher/index.tsx:19
 #: src/components/common/LanguageSwitcher/index.tsx:131
-#: src/components/modals/CreateAttendeeModal/index.tsx:156
+#: src/components/modals/CreateAttendeeModal/index.tsx:159
 msgid "English"
 msgstr "English"
 
@@ -5152,7 +5164,7 @@ msgstr "Enter affiliate email (optional)"
 msgid "Enter affiliate name"
 msgstr "Enter affiliate name"
 
-#: src/components/modals/CreateAttendeeModal/index.tsx:181
+#: src/components/modals/CreateAttendeeModal/index.tsx:184
 msgid "Enter an amount excluding taxes and fees."
 msgstr "Enter an amount excluding taxes and fees."
 
@@ -5535,6 +5547,10 @@ msgstr "Examples: \"T-shirt size\", \"Meal preference\", \"Job title\""
 msgid "Exception"
 msgstr "Exception"
 
+#: src/components/routes/event/Settings/cards/DayLicenceSummaryTable.tsx:37
+msgid "Exempt members"
+msgstr "Exempt members"
+
 #: src/components/layouts/AppLayout/Sidebar/index.tsx:136
 #: src/components/layouts/AppLayout/Sidebar/index.tsx:138
 msgid "Expand sidebar"
@@ -5619,6 +5635,10 @@ msgstr "Export started. Preparing file..."
 #: src/components/common/OrganizerReportTable/index.tsx:204
 msgid "Export successful"
 msgstr "Export successful"
+
+#: src/components/routes/event/Settings/cards/DayLicenceSummaryTable.tsx:62
+msgid "Export the licences (CSV)"
+msgstr "Export the licences (CSV)"
 
 #: src/components/routes/event/Affiliates/index.tsx:42
 msgid "Exporting Affiliates"
@@ -6016,8 +6036,8 @@ msgstr "Finish of the route"
 msgid "Finish Stripe Setup"
 msgstr "Finish Stripe Setup"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:794
-#: src/components/routes/product-widget/CollectInformation/index.tsx:921
+#: src/components/routes/product-widget/CollectInformation/index.tsx:795
+#: src/components/routes/product-widget/CollectInformation/index.tsx:922
 msgid "First and last name"
 msgstr "First and last name"
 
@@ -6025,8 +6045,8 @@ msgstr "First and last name"
 msgid "First Invoice Number"
 msgstr "First Invoice Number"
 
-#: src/components/common/CheckIn/DoorSaleModal.tsx:156
-#: src/components/modals/CreateAttendeeModal/index.tsx:129
+#: src/components/common/CheckIn/DoorSaleModal.tsx:179
+#: src/components/modals/CreateAttendeeModal/index.tsx:132
 #: src/components/modals/ManageAttendeeModal/index.tsx:110
 #: src/components/modals/ManageOrderModal/index.tsx:145
 #: src/components/routes/organizer/Emails/AutomaticEmails.tsx:62
@@ -6100,7 +6120,7 @@ msgstr "Flash is not available on this device"
 msgid "Footer"
 msgstr "Footer"
 
-#: src/components/routes/event/Settings/cards/DayLicenceCard.tsx:34
+#: src/components/routes/event/Settings/cards/DayLicenceCard.tsx:35
 msgid "For an event sanctioned by Athlétisme Québec."
 msgstr "For an event sanctioned by Athlétisme Québec."
 
@@ -6150,6 +6170,14 @@ msgctxt "price type"
 msgid "Free"
 msgstr "Free"
 
+#: src/components/routes/event/Settings/cards/DayLicenceSummaryTable.tsx:35
+msgid "Free licences, 12 and under"
+msgstr "Free licences, 12 and under"
+
+#: src/components/routes/event/Settings/cards/DayLicenceSummaryTable.tsx:36
+msgid "Free licences, free registration"
+msgstr "Free licences, free registration"
+
 #: src/components/routes/landing/index.tsx:920
 msgid "Free or paid, one link"
 msgstr "Free or paid, one link"
@@ -6194,8 +6222,8 @@ msgstr "From their ticket. The new participant receives a new ticket by email, s
 #: src/components/common/DocumentSigning/index.tsx:157
 #: src/components/common/WaiverSignature/index.tsx:33
 #: src/components/routes/auth/Register/index.tsx:148
-#: src/components/routes/product-widget/CollectInformation/index.tsx:793
-#: src/components/routes/product-widget/CollectInformation/index.tsx:920
+#: src/components/routes/product-widget/CollectInformation/index.tsx:794
+#: src/components/routes/product-widget/CollectInformation/index.tsx:921
 msgid "Full name"
 msgstr "Full name"
 
@@ -6302,11 +6330,11 @@ msgstr "Give your event a name"
 msgid "Give your team a name."
 msgstr "Give your team a name."
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:163
+#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:164
 msgid "Give your ticket to someone else, until {transferDeadline}."
 msgstr "Give your ticket to someone else, until {transferDeadline}."
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:164
+#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:165
 msgid "Give your ticket to someone else."
 msgstr "Give your ticket to someone else."
 
@@ -6318,7 +6346,7 @@ msgstr "Go back to the default version"
 msgid "Go back to the default version of this email? Your version will be deleted."
 msgstr "Go back to the default version of this email? Your version will be deleted."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:700
+#: src/components/routes/product-widget/CollectInformation/index.tsx:701
 msgid "Go to Event Page"
 msgstr "Go to Event Page"
 
@@ -6607,11 +6635,15 @@ msgstr "How is it signed?"
 msgid "How it works"
 msgstr "How it works"
 
+#: src/components/common/CheckIn/DoorSaleModal.tsx:167
+msgid "How many are 12 or under?"
+msgstr "How many are 12 or under?"
+
 #: src/components/forms/PromoCodeForm/index.tsx:114
 msgid "How many times can this code be used?"
 msgstr "How many times can this code be used?"
 
-#: src/components/common/CheckIn/DoorSaleModal.tsx:150
+#: src/components/common/CheckIn/DoorSaleModal.tsx:158
 msgid "How many?"
 msgstr "How many?"
 
@@ -6649,7 +6681,7 @@ msgstr "https://webhook-domain.com/webhook"
 msgid "Hungarian"
 msgstr "Hungarian"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1032
+#: src/components/common/DayLicenceAcknowledgement/index.tsx:8
 msgid "I acknowledge that a $5 day licence (+QST/GST/fees) or a regular Athlétisme Québec/Athletics Canada membership is required to take part in this event. The day licence is a one-day right of access to an event sanctioned by Athlétisme Québec and contributes to the development of running in Québec and in Canada. It includes civil liability insurance and accident insurance, and is free for children 12 and under. For any question, contact Athlétisme Québec at info@athletisme.qc.ca"
 msgstr "I acknowledge that a $5 day licence (+QST/GST/fees) or a regular Athlétisme Québec/Athletics Canada membership is required to take part in this event. The day licence is a one-day right of access to an event sanctioned by Athlétisme Québec and contributes to the development of running in Québec and in Canada. It includes civil liability insurance and accident insurance, and is free for children 12 and under. For any question, contact Athlétisme Québec at info@athletisme.qc.ca"
 
@@ -7085,7 +7117,7 @@ msgstr "Italian"
 msgid "Italic"
 msgstr "Italic"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:766
+#: src/components/routes/product-widget/CollectInformation/index.tsx:767
 msgid "Item"
 msgstr "Item"
 
@@ -7123,7 +7155,7 @@ msgstr "Job Name"
 msgid "Job queued for retry"
 msgstr "Job queued for retry"
 
-#: src/components/modals/CreateAttendeeModal/index.tsx:137
+#: src/components/modals/CreateAttendeeModal/index.tsx:140
 msgid "Johnson"
 msgstr "Johnson"
 
@@ -7166,7 +7198,7 @@ msgstr "just now"
 msgid "Keep it"
 msgstr "Keep it"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1024
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1025
 msgid "Keep me updated on news and events from {0}"
 msgstr "Keep me updated on news and events from {0}"
 
@@ -7187,7 +7219,7 @@ msgstr "Label"
 #: src/components/common/AttendeeDetails/index.tsx:63
 #: src/components/common/LanguageSwitcher/index.tsx:122
 #: src/components/common/PublicPageFooter/index.tsx:16
-#: src/components/modals/CreateAttendeeModal/index.tsx:155
+#: src/components/modals/CreateAttendeeModal/index.tsx:158
 #: src/components/routes/landing/index.tsx:200
 #: src/components/routes/landing/index.tsx:976
 #: src/components/routes/profile/ManageProfile/index.tsx:229
@@ -7271,8 +7303,8 @@ msgstr "Last contribution"
 msgid "Last login: {when}"
 msgstr "Last login: {when}"
 
-#: src/components/common/CheckIn/DoorSaleModal.tsx:162
-#: src/components/modals/CreateAttendeeModal/index.tsx:136
+#: src/components/common/CheckIn/DoorSaleModal.tsx:185
+#: src/components/modals/CreateAttendeeModal/index.tsx:139
 #: src/components/modals/ManageAttendeeModal/index.tsx:111
 #: src/components/modals/ManageOrderModal/index.tsx:151
 msgid "Last name"
@@ -7699,7 +7731,7 @@ msgstr "Manage order"
 msgid "Manage the Stripe account"
 msgstr "Manage the Stripe account"
 
-#: src/components/modals/CreateAttendeeModal/index.tsx:117
+#: src/components/modals/CreateAttendeeModal/index.tsx:120
 msgid "Manage tickets"
 msgstr "Manage tickets"
 
@@ -7719,8 +7751,8 @@ msgstr "Manitoba"
 msgid "Manual offer"
 msgstr "Manual offer"
 
-#: src/components/modals/CreateAttendeeModal/index.tsx:108
-#: src/components/modals/CreateAttendeeModal/index.tsx:124
+#: src/components/modals/CreateAttendeeModal/index.tsx:111
+#: src/components/modals/CreateAttendeeModal/index.tsx:127
 msgid "Manually Add Attendee"
 msgstr "Manually Add Attendee"
 
@@ -8138,9 +8170,9 @@ msgstr "Name, introduction, networks and FAQ"
 
 #: src/components/routes/auth/Login/index.tsx:71
 #: src/components/routes/auth/Register/index.tsx:157
-#: src/components/routes/product-widget/CollectInformation/index.tsx:804
-#: src/components/routes/product-widget/CollectInformation/index.tsx:930
-#: src/components/routes/product-widget/CollectInformation/index.tsx:940
+#: src/components/routes/product-widget/CollectInformation/index.tsx:805
+#: src/components/routes/product-widget/CollectInformation/index.tsx:931
+#: src/components/routes/product-widget/CollectInformation/index.tsx:941
 msgid "name@example.com"
 msgstr "name@example.com"
 
@@ -9017,7 +9049,7 @@ msgstr "Once you create an event, you'll see it here."
 msgid "Once you start collecting data, you'll see it here."
 msgstr "Once you start collecting data, you'll see it here."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1042
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1039
 msgid "One form per ticket."
 msgstr "One form per ticket."
 
@@ -9211,7 +9243,7 @@ msgstr "Optional prefix for invoice numbers (e.g., INV-)"
 msgid "Optional. Add automatic info (first name, event, date…) with the last button of the toolbar."
 msgstr "Optional. Add automatic info (first name, event, date…) with the last button of the toolbar."
 
-#: src/components/common/CheckIn/DoorSaleModal.tsx:169
+#: src/components/common/CheckIn/DoorSaleModal.tsx:192
 msgid "Optional. If given, the ticket and its QR code are emailed to the buyer."
 msgstr "Optional. If given, the ticket and its QR code are emailed to the buyer."
 
@@ -9290,7 +9322,7 @@ msgstr "Order #{0} was not completed in time and its tickets were released. If y
 
 #: src/components/routes/event/Deposits/index.tsx:347
 #: src/components/routes/organizer/Emails/AutomaticEmails.tsx:72
-#: src/components/routes/product-widget/CollectInformation/index.tsx:680
+#: src/components/routes/product-widget/CollectInformation/index.tsx:681
 msgid "Order cancelled"
 msgstr "Order cancelled"
 
@@ -9302,7 +9334,7 @@ msgstr "Order Cancelled"
 msgid "Order changed"
 msgstr "Order changed"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:670
+#: src/components/routes/product-widget/CollectInformation/index.tsx:671
 msgid "Order complete"
 msgstr "Order complete"
 
@@ -9355,7 +9387,7 @@ msgstr "Order marked as paid"
 msgid "Order Marked as Paid"
 msgstr "Order Marked as Paid"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:695
+#: src/components/routes/product-widget/CollectInformation/index.tsx:696
 msgid "Order not found"
 msgstr "Order not found"
 
@@ -9408,7 +9440,7 @@ msgstr "Order Updated"
 msgid "Order updated successfully"
 msgstr "Order updated successfully"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:650
+#: src/components/routes/product-widget/CollectInformation/index.tsx:651
 msgid "Order was cancelled"
 msgstr "Order was cancelled"
 
@@ -9594,6 +9626,10 @@ msgstr "Other lists (ticket not included)"
 msgid "Other outings by {organizerName}"
 msgstr "Other outings by {organizerName}"
 
+#: src/components/modals/CreateAttendeeModal/index.tsx:208
+msgid "Otherwise, collect the Athlétisme Québec day licence ($5 plus taxes) yourself: you owe it to the federation."
+msgstr "Otherwise, collect the Athlétisme Québec day licence ($5 plus taxes) yourself: you owe it to the federation."
+
 #: src/components/routes/admin/Messages/index.tsx:107
 msgid "Outgoing Messages"
 msgstr "Outgoing Messages"
@@ -9618,6 +9654,10 @@ msgstr "Overview"
 msgctxt "reports section"
 msgid "Overview"
 msgstr "Overview"
+
+#: src/components/routes/event/Settings/cards/DayLicenceSummaryTable.tsx:39
+msgid "Owed by you (door sales, manual entries, transfers)"
+msgstr "Owed by you (door sales, manual entries, transfers)"
 
 #: src/components/common/AdminAccountsTable/index.tsx:46
 msgid "Owner"
@@ -9650,7 +9690,7 @@ msgstr "Page URL"
 msgid "Page views"
 msgstr "Page views"
 
-#: src/components/modals/CreateAttendeeModal/index.tsx:191
+#: src/components/modals/CreateAttendeeModal/index.tsx:194
 msgid "paid"
 msgstr "paid"
 
@@ -9666,6 +9706,10 @@ msgstr "Paid"
 #: src/components/routes/admin/Attribution/index.tsx:52
 msgid "Paid Accounts"
 msgstr "Paid Accounts"
+
+#: src/components/routes/event/Settings/cards/DayLicenceSummaryTable.tsx:34
+msgid "Paid licences"
+msgstr "Paid licences"
 
 #: src/components/routes/admin/PlatformRevenue/RevenueBreakdown.tsx:53
 msgid "Paid orders"
@@ -9723,7 +9767,7 @@ msgstr "Partially refunded: {0}"
 msgid "Participant"
 msgstr "Participant"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:739
+#: src/components/routes/product-widget/CollectInformation/index.tsx:740
 msgid "participant {number}"
 msgstr "participant {number}"
 
@@ -9734,6 +9778,10 @@ msgstr "Participant form"
 #: src/components/common/QuestionsTable/index.tsx:306
 msgid "Participant form added"
 msgstr "Participant form added"
+
+#: src/components/modals/CreateAttendeeModal/index.tsx:207
+msgid "Participant is 12 or under"
+msgstr "Participant is 12 or under"
 
 #: src/components/common/OrganizerDocument/blocks.ts:24
 #: src/components/routes/organizer/Documents/DocumentEditor/index.tsx:666
@@ -9848,11 +9896,11 @@ msgstr "Paste URL"
 msgid "Paste your LiveTrack link."
 msgstr "Paste your LiveTrack link."
 
-#: src/components/modals/CreateAttendeeModal/index.tsx:130
+#: src/components/modals/CreateAttendeeModal/index.tsx:133
 msgid "Patrick"
 msgstr "Patrick"
 
-#: src/components/modals/CreateAttendeeModal/index.tsx:144
+#: src/components/modals/CreateAttendeeModal/index.tsx:147
 msgid "patrick@acme.com"
 msgstr "patrick@acme.com"
 
@@ -10187,7 +10235,7 @@ msgstr "Please enter a valid URL"
 msgid "Please enter the 5-digit code"
 msgstr "Please enter the 5-digit code"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:69
+#: src/components/routes/product-widget/CollectInformation/index.tsx:70
 msgid "Please enter your first and last name."
 msgstr "Please enter your first and last name."
 
@@ -10541,7 +10589,7 @@ msgstr "Promo code"
 msgid "Promo Code"
 msgstr "Promo Code"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:349
+#: src/components/routes/product-widget/CollectInformation/index.tsx:350
 msgid "Promo code applied"
 msgstr "Promo code applied"
 
@@ -10549,7 +10597,7 @@ msgstr "Promo code applied"
 msgid "Promo Code page"
 msgstr "Promo Code page"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:351
+#: src/components/routes/product-widget/CollectInformation/index.tsx:352
 msgid "Promo code removed"
 msgstr "Promo code removed"
 
@@ -10715,7 +10763,7 @@ msgstr "Questions"
 msgid "Questions & Answers"
 msgstr "Questions & Answers"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:834
+#: src/components/routes/product-widget/CollectInformation/index.tsx:835
 msgid "Questions added by the organizer."
 msgstr "Questions added by the organizer."
 
@@ -10763,7 +10811,7 @@ msgstr "Reach {count} registered participants."
 msgid "Reactivate"
 msgstr "Reactivate"
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:130
+#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:131
 msgid "Read and sign below. Without it, you sign at the entrance before being let in."
 msgstr "Read and sign below. Without it, you sign at the entrance before being let in."
 
@@ -11504,7 +11552,7 @@ msgstr "Sales, orders and fill rate per event."
 msgid "Sales:"
 msgstr "Sales:"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:781
+#: src/components/routes/product-widget/CollectInformation/index.tsx:782
 msgid "Same person as the buyer"
 msgstr "Same person as the buyer"
 
@@ -11517,7 +11565,7 @@ msgstr "Saskatchewan"
 #: src/components/routes/admin/AssistantUsage/BudgetCard.tsx:54
 #: src/components/routes/event/Teams/index.tsx:45
 #: src/components/routes/organizer/Emails/EmailMessageEditor.tsx:86
-#: src/components/routes/product-widget/AttendeeProductAndInformation/HolderDetailsCard.tsx:49
+#: src/components/routes/product-widget/AttendeeProductAndInformation/HolderDetailsCard.tsx:58
 #: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:65
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:86
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:86
@@ -11864,7 +11912,7 @@ msgstr "Select a configuration"
 msgid "Select a message to view its contents"
 msgstr "Select a message to view its contents"
 
-#: src/components/common/CheckIn/DoorSaleModal.tsx:134
+#: src/components/common/CheckIn/DoorSaleModal.tsx:142
 msgid "Select a ticket"
 msgstr "Select a ticket"
 
@@ -11941,7 +11989,7 @@ msgstr "Select the country where VAT is registered"
 msgid "Select the messaging tier for this account. This controls message limits and link permissions."
 msgstr "Select the messaging tier for this account. This controls message limits and link permissions."
 
-#: src/components/modals/CreateAttendeeModal/index.tsx:161
+#: src/components/modals/CreateAttendeeModal/index.tsx:164
 msgid "Select Ticket"
 msgstr "Select Ticket"
 
@@ -11978,7 +12026,7 @@ msgstr "Select..."
 msgid "Self-service for attendees"
 msgstr "Self-service for attendees"
 
-#: src/components/common/CheckIn/DoorSaleModal.tsx:185
+#: src/components/common/CheckIn/DoorSaleModal.tsx:208
 msgid "Sell"
 msgstr "Sell"
 
@@ -11987,7 +12035,7 @@ msgstr "Sell"
 msgid "Sell a ticket"
 msgstr "Sell a ticket"
 
-#: src/components/common/CheckIn/DoorSaleModal.tsx:114
+#: src/components/common/CheckIn/DoorSaleModal.tsx:122
 msgid "Sell a ticket at the door"
 msgstr "Sell a ticket at the door"
 
@@ -12064,7 +12112,7 @@ msgstr "Send Message"
 msgid "Send now"
 msgstr "Send now"
 
-#: src/components/modals/CreateAttendeeModal/index.tsx:203
+#: src/components/modals/CreateAttendeeModal/index.tsx:215
 msgid "Send order confirmation and ticket email"
 msgstr "Send order confirmation and ticket email"
 
@@ -12382,7 +12430,7 @@ msgstr "Shown with the amount on the order and in the confirmation email."
 msgid "Shows common address fields, including country"
 msgstr "Shows common address fields, including country"
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:134
+#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:135
 msgid "Sign"
 msgstr "Sign"
 
@@ -12527,7 +12575,7 @@ msgstr "Someone wrote to you with the Contact button. Click to read it."
 
 #: src/components/common/ErrorDisplay/index.tsx:38
 #: src/components/routes/auth/AcceptInvitation/index.tsx:48
-#: src/components/routes/product-widget/CollectInformation/index.tsx:709
+#: src/components/routes/product-widget/CollectInformation/index.tsx:710
 #: src/components/routes/product-widget/CollectInformation/OrderAddOns/index.tsx:51
 #: src/components/routes/product-widget/Payment/index.tsx:100
 #: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:123
@@ -12683,8 +12731,8 @@ msgid "Starting templates"
 msgstr "Starting templates"
 
 #: src/components/common/CheckoutQuestion/index.tsx:165
-#: src/components/routes/product-widget/CollectInformation/index.tsx:974
 #: src/components/routes/product-widget/CollectInformation/index.tsx:975
+#: src/components/routes/product-widget/CollectInformation/index.tsx:976
 msgid "State or Region"
 msgstr "State or Region"
 
@@ -12902,7 +12950,7 @@ msgstr "Successfully confirmed email address"
 msgid "Successfully confirmed email change"
 msgstr "Successfully confirmed email change"
 
-#: src/components/modals/CreateAttendeeModal/index.tsx:93
+#: src/components/modals/CreateAttendeeModal/index.tsx:96
 msgid "Successfully created attendee"
 msgstr "Successfully created attendee"
 
@@ -13228,11 +13276,11 @@ msgstr "Thank you for your understanding, see you soon!"
 msgid "Thank you for your understanding. We hope to see you at a future event!"
 msgstr "Thank you for your understanding. We hope to see you at a future event!"
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:137
+#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:138
 msgid "Thank you, it's signed. See you at the event!"
 msgstr "Thank you, it's signed. See you at the event!"
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/HolderDetailsCard.tsx:33
+#: src/components/routes/product-widget/AttendeeProductAndInformation/HolderDetailsCard.tsx:36
 msgid "Thank you, your details are saved."
 msgstr "Thank you, your details are saved."
 
@@ -13248,7 +13296,7 @@ msgstr "That is {share}% of what is left of each deposit."
 msgid "That PIN is not correct."
 msgstr "That PIN is not correct."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:360
+#: src/components/routes/product-widget/CollectInformation/index.tsx:361
 #: src/components/routes/product-widget/SelectProducts/index.tsx:242
 #: src/components/routes/product-widget/SelectProducts/index.tsx:317
 msgid "That promo code is invalid"
@@ -13363,9 +13411,13 @@ msgstr "The date of the event changed again: use the link in the latest email."
 msgid "The dates could not be created. Please try again."
 msgstr "The dates could not be created. Please try again."
 
-#: src/components/routes/event/Settings/cards/DayLicenceCard.tsx:25
+#: src/components/routes/event/Settings/cards/DayLicenceCard.tsx:26
 msgid "The day licence could not be saved. Please try again."
 msgstr "The day licence could not be saved. Please try again."
+
+#: src/components/routes/event/Settings/cards/DayLicenceSummaryTable.tsx:27
+msgid "The day licences could not be exported. Please try again."
+msgstr "The day licences could not be exported. Please try again."
 
 #: src/components/routes/product-widget/RefundRequest/index.tsx:19
 msgid "The deadline to ask for a refund has passed."
@@ -13495,7 +13547,7 @@ msgstr "The GPX file could not be added. Please try again."
 msgid "The GPX file must be 10 MB or less."
 msgstr "The GPX file must be 10 MB or less."
 
-#: src/components/modals/CreateAttendeeModal/index.tsx:157
+#: src/components/modals/CreateAttendeeModal/index.tsx:160
 msgid "The language the attendee will receive emails in."
 msgstr "The language the attendee will receive emails in."
 
@@ -13776,6 +13828,10 @@ msgstr "The VAT number could not be validated. Please check the number and try a
 msgid "The waivers and forms of this event: signed online at checkout, or sent with the ticket to print. They are written in Documents and can serve several events."
 msgstr "The waivers and forms of this event: signed online at checkout, or sent with the ticket to print. They are written in Documents and can serve several events."
 
+#: src/components/common/CheckIn/DoorSaleModal.tsx:168
+msgid "Their day licence is free."
+msgstr "Their day licence is free."
+
 #: src/components/routes/organizer/Messages/ReplyModal.tsx:76
 msgid "Their message"
 msgstr "Their message"
@@ -13792,7 +13848,7 @@ msgstr "There are no products available in this category"
 msgid "There is a refund pending. Please wait for it to complete before requesting another refund."
 msgstr "There is a refund pending. Please wait for it to complete before requesting another refund."
 
-#: src/components/common/CheckIn/DoorSaleModal.tsx:127
+#: src/components/common/CheckIn/DoorSaleModal.tsx:135
 msgid "There is nothing left to sell on this list."
 msgstr "There is nothing left to sell on this list."
 
@@ -13974,7 +14030,7 @@ msgstr "This order has already been refunded."
 msgid "This order has expired"
 msgstr "This order has expired"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:638
+#: src/components/routes/product-widget/CollectInformation/index.tsx:639
 msgid "This order has expired. Please start again."
 msgstr "This order has expired. Please start again."
 
@@ -13986,7 +14042,7 @@ msgstr "This order is already cancelled."
 msgid "This order page is no longer available."
 msgstr "This order page is no longer available."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:651
+#: src/components/routes/product-widget/CollectInformation/index.tsx:652
 msgid "This order was abandoned. You can start a new order anytime."
 msgstr "This order was abandoned. You can start a new order anytime."
 
@@ -13994,7 +14050,7 @@ msgstr "This order was abandoned. You can start a new order anytime."
 msgid "This order was already paid, so it was not cancelled."
 msgstr "This order was already paid, so it was not cancelled."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:681
+#: src/components/routes/product-widget/CollectInformation/index.tsx:682
 msgid "This order was cancelled. You can start a new order anytime."
 msgstr "This order was cancelled. You can start a new order anytime."
 
@@ -14030,7 +14086,7 @@ msgstr "This page shows little text: complete what is missing yourself."
 msgid "This participant becomes its captain. Their ticket will have the link to send to the others."
 msgstr "This participant becomes its captain. Their ticket will have the link to send to the others."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:842
+#: src/components/routes/product-widget/CollectInformation/index.tsx:843
 msgid "This participant will receive a link by email to sign the waiver and documents, or will sign at the entrance."
 msgstr "This participant will receive a link by email to sign the waiver and documents, or will sign at the entrance."
 
@@ -14083,7 +14139,7 @@ msgstr "This ticket is not on this list."
 msgid "This ticket was just scanned. Please wait before scanning again."
 msgstr "This ticket was just scanned. Please wait before scanning again."
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/HolderDetailsCard.tsx:43
+#: src/components/routes/product-widget/AttendeeProductAndInformation/HolderDetailsCard.tsx:46
 msgid "This ticket was transferred to you. The organizer asks each participant for these details: fill them in before the event."
 msgstr "This ticket was transferred to you. The organizer asks each participant for these details: fill them in before the event."
 
@@ -14115,10 +14171,10 @@ msgstr "This will not be visible to customers, but helps you identify the affili
 msgid "This year"
 msgstr "This year"
 
-#: src/components/common/CheckIn/DoorSaleModal.tsx:133
+#: src/components/common/CheckIn/DoorSaleModal.tsx:141
 #: src/components/common/ProductsTable/ProductRow.tsx:229
 #: src/components/forms/ProductForm/index.tsx:250
-#: src/components/modals/CreateAttendeeModal/index.tsx:162
+#: src/components/modals/CreateAttendeeModal/index.tsx:165
 #: src/components/routes/event/OrdersAndAttendees/AttendeesTab.tsx:286
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:90
 #: src/components/routes/event/products.tsx:102
@@ -14193,11 +14249,11 @@ msgstr "Ticket resent successfully"
 msgid "Ticket sales stop right away and the event page shows « Event cancelled »."
 msgstr "Ticket sales stop right away and the event page shows « Event cancelled »."
 
-#: src/components/common/CheckIn/DoorSaleModal.tsx:93
+#: src/components/common/CheckIn/DoorSaleModal.tsx:101
 msgid "Ticket sold"
 msgstr "Ticket sold"
 
-#: src/components/common/CheckIn/DoorSaleModal.tsx:92
+#: src/components/common/CheckIn/DoorSaleModal.tsx:100
 msgid "Ticket sold and checked in"
 msgstr "Ticket sold and checked in"
 
@@ -14267,7 +14323,7 @@ msgstr "Tickets are no longer on sale."
 msgid "Tickets Available"
 msgstr "Tickets Available"
 
-#: src/components/common/CheckIn/DoorSaleModal.tsx:121
+#: src/components/common/CheckIn/DoorSaleModal.tsx:129
 msgid "Tickets cannot be sold from this check-in list."
 msgstr "Tickets cannot be sold from this check-in list."
 
@@ -14417,7 +14473,7 @@ msgstr "To receive your payments."
 msgid "To refund yourself"
 msgstr "To refund yourself"
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:128
+#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:129
 msgid "To sign before the event"
 msgstr "To sign before the event"
 
@@ -14486,7 +14542,7 @@ msgstr "Top Organizers (Last 14 Days)"
 #: src/components/routes/admin/PlatformRevenue/index.tsx:215
 #: src/components/routes/admin/PlatformRevenue/index.tsx:262
 #: src/components/routes/admin/PlatformRevenue/RevenueBreakdown.tsx:58
-#: src/components/routes/product-widget/CollectInformation/index.tsx:1076
+#: src/components/routes/product-widget/CollectInformation/index.tsx:1073
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:276
 msgid "Total"
 msgstr "Total"
@@ -14585,7 +14641,7 @@ msgstr "Transfer"
 msgid "Transfer a ticket"
 msgstr "Transfer a ticket"
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:171
+#: src/components/routes/product-widget/AttendeeProductAndInformation/index.tsx:172
 msgid "Transfer my ticket"
 msgstr "Transfer my ticket"
 
@@ -15254,7 +15310,7 @@ msgstr "View order"
 msgid "View Order"
 msgstr "View Order"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:673
+#: src/components/routes/product-widget/CollectInformation/index.tsx:674
 #: src/components/routes/product-widget/Payment/index.tsx:122
 msgid "View Order Details"
 msgstr "View Order Details"
@@ -15346,7 +15402,7 @@ msgstr "vs the 90 days before"
 msgid "Waiting"
 msgstr "Waiting"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:660
+#: src/components/routes/product-widget/CollectInformation/index.tsx:661
 msgid "Waiting for payment"
 msgstr "Waiting for payment"
 
@@ -15366,7 +15422,7 @@ msgstr "waitlist"
 msgid "Waitlist"
 msgstr "Waitlist"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:695
+#: src/components/routes/product-widget/CollectInformation/index.tsx:696
 msgid "Waitlist offer expired"
 msgstr "Waitlist offer expired"
 
@@ -15414,7 +15470,7 @@ msgstr "We couldn't find the order you're looking for. The link may have expired
 msgid "We couldn't find the ticket you're looking for. The link may have expired or the ticket details may have changed."
 msgstr "We couldn't find the ticket you're looking for. The link may have expired or the ticket details may have changed."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:698
+#: src/components/routes/product-widget/CollectInformation/index.tsx:699
 msgid "We couldn't find this order. It may have been removed."
 msgstr "We couldn't find this order. It may have been removed."
 
@@ -15426,7 +15482,7 @@ msgstr "We couldn't load the data. Please try again."
 msgid "We couldn't reserve these tickets. Please try again."
 msgstr "We couldn't reserve these tickets. Please try again."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:338
+#: src/components/routes/product-widget/CollectInformation/index.tsx:339
 msgid "We couldn't save your details. Check your connection and try again."
 msgstr "We couldn't save your details. Check your connection and try again."
 
@@ -15434,7 +15490,7 @@ msgstr "We couldn't save your details. Check your connection and try again."
 msgid "We couldn't set up your space"
 msgstr "We couldn't set up your space"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:710
+#: src/components/routes/product-widget/CollectInformation/index.tsx:711
 #: src/components/routes/product-widget/Payment/index.tsx:101
 msgid "We hit a snag loading this page. Please try again."
 msgstr "We hit a snag loading this page. Please try again."
@@ -15472,7 +15528,7 @@ msgstr "We were unable to validate your VAT number after multiple attempts. We'l
 msgid "We'll notify you by email if a spot becomes available for {productDisplayName}."
 msgstr "We'll notify you by email if a spot becomes available for {productDisplayName}."
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:914
+#: src/components/routes/product-widget/CollectInformation/index.tsx:915
 msgid "We'll send your tickets to this email"
 msgstr "We'll send your tickets to this email"
 
@@ -15891,7 +15947,7 @@ msgstr "Without its own connected Stripe account, this account's ticket sales ar
 msgid "Without text or link, the message shows without a button."
 msgstr "Without text or link, the message shows without a button."
 
-#: src/components/modals/CreateAttendeeModal/index.tsx:207
+#: src/components/modals/CreateAttendeeModal/index.tsx:219
 msgid "Working"
 msgstr "Working"
 
@@ -16112,7 +16168,7 @@ msgstr "You must agree to receive messages"
 msgid "You must agree to the terms and conditions"
 msgstr "You must agree to the terms and conditions"
 
-#: src/components/modals/CreateAttendeeModal/index.tsx:109
+#: src/components/modals/CreateAttendeeModal/index.tsx:112
 msgid "You must create a ticket before you can manually add an attendee."
 msgstr "You must create a ticket before you can manually add an attendee."
 
@@ -16165,7 +16221,7 @@ msgstr "You're invited to the team"
 msgid "You're on the waitlist!"
 msgstr "You're on the waitlist!"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:902
+#: src/components/routes/product-widget/CollectInformation/index.tsx:903
 msgid "You've been offered a spot!"
 msgstr "You've been offered a spot!"
 
@@ -16194,12 +16250,12 @@ msgstr "Your affiliates have been exported successfully."
 msgid "Your answer"
 msgstr "Your answer"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:913
+#: src/components/routes/product-widget/CollectInformation/index.tsx:914
 #: src/components/routes/product-widget/Payment/index.tsx:175
 msgid "Your contact details"
 msgstr "Your contact details"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:447
+#: src/components/routes/product-widget/CollectInformation/index.tsx:448
 msgid "Your contribution could not be applied, continuing without it."
 msgstr "Your contribution could not be applied, continuing without it."
 
@@ -16358,7 +16414,7 @@ msgstr "Your page is filled in. You can change everything in My page."
 msgid "Your page is published"
 msgstr "Your page is published"
 
-#: src/components/routes/product-widget/AttendeeProductAndInformation/HolderDetailsCard.tsx:41
+#: src/components/routes/product-widget/AttendeeProductAndInformation/HolderDetailsCard.tsx:44
 msgid "Your participant details"
 msgstr "Your participant details"
 
@@ -16447,7 +16503,7 @@ msgstr "Your tickets could not be added to the wallet. Please try again later."
 msgid "Your tickets didn't load"
 msgstr "Your tickets didn't load"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:671
+#: src/components/routes/product-widget/CollectInformation/index.tsx:672
 msgid "Your tickets have been confirmed."
 msgstr "Your tickets have been confirmed."
 
@@ -16464,7 +16520,7 @@ msgstr "Your VAT number is queued for validation"
 msgid "Your VAT number will be validated when you save"
 msgstr "Your VAT number will be validated when you save"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:697
+#: src/components/routes/product-widget/CollectInformation/index.tsx:698
 msgid "Your waitlist offer has expired and we were unable to complete your order. Please rejoin the waitlist to be notified when more spots become available."
 msgstr "Your waitlist offer has expired and we were unable to complete your order. Please rejoin the waitlist to be notified when more spots become available."
 
@@ -16488,7 +16544,7 @@ msgstr "YouTube"
 msgid "Yukon"
 msgstr "Yukon"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:979
+#: src/components/routes/product-widget/CollectInformation/index.tsx:980
 msgid "ZIP / Postal Code"
 msgstr "ZIP / Postal Code"
 
@@ -16496,7 +16552,7 @@ msgstr "ZIP / Postal Code"
 msgid "Zip or Postal Code"
 msgstr "Zip or Postal Code"
 
-#: src/components/routes/product-widget/CollectInformation/index.tsx:980
+#: src/components/routes/product-widget/CollectInformation/index.tsx:981
 msgid "ZIP or Postal Code"
 msgstr "ZIP or Postal Code"
 

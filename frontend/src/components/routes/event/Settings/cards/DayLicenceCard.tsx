@@ -4,6 +4,7 @@ import {useGetAccount} from "../../../../../queries/useGetAccount.ts";
 import {useSetEventDayLicence} from "../../../../../mutations/useSetEventDayLicence.ts";
 import {showError} from "../../../../../utilites/notifications.tsx";
 import {SettingsCard, ToggleRow} from "../../../organizer/Settings/SettingsUi.tsx";
+import {DayLicenceSummaryTable} from "./DayLicenceSummaryTable.tsx";
 import extra from "../EventSettings.module.scss";
 
 // « Licence journalière »: for an event sanctioned by Athlétisme Québec. Only shown to the accounts
@@ -40,6 +41,7 @@ export const DayLicenceCard = ({eventId, settings}: { eventId: IdParam, settings
                 disabled={setDayLicence.isPending}
                 onChange={toggle}
             />
+            {settings.day_licence_enabled && <DayLicenceSummaryTable eventId={eventId}/>}
         </SettingsCard>
     );
 };

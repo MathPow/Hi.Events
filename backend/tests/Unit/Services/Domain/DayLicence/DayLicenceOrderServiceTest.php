@@ -16,6 +16,7 @@ use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderItemRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Repository\Interfaces\QuestionRepositoryInterface;
+use HiEvents\Services\Domain\DayLicence\DayLicenceAssessmentService;
 use HiEvents\Services\Domain\DayLicence\DayLicenceOrderService;
 use HiEvents\Services\Domain\DayLicence\DayLicencePricingService;
 use HiEvents\Services\Domain\DayLicence\DayLicenceProductService;
@@ -74,7 +75,7 @@ class DayLicenceOrderServiceTest extends TestCase
             Mockery::mock(EventRepositoryInterface::class),
             Mockery::mock(OrderManagementService::class),
             Mockery::mock(WaiverService::class),
-            new UnavailableMembershipVerifier(),
+            new DayLicenceAssessmentService(new DayLicencePricingService(config()), new UnavailableMembershipVerifier()),
         );
     }
 

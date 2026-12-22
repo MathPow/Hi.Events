@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace HiEvents\Services\Domain\EventStatistics;
 
 use HiEvents\DomainObjects\OrderDomainObject;
+use HiEvents\Helper\Currency;
 use HiEvents\Repository\Interfaces\EventDailyStatisticRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventStatisticRepositoryInterface;
 use HiEvents\Values\MoneyValue;
@@ -46,14 +47,15 @@ class EventStatisticsRefundService
 
         // Calculate the proportion of the refund to the total order amount
         $refundProportion = $refundAmount->toFloat() / $order->getTotalGross();
+        $organizerRefund = $this->organizerShare($order, $refundAmount);
 
         // Adjust the total_tax and total_fee based on the refund proportion
-        $adjustedTotalTax = $eventStatistics->getTotalTax() - ($order->getTotalTax() * $refundProportion);
+        $adjustedTotalTax = $eventStatistics->getTotalTax() - ($order->getOrganizerTotalTax() * $refundProportion);
         $adjustedTotalFee = $eventStatistics->getTotalFee() - ($order->getTotalFee() * $refundProportion);
 
         $updates = [
-            'sales_total_gross' => $eventStatistics->getSalesTotalGross() - $refundAmount->toFloat(),
-            'total_refunded' => $eventStatistics->getTotalRefunded() + $refundAmount->toFloat(),
+            'sales_total_gross' => $eventStatistics->getSalesTotalGross() - $organizerRefund,
+            'total_refunded' => $eventStatistics->getTotalRefunded() + $organizerRefund,
             'total_tax' => max(0, $adjustedTotalTax),
             'total_fee' => max(0, $adjustedTotalFee),
         ];
@@ -74,7 +76,7 @@ class EventStatisticsRefundService
                 'refund_proportion' => $refundProportion,
                 'original_total_gross' => $eventStatistics->getSalesTotalGross(),
                 'original_total_refunded' => $eventStatistics->getTotalRefunded(),
-                'tax_adjustment' => $order->getTotalTax() * $refundProportion,
+                'tax_adjustment' => $order->getOrganizerTotalTax() * $refundProportion,
                 'fee_adjustment' => $order->getTotalFee() * $refundProportion,
             ]
         );
@@ -106,14 +108,15 @@ class EventStatisticsRefundService
 
         // Calculate the proportion of the refund to the total order amount
         $refundProportion = $refundAmount->toFloat() / $order->getTotalGross();
+        $organizerRefund = $this->organizerShare($order, $refundAmount);
 
         // Adjust the total_tax and total_fee based on the refund proportion
-        $adjustedTotalTax = $eventDailyStatistic->getTotalTax() - ($order->getTotalTax() * $refundProportion);
+        $adjustedTotalTax = $eventDailyStatistic->getTotalTax() - ($order->getOrganizerTotalTax() * $refundProportion);
         $adjustedTotalFee = $eventDailyStatistic->getTotalFee() - ($order->getTotalFee() * $refundProportion);
 
         $updates = [
-            'sales_total_gross' => $eventDailyStatistic->getSalesTotalGross() - $refundAmount->toFloat(),
-            'total_refunded' => $eventDailyStatistic->getTotalRefunded() + $refundAmount->toFloat(),
+            'sales_total_gross' => $eventDailyStatistic->getSalesTotalGross() - $organizerRefund,
+            'total_refunded' => $eventDailyStatistic->getTotalRefunded() + $organizerRefund,
             'total_tax' => max(0, $adjustedTotalTax),
             'total_fee' => max(0, $adjustedTotalFee),
         ];
@@ -136,9 +139,23 @@ class EventStatisticsRefundService
                 'refund_proportion' => $refundProportion,
                 'original_total_gross' => $eventDailyStatistic->getSalesTotalGross(),
                 'original_total_refunded' => $eventDailyStatistic->getTotalRefunded(),
-                'tax_adjustment' => $order->getTotalTax() * $refundProportion,
+                'tax_adjustment' => $order->getOrganizerTotalTax() * $refundProportion,
                 'fee_adjustment' => $order->getTotalFee() * $refundProportion,
             ]
         );
+    }
+
+    /**
+     * A refund gives back the day licences pro rata: that part was never the organizer's sales.
+     */
+    private function organizerShare(OrderDomainObject $order, MoneyValue $refundAmount): float
+    {
+        $organizerTotal = $order->getOrganizerTotalGross();
+
+        if ($organizerTotal === (float)$order->getTotalGross()) {
+            return $refundAmount->toFloat();
+        }
+
+        return Currency::round($refundAmount->toFloat() * $organizerTotal / $order->getTotalGross());
     }
 }

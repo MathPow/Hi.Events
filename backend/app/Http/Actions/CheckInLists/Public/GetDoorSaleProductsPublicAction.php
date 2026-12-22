@@ -22,6 +22,7 @@ class GetDoorSaleProductsPublicAction extends BaseAction
     {
         try {
             $products = $this->getDoorSaleProductsPublicHandler->handle($checkInListShortId);
+            $dayLicencePrice = $this->getDoorSaleProductsPublicHandler->dayLicencePrice($checkInListShortId);
         } catch (DoorSalesNotEnabledException $exception) {
             return $this->errorResponse(
                 message: $exception->getMessage(),
@@ -37,6 +38,7 @@ class GetDoorSaleProductsPublicAction extends BaseAction
         return $this->resourceResponse(
             resource: DoorSaleProductResource::class,
             data: $products,
+            meta: array_filter(['day_licence_price' => $dayLicencePrice]),
         );
     }
 }

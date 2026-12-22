@@ -953,6 +953,23 @@ export interface DoorSaleProduct {
     prices: DoorSaleProductPrice[];
 }
 
+export interface DoorSaleProductsResponse {
+    data: DoorSaleProduct[];
+    // The day licence each paying participant owes on top of their ticket, taxes included.
+    meta?: { day_licence_price?: number };
+}
+
+export interface DayLicenceSummary {
+    paid_count: number;
+    under_free_age_count: number;
+    free_registration_count: number;
+    member_count: number;
+    without_licence_count: number;
+    total_collected: number;
+    total_owed: number;
+    currency: string;
+}
+
 export interface DoorSaleRequest {
     product_id: IdParam;
     product_price_id?: IdParam;
@@ -961,6 +978,7 @@ export interface DoorSaleRequest {
     last_name?: string;
     email?: string;
     check_in_immediately: boolean;
+    under_licence_free_age_quantity?: number;
 }
 
 export interface QuestionRequestData {

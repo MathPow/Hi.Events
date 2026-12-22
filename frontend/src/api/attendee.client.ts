@@ -19,6 +19,7 @@ export interface CreateAttendeeRequest extends EditAttendeeRequest {
     send_confirmation_email: boolean,
     taxes_and_fees: TaxAndFee[],
     locale: SupportedLocales,
+    is_under_licence_free_age?: boolean,
 }
 
 export const attendeesClient = {

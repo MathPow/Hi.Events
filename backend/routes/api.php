@@ -98,6 +98,8 @@ use HiEvents\Http\Actions\EmailTemplates\UpsertOrganizerEmailCustomizationAction
 use HiEvents\Http\Actions\EmailTemplates\SendOrganizerTestEmailAction;
 use HiEvents\Http\Actions\EventSettings\PartialEditEventSettingsAction;
 use HiEvents\Http\Actions\EventSettings\SetEventDayLicenceAction;
+use HiEvents\Http\Actions\DayLicence\ExportDayLicencesAction;
+use HiEvents\Http\Actions\DayLicence\GetDayLicenceSummaryAction;
 use HiEvents\Http\Actions\Images\CreateImageAction;
 use HiEvents\Http\Actions\Images\DeleteImageAction;
 use HiEvents\Http\Actions\Messages\CancelMessageAction;
@@ -604,6 +606,8 @@ $router->middleware(['auth:api'])->group(
         $router->patch('/events/{event_id}/settings', PartialEditEventSettingsAction::class);
         $router->get('/events/{event_id}/settings/platform-fee-preview', GetPlatformFeePreviewAction::class);
         $router->put('/events/{event_id}/settings/day-licence', SetEventDayLicenceAction::class);
+        $router->get('/events/{event_id}/day-licences/summary', GetDayLicenceSummaryAction::class);
+        $router->post('/events/{event_id}/day-licences/export', ExportDayLicencesAction::class);
 
         // Capacity Assignments
         $router->post('/events/{event_id}/capacity-assignments', CreateCapacityAssignmentAction::class);

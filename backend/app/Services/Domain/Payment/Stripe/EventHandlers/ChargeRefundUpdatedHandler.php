@@ -6,6 +6,7 @@ use Brick\Money\Money;
 use HiEvents\DomainObjects\Enums\PaymentProviders;
 use HiEvents\DomainObjects\Generated\OrderDomainObjectAbstract;
 use HiEvents\DomainObjects\OrderDomainObject;
+use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\DomainObjects\Status\OrderRefundStatus;
 use HiEvents\Repository\Interfaces\OrderRefundRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
@@ -62,7 +63,9 @@ class ChargeRefundUpdatedHandler
                 return;
             }
 
-            $order = $this->orderRepository->findById($stripePayment->getOrderId());
+            $order = $this->orderRepository
+                ->loadRelation(OrderItemDomainObject::class)
+                ->findById($stripePayment->getOrderId());
 
             if ($refund->status !== 'succeeded') {
                 $this->handleFailure($refund, $order);

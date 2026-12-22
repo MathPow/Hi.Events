@@ -83,8 +83,8 @@ class EventStatisticsIncrementService
             'event_id' => $order->getEventId(),
         ]);
 
-        $productsSold = $order->getOrderItems()
-            ?->sum(fn(OrderItemDomainObject $orderItem) => $orderItem->getQuantity()) ?? 0;
+        $productsSold = $order->getOrganizerOrderItems()
+            ->sum(fn(OrderItemDomainObject $orderItem) => $orderItem->getQuantity());
 
         $attendeesRegistered = $order->getTicketOrderItems()
             ?->sum(fn(OrderItemDomainObject $orderItem) => $orderItem->getQuantity()) ?? 0;
@@ -94,9 +94,9 @@ class EventStatisticsIncrementService
                 'event_id' => $order->getEventId(),
                 'products_sold' => $productsSold,
                 'attendees_registered' => $attendeesRegistered,
-                'sales_total_gross' => $order->getTotalGross(),
-                'sales_total_before_additions' => $order->getTotalBeforeAdditions(),
-                'total_tax' => $order->getTotalTax(),
+                'sales_total_gross' => $order->getOrganizerTotalGross(),
+                'sales_total_before_additions' => $order->getOrganizerTotalBeforeAdditions(),
+                'total_tax' => $order->getOrganizerTotalTax(),
                 'total_fee' => $order->getTotalFee(),
                 'orders_created' => 1,
                 'orders_cancelled' => 0,
@@ -118,9 +118,9 @@ class EventStatisticsIncrementService
         $updates = [
             'products_sold' => $eventStatistics->getProductsSold() + $productsSold,
             'attendees_registered' => $eventStatistics->getAttendeesRegistered() + $attendeesRegistered,
-            'sales_total_gross' => $eventStatistics->getSalesTotalGross() + $order->getTotalGross(),
-            'sales_total_before_additions' => $eventStatistics->getSalesTotalBeforeAdditions() + $order->getTotalBeforeAdditions(),
-            'total_tax' => $eventStatistics->getTotalTax() + $order->getTotalTax(),
+            'sales_total_gross' => $eventStatistics->getSalesTotalGross() + $order->getOrganizerTotalGross(),
+            'sales_total_before_additions' => $eventStatistics->getSalesTotalBeforeAdditions() + $order->getOrganizerTotalBeforeAdditions(),
+            'total_tax' => $eventStatistics->getTotalTax() + $order->getOrganizerTotalTax(),
             'total_fee' => $eventStatistics->getTotalFee() + $order->getTotalFee(),
             'orders_created' => $eventStatistics->getOrdersCreated() + 1,
             'version' => $eventStatistics->getVersion() + 1,
@@ -167,8 +167,8 @@ class EventStatisticsIncrementService
             'date' => $orderDate,
         ]);
 
-        $productsSold = $order->getOrderItems()
-            ?->sum(fn(OrderItemDomainObject $orderItem) => $orderItem->getQuantity()) ?? 0;
+        $productsSold = $order->getOrganizerOrderItems()
+            ->sum(fn(OrderItemDomainObject $orderItem) => $orderItem->getQuantity());
 
         $attendeesRegistered = $order->getTicketOrderItems()
             ?->sum(fn(OrderItemDomainObject $orderItem) => $orderItem->getQuantity()) ?? 0;
@@ -179,9 +179,9 @@ class EventStatisticsIncrementService
                 'date' => $orderDate,
                 'products_sold' => $productsSold,
                 'attendees_registered' => $attendeesRegistered,
-                'sales_total_gross' => $order->getTotalGross(),
-                'sales_total_before_additions' => $order->getTotalBeforeAdditions(),
-                'total_tax' => $order->getTotalTax(),
+                'sales_total_gross' => $order->getOrganizerTotalGross(),
+                'sales_total_before_additions' => $order->getOrganizerTotalBeforeAdditions(),
+                'total_tax' => $order->getOrganizerTotalTax(),
                 'total_fee' => $order->getTotalFee(),
                 'orders_created' => 1,
                 'orders_cancelled' => 0,
@@ -204,9 +204,9 @@ class EventStatisticsIncrementService
         $updates = [
             'products_sold' => $eventDailyStatistic->getProductsSold() + $productsSold,
             'attendees_registered' => $eventDailyStatistic->getAttendeesRegistered() + $attendeesRegistered,
-            'sales_total_gross' => $eventDailyStatistic->getSalesTotalGross() + $order->getTotalGross(),
-            'sales_total_before_additions' => $eventDailyStatistic->getSalesTotalBeforeAdditions() + $order->getTotalBeforeAdditions(),
-            'total_tax' => $eventDailyStatistic->getTotalTax() + $order->getTotalTax(),
+            'sales_total_gross' => $eventDailyStatistic->getSalesTotalGross() + $order->getOrganizerTotalGross(),
+            'sales_total_before_additions' => $eventDailyStatistic->getSalesTotalBeforeAdditions() + $order->getOrganizerTotalBeforeAdditions(),
+            'total_tax' => $eventDailyStatistic->getTotalTax() + $order->getOrganizerTotalTax(),
             'total_fee' => $eventDailyStatistic->getTotalFee() + $order->getTotalFee(),
             'orders_created' => $eventDailyStatistic->getOrdersCreated() + 1,
             'version' => $eventDailyStatistic->getVersion() + 1,
@@ -255,8 +255,8 @@ class EventStatisticsIncrementService
             column: PromoCodeDomainObjectAbstract::ORDER_USAGE_COUNT,
         );
 
-        $attendeeCount = $order->getOrderItems()
-            ?->sum(fn(OrderItemDomainObject $orderItem) => $orderItem->getQuantity()) ?? 0;
+        $attendeeCount = $order->getOrganizerOrderItems()
+            ->sum(fn(OrderItemDomainObject $orderItem) => $orderItem->getQuantity());
 
         if ($attendeeCount > 0) {
             $this->promoCodeRepository->increment(

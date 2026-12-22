@@ -5,6 +5,7 @@ namespace Tests\Unit\Services\Domain\EventStatistics;
 use HiEvents\DomainObjects\EventDailyStatisticDomainObject;
 use HiEvents\DomainObjects\EventStatisticDomainObject;
 use HiEvents\DomainObjects\OrderDomainObject;
+use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\Repository\Interfaces\EventDailyStatisticRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventStatisticRepositoryInterface;
 use HiEvents\Services\Domain\EventStatistics\EventStatisticsRefundService;
@@ -45,7 +46,7 @@ class EventStatisticsRefundServiceTest extends TestCase
         $currency = 'USD';
 
         // Create mock order
-        $order = Mockery::mock(OrderDomainObject::class);
+        $order = Mockery::mock(OrderDomainObject::class)->makePartial();
         $order->shouldReceive('getEventId')->andReturn($eventId);
         $order->shouldReceive('getId')->andReturn($orderId);
         $order->shouldReceive('getCreatedAt')->andReturn($orderDate);
@@ -135,7 +136,7 @@ class EventStatisticsRefundServiceTest extends TestCase
         $currency = 'USD';
 
         // Create mock order
-        $order = Mockery::mock(OrderDomainObject::class);
+        $order = Mockery::mock(OrderDomainObject::class)->makePartial();
         $order->shouldReceive('getEventId')->andReturn($eventId);
         $order->shouldReceive('getId')->andReturn($orderId);
         $order->shouldReceive('getCreatedAt')->andReturn($orderDate);
@@ -224,7 +225,7 @@ class EventStatisticsRefundServiceTest extends TestCase
         $currency = 'USD';
 
         // Create mock order
-        $order = Mockery::mock(OrderDomainObject::class);
+        $order = Mockery::mock(OrderDomainObject::class)->makePartial();
         $order->shouldReceive('getEventId')->andReturn($eventId);
         $order->shouldReceive('getId')->andReturn($orderId);
         $order->shouldReceive('getCurrency')->andReturn($currency);
@@ -257,7 +258,7 @@ class EventStatisticsRefundServiceTest extends TestCase
         $currency = 'USD';
 
         // Create mock order
-        $order = Mockery::mock(OrderDomainObject::class);
+        $order = Mockery::mock(OrderDomainObject::class)->makePartial();
         $order->shouldReceive('getEventId')->andReturn($eventId);
         $order->shouldReceive('getId')->andReturn($orderId);
         $order->shouldReceive('getCreatedAt')->andReturn($orderDate);
@@ -326,5 +327,39 @@ class EventStatisticsRefundServiceTest extends TestCase
     {
         Mockery::close();
         parent::tearDown();
+    }
+
+    public function testARefundTakesBackOnlyTheOrganizersShareOfAnOrderWithDayLicences(): void
+    {
+        $order = (new OrderDomainObject())
+            ->setId(1)
+            ->setEventId(1)
+            ->setCreatedAt('2026-12-01 10:00:00')
+            ->setTotalGross(51.75)
+            ->setTotalTax(6.75)
+            ->setTotalFee(0.0)
+            ->setOrderItems(collect([
+                (new OrderItemDomainObject())->setProductType('TICKET')->setTotalGross(46.0)->setTotalTax(6.0),
+                (new OrderItemDomainObject())->setProductType('LICENCE')->setTotalGross(5.75)->setTotalTax(0.75),
+            ]));
+
+        $statistics = (new EventStatisticDomainObject())
+            ->setSalesTotalGross(46.0)->setTotalRefunded(0.0)->setTotalTax(6.0)->setTotalFee(0.0);
+
+        $updates = null;
+        $this->eventStatisticsRepository->shouldReceive('findFirstWhere')->andReturn($statistics);
+        $this->eventStatisticsRepository->shouldReceive('updateWhere')->andReturnUsing(function (array $attributes) use (&$updates) {
+            $updates = $attributes;
+
+            return 1;
+        });
+        $this->eventDailyStatisticRepository->shouldReceive('findFirstWhere')->andReturnNull();
+        $this->logger->shouldReceive('info', 'warning');
+
+        $this->service->updateForRefund($order, MoneyValue::fromFloat(51.75, 'CAD'));
+
+        $this->assertSame(46.0, $updates['total_refunded']);
+        $this->assertSame(0.0, (float)$updates['sales_total_gross']);
+        $this->assertSame(0.0, (float)$updates['total_tax']);
     }
 }

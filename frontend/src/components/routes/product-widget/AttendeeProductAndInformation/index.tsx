@@ -119,6 +119,7 @@ export const AttendeeProductAndInformation = () => {
                     eventId={eventId!}
                     attendeeShortId={String(attendeeShortId)}
                     questions={pendingDetails}
+                    dayLicence={!!event.settings?.day_licence_enabled}
                     onSaved={() => Promise.all([detailsQuery.refetch(), signaturesQuery.refetch()])}
                 />
             )}

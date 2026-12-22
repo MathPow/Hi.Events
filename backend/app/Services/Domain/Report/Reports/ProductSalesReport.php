@@ -2,6 +2,7 @@
 
 namespace HiEvents\Services\Domain\Report\Reports;
 
+use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\Services\Domain\Report\AbstractReportService;
 use Illuminate\Support\Carbon;
@@ -13,6 +14,8 @@ class ProductSalesReport extends AbstractReportService
         $startDateString = $startDate->format('Y-m-d H:i:s');
         $endDateString = $endDate->format('Y-m-d H:i:s');
         $completedStatus = OrderStatus::COMPLETED->name;
+
+        $licenceType = ProductType::LICENCE->name;
 
         return <<<SQL
         WITH filtered_orders AS (
@@ -41,6 +44,7 @@ class ProductSalesReport extends AbstractReportService
         LEFT JOIN filtered_orders fo ON fo.product_id = p.id
         WHERE p.event_id = :event_id
             AND p.deleted_at IS NULL
+            AND p.product_type IS DISTINCT FROM '$licenceType'
         GROUP BY p.id, p.title, p.type
         ORDER BY p."order"
 SQL;

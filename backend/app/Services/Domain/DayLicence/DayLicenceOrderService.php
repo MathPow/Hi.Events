@@ -18,7 +18,6 @@ use HiEvents\DomainObjects\Generated\QuestionDomainObjectAbstract;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\DomainObjects\ProductDomainObject;
-use HiEvents\DomainObjects\Status\DayLicenceMembershipStatus;
 use HiEvents\Helper\Currency;
 use HiEvents\Repository\Interfaces\AttendeeDayLicenceRepositoryInterface;
 use HiEvents\Repository\Interfaces\AttendeeRepositoryInterface;
@@ -29,8 +28,6 @@ use HiEvents\Repository\Interfaces\QuestionRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Order\DTO\CompleteOrderProductDataDTO;
 use HiEvents\Services\Domain\Order\OrderManagementService;
 use HiEvents\Services\Domain\Waiver\WaiverService;
-use HiEvents\Services\Infrastructure\Membership\DTO\MembershipLookupDTO;
-use HiEvents\Services\Infrastructure\Membership\MembershipVerifierInterface;
 use Illuminate\Support\Collection;
 
 /**
@@ -51,7 +48,7 @@ class DayLicenceOrderService
         private readonly EventRepositoryInterface              $eventRepository,
         private readonly OrderManagementService                $orderManagementService,
         private readonly WaiverService                         $waiverService,
-        private readonly MembershipVerifierInterface           $membershipVerifier,
+        private readonly DayLicenceAssessmentService           $assessmentService,
     )
     {
     }
@@ -94,12 +91,12 @@ class DayLicenceOrderService
             $known = $participants->get($ticket->getProductPriceId(), collect());
 
             $members = min($ticket->getQuantity(), $known->filter(
-                fn(AttendeeDayLicenceDomainObject $licence) => $this->isMember($licence)
+                fn(AttendeeDayLicenceDomainObject $licence) => $licence->isMember()
             )->count());
             $licensed = $ticket->getQuantity() - $members;
 
             $children = min($licensed, $known->filter(
-                fn(AttendeeDayLicenceDomainObject $licence) => !$this->isMember($licence) && $licence->getIsUnderFreeAge()
+                fn(AttendeeDayLicenceDomainObject $licence) => !$licence->isMember() && $licence->getIsUnderFreeAge()
             )->count());
 
             $freeHere = $ticket->getPrice() > 0 ? $children : $licensed;
@@ -206,36 +203,26 @@ class DayLicenceOrderService
 
             $dateOfBirth = $submitted ? $this->dateOfBirth($submitted, $dateOfBirthQuestionId) : null;
 
-            $membership = $this->membershipVerifier->verify(new MembershipLookupDTO(
-                firstName: $attendee->getFirstName(),
-                lastName: $attendee->getLastName(),
-                email: $attendee->getEmail(),
-                dateOfBirth: $dateOfBirth,
-            ));
-
             $isUnderFreeAge = $this->waiverService->isUnderAgeOnEventDay(
                 $dateOfBirth,
                 $event,
                 $this->pricingService->freeUnderAge(),
             );
 
-            $category = $this->pricingService->category(
-                isMember: $membership->isMember(),
+            $assessment = $this->assessmentService->assess(
+                attendee: $attendee,
+                dateOfBirth: $dateOfBirth,
                 isUnderFreeAge: $isUnderFreeAge,
                 isFreeRegistration: (float)$ticketPrices->get($attendee->getProductPriceId()) <= 0,
             );
 
             $rows[] = [
+                ...$assessment->toAttributes(),
                 AttendeeDayLicenceDomainObjectAbstract::EVENT_ID => $order->getEventId(),
                 AttendeeDayLicenceDomainObjectAbstract::ORDER_ID => $order->getId(),
                 AttendeeDayLicenceDomainObjectAbstract::ATTENDEE_ID => $attendee->getId(),
                 AttendeeDayLicenceDomainObjectAbstract::PRODUCT_PRICE_ID => $attendee->getProductPriceId(),
-                AttendeeDayLicenceDomainObjectAbstract::CATEGORY => $category->name,
-                AttendeeDayLicenceDomainObjectAbstract::MEMBERSHIP_STATUS => $membership->status->name,
-                AttendeeDayLicenceDomainObjectAbstract::MEMBERSHIP_REFERENCE => $membership->reference,
-                AttendeeDayLicenceDomainObjectAbstract::IS_UNDER_FREE_AGE => $isUnderFreeAge,
-                AttendeeDayLicenceDomainObjectAbstract::AMOUNT => $this->pricingService->unitPrice($category),
-                AttendeeDayLicenceDomainObjectAbstract::TAX => $this->pricingService->unitTax($category),
+                AttendeeDayLicenceDomainObjectAbstract::COLLECTED => Currency::round($assessment->amount + $assessment->tax),
                 AttendeeDayLicenceDomainObjectAbstract::ACKNOWLEDGED_AT => $acknowledgedAt?->toDateTimeString(),
                 AttendeeDayLicenceDomainObjectAbstract::CREATED_AT => $now,
                 AttendeeDayLicenceDomainObjectAbstract::UPDATED_AT => $now,
@@ -258,11 +245,6 @@ class DayLicenceOrderService
         }
 
         return $submitted->document_birth_date;
-    }
-
-    private function isMember(AttendeeDayLicenceDomainObject $licence): bool
-    {
-        return $licence->getMembershipStatus() === DayLicenceMembershipStatus::MEMBER->name;
     }
 
     private function licenceItem(

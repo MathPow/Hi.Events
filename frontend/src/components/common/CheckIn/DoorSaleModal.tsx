@@ -24,6 +24,7 @@ interface DoorSaleFormValues {
     last_name: string;
     email: string;
     check_in_immediately: boolean;
+    under_licence_free_age_quantity: number;
 }
 
 /**
@@ -44,6 +45,7 @@ export const DoorSaleModal = ({isOpen, checkInListShortId, currency, onClose}: D
             last_name: '',
             email: '',
             check_in_immediately: true,
+            under_licence_free_age_quantity: 0,
         },
     });
 
@@ -55,6 +57,7 @@ export const DoorSaleModal = ({isOpen, checkInListShortId, currency, onClose}: D
                 price.label ? `${product.title} - ${price.label}` : product.title,
                 formatCurrency(price.price, currency),
             ].join(' · '),
+            price: price.price,
             remaining: price.quantity_remaining,
             disabled: price.quantity_remaining === 0,
         }))
@@ -67,6 +70,10 @@ export const DoorSaleModal = ({isOpen, checkInListShortId, currency, onClose}: D
     }, [isOpen, options]);
 
     const selected = options.find(option => option.value === form.values.priceKey);
+
+    const licencePrice = selected && selected.price > 0 ? productsQuery.data?.meta?.day_licence_price : undefined;
+    const children = Math.min(form.values.under_licence_free_age_quantity || 0, form.values.quantity || 0);
+    const licenceTotal = formatCurrency((licencePrice ?? 0) * ((form.values.quantity || 0) - children), currency);
 
     const handleSubmit = (values: DoorSaleFormValues) => {
         if (!values.priceKey) {
@@ -85,6 +92,7 @@ export const DoorSaleModal = ({isOpen, checkInListShortId, currency, onClose}: D
                 last_name: values.last_name || undefined,
                 email: values.email || undefined,
                 check_in_immediately: values.check_in_immediately,
+                under_licence_free_age_quantity: licencePrice ? children : undefined,
             },
         }, {
             onSuccess: () => {
@@ -150,6 +158,21 @@ export const DoorSaleModal = ({isOpen, checkInListShortId, currency, onClose}: D
                         label={t`How many?`}
                         {...form.getInputProps('quantity')}
                     />
+
+                    {!!licencePrice && (
+                        <>
+                            <NumberInput
+                                min={0}
+                                max={form.values.quantity}
+                                label={t`How many are 12 or under?`}
+                                description={t`Their day licence is free.`}
+                                {...form.getInputProps('under_licence_free_age_quantity')}
+                            />
+                            <Alert color="orange" variant="light">
+                                {t`Also collect ${licenceTotal} for the Athlétisme Québec day licence. The organizer hands it over to the federation.`}
+                            </Alert>
+                        </>
+                    )}
 
                     <TextInput
                         required

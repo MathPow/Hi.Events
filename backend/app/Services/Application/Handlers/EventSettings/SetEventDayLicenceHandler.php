@@ -5,27 +5,16 @@ declare(strict_types=1);
 namespace HiEvents\Services\Application\Handlers\EventSettings;
 
 use HiEvents\DomainObjects\Enums\AttendeeDetailsCollectionMethod;
-use HiEvents\DomainObjects\Enums\ProductType;
-use HiEvents\DomainObjects\Enums\QuestionBelongsTo;
-use HiEvents\DomainObjects\Enums\QuestionPresetKey;
-use HiEvents\DomainObjects\Enums\QuestionTypeEnum;
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\Generated\EventSettingDomainObjectAbstract;
-use HiEvents\DomainObjects\Generated\ProductDomainObjectAbstract;
-use HiEvents\DomainObjects\Generated\QuestionDomainObjectAbstract;
-use HiEvents\DomainObjects\ProductDomainObject;
-use HiEvents\DomainObjects\QuestionDomainObject;
 use HiEvents\Exceptions\DayLicenceNotAvailableException;
 use HiEvents\Repository\Interfaces\AccountRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventSettingsRepositoryInterface;
-use HiEvents\Repository\Interfaces\ProductRepositoryInterface;
-use HiEvents\Repository\Interfaces\QuestionRepositoryInterface;
 use HiEvents\Services\Application\Handlers\EventSettings\DTO\SetEventDayLicenceDTO;
 use HiEvents\Services\Domain\DayLicence\DayLicencePricingService;
 use HiEvents\Services\Domain\DayLicence\DayLicenceProductService;
-use HiEvents\Services\Domain\Question\CreateQuestionService;
-use HiEvents\Services\Domain\Question\SensitiveAnswerPurgeService;
+use HiEvents\Services\Domain\DayLicence\DayLicenceQuestionService;
 use Illuminate\Database\DatabaseManager;
 use Throwable;
 
@@ -40,9 +29,7 @@ class SetEventDayLicenceHandler
         private readonly AccountRepositoryInterface       $accountRepository,
         private readonly EventRepositoryInterface         $eventRepository,
         private readonly EventSettingsRepositoryInterface $eventSettingsRepository,
-        private readonly ProductRepositoryInterface       $productRepository,
-        private readonly QuestionRepositoryInterface      $questionRepository,
-        private readonly CreateQuestionService            $createQuestionService,
+        private readonly DayLicenceQuestionService        $questionService,
         private readonly DayLicenceProductService         $productService,
         private readonly DayLicencePricingService         $pricingService,
         private readonly DatabaseManager                  $databaseManager,
@@ -73,7 +60,7 @@ class SetEventDayLicenceHandler
 
         return $this->databaseManager->transaction(function () use ($dto) {
             $this->productService->ensureForEvent($dto->eventId);
-            $this->ensureDateOfBirthQuestion($dto->eventId);
+            $this->questionService->ensureDateOfBirthQuestion($dto->eventId);
 
             return $this->save($dto->eventId, [
                 EventSettingDomainObjectAbstract::DAY_LICENCE_ENABLED => true,
@@ -91,44 +78,5 @@ class SetEventDayLicenceHandler
         return $this->eventSettingsRepository->findFirstWhere([
             EventSettingDomainObjectAbstract::EVENT_ID => $eventId,
         ]);
-    }
-
-    /**
-     * @throws Throwable
-     */
-    private function ensureDateOfBirthQuestion(int $eventId): void
-    {
-        $exists = $this->questionRepository->findFirstWhere([
-            QuestionDomainObjectAbstract::EVENT_ID => $eventId,
-            QuestionDomainObjectAbstract::PRESET_KEY => QuestionPresetKey::DATE_OF_BIRTH->value,
-        ]);
-
-        $ticketIds = $this->productRepository
-            ->findWhere([
-                ProductDomainObjectAbstract::EVENT_ID => $eventId,
-                ProductDomainObjectAbstract::PRODUCT_TYPE => ProductType::TICKET->name,
-            ])
-            ->map(fn(ProductDomainObject $product) => $product->getId())
-            ->all();
-
-        if ($exists !== null || $ticketIds === []) {
-            return;
-        }
-
-        $this->createQuestionService->createQuestion(
-            (new QuestionDomainObject())
-                ->setEventId($eventId)
-                ->setPresetKey(QuestionPresetKey::DATE_OF_BIRTH->value)
-                ->setTitle(__('Date of birth'))
-                ->setType(QuestionTypeEnum::DATE->name)
-                ->setRequired(true)
-                ->setBelongsTo(QuestionBelongsTo::PRODUCT->name)
-                ->setIsHidden(false)
-                ->setIsSensitive(true)
-                ->setDescription(__('Only the organizers see this answer. It is erased :days days after the event.', [
-                    'days' => SensitiveAnswerPurgeService::RETENTION_DAYS,
-                ])),
-            $ticketIds,
-        );
     }
 }

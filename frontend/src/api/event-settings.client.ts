@@ -1,5 +1,5 @@
 import {api} from "./client";
-import {Event, EventSettings, GenericDataResponse, IdParam,} from "../types";
+import {DayLicenceSummary, Event, EventSettings, GenericDataResponse, IdParam,} from "../types";
 
 export interface PlatformFeePreview {
     event_currency: string;
@@ -26,6 +26,16 @@ export const eventsSettingsClient = {
     setDayLicence: async (eventId: IdParam, enabled: boolean) => {
         const response = await api.put<GenericDataResponse<EventSettings>>('events/' + eventId + '/settings/day-licence', {enabled});
         return response.data;
+    },
+
+    getDayLicenceSummary: async (eventId: IdParam) => {
+        const response = await api.get<GenericDataResponse<DayLicenceSummary>>('events/' + eventId + '/day-licences/summary');
+        return response.data.data;
+    },
+
+    exportDayLicences: async (eventId: IdParam): Promise<Blob> => {
+        const response = await api.post('events/' + eventId + '/day-licences/export', {}, {responseType: 'blob'});
+        return new Blob([response.data]);
     },
 
     all: async (eventId: IdParam) => {

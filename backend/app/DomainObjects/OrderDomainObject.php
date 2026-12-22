@@ -16,6 +16,7 @@ use HiEvents\DomainObjects\Status\OrderRefundStatus;
 use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\Helper\AddressHelper;
 use Illuminate\Support\Carbon;
+use HiEvents\Helper\Currency;
 use Illuminate\Support\Collection;
 use RuntimeException;
 
@@ -121,6 +122,42 @@ class OrderDomainObject extends Generated\OrderDomainObjectAbstract implements I
         return $this->getOrderItems()->filter(static function (OrderItemDomainObject $orderItem) {
             return $orderItem->getProductType() === ProductType::TICKET->name;
         });
+    }
+
+    /**
+     * The lines the organizer sells: the day licences belong to the federation.
+     *
+     * @return Collection<int, OrderItemDomainObject>
+     */
+    public function getOrganizerOrderItems(): Collection
+    {
+        return ($this->getOrderItems() ?? new Collection())->reject(
+            static fn(OrderItemDomainObject $orderItem) => $orderItem->getProductType() === ProductType::LICENCE->name
+        );
+    }
+
+    public function getOrganizerTotalGross(): float
+    {
+        return $this->withoutLicences($this->getTotalGross(), static fn(OrderItemDomainObject $item) => $item->getTotalGross());
+    }
+
+    public function getOrganizerTotalBeforeAdditions(): float
+    {
+        return $this->withoutLicences($this->getTotalBeforeAdditions(), static fn(OrderItemDomainObject $item) => $item->getTotalBeforeAdditions());
+    }
+
+    public function getOrganizerTotalTax(): float
+    {
+        return $this->withoutLicences($this->getTotalTax(), static fn(OrderItemDomainObject $item) => $item->getTotalTax());
+    }
+
+    private function withoutLicences(float $total, callable $amount): float
+    {
+        $licences = ($this->getOrderItems() ?? new Collection())
+            ->filter(static fn(OrderItemDomainObject $item) => $item->getProductType() === ProductType::LICENCE->name)
+            ->sum($amount);
+
+        return $licences > 0 ? Currency::round($total - $licences) : $total;
     }
 
     public function setOrderItems(?Collection $orderItems): OrderDomainObject
