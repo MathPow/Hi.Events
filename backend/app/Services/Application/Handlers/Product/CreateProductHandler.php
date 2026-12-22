@@ -86,7 +86,7 @@ class CreateProductHandler
 
         if ($productsData->product_type === ProductType::TICKET
             && $this->attendeeDayLicenceService->isEnabledForEvent($productsData->event_id)) {
-            $this->dayLicenceQuestionService->ensureDateOfBirthQuestion($productsData->event_id);
+            $this->dayLicenceQuestionService->ensureQuestions($productsData->event_id);
         }
 
         return $product;

@@ -15,6 +15,7 @@ enum TicketTransferRefusal: string
     case TICKET_NOT_ACTIVE = 'TICKET_NOT_ACTIVE';
     case CHECKED_IN = 'CHECKED_IN';
     case SAME_EMAIL = 'SAME_EMAIL';
+    case DAY_LICENCE = 'DAY_LICENCE';
 
     public function message(): string
     {
@@ -25,6 +26,7 @@ enum TicketTransferRefusal: string
             self::TICKET_NOT_ACTIVE => __('This ticket is no longer valid.'),
             self::CHECKED_IN => __('This ticket has already been used at the entrance.'),
             self::SAME_EMAIL => __('The new participant\'s email must be different from the current one.'),
+            self::DAY_LICENCE => __('Tickets of this event cannot be transferred: the day licence is personal.'),
         };
     }
 }

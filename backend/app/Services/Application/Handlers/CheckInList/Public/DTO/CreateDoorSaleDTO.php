@@ -17,7 +17,10 @@ class CreateDoorSaleDTO extends BaseDataObject
         public ?int    $productPriceId = null,
         public ?string $email = null,
         public bool    $checkInImmediately = true,
-        public int     $underLicenceFreeAgeQuantity = 0,
+        // Only for an event with the day licence.
+        public ?string $dateOfBirth = null,
+        public ?string $city = null,
+        public ?string $postalCode = null,
     )
     {
     }

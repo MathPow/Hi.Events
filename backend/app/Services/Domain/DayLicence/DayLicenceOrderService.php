@@ -28,6 +28,7 @@ use HiEvents\Repository\Interfaces\QuestionRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Order\DTO\CompleteOrderProductDataDTO;
 use HiEvents\Services\Domain\Order\OrderManagementService;
 use HiEvents\Services\Domain\Waiver\WaiverService;
+use HiEvents\Services\Infrastructure\Membership\DTO\MembershipLookupDTO;
 use Illuminate\Support\Collection;
 
 /**
@@ -209,9 +210,14 @@ class DayLicenceOrderService
                 $this->pricingService->freeUnderAge(),
             );
 
+            $hasConsented = (bool)$submitted?->membership_check_consent;
+
             $assessment = $this->assessmentService->assess(
-                attendee: $attendee,
-                dateOfBirth: $dateOfBirth,
+                lookup: $hasConsented ? new MembershipLookupDTO(
+                    firstName: $attendee->getFirstName(),
+                    lastName: $attendee->getLastName(),
+                    dateOfBirth: $dateOfBirth,
+                ) : null,
                 isUnderFreeAge: $isUnderFreeAge,
                 isFreeRegistration: (float)$ticketPrices->get($attendee->getProductPriceId()) <= 0,
             );
@@ -223,6 +229,7 @@ class DayLicenceOrderService
                 AttendeeDayLicenceDomainObjectAbstract::ATTENDEE_ID => $attendee->getId(),
                 AttendeeDayLicenceDomainObjectAbstract::PRODUCT_PRICE_ID => $attendee->getProductPriceId(),
                 AttendeeDayLicenceDomainObjectAbstract::COLLECTED => Currency::round($assessment->amount + $assessment->tax),
+                AttendeeDayLicenceDomainObjectAbstract::MEMBERSHIP_CONSENTED_AT => $hasConsented ? $now : null,
                 AttendeeDayLicenceDomainObjectAbstract::ACKNOWLEDGED_AT => $acknowledgedAt?->toDateTimeString(),
                 AttendeeDayLicenceDomainObjectAbstract::CREATED_AT => $now,
                 AttendeeDayLicenceDomainObjectAbstract::UPDATED_AT => $now,
@@ -264,9 +271,7 @@ class DayLicenceOrderService
             OrderItemDomainObjectAbstract::PRODUCT_ID => $product->getId(),
             OrderItemDomainObjectAbstract::PRODUCT_PRICE_ID => $this->productService->priceId($product, $category->isCharged()),
             OrderItemDomainObjectAbstract::PRODUCT_TYPE => ProductType::LICENCE->name,
-            OrderItemDomainObjectAbstract::ITEM_NAME => $category->isCharged()
-                ? __('Day Licence (Athlétisme Québec)')
-                : __('Day Licence (Athlétisme Québec), free'),
+            OrderItemDomainObjectAbstract::ITEM_NAME => __('AQ/AC Daily License (Liability and Accident Insurance included)'),
             OrderItemDomainObjectAbstract::QUANTITY => $quantity,
             OrderItemDomainObjectAbstract::PRICE => $price,
             OrderItemDomainObjectAbstract::PRICE_BEFORE_DISCOUNT => $price,

@@ -8,11 +8,9 @@ use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\QuestionDomainObject;
 use HiEvents\Repository\Interfaces\AttendeeTransferRepositoryInterface;
 use HiEvents\Services\Domain\Attendee\Transfer\TransferredHolderDetailsService;
-use HiEvents\Services\Domain\DayLicence\AttendeeDayLicenceService;
 use HiEvents\Services\Domain\Document\OrderDocumentCopyService;
 use HiEvents\Services\Domain\Question\ParticipantDetailsService;
 use Illuminate\Database\DatabaseManager;
-use Illuminate\Validation\ValidationException;
 use Mockery;
 use Mockery\MockInterface;
 use Tests\TestCase;
@@ -24,8 +22,6 @@ class TransferredHolderDetailsServiceTest extends TestCase
     private OrderDocumentCopyService|MockInterface $documentCopies;
     private TransferredHolderDetailsService $service;
 
-    private AttendeeDayLicenceService|MockInterface $dayLicences;
-
     protected function setUp(): void
     {
         parent::setUp();
@@ -35,14 +31,10 @@ class TransferredHolderDetailsServiceTest extends TestCase
         $this->participantDetails->shouldReceive('questionsFor')->andReturn(collect([(new QuestionDomainObject())->setId(21)]))->byDefault();
         $this->documentCopies = Mockery::mock(OrderDocumentCopyService::class);
 
-        $this->dayLicences = Mockery::mock(AttendeeDayLicenceService::class);
-        $this->dayLicences->shouldReceive('needsAcknowledgement')->andReturnFalse()->byDefault();
-        $this->dayLicences->shouldReceive('reassessForNewHolder')->byDefault();
-
         $database = Mockery::mock(DatabaseManager::class);
         $database->shouldReceive('transaction')->andReturnUsing(fn(callable $callback) => $callback());
 
-        $this->service = new TransferredHolderDetailsService($this->transfers, $this->participantDetails, $this->documentCopies, $database, $this->dayLicences);
+        $this->service = new TransferredHolderDetailsService($this->transfers, $this->participantDetails, $this->documentCopies, $database);
     }
 
     public function test_the_new_holder_is_asked_for_their_details(): void
@@ -75,32 +67,6 @@ class TransferredHolderDetailsServiceTest extends TestCase
         $this->transfers->shouldNotReceive('findWhere');
 
         $this->assertTrue($this->service->pendingQuestions($this->attendee(), $this->event('2020-01-01 10:00:00'))->isEmpty());
-    }
-
-    public function test_the_new_holder_must_acknowledge_the_day_licence(): void
-    {
-        $this->transfers->shouldReceive('findWhere')->andReturn(collect([$this->transfer(7)]));
-        $this->dayLicences->shouldReceive('needsAcknowledgement')->andReturnTrue();
-        $this->participantDetails->shouldNotReceive('saveAnswers');
-
-        $this->expectException(ValidationException::class);
-
-        $this->service->complete($this->attendee(), $this->event(), ['questions' => []], 'fr');
-    }
-
-    public function test_the_licence_follows_the_new_holder_date_of_birth(): void
-    {
-        $this->transfers->shouldReceive('findWhere')->andReturn(collect([$this->transfer(7)]));
-        $this->transfers->shouldReceive('updateFromArray');
-        $this->dayLicences->shouldReceive('needsAcknowledgement')->andReturnTrue();
-        $this->participantDetails->shouldReceive('saveAnswers');
-        $this->participantDetails->shouldReceive('dateOfBirth')->andReturn('2016-03-04');
-        $this->documentCopies->shouldReceive('replaceUnsignedForAttendee');
-        $this->dayLicences->shouldReceive('reassessForNewHolder')
-            ->once()
-            ->withArgs(fn($attendee, $dateOfBirth, $acknowledgedAt) => $dateOfBirth === '2016-03-04' && $acknowledgedAt !== null);
-
-        $this->service->complete($this->attendee(), $this->event(), ['questions' => [], 'day_licence_acknowledged' => true], 'fr');
     }
 
     public function test_the_details_are_saved_and_the_documents_follow_the_date_of_birth(): void

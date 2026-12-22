@@ -6,16 +6,17 @@ use HiEvents\DomainObjects\AttendeeDayLicenceDomainObject;
 use HiEvents\DomainObjects\AttendeeDomainObject;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
-use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\Repository\Interfaces\AttendeeDayLicenceRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventSettingsRepositoryInterface;
-use HiEvents\Repository\Interfaces\OrderItemRepositoryInterface;
 use HiEvents\Services\Domain\DayLicence\AttendeeDayLicenceService;
 use HiEvents\Services\Domain\DayLicence\DayLicenceAssessmentService;
 use HiEvents\Services\Domain\DayLicence\DayLicencePricingService;
+use HiEvents\Services\Domain\DayLicence\DayLicenceQuestionService;
+use HiEvents\Services\Domain\DayLicence\DTO\ManualDayLicenceParticipantDTO;
 use HiEvents\Services\Domain\Waiver\WaiverService;
-use HiEvents\Services\Infrastructure\Membership\UnavailableMembershipVerifier;
+use HiEvents\Services\Infrastructure\Membership\MembershipVerifierInterface;
+use Illuminate\Validation\ValidationException;
 use Mockery;
 use Mockery\MockInterface;
 use Tests\TestCase;
@@ -24,11 +25,10 @@ class AttendeeDayLicenceServiceTest extends TestCase
 {
     private AttendeeDayLicenceRepositoryInterface|MockInterface $licences;
     private EventSettingsRepositoryInterface|MockInterface $settings;
-    private OrderItemRepositoryInterface|MockInterface $orderItems;
+    private DayLicenceQuestionService|MockInterface $questions;
     private WaiverService|MockInterface $waiver;
     private AttendeeDayLicenceService $service;
     private ?array $created = null;
-    private ?array $updated = null;
 
     protected function setUp(): void
     {
@@ -40,40 +40,47 @@ class AttendeeDayLicenceServiceTest extends TestCase
 
             return new AttendeeDayLicenceDomainObject();
         });
-        $this->licences->shouldReceive('updateFromArray')->andReturnUsing(function (int $id, array $data) {
-            $this->updated = $data;
-
-            return new AttendeeDayLicenceDomainObject();
-        });
 
         $this->settings = Mockery::mock(EventSettingsRepositoryInterface::class);
         $this->settings->shouldReceive('findFirstWhere')
             ->andReturn((new EventSettingDomainObject())->setDayLicenceEnabled(true))->byDefault();
 
-        $this->orderItems = Mockery::mock(OrderItemRepositoryInterface::class);
-        $this->orderItems->shouldReceive('findFirstWhere')
-            ->andReturn((new OrderItemDomainObject())->setPrice(40.0))->byDefault();
-
         $events = Mockery::mock(EventRepositoryInterface::class);
         $events->shouldReceive('findById')->andReturn((new EventDomainObject())->setId(10));
 
         $this->waiver = Mockery::mock(WaiverService::class);
+        $this->waiver->shouldReceive('isUnderAgeOnEventDay')->andReturnUsing(
+            fn(?string $dateOfBirth, EventDomainObject $event, int $age) => $age === 13 && $dateOfBirth === '2016-01-01'
+        );
+        $this->questions = Mockery::mock(DayLicenceQuestionService::class);
+        $this->questions->shouldReceive('saveAnswers')->byDefault();
+
+        // No membership check outside the checkout.
+        $verifier = Mockery::mock(MembershipVerifierInterface::class);
+        $verifier->shouldNotReceive('verify');
+
         $pricing = new DayLicencePricingService(config());
 
         $this->service = new AttendeeDayLicenceService(
             $this->licences,
             $events,
             $this->settings,
-            $this->orderItems,
-            new DayLicenceAssessmentService($pricing, new UnavailableMembershipVerifier()),
+            new DayLicenceAssessmentService($pricing, $verifier),
             $pricing,
+            $this->questions,
             $this->waiver,
         );
     }
 
     public function testAManualAttendeeOwesALicenceNobodyCollectedOnline(): void
     {
-        $this->service->recordForManualAttendee($this->attendee(), 3, 40.0, false);
+        $this->questions->shouldReceive('saveAnswers')->once()->withArgs(fn($attendee, array $answers) => $answers === [
+            'date_of_birth' => '1990-01-01',
+            'city' => 'Québec',
+            'postal_code' => 'G1R 1A1',
+        ]);
+
+        $this->service->recordForManualAttendee($this->attendee(), $this->participant(), 3, 40.0);
 
         $this->assertSame('STANDARD', $this->created['category']);
         $this->assertSame(5.0, $this->created['amount']);
@@ -84,66 +91,37 @@ class AttendeeDayLicenceServiceTest extends TestCase
 
     public function testAChildAndAFreeRegistrationOweNothing(): void
     {
-        $this->service->recordForManualAttendee($this->attendee(), 3, 40.0, true);
+        $this->service->recordForManualAttendee($this->attendee(), $this->participant('2016-01-01'), 3, 40.0);
         $this->assertSame('UNDER_FREE_AGE', $this->created['category']);
         $this->assertSame(0.0, $this->created['amount']);
 
-        $this->service->recordForManualAttendee($this->attendee(), 3, 0.0, false);
+        $this->service->recordForManualAttendee($this->attendee(), $this->participant(), 3, 0.0);
         $this->assertSame('FREE_REGISTRATION', $this->created['category']);
     }
 
-    public function testNothingIsRecordedWhenTheEventHasNoLicence(): void
+    public function testNothingIsAskedOrRecordedWhenTheEventHasNoLicence(): void
     {
         $this->settings->shouldReceive('findFirstWhere')->andReturn(new EventSettingDomainObject());
 
-        $this->service->recordForManualAttendee($this->attendee(), 3, 40.0, false);
+        $this->service->validateManualParticipant(10, new ManualDayLicenceParticipantDTO(null, null, null, null, null));
+        $this->service->recordForManualAttendee($this->attendee(), $this->participant(), 3, 40.0);
 
         $this->assertNull($this->created);
     }
 
-    public function testATransferToAnAdultKeepsWhatWasCollectedAndClearsTheAcknowledgement(): void
+    public function testAManualParticipantMustBeIdentified(): void
     {
-        $this->licences->shouldReceive('findFirstWhere')->andReturn($this->licence());
-
-        $this->service->reassessForNewHolder($this->attendee());
-
-        $this->assertSame('STANDARD', $this->updated['category']);
-        $this->assertSame(5.0, $this->updated['amount']);
-        $this->assertNull($this->updated['acknowledged_at']);
-        $this->assertArrayNotHasKey('collected', $this->updated);
+        try {
+            $this->service->validateManualParticipant(10, new ManualDayLicenceParticipantDTO('Tremblay', 'a@example.com', '1990-01-01', ' ', null));
+            $this->fail('Missing information was accepted.');
+        } catch (ValidationException $exception) {
+            $this->assertSame(['city', 'postal_code'], array_keys($exception->errors()));
+        }
     }
 
-    public function testTheNewHolderDateOfBirthMakesTheLicenceFree(): void
+    private function participant(string $dateOfBirth = '1990-01-01'): ManualDayLicenceParticipantDTO
     {
-        $this->licences->shouldReceive('findFirstWhere')->andReturn($this->licence());
-        $this->waiver->shouldReceive('isUnderAgeOnEventDay')
-            ->withArgs(fn($dateOfBirth, $event, $age) => $dateOfBirth === '2016-01-01' && $age === 13)
-            ->andReturnTrue();
-
-        $this->service->reassessForNewHolder($this->attendee(), '2016-01-01', now());
-
-        $this->assertSame('UNDER_FREE_AGE', $this->updated['category']);
-        $this->assertSame(0.0, $this->updated['amount']);
-        $this->assertNotNull($this->updated['acknowledged_at']);
-    }
-
-    public function testAFreeRegistrationStaysFreeOnceTransferred(): void
-    {
-        $this->licences->shouldReceive('findFirstWhere')->andReturn($this->licence());
-        $this->orderItems->shouldReceive('findFirstWhere')->andReturn((new OrderItemDomainObject())->setPrice(0.0));
-
-        $this->service->reassessForNewHolder($this->attendee());
-
-        $this->assertSame('FREE_REGISTRATION', $this->updated['category']);
-    }
-
-    public function testATicketWithoutALicenceIsLeftAlone(): void
-    {
-        $this->licences->shouldReceive('findFirstWhere')->andReturnNull();
-
-        $this->service->reassessForNewHolder($this->attendee());
-
-        $this->assertNull($this->updated);
+        return new ManualDayLicenceParticipantDTO('Tremblay', 'marie@example.com', $dateOfBirth, 'Québec', 'G1R 1A1');
     }
 
     private function attendee(): AttendeeDomainObject
@@ -155,15 +133,5 @@ class AttendeeDayLicenceServiceTest extends TestCase
             ->setFirstName('Marie')
             ->setLastName('Tremblay')
             ->setEmail('marie@example.com');
-    }
-
-    private function licence(): AttendeeDayLicenceDomainObject
-    {
-        return (new AttendeeDayLicenceDomainObject())
-            ->setId(1)
-            ->setOrderId(20)
-            ->setProductPriceId(3)
-            ->setCategory('UNDER_FREE_AGE')
-            ->setMembershipStatus('UNVERIFIED');
     }
 }

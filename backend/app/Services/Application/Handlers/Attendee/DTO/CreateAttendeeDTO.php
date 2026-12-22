@@ -21,7 +21,10 @@ class CreateAttendeeDTO extends BaseDTO
         public readonly ?int        $product_price_id = null,
         #[CollectionOf(CreateAttendeeTaxAndFeeDTO::class)]
         public readonly ?Collection $taxes_and_fees = null,
-        public readonly bool        $is_under_licence_free_age = false,
+        // Only for an event with the day licence.
+        public readonly ?string     $date_of_birth = null,
+        public readonly ?string     $city = null,
+        public readonly ?string     $postal_code = null,
     )
     {
     }

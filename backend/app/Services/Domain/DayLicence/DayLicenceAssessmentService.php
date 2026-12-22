@@ -4,9 +4,10 @@ declare(strict_types=1);
 
 namespace HiEvents\Services\Domain\DayLicence;
 
-use HiEvents\DomainObjects\AttendeeDomainObject;
+use HiEvents\DomainObjects\Status\DayLicenceMembershipStatus;
 use HiEvents\Services\Domain\DayLicence\DTO\DayLicenceAssessmentDTO;
 use HiEvents\Services\Infrastructure\Membership\DTO\MembershipLookupDTO;
+use HiEvents\Services\Infrastructure\Membership\DTO\MembershipVerificationResultDTO;
 use HiEvents\Services\Infrastructure\Membership\MembershipVerifierInterface;
 
 /**
@@ -22,19 +23,15 @@ class DayLicenceAssessmentService
     {
     }
 
-    public function assess(
-        AttendeeDomainObject $attendee,
-        ?string              $dateOfBirth,
-        bool                 $isUnderFreeAge,
-        bool                 $isFreeRegistration,
-    ): DayLicenceAssessmentDTO
+    /**
+     * @param MembershipLookupDTO|null $lookup Null when the participant did not consent to the
+     * check, or registers outside the checkout, where members pay the licence too.
+     */
+    public function assess(?MembershipLookupDTO $lookup, bool $isUnderFreeAge, bool $isFreeRegistration): DayLicenceAssessmentDTO
     {
-        $membership = $this->membershipVerifier->verify(new MembershipLookupDTO(
-            firstName: $attendee->getFirstName(),
-            lastName: $attendee->getLastName(),
-            email: $attendee->getEmail(),
-            dateOfBirth: $dateOfBirth,
-        ));
+        $membership = $lookup !== null
+            ? $this->membershipVerifier->verify($lookup)
+            : new MembershipVerificationResultDTO(DayLicenceMembershipStatus::UNVERIFIED);
 
         $category = $this->pricingService->category(
             isMember: $membership->isMember(),

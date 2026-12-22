@@ -60,6 +60,15 @@ class TicketTransferPolicyTest extends TestCase
         $this->assertSame(TicketTransferRefusal::DISABLED, $eligibility->refusal);
     }
 
+    public function test_refused_when_the_event_requires_the_day_licence(): void
+    {
+        $eligibility = $this->policy->eligibility(
+            $this->attendee(), $this->order(), $this->event(), $this->settings()->setDayLicenceEnabled(true),
+        );
+
+        $this->assertSame(TicketTransferRefusal::DAY_LICENCE, $eligibility->refusal);
+    }
+
     public function test_refused_without_event_settings(): void
     {
         $eligibility = $this->policy->eligibility($this->attendee(), $this->order(), $this->event(), null);

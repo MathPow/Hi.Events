@@ -75,7 +75,7 @@ class AddParticipantFormHandlerTest extends TestCase
         $questions = $this->handler->handle(5);
 
         $this->assertCount(4, $questions);
-        $this->assertSame(QuestionPresetKey::valuesArray(), array_map(fn($q) => $q->getPresetKey(), $created));
+        $this->assertSame(array_slice(QuestionPresetKey::valuesArray(), 0, 4), array_map(fn($q) => $q->getPresetKey(), $created));
         foreach ($created as $question) {
             $this->assertTrue($question->getIsSensitive());
             $this->assertSame(5, $question->getEventId());

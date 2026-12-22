@@ -36,7 +36,7 @@ export const DayLicenceSummaryTable = ({eventId}: { eventId: IdParam }) => {
         [t`Free licences, free registration`, summary.free_registration_count],
         [t`Exempt members`, summary.member_count],
         [t`Collected online`, formatCurrency(summary.total_collected, summary.currency)],
-        [t`Owed by you (door sales, manual entries, transfers)`, formatCurrency(summary.total_owed, summary.currency)],
+        [t`To hand over to Dehors (door sales, manual entries)`, formatCurrency(summary.total_owed, summary.currency)],
     ];
 
     return (
@@ -59,6 +59,9 @@ export const DayLicenceSummaryTable = ({eventId}: { eventId: IdParam }) => {
                     })}
                 </p>
             )}
+            <p className={extra.underHint}>
+                {t`The list holds what Athlétisme Québec receives about each participant. Those answers are erased 30 days after the event.`}
+            </p>
             <Pill onClick={exportCsv} disabled={exporting}>{t`Export the licences (CSV)`}</Pill>
         </>
     );

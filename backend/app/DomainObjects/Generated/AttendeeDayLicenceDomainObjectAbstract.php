@@ -25,6 +25,7 @@ abstract class AttendeeDayLicenceDomainObjectAbstract extends \HiEvents\DomainOb
     final public const CREATED_AT = 'created_at';
     final public const UPDATED_AT = 'updated_at';
     final public const COLLECTED = 'collected';
+    final public const MEMBERSHIP_CONSENTED_AT = 'membership_consented_at';
 
     protected int $id;
     protected int $event_id;
@@ -41,6 +42,7 @@ abstract class AttendeeDayLicenceDomainObjectAbstract extends \HiEvents\DomainOb
     protected ?string $created_at = null;
     protected ?string $updated_at = null;
     protected float $collected = 0.0;
+    protected ?string $membership_consented_at = null;
 
     public function toArray(): array
     {
@@ -60,6 +62,7 @@ abstract class AttendeeDayLicenceDomainObjectAbstract extends \HiEvents\DomainOb
                     'created_at' => $this->created_at ?? null,
                     'updated_at' => $this->updated_at ?? null,
                     'collected' => $this->collected ?? null,
+                    'membership_consented_at' => $this->membership_consented_at ?? null,
                 ];
     }
 
@@ -226,5 +229,16 @@ abstract class AttendeeDayLicenceDomainObjectAbstract extends \HiEvents\DomainOb
     public function getCollected(): float
     {
         return $this->collected;
+    }
+
+    public function setMembershipConsentedAt(?string $membership_consented_at): self
+    {
+        $this->membership_consented_at = $membership_consented_at;
+        return $this;
+    }
+
+    public function getMembershipConsentedAt(): ?string
+    {
+        return $this->membership_consented_at;
     }
 }

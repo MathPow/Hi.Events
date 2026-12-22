@@ -25,6 +25,8 @@ class CompleteOrderProductDataDTO extends BaseDTO
         public readonly ?string     $document_birth_date = null,
         // A ticket offered in teams: {mode: create, name} | {mode: join, invite_code} | {mode: same, same_as}.
         public readonly ?array      $team = null,
+        // Their consent to share their name and date of birth to check their Athletics Canada membership.
+        public readonly bool        $membership_check_consent = false,
     )
     {
     }

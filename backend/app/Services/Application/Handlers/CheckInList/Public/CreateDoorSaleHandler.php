@@ -16,9 +16,12 @@ use HiEvents\Services\Application\Handlers\CheckInList\Public\DTO\AttendeeAndAct
 use HiEvents\Services\Application\Handlers\CheckInList\Public\DTO\CreateDoorSaleDTO;
 use HiEvents\Services\Domain\Account\OrganizerEmailQuotaService;
 use HiEvents\Services\Domain\CheckInList\CreateAttendeeCheckInService;
+use HiEvents\Services\Domain\DayLicence\AttendeeDayLicenceService;
+use HiEvents\Services\Domain\DayLicence\DTO\ManualDayLicenceParticipantDTO;
 use HiEvents\Services\Domain\DoorSale\DoorSaleListService;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Throwable;
 
 /**
@@ -33,6 +36,7 @@ class CreateDoorSaleHandler
         private readonly CreateAttendeeHandler        $createAttendeeHandler,
         private readonly CreateAttendeeCheckInService $createAttendeeCheckInService,
         private readonly OrganizerEmailQuotaService   $emailQuotaService,
+        private readonly AttendeeDayLicenceService    $attendeeDayLicenceService,
     )
     {
     }
@@ -45,6 +49,7 @@ class CreateDoorSaleHandler
      * @throws InvalidProductPriceId
      * @throws NoTicketsAvailableException
      * @throws CannotCheckInException
+     * @throws ValidationException
      * @throws Throwable
      */
     public function handle(CreateDoorSaleDTO $doorSale): Collection
@@ -52,6 +57,8 @@ class CreateDoorSaleHandler
         $checkInList = $this->doorSaleListService->getSellableCheckInList($doorSale->checkInListShortId);
         $product = $this->doorSaleListService->verifyProductIsOnCheckInList($checkInList, $doorSale->productId);
         $price = $this->doorSaleListService->resolveProductPrice($product, $doorSale->productPriceId);
+
+        $this->validateDayLicence($doorSale, $checkInList->getEventId());
 
         $remaining = $this->doorSaleListService->getQuantityRemaining($checkInList->getEventId(), $price->getId());
 
@@ -85,7 +92,9 @@ class CreateDoorSaleHandler
                     locale: $doorSale->locale,
                     product_price_id: $price->getId(),
                     taxes_and_fees: $taxesAndFees,
-                    is_under_licence_free_age: $issued < $doorSale->underLicenceFreeAgeQuantity,
+                    date_of_birth: $doorSale->dateOfBirth,
+                    city: $doorSale->city,
+                    postal_code: $doorSale->postalCode,
                 )));
             } catch (NoTicketsAvailableException $exception) {
                 // Another door took the last ticket between our check and this write. Tickets
@@ -104,6 +113,32 @@ class CreateDoorSaleHandler
         }
 
         return $attendees;
+    }
+
+    /**
+     * Each licence covers one person by name, so a sanctioned event sells one ticket at a time.
+     *
+     * @throws ValidationException
+     */
+    private function validateDayLicence(CreateDoorSaleDTO $doorSale, int $eventId): void
+    {
+        if (!$this->attendeeDayLicenceService->isEnabledForEvent($eventId)) {
+            return;
+        }
+
+        if ($doorSale->quantity > 1) {
+            throw ValidationException::withMessages([
+                'quantity' => __('With the day licence, sell one ticket at a time: each participant must be identified.'),
+            ]);
+        }
+
+        $this->attendeeDayLicenceService->validateManualParticipant($eventId, new ManualDayLicenceParticipantDTO(
+            lastName: $doorSale->lastName,
+            email: $doorSale->email,
+            dateOfBirth: $doorSale->dateOfBirth,
+            city: $doorSale->city,
+            postalCode: $doorSale->postalCode,
+        ));
     }
 
     /**

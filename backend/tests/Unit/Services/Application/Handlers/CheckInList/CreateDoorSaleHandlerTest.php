@@ -16,7 +16,9 @@ use HiEvents\Services\Application\Handlers\CheckInList\Public\CreateDoorSaleHand
 use HiEvents\Services\Application\Handlers\CheckInList\Public\DTO\CreateDoorSaleDTO;
 use HiEvents\Services\Domain\Account\OrganizerEmailQuotaService;
 use HiEvents\Services\Domain\CheckInList\CreateAttendeeCheckInService;
+use HiEvents\Services\Domain\DayLicence\AttendeeDayLicenceService;
 use HiEvents\Services\Domain\DoorSale\DoorSaleListService;
+use Illuminate\Validation\ValidationException;
 use Mockery;
 use Tests\TestCase;
 
@@ -30,6 +32,8 @@ class CreateDoorSaleHandlerTest extends TestCase
 
     private OrganizerEmailQuotaService $emailQuotaService;
 
+    private AttendeeDayLicenceService $attendeeDayLicenceService;
+
     private int $quantityRemaining = 10;
 
     protected function setUp(): void
@@ -41,6 +45,9 @@ class CreateDoorSaleHandlerTest extends TestCase
         $this->createAttendeeCheckInService = Mockery::mock(CreateAttendeeCheckInService::class);
         $this->emailQuotaService = Mockery::mock(OrganizerEmailQuotaService::class);
         $this->emailQuotaService->shouldReceive('tryConsumeForEvent')->andReturnTrue()->byDefault();
+
+        $this->attendeeDayLicenceService = Mockery::mock(AttendeeDayLicenceService::class);
+        $this->attendeeDayLicenceService->shouldReceive('isEnabledForEvent')->andReturnFalse()->byDefault();
 
         $this->doorSaleListService->shouldReceive('getSellableCheckInList')->andReturn($this->checkInList());
         $this->doorSaleListService->shouldReceive('verifyProductIsOnCheckInList')->andReturn($this->product());
@@ -80,30 +87,27 @@ class CreateDoorSaleHandlerTest extends TestCase
         $this->handler()->handle($this->doorSale(checkInImmediately: false));
     }
 
-    public function test_the_children_of_the_sale_get_a_free_licence(): void
+    public function test_a_day_licence_sale_is_one_identified_participant_at_a_time(): void
     {
-        $this->createAttendeeCheckInService->shouldReceive('checkInAttendees');
+        $this->attendeeDayLicenceService->shouldReceive('isEnabledForEvent')->andReturnTrue();
+        $this->createAttendeeHandler->shouldNotReceive('handle');
 
-        $children = [];
-        $this->createAttendeeHandler->shouldReceive('handle')->times(3)->andReturnUsing(function (CreateAttendeeDTO $dto) use (&$children) {
-            $children[] = $dto->is_under_licence_free_age;
+        $this->expectException(ValidationException::class);
 
-            return $this->attendee();
-        });
+        $this->handler()->handle($this->doorSale(quantity: 2));
+    }
 
-        $this->handler()->handle(new CreateDoorSaleDTO(
-            checkInListShortId: 'cil_1',
-            productId: 1,
-            quantity: 3,
-            firstName: 'Alex',
-            lastName: 'Roy',
-            locale: 'fr',
-            checkInUserIpAddress: '127.0.0.1',
-            productPriceId: 5,
-            underLicenceFreeAgeQuantity: 2,
-        ));
+    public function test_a_day_licence_sale_requires_the_participant_details(): void
+    {
+        $this->attendeeDayLicenceService->shouldReceive('isEnabledForEvent')->andReturnTrue();
+        $this->attendeeDayLicenceService->shouldReceive('validateManualParticipant')
+            ->once()
+            ->andThrow(ValidationException::withMessages(['city' => 'required']));
+        $this->createAttendeeHandler->shouldNotReceive('handle');
 
-        $this->assertSame([true, true, false], $children);
+        $this->expectException(ValidationException::class);
+
+        $this->handler()->handle($this->doorSale());
     }
 
     public function test_it_refuses_to_oversell(): void
@@ -181,6 +185,7 @@ class CreateDoorSaleHandlerTest extends TestCase
             $this->createAttendeeHandler,
             $this->createAttendeeCheckInService,
             $this->emailQuotaService,
+            $this->attendeeDayLicenceService,
         );
 
         $this->expectException(DoorSalesNotEnabledException::class);
@@ -200,6 +205,7 @@ class CreateDoorSaleHandlerTest extends TestCase
             $this->createAttendeeHandler,
             $this->createAttendeeCheckInService,
             $this->emailQuotaService,
+            $this->attendeeDayLicenceService,
         );
 
         $this->expectException(ProductNotOnCheckInListException::class);
@@ -214,6 +220,7 @@ class CreateDoorSaleHandlerTest extends TestCase
             $this->createAttendeeHandler,
             $this->createAttendeeCheckInService,
             $this->emailQuotaService,
+            $this->attendeeDayLicenceService,
         );
     }
 

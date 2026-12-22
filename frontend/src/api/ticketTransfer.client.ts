@@ -7,7 +7,8 @@ export type TicketTransferRefusal =
     | 'ORDER_NOT_COMPLETED'
     | 'TICKET_NOT_ACTIVE'
     | 'CHECKED_IN'
-    | 'SAME_EMAIL';
+    | 'SAME_EMAIL'
+    | 'DAY_LICENCE';
 
 // Whether a ticket can be given to someone else now, and until when (UTC).
 export interface TicketTransferEligibility {
@@ -28,7 +29,6 @@ export interface TicketTransferRecipient {
 // The new holder's own answers to the participant form, in the checkout's shape.
 export interface HolderDetailsInput {
     questions: { question_id: IdParam, response: Record<string, unknown> }[];
-    day_licence_acknowledged?: boolean;
 }
 
 export const ticketTransferClientPublic = {

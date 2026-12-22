@@ -38,7 +38,9 @@ class CreateDoorSalePublicAction extends BaseAction
                 productPriceId: $request->validated('product_price_id'),
                 email: $request->validated('email'),
                 checkInImmediately: $request->boolean('check_in_immediately', true),
-                underLicenceFreeAgeQuantity: $request->validated('under_licence_free_age_quantity') ?? 0,
+                dateOfBirth: $request->validated('date_of_birth'),
+                city: $request->validated('city'),
+                postalCode: $request->validated('postal_code'),
             ));
         } catch (DoorSalesNotEnabledException|ProductNotOnCheckInListException $exception) {
             return $this->errorResponse(

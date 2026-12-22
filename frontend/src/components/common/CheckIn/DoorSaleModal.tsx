@@ -8,6 +8,7 @@ import {useGetDoorSaleProductsPublic} from "../../../queries/useGetDoorSaleProdu
 import {useCreateDoorSalePublic} from "../../../mutations/useCreateDoorSalePublic.ts";
 import {showError, showSuccess} from "../../../utilites/notifications.tsx";
 import {useFormErrorResponseHandler} from "../../../hooks/useFormErrorResponseHandler.tsx";
+import {DayLicenceParticipantFields} from "../DayLicenceParticipantFields";
 import {formatCurrency} from "../../../utilites/currency.ts";
 
 interface DoorSaleModalProps {
@@ -24,7 +25,9 @@ interface DoorSaleFormValues {
     last_name: string;
     email: string;
     check_in_immediately: boolean;
-    under_licence_free_age_quantity: number;
+    date_of_birth: string;
+    city: string;
+    postal_code: string;
 }
 
 /**
@@ -45,7 +48,9 @@ export const DoorSaleModal = ({isOpen, checkInListShortId, currency, onClose}: D
             last_name: '',
             email: '',
             check_in_immediately: true,
-            under_licence_free_age_quantity: 0,
+            date_of_birth: '',
+            city: '',
+            postal_code: '',
         },
     });
 
@@ -71,9 +76,7 @@ export const DoorSaleModal = ({isOpen, checkInListShortId, currency, onClose}: D
 
     const selected = options.find(option => option.value === form.values.priceKey);
 
-    const licencePrice = selected && selected.price > 0 ? productsQuery.data?.meta?.day_licence_price : undefined;
-    const children = Math.min(form.values.under_licence_free_age_quantity || 0, form.values.quantity || 0);
-    const licenceTotal = formatCurrency((licencePrice ?? 0) * ((form.values.quantity || 0) - children), currency);
+    const licencePrice = productsQuery.data?.meta?.day_licence_price;
 
     const handleSubmit = (values: DoorSaleFormValues) => {
         if (!values.priceKey) {
@@ -87,12 +90,14 @@ export const DoorSaleModal = ({isOpen, checkInListShortId, currency, onClose}: D
             doorSale: {
                 product_id: Number(productId),
                 product_price_id: Number(productPriceId),
-                quantity: values.quantity,
+                quantity: licencePrice ? 1 : values.quantity,
                 first_name: values.first_name,
                 last_name: values.last_name || undefined,
                 email: values.email || undefined,
                 check_in_immediately: values.check_in_immediately,
-                under_licence_free_age_quantity: licencePrice ? children : undefined,
+                date_of_birth: values.date_of_birth || undefined,
+                city: values.city || undefined,
+                postal_code: values.postal_code || undefined,
             },
         }, {
             onSuccess: () => {
@@ -151,27 +156,14 @@ export const DoorSaleModal = ({isOpen, checkInListShortId, currency, onClose}: D
                         </Text>
                     )}
 
-                    <NumberInput
-                        required
-                        min={1}
-                        max={10}
-                        label={t`How many?`}
-                        {...form.getInputProps('quantity')}
-                    />
-
-                    {!!licencePrice && (
-                        <>
-                            <NumberInput
-                                min={0}
-                                max={form.values.quantity}
-                                label={t`How many are 12 or under?`}
-                                description={t`Their day licence is free.`}
-                                {...form.getInputProps('under_licence_free_age_quantity')}
-                            />
-                            <Alert color="orange" variant="light">
-                                {t`Also collect ${licenceTotal} for the Athlétisme Québec day licence. The organizer hands it over to the federation.`}
-                            </Alert>
-                        </>
+                    {!licencePrice && (
+                        <NumberInput
+                            required
+                            min={1}
+                            max={10}
+                            label={t`How many?`}
+                            {...form.getInputProps('quantity')}
+                        />
                     )}
 
                     <TextInput
@@ -182,16 +174,25 @@ export const DoorSaleModal = ({isOpen, checkInListShortId, currency, onClose}: D
                     />
 
                     <TextInput
+                        required={!!licencePrice}
                         label={t`Last name`}
                         {...form.getInputProps('last_name')}
                     />
 
                     <TextInput
                         type="email"
+                        required={!!licencePrice}
                         label={t`Email`}
-                        description={t`Optional. If given, the ticket and its QR code are emailed to the buyer.`}
+                        description={licencePrice ? undefined : t`Optional. If given, the ticket and its QR code are emailed to the buyer.`}
                         {...form.getInputProps('email')}
                     />
+
+                    {!!licencePrice && (
+                        <DayLicenceParticipantFields
+                            form={form}
+                            licencePrice={selected && selected.price > 0 ? licencePrice : 0}
+                        />
+                    )}
 
                     <Checkbox
                         label={t`Check in immediately`}

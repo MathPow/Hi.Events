@@ -1,11 +1,11 @@
 import {t} from "@lingui/macro";
 import {Checkbox, CheckboxProps} from "@mantine/core";
 
-// The text Athlétisme Québec requires each participant to accept (§6.3 of its licence rules).
+// Word for word the text of Athlétisme Québec's integration guide (section 5), in both languages.
 export const DayLicenceAcknowledgement = (props: CheckboxProps) => (
     <Checkbox
         required
-        label={t`I acknowledge that a $5 day licence (+QST/GST/fees) or a regular Athlétisme Québec/Athletics Canada membership is required to take part in this event. The day licence is a one-day right of access to an event sanctioned by Athlétisme Québec and contributes to the development of running in Québec and in Canada. It includes civil liability insurance and accident insurance, and is free for children 12 and under. For any question, contact Athlétisme Québec at info@athletisme.qc.ca`}
+        label={t`I acknowledge that a $5 day license (+QST/GST) or a regular membership with Athletics Quebec/Athletics Canada is required to participate in this event. The day license grants access for one day to an event sanctioned by Athletics Quebec and contributes to the development of running in Quebec and Canada. It includes liability and accident insurance and is free for youth aged 12 and under. By obtaining this, I consent to the information necessary for its issuance and for the fulfillment of AQ's mission (name, surname, gender, date of birth, email, province, event, results, city and postal code) being transmitted to AQ. For any questions, contact Athletics Quebec at info@athletisme.qc.ca`}
         {...props}
     />
 );

@@ -3,6 +3,7 @@
 namespace HiEvents\Resources\Event;
 
 use HiEvents\DomainObjects\EventSettingDomainObject;
+use HiEvents\Services\Domain\DayLicence\DayLicencePricingService;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -65,6 +66,7 @@ class EventSettingsResource extends JsonResource
             'allow_ticket_transfer' => $this->getAllowTicketTransfer(),
             'ticket_transfer_cutoff_hours' => $this->getTicketTransferCutoffHours(),
             'day_licence_enabled' => $this->getDayLicenceEnabled(),
+            'day_licence_price' => app(DayLicencePricingService::class)->unitTotal(),
             'allow_orders_awaiting_offline_payment_to_check_in' => $this->getAllowOrdersAwaitingOfflinePaymentToCheckIn(),
 
             // Invoice settings

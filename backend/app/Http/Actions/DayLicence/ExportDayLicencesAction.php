@@ -23,8 +23,10 @@ class ExportDayLicencesAction extends BaseAction
     {
         $this->isActionAuthorized($eventId, EventDomainObject::class);
 
+        $list = $this->handler->handle($eventId);
+
         return Excel::download(
-            $this->export->withData($this->handler->handle($eventId)),
+            $this->export->withData($list->licences, $list->answers, $list->event),
             'licences-journalieres.csv',
             ExcelFormat::CSV,
         );

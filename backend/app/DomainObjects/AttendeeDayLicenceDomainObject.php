@@ -41,8 +41,7 @@ class AttendeeDayLicenceDomainObject extends Generated\AttendeeDayLicenceDomainO
     }
 
     /**
-     * What the licence costs beyond what was collected online: owed by the organizer when positive,
-     * collected in excess when negative.
+     * What the licence costs beyond what was collected online.
      */
     public function getBalance(): float
     {

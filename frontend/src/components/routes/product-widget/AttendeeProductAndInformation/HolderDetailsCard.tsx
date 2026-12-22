@@ -2,7 +2,6 @@ import {t} from "@lingui/macro";
 import {Button} from "@mantine/core";
 import {useForm} from "@mantine/form";
 import {IdParam, Question} from "../../../../types.ts";
-import {DayLicenceAcknowledgement} from "../../../common/DayLicenceAcknowledgement";
 import {QuestionInput} from "../../../common/CheckoutQuestion";
 import {HolderDetailsInput} from "../../../../api/ticketTransfer.client.ts";
 import {useSaveTransferredHolderDetails} from "../../../../mutations/useSaveTransferredHolderDetails.ts";
@@ -15,11 +14,10 @@ import classes from './AttendeeProductAndInformation.module.scss';
  * A transferred ticket's new holder gives their own participant details (the previous holder's
  * were erased), before signing: their date of birth decides whether a parent signs with them.
  */
-export const HolderDetailsCard = ({eventId, attendeeShortId, questions, dayLicence, onSaved}: {
+export const HolderDetailsCard = ({eventId, attendeeShortId, questions, onSaved}: {
     eventId: IdParam,
     attendeeShortId: string,
     questions: Question[],
-    dayLicence: boolean,
     onSaved: () => Promise<unknown>,
 }) => {
     const mutation = useSaveTransferredHolderDetails();
@@ -27,7 +25,6 @@ export const HolderDetailsCard = ({eventId, attendeeShortId, questions, dayLicen
     const form = useForm<HolderDetailsInput>({
         initialValues: {
             questions: questions.map(question => ({question_id: question.id as IdParam, response: {}})),
-            day_licence_acknowledged: false,
         },
     });
 
@@ -49,12 +46,6 @@ export const HolderDetailsCard = ({eventId, attendeeShortId, questions, dayLicen
                 {questions.map((question, index) => (
                     <QuestionInput key={question.id} question={question} name={`questions.${index}.response`} form={form}/>
                 ))}
-                {dayLicence && (
-                    <DayLicenceAcknowledgement
-                        mt="lg"
-                        {...form.getInputProps('day_licence_acknowledged', {type: 'checkbox'})}
-                    />
-                )}
                 <Button type="submit" mt="lg" loading={mutation.isPending}>{t`Save`}</Button>
             </form>
         </section>

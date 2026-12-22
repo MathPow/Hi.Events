@@ -20,6 +20,7 @@ import {
     localeToFlagEmojiMap,
     SupportedLocales
 } from "../../../locales.ts";
+import {DayLicenceParticipantFields} from "../../common/DayLicenceParticipantFields";
 import {ProductSelector} from "../../common/ProductSelector";
 import {getProductsFromEvent} from "../../../utilites/helpers.ts";
 
@@ -28,6 +29,7 @@ export const CreateAttendeeModal = ({onClose}: GenericModalProps) => {
     const errorHandler = useFormErrorResponseHandler();
     const {data: event, isFetched: isEventFetched} = useGetEvent(eventId);
     const {data: eventSettings} = useGetEventSettings(eventId);
+    const dayLicencePrice = eventSettings?.day_licence_enabled ? eventSettings.day_licence_price : undefined;
     const mutation = useCreateAttendee();
     const navigate = useNavigate();
     const eventProducts = getProductsFromEvent(event);
@@ -43,7 +45,9 @@ export const CreateAttendeeModal = ({onClose}: GenericModalProps) => {
             send_confirmation_email: true,
             taxes_and_fees: [],
             locale: getClientLocale() as SupportedLocales,
-            is_under_licence_free_age: false,
+            date_of_birth: '',
+            city: '',
+            postal_code: '',
         },
     });
 
@@ -90,7 +94,12 @@ export const CreateAttendeeModal = ({onClose}: GenericModalProps) => {
     const handleSubmit = (values: CreateAttendeeRequest) => {
         mutation.mutate({
             eventId: eventId,
-            attendeeData: values,
+            attendeeData: {
+                ...values,
+                date_of_birth: values.date_of_birth || undefined,
+                city: values.city || undefined,
+                postal_code: values.postal_code || undefined,
+            },
         }, {
             onSuccess: () => {
                 showSuccess(t`Successfully created attendee`);
@@ -201,12 +210,10 @@ export const CreateAttendeeModal = ({onClose}: GenericModalProps) => {
                     }
                 )}
 
-                {eventSettings?.day_licence_enabled && Number(form.values.amount_paid) > 0 && (
-                    <Switch
-                        mt={20}
-                        label={t`Participant is 12 or under`}
-                        description={t`Otherwise, collect the Athlétisme Québec day licence ($5 plus taxes) yourself: you owe it to the federation.`}
-                        {...form.getInputProps('is_under_licence_free_age', {type: 'checkbox'})}
+                {!!dayLicencePrice && (
+                    <DayLicenceParticipantFields
+                        form={form}
+                        licencePrice={Number(form.values.amount_paid) > 0 ? dayLicencePrice : 0}
                     />
                 )}
 

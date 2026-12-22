@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 
 /**
  * Ce que la plateforme a encaisse en ligne pour cette licence. Une licence vendue a la porte, ajoutee
- * a la main ou reevaluee apres un transfert peut couter plus: l'organisateur doit alors la difference.
+ * a la main n'a rien d'encaisse: l'organisateur en doit alors le montant.
  */
 return new class extends Migration {
     public function up(): void

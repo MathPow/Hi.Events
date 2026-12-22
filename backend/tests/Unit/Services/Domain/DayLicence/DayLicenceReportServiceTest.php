@@ -24,8 +24,7 @@ class DayLicenceReportServiceTest extends TestCase
             $this->licence(1, 'STANDARD', 5.0, 0.75, 5.75),
             // Sold at the door: nothing collected online.
             $this->licence(2, 'STANDARD', 5.0, 0.75, 0.0),
-            // Paid by an adult, now held by a child.
-            $this->licence(3, 'UNDER_FREE_AGE', 0.0, 0.0, 5.75),
+            $this->licence(3, 'UNDER_FREE_AGE', 0.0, 0.0, 0.0),
             $this->licence(4, 'MEMBER', 0.0, 0.0, 0.0),
             $this->licence(5, 'STANDARD', 5.0, 0.75, 5.75, cancelled: true),
             $this->licence(6, 'STANDARD', 5.0, 0.75, 0.0, cancelled: true),
@@ -42,7 +41,7 @@ class DayLicenceReportServiceTest extends TestCase
         $this->assertSame(0, $summary->free_registration_count);
         $this->assertSame(1, $summary->member_count);
         $this->assertSame(2, $summary->without_licence_count);
-        $this->assertSame(17.25, $summary->total_collected);
+        $this->assertSame(11.5, $summary->total_collected);
         $this->assertSame(5.75, $summary->total_owed);
     }
 

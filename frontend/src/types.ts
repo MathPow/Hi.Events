@@ -255,6 +255,8 @@ export interface EventSettings {
     ticket_transfer_cutoff_hours?: number;
     // Athlétisme Québec's day licence is added to each participant of this sanctioned event.
     day_licence_enabled?: boolean;
+    // Taxes included.
+    day_licence_price?: number;
 
     // Payment settings
     offline_payment_instructions: string;
@@ -978,7 +980,9 @@ export interface DoorSaleRequest {
     last_name?: string;
     email?: string;
     check_in_immediately: boolean;
-    under_licence_free_age_quantity?: number;
+    date_of_birth?: string;
+    city?: string;
+    postal_code?: string;
 }
 
 export interface QuestionRequestData {

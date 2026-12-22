@@ -36,7 +36,7 @@ export const DayLicenceCard = ({eventId, settings}: { eventId: IdParam, settings
         >
             <ToggleRow
                 label={t`Add the Athlétisme Québec day licence`}
-                hint={t`Each participant pays a $5 licence (plus taxes) at checkout, shown on its own line. It is free for children 12 and under and for free registrations. The money goes to Athlétisme Québec, not to you. Each participant fills in their own form, with their date of birth.`}
+                hint={t`Each participant pays a $5 licence (plus taxes) at checkout, shown on its own line. It is free for children 12 and under and for free registrations. The money goes to Athlétisme Québec, not to you. Each participant fills in their own form, with what the federation asks for: date of birth, gender, city, province and postal code. Tickets can no longer be transferred.`}
                 checked={enabled}
                 disabled={setDayLicence.isPending}
                 onChange={toggle}

@@ -48,7 +48,7 @@ class DayLicenceProductService
 
         $product = $this->productRepository->create([
             ProductDomainObjectAbstract::EVENT_ID => $eventId,
-            ProductDomainObjectAbstract::TITLE => __('Day Licence (Athlétisme Québec)'),
+            ProductDomainObjectAbstract::TITLE => __('AQ/AC Daily License (Liability and Accident Insurance included)'),
             ProductDomainObjectAbstract::TYPE => ProductPriceType::TIERED->name,
             ProductDomainObjectAbstract::PRODUCT_TYPE => ProductType::LICENCE->name,
             ProductDomainObjectAbstract::ORDER => 0,

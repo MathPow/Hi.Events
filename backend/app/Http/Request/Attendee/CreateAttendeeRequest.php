@@ -22,7 +22,9 @@ class CreateAttendeeRequest extends BaseRequest
             'taxes_and_fees' => ['array'],
             'taxes_and_fees.*.tax_or_fee_id' => ['required', 'int'],
             'taxes_and_fees.*.amount' => ['required', ...RulesHelper::MONEY],
-            'is_under_licence_free_age' => ['boolean'],
+            'date_of_birth' => ['nullable', 'date_format:Y-m-d', 'before_or_equal:today'],
+            'city' => ['nullable', 'string', 'max:255'],
+            'postal_code' => ['nullable', 'string', 'max:20'],
             'locale' => ['required', Rule::in(Locale::getSupportedLocales())],
         ];
     }

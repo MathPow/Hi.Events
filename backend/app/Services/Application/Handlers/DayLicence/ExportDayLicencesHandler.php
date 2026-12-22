@@ -2,23 +2,27 @@
 
 namespace HiEvents\Services\Application\Handlers\DayLicence;
 
-use HiEvents\DomainObjects\AttendeeDayLicenceDomainObject;
+use HiEvents\Repository\Interfaces\EventRepositoryInterface;
+use HiEvents\Services\Domain\DayLicence\DayLicenceQuestionService;
 use HiEvents\Services\Domain\DayLicence\DayLicenceReportService;
-use Illuminate\Support\Collection;
+use HiEvents\Services\Domain\DayLicence\DTO\DayLicenceListDTO;
 
 class ExportDayLicencesHandler
 {
     public function __construct(
-        private readonly DayLicenceReportService $reportService,
+        private readonly DayLicenceReportService   $reportService,
+        private readonly DayLicenceQuestionService $questionService,
+        private readonly EventRepositoryInterface  $eventRepository,
     )
     {
     }
 
-    /**
-     * @return Collection<int, AttendeeDayLicenceDomainObject>
-     */
-    public function handle(int $eventId): Collection
+    public function handle(int $eventId): DayLicenceListDTO
     {
-        return $this->reportService->licences($eventId);
+        return new DayLicenceListDTO(
+            event: $this->eventRepository->findById($eventId),
+            licences: $this->reportService->licences($eventId),
+            answers: $this->questionService->answers($eventId),
+        );
     }
 }

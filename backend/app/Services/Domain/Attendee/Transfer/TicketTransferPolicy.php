@@ -40,7 +40,12 @@ class TicketTransferPolicy
         return new TicketTransferEligibilityDTO(
             enabled: $enabled,
             deadline: $deadline?->setTimezone('UTC')->toDateTimeString(),
-            refusal: $enabled ? $this->refusal($attendee, $order, $event, $deadline) : TicketTransferRefusal::DISABLED,
+            refusal: match (true) {
+                !$enabled => TicketTransferRefusal::DISABLED,
+                // The new holder would need a licence of their own, and the first is not refundable.
+                $settings->getDayLicenceEnabled() => TicketTransferRefusal::DAY_LICENCE,
+                default => $this->refusal($attendee, $order, $event, $deadline),
+            },
         );
     }
 

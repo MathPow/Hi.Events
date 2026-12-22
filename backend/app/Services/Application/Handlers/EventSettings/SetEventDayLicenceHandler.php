@@ -21,7 +21,7 @@ use Throwable;
 /**
  * Turns the day licence of Athletisme Quebec on or off for a sanctioned event. Only an account
  * a superadmin has allowed can turn it on. On, each participant is identified on their own
- * ticket and asked their date of birth: both decide who pays the licence.
+ * ticket and asked what the federation receives, their date of birth among them.
  */
 class SetEventDayLicenceHandler
 {
@@ -60,7 +60,7 @@ class SetEventDayLicenceHandler
 
         return $this->databaseManager->transaction(function () use ($dto) {
             $this->productService->ensureForEvent($dto->eventId);
-            $this->questionService->ensureDateOfBirthQuestion($dto->eventId);
+            $this->questionService->ensureQuestions($dto->eventId);
 
             return $this->save($dto->eventId, [
                 EventSettingDomainObjectAbstract::DAY_LICENCE_ENABLED => true,
