@@ -62,7 +62,7 @@ export const DayLicenceSummaryTable = ({eventId}: { eventId: IdParam }) => {
             <p className={extra.underHint}>
                 {t`The list holds what Athlétisme Québec receives about each participant. Those answers are erased 30 days after the event.`}
             </p>
-            <Pill onClick={exportCsv} disabled={exporting}>{t`Export the licences (CSV)`}</Pill>
+            <Pill style={{alignSelf: 'flex-start'}} onClick={exportCsv} disabled={exporting}>{t`Export the licences (CSV)`}</Pill>
         </>
     );
 };

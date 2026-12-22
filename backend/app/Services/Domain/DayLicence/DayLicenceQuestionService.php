@@ -174,13 +174,14 @@ class DayLicenceQuestionService
             ->setRequired(true)
             ->setBelongsTo(QuestionBelongsTo::PRODUCT->name)
             ->setIsHidden(false)
-            ->setIsSensitive(true)
-            ->setDescription(__('Sent to Athlétisme Québec for the day licence, then erased :days days after the event.', [
-                'days' => SensitiveAnswerPurgeService::RETENTION_DAYS,
-            ]));
+            ->setIsSensitive(true);
 
         return match ($key) {
-            QuestionPresetKey::DATE_OF_BIRTH => $question->setTitle(__('Date of birth'))->setType(QuestionTypeEnum::DATE->name),
+            QuestionPresetKey::DATE_OF_BIRTH => $question->setTitle(__('Date of birth'))->setType(QuestionTypeEnum::DATE->name)
+                // Said once, on the first of the questions.
+                ->setDescription(__('These details are sent to Athlétisme Québec for the day licence, then erased :days days after the event.', [
+                    'days' => SensitiveAnswerPurgeService::RETENTION_DAYS,
+                ])),
             QuestionPresetKey::GENDER => $question->setTitle(__('Gender'))->setType(QuestionTypeEnum::DROPDOWN->name)
                 ->setOptions([__('Woman'), __('Man'), __('Non-binary'), __('Prefer not to say')]),
             QuestionPresetKey::CITY => $question->setTitle(__('City'))->setType(QuestionTypeEnum::SINGLE_LINE_TEXT->name),
