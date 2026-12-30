@@ -15,6 +15,8 @@ import {
     changeApi,
     Question,
     fetchStatus,
+    IMAGE_PLACES,
+    importDocument,
     load,
     modelTurn,
     newId,
@@ -24,19 +26,27 @@ import {
     repair,
     save,
     TicketingUnavailableError,
+    uploadImage,
     withContext,
 } from "./assistant.ts";
+import {needsApproval} from "./approvalPolicy.ts";
+import {type Attachment, type AttachmentSummary, fitsConversation} from "./attachments.ts";
 import {requestPageRefresh} from "../../layouts/AppLayout/pageRefresh.ts";
 
 /**
  * A conversation with the assistant: the model's turns, the tools run in the browser and the
- * changes waiting for approval. Used by the panel (index.tsx) and by the help center, where the
- * answer shows under the question (routes/help/AskAssistant).
+ * changes, done right away or waiting for approval (approvalPolicy). Used by the panel (index.tsx)
+ * and by the help center, where the answer shows under the question (routes/help/AskAssistant).
  */
 
 export type AssistantBubble = Extract<Bubble, { role: "assistant" }>;
 
+/** The person's answer to a question, with the files sent along. */
+type Reply = { text: string; attachments: Attachment[] };
+
 const MAX_TURNS = 25;
+
+const summaryOf = ({id, name, kind, preview}: Attachment): AttachmentSummary => ({id, name, kind, preview});
 
 export const errorText = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
@@ -57,7 +67,9 @@ export const useAssistantConversation = ({userId, storageKey = PANEL_CONVERSATIO
     const controller = useRef<AbortController | null>(null);
     const decisions = useRef(new Map<string, (yes: boolean) => void>());
     // The questions waiting for an answer, oldest first: the composer answers the first one.
-    const answers = useRef(new Map<string, (answer: string | null) => void>());
+    const answers = useRef(new Map<string, (reply: Reply | null) => void>());
+    // The files sent in this conversation, for the tools that put them in place.
+    const files = useRef(new Map<string, Attachment>());
     const [awaiting, setAwaiting] = useState<string[]>([]);
     const navigate = useNavigate();
     const queryClient = useQueryClient();
@@ -89,6 +101,7 @@ export const useAssistantConversation = ({userId, storageKey = PANEL_CONVERSATIO
 
     const reset = () => {
         controller.current?.abort();
+        files.current.clear();
         setApi([]);
         setBubbles([]);
     };
@@ -96,21 +109,26 @@ export const useAssistantConversation = ({userId, storageKey = PANEL_CONVERSATIO
     const decide = (id: string, yes: boolean) => decisions.current.get(id)?.(yes);
 
     // A choice, a written answer, or null to skip the question.
-    const respond = (id: string, answer: string | null) => answers.current.get(id)?.(answer);
+    const respond = (id: string, answer: string | null) =>
+        answers.current.get(id)?.(answer === null ? null : {text: answer, attachments: []});
 
-    const send = async (raw: string) => {
+    // False when the files no longer fit in the conversation: nothing was sent.
+    const canAttach = (attachments: Attachment[]) => fitsConversation(api, attachments);
+
+    const send = async (raw: string, attachments: Attachment[] = []) => {
         const text = raw.trim();
-        if (text && awaiting.length) {
-            respond(awaiting[0], text);
+        if ((!text && !attachments.length) || !canSend) {
             return;
         }
-        if (!text || running || !ready) {
+        attachments.forEach((attachment) => files.current.set(attachment.id, attachment));
+        if (awaiting.length) {
+            answers.current.get(awaiting[0])?.({text, attachments});
             return;
         }
         const answerId = newId();
         setBubbles((list) => [
             ...list,
-            {id: newId(), role: "user", text},
+            {id: newId(), role: "user", text, ...(attachments.length ? {files: attachments.map(summaryOf)} : {})},
             {id: answerId, role: "assistant", pieces: [], thinking: "", steps: [], running: true},
         ]);
         const update = (f: (b: AssistantBubble) => AssistantBubble) =>
@@ -125,11 +143,12 @@ export const useAssistantConversation = ({userId, storageKey = PANEL_CONVERSATIO
         const ctrl = new AbortController();
         controller.current = ctrl;
         setRunning(true);
-        // A change went through during this answer: the page in view reloads at the end.
+        // One change at a time: two updates of the same settings sent together would undo each other.
+        let lastChange = Promise.resolve();
 
         const execute = async (call: Block): Promise<Block> => {
             const toolInput = (call.input ?? {}) as Record<string, unknown>;
-            const result = (content: string, isError = false): Block => ({
+            const result = (content: string | Block[], isError = false): Block => ({
                 type: "tool_result", tool_use_id: call.id, content, ...(isError ? {is_error: true} : {}),
             });
 
@@ -176,7 +195,7 @@ export const useAssistantConversation = ({userId, storageKey = PANEL_CONVERSATIO
                 };
                 update((b) => ({...b, pieces: [...b.pieces, question]}));
                 setAwaiting((list) => [...list, question.id]);
-                const answer = await new Promise<string | null>((resolve) => {
+                const reply = await new Promise<Reply | null>((resolve) => {
                     answers.current.set(question.id, resolve);
                     ctrl.signal.addEventListener("abort", () => resolve(null), {once: true});
                 });
@@ -187,25 +206,34 @@ export const useAssistantConversation = ({userId, storageKey = PANEL_CONVERSATIO
                     updateQuestion(question.id, {state: "cancelled"});
                     return result("Annulé : la personne a arrêté la réponse.", true);
                 }
-                if (answer === null) {
+                if (reply === null) {
                     updateQuestion(question.id, {state: "skipped"});
                     return result("La personne a passé la question sans répondre. Fais au mieux sans redemander la même chose.");
                 }
-                updateQuestion(question.id, {state: "answered", answer});
+                const {text: answer, attachments: sent} = reply;
+                updateQuestion(question.id, {state: "answered", answer: [answer, ...sent.map(({name}) => name)].filter(Boolean).join(", ")});
                 const chosen = choices.some((choice) => choice.label === answer);
-                return result(chosen ? `La personne a choisi : « ${answer} ».` : `La personne a écrit sa propre réponse : « ${answer} ».`);
+                const said = chosen
+                    ? `La personne a choisi : « ${answer} ».`
+                    : answer ? `La personne a écrit sa propre réponse : « ${answer} ».` : "La personne a répondu avec ses fichiers.";
+                return result(sent.length
+                    ? [...sent.flatMap(({blocks}) => blocks), {type: "text", text: said}]
+                    : said);
             }
 
-            if (call.name === "modifier_billetterie") {
-                const methods = ["POST", "PUT", "PATCH", "DELETE"] as const;
+            // A change: done right away when it is easy to put back, otherwise once the person approves it.
+            const change = async (
+                details: Pick<Approval, "method" | "path" | "body" | "file">,
+                direct: boolean,
+                apply: (approval: Approval) => Promise<string>,
+            ): Promise<Block> => {
                 const approval: Approval = {
+                    ...details,
                     type: "approval",
                     id: String(call.id),
                     summary: String(toolInput.resume ?? ""),
-                    method: methods.find((m) => m === toolInput.methode) ?? "POST",
-                    path: String(toolInput.chemin ?? ""),
-                    body: toolInput.corps,
-                    state: "waiting",
+                    direct,
+                    state: direct ? "sending" : "waiting",
                 };
                 update((b) => ({...b, pieces: [...b.pieces, approval]}));
                 // The person's answer on the card: approve or refuse, then try again or give up.
@@ -222,7 +250,7 @@ export const useAssistantConversation = ({userId, storageKey = PANEL_CONVERSATIO
                     return result("Annulé : la personne a arrêté la réponse.", true);
                 };
 
-                const yes = await decision();
+                const yes = direct || await decision();
                 if (ctrl.signal.aborted) {
                     return cancelled();
                 }
@@ -232,8 +260,17 @@ export const useAssistantConversation = ({userId, storageKey = PANEL_CONVERSATIO
                 }
                 for (; ;) {
                     updateApproval(approval.id, {state: "sending", message: undefined});
+                    const previousChange = lastChange;
+                    let finished = () => {};
+                    lastChange = new Promise<void>((resolve) => {
+                        finished = resolve;
+                    });
                     try {
-                        const response = await changeApi(approval);
+                        await previousChange;
+                        if (ctrl.signal.aborted) {
+                            return cancelled();
+                        }
+                        const response = await apply(approval);
                         updateApproval(approval.id, {state: "done"});
                         // The page in view starts again from the fresh data, right away, and flashes.
                         queryClient.invalidateQueries().then(requestPageRefresh, requestPageRefresh);
@@ -244,6 +281,7 @@ export const useAssistantConversation = ({userId, storageKey = PANEL_CONVERSATIO
                             return result(errorText(error), true);
                         }
                         // Not the ticketing's answer: the person can try again once it's back.
+                        finished();
                         updateApproval(approval.id, {state: "unreachable", message: errorText(error)});
                         const retry = await decision();
                         if (ctrl.signal.aborted) {
@@ -253,14 +291,54 @@ export const useAssistantConversation = ({userId, storageKey = PANEL_CONVERSATIO
                             updateApproval(approval.id, {state: "error", message: errorText(error)});
                             return result(`${errorText(error)}\nLa billetterie ne répondait pas; la personne a abandonné cette modification. Rien n'a changé.`, true);
                         }
+                    } finally {
+                        finished();
                     }
                 }
+            };
+
+            if (call.name === "modifier_billetterie") {
+                const methods = ["POST", "PUT", "PATCH", "DELETE"] as const;
+                const details = {
+                    method: methods.find((m) => m === toolInput.methode) ?? "POST",
+                    path: String(toolInput.chemin ?? ""),
+                    body: toolInput.corps,
+                };
+                return change(details, !needsApproval(details), changeApi);
+            }
+
+            if (call.name === "placer_image" || call.name === "importer_document") {
+                const file = files.current.get(String(toolInput.piece ?? ""));
+                const entityId = Number(toolInput.id);
+                if (!file) {
+                    return result("Cette pièce jointe n'est plus là (page rechargée, ou identifiant inconnu) : demande à la personne de la joindre de nouveau.", true);
+                }
+                if (!Number.isInteger(entityId) || entityId <= 0) {
+                    return result("L'identifiant (id) doit être un nombre.", true);
+                }
+                if (call.name === "importer_document") {
+                    if (file.kind !== "pdf") {
+                        return result("Seul un PDF s'importe dans Documents.", true);
+                    }
+                    return change({method: "POST", path: `/organizers/${entityId}/documents/import`, file: summaryOf(file)}, true,
+                        () => importDocument(file, entityId));
+                }
+                const place = String(toolInput.emplacement ?? "");
+                if (file.kind !== "image" || !Object.hasOwn(IMAGE_PLACES, place)) {
+                    return result(`Il faut une image et un emplacement parmi : ${Object.keys(IMAGE_PLACES).join(", ")}.`, true);
+                }
+                return change({method: "POST", path: "/images", file: summaryOf(file)}, true,
+                    () => uploadImage(file, IMAGE_PLACES[place], entityId));
             }
 
             return result(`Outil inconnu : ${String(call.name)}`, true);
         };
 
-        let conversation = addQuestion(repair(api), withContext(text, i18n.locale));
+        let conversation = addQuestion(
+            repair(api),
+            withContext(text || "Voici mes fichiers.", i18n.locale),
+            attachments.flatMap(({blocks}) => blocks),
+        );
         setApi(conversation);
         try {
             for (let turn = 0; turn < MAX_TURNS && !ctrl.signal.aborted; turn++) {
@@ -301,5 +379,5 @@ export const useAssistantConversation = ({userId, storageKey = PANEL_CONVERSATIO
 
     const awaitingAnswer = awaiting.length > 0;
 
-    return {status, statusFailed, refreshStatus, ready, canSend, running, awaitingAnswer, bubbles, send, stop, reset, decide, respond};
+    return {status, statusFailed, refreshStatus, ready, canSend, running, awaitingAnswer, bubbles, send, canAttach, stop, reset, decide, respond};
 };

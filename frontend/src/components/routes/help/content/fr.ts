@@ -314,7 +314,7 @@ export const fr: HelpContent = {
         {
             category: 'Compte',
             question: "Que peut faire l'assistant ?",
-            answer: "Il connaît la billetterie et lit votre compte : ventes, commandes, participants, réglages. Il peut aussi faire des modifications à votre place (un prix, un code promo, un billet), mais rien ne change avant que vous l'approuviez. Posez-lui votre question en haut de cette page.",
+            answer: "Il connaît la billetterie et lit votre compte : ventes, commandes, participants, réglages. Il fait aussi les modifications que vous lui demandez (un prix, un code promo, un billet, vos couleurs). Envoyez-lui votre logo, vos photos, une affiche, un PDF ou le ZIP de votre image de marque : il les met en place. Pour l'argent, les courriels aux participants, la mise en ligne et les suppressions, il vous demande toujours avant. Son champ est en bas de chaque page de votre espace organisateur.",
         },
     ],
 };

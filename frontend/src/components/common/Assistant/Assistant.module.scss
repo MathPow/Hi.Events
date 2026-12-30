@@ -1,107 +1,155 @@
 @use "../../../styles/mixins";
+@use "../../layouts/AppLayout/nav";
 
-$launcher-size: 3.25rem;
-$launcher-gap: 1.25rem;
+$gap: 1.25rem;
+$field-height: 3.25rem;
 // Event and organizer pages on phones: tab bar (1.25rem gap + 4.375rem) and its primary action (3.25rem) on the right.
 $above-tab-bar: 6.375rem;
 
-.launcher {
+// The room the field takes at the bottom of the window. AppLayout's page leaves it free; so do the
+// pages without that layout (the welcome steps).
+:global(:root:has([data-assistant-dock])) {
+  --assistant-h: #{$field-height + $gap};
+}
+
+:global(body:has([data-assistant-dock]):not(:has(#app-manage-main))) {
+  padding-bottom: calc(var(--assistant-h) + env(safe-area-inset-bottom));
+}
+
+@mixin with-tab-bar {
+  @include mixins.respond-below(md) {
+    :global(body:has([data-assistant-tab])) & {
+      @content;
+    }
+  }
+}
+
+// Open, the page behind steps back; a click there folds the conversation.
+.scrim {
   position: fixed;
-  right: $launcher-gap;
-  bottom: calc(#{$launcher-gap} + env(safe-area-inset-bottom));
+  inset: 0;
+  z-index: 149;
+  background: rgb(53 41 36 / 0.22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+
+  &[data-open='true'] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+// In the middle of the page's column, not of the window (--assistant-left: AppLayout).
+.dock {
+  --dock-bottom: #{$gap};
+
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 150;
-  display: grid;
-  place-items: center;
-  width: $launcher-size;
-  height: $launcher-size;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: var(--dehors-brun);
-  color: var(--dehors-creme);
-  box-shadow: 0 0.5rem 1.5rem rgb(53 41 36 / 0.3);
-  cursor: pointer;
-  transition: transform 0.15s ease, background-color 0.15s ease;
+  color: var(--dehors-brun);
+  pointer-events: none;
 
-  &:hover {
-    transform: translateY(-1px);
-    background: #4a3a33;
-  }
-
-  &:focus-visible {
-    outline: 3px solid var(--dehors-orange);
-    outline-offset: 2px;
-  }
-
-  &[data-busy='true'] .launcherIcon {
-    animation: pulse 1.2s ease-in-out infinite;
+  @include mixins.respond-above(md) {
+    left: var(--assistant-left, 0);
+    transition: left nav.$fold-duration nav.$fold-ease;
   }
 
   @include mixins.respond-below(md) {
-    &[data-tab-bar='true'] {
-      right: auto;
-      left: 1rem;
-      bottom: calc(#{$above-tab-bar} + env(safe-area-inset-bottom));
+    --dock-bottom: 0.75rem;
+  }
+
+  // On phones the assistant is one of the tab bar's tabs (MobileNav, 170): it slides in above the
+  // bar, which stays to go elsewhere and steps aside while typing.
+  @include with-tab-bar {
+    --dock-bottom: #{$above-tab-bar};
+
+    z-index: 165;
+    transition: opacity 0.24s ease, transform 0.32s nav.$fold-ease, visibility 0s;
+
+    &[data-open='false'] {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(1.5rem);
+      transition: opacity 0.24s ease, transform 0.32s nav.$fold-ease, visibility 0s 0.32s;
     }
+  }
 
-    &[data-open='true'] {
-      display: none;
+  @include mixins.respond-below(md) {
+    :global(body:has(:is(input:not([type='checkbox'], [type='radio'], [readonly]), textarea, [contenteditable='true']):focus)) & {
+      --dock-bottom: 0.75rem;
     }
   }
 }
 
-// With the phone's tab bar, the assistant is one of its tabs (MobileNav): no round button.
-@include mixins.respond-below(md) {
-  :global(body:has([data-assistant-tab])) .launcher {
-    display: none;
+.root {
+  position: relative;
+  width: 100%;
+  max-width: 47.5rem;
+  margin: 0 auto;
+  padding: 0 1.5rem calc(var(--dock-bottom) + env(safe-area-inset-bottom));
+
+  > * {
+    pointer-events: auto;
+  }
+
+  @include mixins.respond-below(md) {
+    padding-inline: 0.75rem;
   }
 }
 
-// The assistant's mascot (Figma « stagière dehors », 537:5441), orange on the brown button.
-.launcherIcon {
-  display: block;
-  flex-shrink: 0;
-  width: 1.6875rem;
-  height: auto;
-}
+// The page behind, blurred, cut to the outline below.
+.glass {
+  position: absolute;
+  z-index: 0;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 
-@keyframes pulse {
-  50% {
-    opacity: 0.45;
+  .root > & {
+    pointer-events: none;
   }
 }
 
-.panel {
-  position: fixed;
-  right: $launcher-gap;
-  bottom: calc(#{$launcher-gap} + #{$launcher-size} + 0.75rem + env(safe-area-inset-bottom));
-  z-index: 190;
+// One shape behind the conversation and the field (useDockShape).
+.shape {
+  position: absolute;
+  z-index: 0;
+  overflow: visible;
+  filter: drop-shadow(0 0.375rem 1rem rgb(53 41 36 / 0.18));
+
+  .root > & {
+    pointer-events: none;
+  }
+
+  path {
+    fill: rgb(255 247 233 / 0.84);
+    stroke: transparent;
+    stroke-width: 2;
+    transition: stroke 0.16s ease;
+  }
+
+  // Files held above it: it shows where to drop them.
+  &[data-dragging='true'] path {
+    stroke: rgb(53 41 36 / 0.4);
+  }
+}
+
+.tray,
+.field {
+  position: relative;
+  z-index: 1;
+}
+
+.conversation {
   display: flex;
   flex-direction: column;
-  width: min(25rem, calc(100vw - 2 * #{$launcher-gap}));
-  height: min(40rem, calc(100dvh - 7rem));
+  max-height: min(60dvh, 35rem);
   overflow: hidden;
-  border: 1px solid var(--dehors-trait);
-  border-radius: 1.25rem;
-  background: var(--dehors-creme);
-  color: var(--dehors-brun);
-  box-shadow: 0 1rem 3rem rgb(53 41 36 / 0.25);
 
-  // On a phone, the whole screen but under the tab bar (MobileNav, 170), which stays to go elsewhere:
-  // the composer keeps clear of it. While typing, the bar steps aside and so does that room.
   @include mixins.respond-below(md) {
-    inset: 0;
-    z-index: 165;
-    width: auto;
-    height: auto;
-    border: 0;
-    border-radius: 0;
-    padding-top: env(safe-area-inset-top);
-    padding-bottom: calc(1.25rem + 4.375rem + 0.75rem + env(safe-area-inset-bottom));
-
-    :global(body:has(:is(input:not([type='checkbox'], [type='radio'], [readonly]), textarea, [contenteditable='true']):focus)) & {
-      padding-bottom: env(safe-area-inset-bottom);
-    }
+    max-height: calc(100dvh - var(--dock-bottom) - var(--field-h, #{$field-height}) - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   }
 }
 
@@ -109,16 +157,8 @@ $above-tab-bar: 6.375rem;
   display: flex;
   align-items: center;
   gap: 0.25rem;
-  padding: 0.625rem 0.625rem 0.625rem 1rem;
-  border-bottom: 1px solid var(--dehors-trait);
-}
-
-.headerMascot {
-  display: block;
   flex-shrink: 0;
-  width: 1.3125rem;
-  height: auto;
-  margin-right: 0.375rem;
+  padding: 0.75rem 0.75rem 0.25rem 1.25rem;
 }
 
 .title {
@@ -146,29 +186,36 @@ $above-tab-bar: 6.375rem;
   color: var(--dehors-brun);
   cursor: pointer;
 
-  &:hover {
+  &:hover:not(:disabled) {
     background: var(--dehors-champ);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
   }
 }
 
+// The text fades out under the header and above the field instead of being cut.
 .thread {
-  flex: 1;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
+  $fade: linear-gradient(to bottom, transparent, #000 0.875rem, #000 calc(100% - 1.375rem), transparent);
 
-// On phones the panel takes the whole screen: the conversation stays a readable width.
-.column {
-  width: 100%;
-  max-width: 46rem;
-  margin: 0 auto;
-}
-
-.thread .column {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 0.875rem;
-  padding: 1rem;
+  min-height: 0;
+  padding: 0.875rem 1.25rem 1.375rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-mask-image: $fade;
+  mask-image: $fade;
+
+  @include mixins.scrollbar;
+
+  > * {
+    flex-shrink: 0;
+  }
 }
 
 .empty {
@@ -184,6 +231,9 @@ $above-tab-bar: 6.375rem;
 }
 
 .suggestion {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   padding: 0.625rem 0.875rem;
   border: 1px solid var(--dehors-trait);
   border-radius: 0.875rem;
@@ -370,6 +420,23 @@ $above-tab-bar: 6.375rem;
   }
 }
 
+.approvalSummary {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+
+  // A white logo stays visible, and a transparent one shows it is.
+  img {
+    flex-shrink: 0;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0.25rem;
+    border-radius: 0.625rem;
+    background: repeating-conic-gradient(var(--dehors-sable) 0% 25%, var(--dehors-creme) 0% 50%) 0 0 / 0.75rem 0.75rem;
+    object-fit: contain;
+  }
+}
+
 // A question of the assistant, like the change cards: choices to click, or the person's own answer.
 .questionCard {
   display: flex;
@@ -534,29 +601,96 @@ $above-tab-bar: 6.375rem;
   overflow-wrap: anywhere;
 }
 
-.composer {
-  padding: 0.75rem 1rem 0.625rem;
-  border-top: 1px solid var(--dehors-trait);
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  .question & {
+    margin-bottom: 0.375rem;
+  }
+}
+
+.file {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  max-width: 13rem;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.625rem 0.25rem 0.375rem;
+  border-radius: 0.75rem;
+  background: var(--dehors-champ);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+
+  img {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 0.375rem;
+    background: var(--dehors-sable);
+    object-fit: contain;
+  }
+
+  > svg {
+    flex-shrink: 0;
+  }
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  button {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-right: -0.375rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--dehors-champ-survol);
+    }
+  }
 }
 
 .field {
   display: flex;
-  align-items: flex-end;
+  flex-direction: column;
   gap: 0.5rem;
-  padding: 0.375rem 0.375rem 0.375rem 0.875rem;
-  border: 1px solid var(--dehors-trait);
-  border-radius: 1.25rem;
-  background: var(--dehors-surface);
+  min-height: $field-height;
+  padding: 0.5rem;
+}
 
-  &:focus-within {
-    border-color: var(--dehors-orange);
+.problems {
+  padding: 0 0.5rem;
+}
+
+.fieldRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.25rem;
+
+  .iconButton {
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
   }
 
   textarea {
     flex: 1;
-    min-height: 1.75rem;
+    min-width: 0;
     max-height: 10rem;
-    padding: 0.25rem 0;
+    padding: 0.4375rem 0;
     border: 0;
     outline: 0;
     resize: none;
@@ -565,7 +699,26 @@ $above-tab-bar: 6.375rem;
     font: inherit;
     // 16px: no zoom on focus in Safari on iPhone.
     font-size: 1rem;
-    line-height: 1.4;
+    line-height: 1.375rem;
+    scrollbar-width: none;
+  }
+}
+
+// The assistant's mascot (Figma « stagière dehors », 537:5441); it beats while it answers.
+.mascot {
+  flex-shrink: 0;
+  width: 1.3125rem;
+  height: auto;
+  margin: 0 0.625rem 0.375rem 0.5rem;
+
+  [data-busy='true'] & {
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
   }
 }
 
@@ -573,14 +726,19 @@ $above-tab-bar: 6.375rem;
   display: grid;
   flex-shrink: 0;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
+  width: 2.25rem;
+  height: 2.25rem;
   padding: 0;
   border: 0;
   border-radius: 999px;
   background: var(--dehors-orange);
   color: var(--dehors-creme);
   cursor: pointer;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+
+  &:active:not(:disabled) {
+    transform: scale(0.95);
+  }
 
   &:disabled {
     opacity: 0.4;
@@ -589,8 +747,21 @@ $above-tab-bar: 6.375rem;
 }
 
 .disclaimer {
-  margin: 0.375rem 0 0;
+  margin: 0;
   font-size: 0.6875rem;
   text-align: center;
   color: var(--dehors-texte-doux);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrim,
+  .dock,
+  .shape path,
+  .send {
+    transition: none !important;
+  }
+
+  .mascot {
+    animation: none !important;
+  }
 }

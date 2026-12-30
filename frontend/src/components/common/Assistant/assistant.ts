@@ -1,14 +1,18 @@
 import {t} from "@lingui/macro";
 import {getConfig} from "../../../utilites/config.ts";
+import {organizerDocumentClient} from "../../../api/organizerDocument.client.ts";
+import type {ImageType} from "../../../types.ts";
+import {type Attachment, type AttachmentSummary, withoutFiles} from "./attachments.ts";
 
 /**
  * The organizer assistant, browser side: the conversation, the call to the
  * backend (POST /assistant) and the tools.
  *
  * The tools run here, with the signed-in organizer's own session: a read of
- * the API goes out on its own, a change waits for approval in the panel. The
- * backend only sees the conversation, so the assistant never has more rights
- * than the person using it.
+ * the API goes out on its own, so does a change easy to put back, and the
+ * others wait for approval in the panel (approvalPolicy.ts). The backend only
+ * sees the conversation, so the assistant never has more rights than the
+ * person using it.
  */
 
 /** A block of an Anthropic API message, kept as is (signed thinking included). */
@@ -24,6 +28,10 @@ export type Approval = {
     method: "POST" | "PUT" | "PATCH" | "DELETE";
     path: string;
     body?: unknown;
+    // Done right away, without waiting for a click (approvalPolicy.ts).
+    direct?: boolean;
+    // The attachment it puts in place.
+    file?: AttachmentSummary;
     // unreachable: the ticketing didn't answer (restarting, network); the card offers to try again.
     state: "waiting" | "sending" | "done" | "refused" | "cancelled" | "error" | "unreachable";
     message?: string;
@@ -41,7 +49,7 @@ export type Question = {
 export type Piece = { type: "text"; text: string } | Approval | Question;
 
 export type Bubble =
-    | { id: string; role: "user"; text: string }
+    | { id: string; role: "user"; text: string; files?: AttachmentSummary[] }
     | {
     id: string;
     role: "assistant";
@@ -202,15 +210,13 @@ const isUnavailable = (response: Response) => response.status >= 500
     || response.status === 429
     || (response.status === 404 && !/json/.test(response.headers.get("Content-Type") ?? ""));
 
-export async function changeApi(approval: Approval): Promise<string> {
-    const withBody = approval.method !== "DELETE";
+async function sendChange(path: string, init: RequestInit): Promise<string> {
     let response: Response;
     try {
-        response = await fetch(apiUrl(checkPath(approval.path, approval.method)), {
-            method: approval.method,
+        response = await fetch(apiUrl(path), {
+            ...init,
             credentials: "include",
-            headers: {Accept: "application/json", ...ASSISTANT_HEADER, ...(withBody ? {"Content-Type": "application/json"} : {})},
-            body: withBody ? JSON.stringify(approval.body ?? {}) : undefined,
+            headers: {Accept: "application/json", ...ASSISTANT_HEADER, ...init.headers},
         });
     } catch (error) {
         throw new TicketingUnavailableError(`La billetterie n'a pas pu être jointe : ${error instanceof Error ? error.message : String(error)}`);
@@ -221,6 +227,39 @@ export async function changeApi(approval: Approval): Promise<string> {
         throw isUnavailable(response) ? new TicketingUnavailableError(message) : new Error(message);
     }
     return truncate(text || `${response.status} OK`);
+}
+
+export async function changeApi({method, path, body}: Approval): Promise<string> {
+    return sendChange(checkPath(path, method), method === "DELETE"
+        ? {method}
+        : {method, headers: {"Content-Type": "application/json"}, body: JSON.stringify(body ?? {})});
+}
+
+/** Where placer_image can put a picture. */
+export const IMAGE_PLACES: Record<string, ImageType> = {
+    logo_organisateur: "ORGANIZER_LOGO",
+    couverture_organisateur: "ORGANIZER_COVER",
+    couverture_evenement: "EVENT_COVER",
+    photo_evenement: "EVENT_GALLERY",
+    logo_billet: "TICKET_LOGO",
+};
+
+export async function uploadImage({file}: Attachment, type: ImageType, entityId: number): Promise<string> {
+    const body = new FormData();
+    body.append("image", file);
+    body.append("image_type", type);
+    body.append("entity_id", String(entityId));
+    return sendChange("/images", {method: "POST", body});
+}
+
+/** The PDF rebuilt in the organizer's « Documents », to fill in and sign online. */
+export async function importDocument({file}: Attachment, organizerId: number): Promise<string> {
+    try {
+        const {id, title} = await organizerDocumentClient.importPdf(organizerId, file, () => undefined);
+        return `Document créé : id ${id}, « ${title} », dans /manage/organizer/${organizerId}/documents/${id}. Il n'est lié à aucun événement pour l'instant.`;
+    } catch (error) {
+        throw new Error((error instanceof Error && error.message) || t`The PDF could not be read. Check that it opens, then try again.`);
+    }
 }
 
 /** What a read does, in words: "Reading: orders". */
@@ -313,7 +352,7 @@ export function load(userId: string, key = PANEL_CONVERSATION): { api: ApiMessag
 
 export function save(userId: string, api: ApiMessage[], bubbles: Bubble[], key = PANEL_CONVERSATION) {
     try {
-        sessionStorage.setItem(key, JSON.stringify({userId, api, bubbles}));
+        sessionStorage.setItem(key, JSON.stringify({userId, api: withoutFiles(api), bubbles}));
     } catch {
         // Too big for the tab: the conversation still lives until the next reload.
     }
@@ -343,16 +382,14 @@ export function repair(api: ApiMessage[]): ApiMessage[] {
     ];
 }
 
-/** Adds a message from the person, joined to the previous one if it got no answer. */
-export function addQuestion(api: ApiMessage[], text: string): ApiMessage[] {
+/** Adds a message from the person, its files first, joined to the previous one if it got no answer. */
+export function addQuestion(api: ApiMessage[], text: string, files: Block[] = []): ApiMessage[] {
     const last = api[api.length - 1];
     if (last?.role !== "user") {
-        return [...api, {role: "user", content: text}];
+        return [...api, {role: "user", content: files.length ? [...files, {type: "text", text}] : text}];
     }
-    const content = typeof last.content === "string"
-        ? [{type: "text", text: last.content}, {type: "text", text}]
-        : [...last.content, {type: "text", text}];
-    return [...api.slice(0, -1), {role: "user", content}];
+    const previous = typeof last.content === "string" ? [{type: "text", text: last.content}] : last.content;
+    return [...api.slice(0, -1), {role: "user", content: [...previous, ...files, {type: "text", text}]}];
 }
 
 /** Adds streamed text to the answer, after its last paragraph. */

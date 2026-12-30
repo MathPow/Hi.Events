@@ -90,7 +90,17 @@ const QuestionCard = ({question, respond}: {
     );
 };
 
-/** One answer of the assistant: its steps, its text, its questions and the changes to approve. */
+const approvalTitle = ({direct, state, method}: Approval) => {
+    if (!direct) {
+        return method === "DELETE" ? t`Deletion to approve` : t`Change to approve`;
+    }
+    if (state === "done") {
+        return t`Change made`;
+    }
+    return state === "sending" ? t`Change in progress` : t`Change not made`;
+};
+
+/** One answer of the assistant: its steps, its text, its questions and its changes, made or to approve. */
 export const Answer = ({bubble, link, decide, respond}: {
     bubble: AssistantBubble;
     link: LinkRenderer;
@@ -145,10 +155,11 @@ export const Answer = ({bubble, link, decide, respond}: {
                     <QuestionCard key={p.id} question={p} respond={respond}/>
                 ) : (
                     <div key={p.id} className={classes.approval} data-state={p.state} data-method={p.method}>
-                        <p className={classes.approvalTitle}>
-                            {p.method === "DELETE" ? t`Deletion to approve` : t`Change to approve`}
-                        </p>
-                        <p>{p.summary}</p>
+                        <p className={classes.approvalTitle}>{approvalTitle(p)}</p>
+                        <div className={classes.approvalSummary}>
+                            {p.file?.preview && <img src={p.file.preview} alt=""/>}
+                            <p>{p.summary}</p>
+                        </div>
                         <details>
                             <summary>{p.method} {p.path}</summary>
                             {p.body !== undefined && <pre>{JSON.stringify(p.body, null, 2)}</pre>}

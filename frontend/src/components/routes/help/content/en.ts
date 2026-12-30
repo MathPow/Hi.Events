@@ -314,7 +314,7 @@ export const en: HelpContent = {
         {
             category: 'Account',
             question: 'What can the assistant do?',
-            answer: "It knows the box office and reads your account: sales, orders, attendees, settings. It can also make changes for you (a price, a promo code, a ticket), but nothing changes until you approve it. Ask it your question at the top of this page.",
+            answer: "It knows the box office and reads your account: sales, orders, attendees, settings. It also makes the changes you ask for (a price, a promo code, a ticket, your colors). Send it your logo, your photos, a poster, a PDF or a ZIP of your brand kit, and it puts them in place. For money, emails to attendees, going live and deletions, it always asks you first. Its field is at the bottom of every page of your organizer space.",
         },
     ],
 };

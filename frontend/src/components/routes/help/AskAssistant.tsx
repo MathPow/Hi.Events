@@ -110,7 +110,7 @@ const SignedInAsk = ({userId, title}: { userId: string, title?: string }) => {
 
     return (
         <AskCard title={title} question={question} onQuestion={setQuestion} onSubmit={submit}
-                 text={t`It knows Billetterie Dehors and your account: it reads your events and orders, and only changes something once you approve it.`}
+                 text={t`It knows Billetterie Dehors and your account: it reads your events and orders and makes the changes you ask for. For money, emails and deletions, it asks you first.`}
                  action={running ? (
                      <button type="button" onClick={stop}
                              className={`${shell.button} ${shell.buttonOutline} ${classes.askButton}`} data-rough="button">
