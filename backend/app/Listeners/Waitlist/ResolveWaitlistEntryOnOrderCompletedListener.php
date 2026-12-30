@@ -27,7 +27,11 @@ class ResolveWaitlistEntryOnOrderCompletedListener
     {
         $order = $event->order;
 
-        if ($order->getStatus() === OrderStatus::COMPLETED->name) {
+        // Une commande hors ligne tient deja sa place: sans ca, l'offre expirerait en attendant le virement.
+        if (in_array($order->getStatus(), [
+            OrderStatus::COMPLETED->name,
+            OrderStatus::AWAITING_OFFLINE_PAYMENT->name,
+        ], true)) {
             $this->resolveByOrderId($order->getId());
             return;
         }
