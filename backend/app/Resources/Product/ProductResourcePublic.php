@@ -49,6 +49,7 @@ class ProductResourcePublic extends JsonResource
             $this->mergeWhen((bool)$this->getProductPrices(), fn() => [
                 'is_available' => $this->isAvailable(),
                 'is_sold_out' => $this->isSoldOut(),
+                'is_selling_fast' => $this->isSellingFast(),
             ]),
             'product_category_id' => $this->getProductCategoryId(),
             'is_highlighted' => $this->getIsHighlighted(),

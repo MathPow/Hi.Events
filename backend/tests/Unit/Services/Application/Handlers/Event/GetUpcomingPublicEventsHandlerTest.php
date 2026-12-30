@@ -6,6 +6,7 @@ use HiEvents\DomainObjects\Status\EventStatus;
 use HiEvents\Http\DTO\QueryParamsDTO;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Event\GetUpcomingPublicEventsHandler;
+use HiEvents\Services\Domain\Product\SellingFastService;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Mockery as m;
 use Tests\TestCase;
@@ -32,7 +33,7 @@ class GetUpcomingPublicEventsHandlerTest extends TestCase
             })
             ->andReturn($events);
 
-        $this->assertSame($events, (new GetUpcomingPublicEventsHandler($repository))->handle());
+        $this->assertSame($events, (new GetUpcomingPublicEventsHandler($repository, $this->sellingFastService($events)))->handle());
     }
 
     /**
@@ -49,7 +50,7 @@ class GetUpcomingPublicEventsHandlerTest extends TestCase
             ->withArgs(fn(array $where, QueryParamsDTO $params) => $params->per_page === $expectedPerPage)
             ->andReturn($events);
 
-        $this->assertSame($events, (new GetUpcomingPublicEventsHandler($repository))->handle($limit));
+        $this->assertSame($events, (new GetUpcomingPublicEventsHandler($repository, $this->sellingFastService($events)))->handle($limit));
     }
 
     public static function limitProvider(): array
@@ -60,6 +61,14 @@ class GetUpcomingPublicEventsHandlerTest extends TestCase
             'zero' => [0, 1],
             'negative' => [-5, 1],
         ];
+    }
+
+    private function sellingFastService(LengthAwarePaginator $events): SellingFastService
+    {
+        $service = m::mock(SellingFastService::class);
+        $service->shouldReceive('markSellingFast')->once()->with($events->getCollection());
+
+        return $service;
     }
 
     protected function tearDown(): void

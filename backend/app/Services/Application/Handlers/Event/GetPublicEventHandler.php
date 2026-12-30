@@ -23,6 +23,7 @@ use HiEvents\Services\Application\Handlers\Event\DTO\GetPublicEventDTO;
 use HiEvents\Services\Domain\Event\EventPageViewIncrementService;
 use HiEvents\Services\Domain\Organizer\PlatformSupportService;
 use HiEvents\Services\Domain\Product\ProductFilterService;
+use HiEvents\Services\Domain\Product\SellingFastService;
 use Illuminate\Support\Collection;
 
 class GetPublicEventHandler
@@ -35,6 +36,7 @@ class GetPublicEventHandler
         private readonly ProductFilterService          $productFilterService,
         private readonly EventPageViewIncrementService $eventPageViewIncrementService,
         private readonly PlatformSupportService        $platformSupportService,
+        private readonly SellingFastService            $sellingFastService,
     )
     {
     }
@@ -88,10 +90,14 @@ class GetPublicEventHandler
             $event->setSeriesOccurrences($this->getUpcomingSeriesOccurrences($event));
         }
 
-        return $event->setProductCategories($this->productFilterService->filter(
+        $event->setProductCategories($this->productFilterService->filter(
             productsCategories: $event->getProductCategories(),
             promoCode: $promoCodeDomainObject
         ));
+
+        $this->sellingFastService->markSellingFast(collect([$event]));
+
+        return $event;
     }
 
     /**

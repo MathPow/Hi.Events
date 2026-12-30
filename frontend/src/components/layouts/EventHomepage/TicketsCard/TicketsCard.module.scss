@@ -463,6 +463,29 @@ $deplie: 0.45s cubic-bezier(0.33, 1, 0.68, 1);
         color: var(--public-accent-fonce);
       }
 
+      // A cote du titre, meme la fiche fermee; dessous quand la place manque.
+      .hi-product-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 3px 8px;
+        min-width: 0;
+      }
+
+      .hi-product-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--public-accent);
+        color: var(--public-sur-accent);
+        font-size: 11px;
+        font-weight: 700;
+        line-height: normal;
+        white-space: nowrap;
+      }
+
       // Sous le haut, les prix et les quantites.
       .hi-product-content {
         display: flex;

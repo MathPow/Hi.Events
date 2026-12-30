@@ -667,6 +667,8 @@ export interface Product {
     quantity_available?: number;
     status?: ProductStatus;
     is_sold_out?: boolean;
+    /** D'apres ses vraies ventes (SellingFastService). */
+    is_selling_fast?: boolean;
     is_available?: boolean;
     is_hidden_without_promo_code?: boolean;
     is_before_sale_start_date?: boolean;
@@ -693,6 +695,24 @@ export interface Product {
     team_size?: number | null;
     has_waiting_entries?: boolean;
     waitlist_entry_count?: number;
+}
+
+/** A product of one of the organizer's other events, its latest version. */
+export interface ReusableProduct {
+    product: Product;
+    event: {
+        id: number;
+        title: string;
+        start_date: string;
+        timezone: string;
+        currency: string;
+    };
+}
+
+export interface ReusedProduct {
+    product_id: number;
+    // Every price of the product; no limit when the quantity is null.
+    prices: { id: number, price: number, quantity: number | null }[];
 }
 
 export interface ProductCategory {

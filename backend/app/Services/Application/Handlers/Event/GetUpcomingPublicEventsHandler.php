@@ -17,6 +17,7 @@ use HiEvents\Http\DTO\QueryParamsDTO;
 use HiEvents\Repository\Eloquent\Value\OrderAndDirection;
 use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
+use HiEvents\Services\Domain\Product\SellingFastService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
 
@@ -35,13 +36,14 @@ class GetUpcomingPublicEventsHandler
 
     public function __construct(
         private readonly EventRepositoryInterface $eventRepository,
+        private readonly SellingFastService       $sellingFastService,
     )
     {
     }
 
     public function handle(int $limit = self::LIMIT): LengthAwarePaginator
     {
-        return $this->eventRepository
+        $events = $this->eventRepository
             ->loadRelation(new Relationship(ProductCategoryDomainObject::class, [
                 new Relationship(ProductDomainObject::class,
                     nested: [
@@ -74,5 +76,9 @@ class GetUpcomingPublicEventsHandler
                     query_params: collect(['eventsStatus' => 'upcoming', 'onePerSeries' => true]),
                 ),
             );
+
+        $this->sellingFastService->markSellingFast($events->getCollection());
+
+        return $events;
     }
 }

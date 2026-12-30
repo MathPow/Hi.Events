@@ -4,17 +4,21 @@ declare(strict_types=1);
 
 namespace HiEvents\Repository\Eloquent;
 
+use Carbon\Carbon;
 use HiEvents\DomainObjects\AttendeeDomainObject;
+use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\Generated\OrderDomainObjectAbstract;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\DomainObjects\Status\AttendeeStatus;
 use HiEvents\DomainObjects\Status\OrderPaymentStatus;
+use HiEvents\DomainObjects\Status\OrderRefundStatus;
 use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\Http\DTO\QueryParamsDTO;
 use HiEvents\Models\Order;
 use HiEvents\Models\OrderItem;
 use HiEvents\Repository\DTO\AffiliateSalesSummaryDTO;
+use HiEvents\Repository\DTO\RecentTicketSalesDTO;
 use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -371,5 +375,34 @@ class OrderRepository extends BaseRepository implements OrderRepositoryInterface
         $this->resetModel();
 
         return $exists;
+    }
+
+    public function getRecentTicketSales(array $eventIds, Carbon $since, Carbon $latestSince): Collection
+    {
+        return $this->db->table('order_items')
+            ->join('orders', 'order_items.order_id', '=', 'orders.id')
+            ->whereIn('orders.event_id', $eventIds)
+            ->where('orders.status', OrderStatus::COMPLETED->name)
+            ->whereRaw('orders.is_manually_created = FALSE')
+            ->where('orders.created_at', '>=', $since)
+            ->where(static fn($query) => $query
+                ->whereNull('orders.refund_status')
+                ->orWhere('orders.refund_status', '!=', OrderRefundStatus::REFUNDED->name))
+            ->whereNull('orders.deleted_at')
+            ->whereNull('order_items.deleted_at')
+            ->where('order_items.product_type', ProductType::TICKET->name)
+            ->groupBy('orders.event_id', 'order_items.product_id')
+            ->select('orders.event_id', 'order_items.product_id')
+            ->selectRaw('SUM(order_items.quantity) AS quantity')
+            ->selectRaw('COUNT(DISTINCT LOWER(orders.email)) AS buyers')
+            ->selectRaw('SUM(CASE WHEN orders.created_at >= ? THEN order_items.quantity ELSE 0 END) AS latest_quantity', [$latestSince])
+            ->get()
+            ->map(static fn(object $row) => new RecentTicketSalesDTO(
+                event_id: (int)$row->event_id,
+                product_id: (int)$row->product_id,
+                quantity: (int)$row->quantity,
+                buyers: (int)$row->buyers,
+                latest_quantity: (int)$row->latest_quantity,
+            ));
     }
 }

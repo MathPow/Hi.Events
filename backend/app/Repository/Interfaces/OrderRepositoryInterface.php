@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace HiEvents\Repository\Interfaces;
 
+use Carbon\Carbon;
 use HiEvents\Repository\DTO\AffiliateSalesSummaryDTO;
+use HiEvents\Repository\DTO\RecentTicketSalesDTO;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\Http\DTO\QueryParamsDTO;
@@ -44,4 +46,12 @@ interface OrderRepositoryInterface extends RepositoryInterface
     ): LengthAwarePaginator;
 
     public function hasCompletedPaidOrderForAccount(int $accountId): bool;
+
+    /**
+     * What participants bought since a date, by product: neither the orders entered by the
+     * organizer nor the refunded ones.
+     *
+     * @return Collection<RecentTicketSalesDTO>
+     */
+    public function getRecentTicketSales(array $eventIds, Carbon $since, Carbon $latestSince): Collection;
 }

@@ -13,6 +13,7 @@ use HiEvents\Services\Application\Handlers\Event\GetPublicEventHandler;
 use HiEvents\Services\Domain\Event\EventPageViewIncrementService;
 use HiEvents\Services\Domain\Organizer\PlatformSupportService;
 use HiEvents\Services\Domain\Product\ProductFilterService;
+use HiEvents\Services\Domain\Product\SellingFastService;
 use Mockery as m;
 use Tests\TestCase;
 
@@ -23,6 +24,7 @@ class GetPublicEventHandlerTest extends TestCase
     private ProductFilterService $ticketFilterService;
     private EventPageViewIncrementService $eventPageViewIncrementService;
     private PlatformSupportService $platformSupportService;
+    private SellingFastService $sellingFastService;
     private GetPublicEventHandler $handler;
 
     protected function setUp(): void
@@ -35,12 +37,16 @@ class GetPublicEventHandlerTest extends TestCase
         $this->eventPageViewIncrementService = m::mock(EventPageViewIncrementService::class);
         $this->platformSupportService = m::mock(PlatformSupportService::class);
 
+        $this->sellingFastService = m::mock(SellingFastService::class);
+        $this->sellingFastService->shouldReceive('markSellingFast');
+
         $this->handler = new GetPublicEventHandler(
             $this->eventRepository,
             $this->promoCodeRepository,
             $this->ticketFilterService,
             $this->eventPageViewIncrementService,
             $this->platformSupportService,
+            $this->sellingFastService,
         );
     }
 

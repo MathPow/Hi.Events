@@ -38,6 +38,7 @@ import {IconChevronRight, IconExternalLink, IconTag, IconX} from "@tabler/icons-
 import {getSessionIdentifier} from "../../../../utilites/sessionIdentifier.ts";
 import {Constants} from "../../../../constants.ts";
 import {PublicIcon} from "../../../common/PublicIcon";
+import {BadgeLabel, FEW_SPOTS_LEFT, FewTicketsIcon, FlameIcon} from "../../../common/SalesBadgeIcon";
 import {clearWaitlistJoinedForEvent} from "../../../../hooks/useWaitlistJoined.ts";
 import {getProductInfoIcon} from "../../../../constants/productInfoIcons.ts";
 import {CHECKOUT_PREFILL_PARAM_KEYS} from "../../../../hooks/useCheckoutPrefill.ts";
@@ -664,6 +665,8 @@ const SelectProducts = (props: SelectProductsProps) => {
                                                 const singleRow = singlePrice && product.type !== ProductPriceType.Sized;
                                                 const count = product.quantity_available;
                                                 const spotsLeft = product.is_available && !!count && count !== Constants.INFINITE_TICKETS;
+                                                const fewSpotsLeft = spotsLeft && count <= FEW_SPOTS_LEFT;
+                                                const sellingFast = product.is_available && product.is_selling_fast && !fewSpotsLeft;
                                                 const price = product.prices?.[0];
                                                 const feesExcluded = singlePrice && !!price
                                                     && event.settings?.price_display_mode !== 'INCLUSIVE'
@@ -674,7 +677,7 @@ const SelectProducts = (props: SelectProductsProps) => {
                                                 // Bottom left of the open card, beside the quantity.
                                                 const notes = (
                                                     <>
-                                                        {spotsLeft && (
+                                                        {(spotsLeft && !fewSpotsLeft) && (
                                                             <span className={'hi-product-availability'}>{t`Only ${count} spots left`}</span>
                                                         )}
                                                         {feesExcluded && (
@@ -708,14 +711,28 @@ const SelectProducts = (props: SelectProductsProps) => {
                                                         <div className={collapsibleCards ? 'hi-product-head hi-product-head-toggle' : 'hi-product-head'}
                                                              onClick={onHeadClick}>
                                                             <div className={'hi-product-text'}>
-                                                                <h3>
-                                                                    {collapsibleCards ? (
-                                                                        <button type={'button'} className={'hi-product-toggle'}
-                                                                                aria-expanded={!isProductCollapsed}>
-                                                                            {product.title}
-                                                                        </button>
-                                                                    ) : product.title}
-                                                                </h3>
+                                                                <div className={'hi-product-heading'}>
+                                                                    <h3>
+                                                                        {collapsibleCards ? (
+                                                                            <button type={'button'} className={'hi-product-toggle'}
+                                                                                    aria-expanded={!isProductCollapsed}>
+                                                                                {product.title}
+                                                                            </button>
+                                                                        ) : product.title}
+                                                                    </h3>
+                                                                    {sellingFast && (
+                                                                        <span className={'hi-product-badge hi-product-selling-fast'}>
+                                                                            <FlameIcon/>
+                                                                            <BadgeLabel>{t`Selling fast`}</BadgeLabel>
+                                                                        </span>
+                                                                    )}
+                                                                    {fewSpotsLeft && (
+                                                                        <span className={'hi-product-badge hi-product-few-left'}>
+                                                                            <FewTicketsIcon/>
+                                                                            <BadgeLabel>{count === 1 ? t`Only 1 spot left` : t`Only ${count} spots left`}</BadgeLabel>
+                                                                        </span>
+                                                                    )}
+                                                                </div>
                                                                 {isProductCollapsed && product.description ? (
                                                                     <div className={'hi-product-description-short'}
                                                                          dangerouslySetInnerHTML={{__html: product.description}}/>
@@ -753,6 +770,9 @@ const SelectProducts = (props: SelectProductsProps) => {
                                                                 {product.title}
                                                             </h3>
                                                             <div className={'hi-product-title-metadata'}>
+                                                                {(product.is_available && product.is_selling_fast) && (
+                                                                    <span className={'hi-product-selling-fast'}><FlameIcon/> {t`Selling fast`}</span>
+                                                                )}
                                                                 {(product.is_available && !!product.quantity_available) && (
                                                                     <span className={'hi-product-availability'}>
                                                                         {product.quantity_available === Constants.INFINITE_TICKETS && (

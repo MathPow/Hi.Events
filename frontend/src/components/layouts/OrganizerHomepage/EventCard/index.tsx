@@ -1,3 +1,4 @@
+import {ReactNode} from "react";
 import {Link} from "react-router";
 import {t} from "@lingui/macro";
 import {intlLocale} from "../../../../utilites/intlLocale.ts";
@@ -7,6 +8,7 @@ import {Event, EventLifecycleStatus, Product, ProductType} from "../../../../typ
 import {eventHomepagePath} from "../../../../utilites/urlHelper.ts";
 import {getProductsFromEvent} from "../../../../utilites/helpers.ts";
 import {PublicIcon} from "../../../common/PublicIcon";
+import {BadgeLabel, FEW_SPOTS_LEFT, FewTicketsIcon, FlameIcon} from "../../../common/SalesBadgeIcon";
 import {useCardHover} from "../../../../hooks/useCardHover.ts";
 
 interface EventCardProps {
@@ -15,9 +17,6 @@ interface EventCardProps {
     // bouge au survol (« Decouvrir des evenements » de Mes billets).
     compact?: boolean;
 }
-
-// En dessous de ce nombre, on annonce les places restantes (quand l'organisateur les affiche).
-const PEU_DE_PLACES = 10;
 
 const formatMoney = (value: number, currency: string) =>
     new Intl.NumberFormat(intlLocale(), {style: 'currency', currency, minimumFractionDigits: 2}).format(value);
@@ -69,9 +68,10 @@ const formatPrice = (event: Event, products: Product[]) => {
         : `${formatMoney(lowest, event.currency)} - ${formatMoney(highest, event.currency)}`;
 };
 
-// La pastille de rarete: seulement ce que l'API publique dit deja (complet, ou le nombre de
-// places restantes quand l'organisateur a choisi de l'afficher sur tous ses billets en vente).
-const scarcityLabel = (event: Event, products: Product[]) => {
+// La pastille de rarete: seulement ce que l'API publique dit deja (complet, le nombre de places
+// restantes quand l'organisateur a choisi de l'afficher sur tous ses billets en vente, ou un billet
+// qui se vend vite).
+const scarcityBadge = (event: Event, products: Product[]): { icon?: ReactNode, label: string } | null => {
     if (event.lifecycle_status === EventLifecycleStatus.ENDED) {
         return null;
     }
@@ -84,18 +84,18 @@ const scarcityLabel = (event: Event, products: Product[]) => {
     }
 
     if (list.every(product => product.is_sold_out)) {
-        return t`Sold out`;
+        return {label: t`Sold out`};
     }
 
     const onSale = list.filter(product => !product.is_sold_out);
     if (onSale.every(product => typeof product.quantity_available === 'number')) {
         const count = onSale.reduce((total, product) => total + (product.quantity_available as number), 0);
-        if (count > 0 && count <= PEU_DE_PLACES) {
-            return count === 1 ? t`Only 1 spot left` : t`Only ${count} spots left`;
+        if (count > 0 && count <= FEW_SPOTS_LEFT) {
+            return {icon: <FewTicketsIcon/>, label: count === 1 ? t`Only 1 spot left` : t`Only ${count} spots left`};
         }
     }
 
-    return null;
+    return onSale.some(product => product.is_selling_fast) ? {icon: <FlameIcon/>, label: t`Selling fast`} : null;
 };
 
 export const EventCard = ({event, compact = false}: EventCardProps) => {
@@ -108,7 +108,7 @@ export const EventCard = ({event, compact = false}: EventCardProps) => {
     const startDate = dayjs(event.start_date);
     const endDate = event.end_date ? dayjs(event.end_date) : startDate.add(8, 'hour');
     const isLive = dayjs().isAfter(startDate) && dayjs().isBefore(endDate);
-    const badge = isLive ? t`LIVE` : scarcityLabel(event, products);
+    const badge = isLive ? {label: t`LIVE`} : scarcityBadge(event, products);
     // Comme les cartes du site, sans glissement: la carte reste en place, sa photo zoome et se decale.
     const {card, photo, handlers} = useCardHover<HTMLAnchorElement, HTMLImageElement>();
 
@@ -128,7 +128,7 @@ export const EventCard = ({event, compact = false}: EventCardProps) => {
                         <PublicIcon name={'calendrier'} className={classes.icon}/>
                         {formatDate(event.start_date, event.timezone, {weekday: 'short', day: 'numeric', month: 'short'})}
                     </span>
-                    {badge && <span className={classes.scarcityBadge}>{badge}</span>}
+                    {badge && <span className={classes.scarcityBadge}>{badge.icon}<BadgeLabel>{badge.label}</BadgeLabel></span>}
                 </div>
             </div>
 

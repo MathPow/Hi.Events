@@ -93,7 +93,7 @@
     padding: 6px 11px;
     font-size: 12px;
 
-    > span {
+    > span[aria-hidden] {
       width: 15px !important;
       height: 15px !important;
     }
@@ -108,6 +108,9 @@
 
 .scarcityBadge {
   @extend %pastille;
+  gap: 4px;
+  padding: 4px 9px;
+  font-size: 12px;
   color: var(--public-sur-accent);
   background: var(--public-accent);
 }
@@ -315,7 +318,7 @@
       padding: 4px 8px;
       font-size: 11px;
 
-      > span {
+      > span[aria-hidden] {
         width: 13px !important;
         height: 13px !important;
       }

@@ -20,6 +20,8 @@ class ProductDomainObject extends Generated\ProductDomainObjectAbstract implemen
 
     private ?int $quantityAvailable = null;
 
+    private bool $isSellingFast = false;
+
     public static function getDefaultSort(): string
     {
         return self::ORDER;
@@ -112,6 +114,18 @@ class ProductDomainObject extends Generated\ProductDomainObjectAbstract implemen
     public function setQuantityAvailable(int $quantityAvailable): ProductDomainObject
     {
         $this->quantityAvailable = $quantityAvailable;
+
+        return $this;
+    }
+
+    public function isSellingFast(): bool
+    {
+        return $this->isSellingFast;
+    }
+
+    public function setIsSellingFast(bool $isSellingFast): ProductDomainObject
+    {
+        $this->isSellingFast = $isSellingFast;
 
         return $this;
     }

@@ -16,6 +16,7 @@ use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrganizerRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Event\DTO\GetPublicOrganizerEventsDTO;
+use HiEvents\Services\Domain\Product\SellingFastService;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 class GetPublicEventsHandler
@@ -23,6 +24,7 @@ class GetPublicEventsHandler
     public function __construct(
         private readonly EventRepositoryInterface     $eventRepository,
         private readonly OrganizerRepositoryInterface $organizerRepository,
+        private readonly SellingFastService           $sellingFastService,
     )
     {
     }
@@ -52,21 +54,25 @@ class GetPublicEventsHandler
 
         // If the organizer is viewing their own profile, we show all events, even those in draft
         if ($dto->authenticatedAccountId && $organizer->getAccountId() === $dto->authenticatedAccountId) {
-            return $query->findEventsForOrganizer(
+            $events = $query->findEventsForOrganizer(
                 organizerId: $dto->organizerId,
                 accountId: $dto->authenticatedAccountId,
                 params: $params
             );
+        } else {
+            $events = $query->findEvents(
+                where: [
+                    'organizer_id' => $dto->organizerId,
+                    'status' => EventStatus::LIVE->name,
+                    [EventDomainObjectAbstract::CANCELLED_AT, 'null', null],
+                ],
+                params: $params
+            );
         }
 
-        return $query->findEvents(
-            where: [
-                'organizer_id' => $dto->organizerId,
-                'status' => EventStatus::LIVE->name,
-                [EventDomainObjectAbstract::CANCELLED_AT, 'null', null],
-            ],
-            params: $params
-        );
+        $this->sellingFastService->markSellingFast($events->getCollection());
+
+        return $events;
     }
 
     // A repeated event shows up once among the upcoming ones, at its next date: its page lists the other ones.
