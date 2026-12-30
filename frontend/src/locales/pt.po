@@ -107,7 +107,7 @@ msgstr "{0} <0>desmarcado</0> com sucesso"
 msgid "{0} achievements unlocked!"
 msgstr ""
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:764
+#: src/components/routes/product-widget/SelectProducts/index.tsx:784
 msgid "{0} available"
 msgstr "{0} disponível"
 
@@ -129,7 +129,7 @@ msgstr "{0} restante"
 msgid "{0} orders"
 msgstr "{0} pedidos"
 
-#: src/components/common/Assistant/index.tsx:113
+#: src/components/common/Assistant/index.tsx:249
 msgid "{0} requests left today"
 msgstr ""
 
@@ -137,7 +137,7 @@ msgstr ""
 msgid "{0} signs before coming in"
 msgstr ""
 
-#: src/components/common/Assistant/Answer.tsx:126
+#: src/components/common/Assistant/Answer.tsx:136
 msgid "{0} steps"
 msgstr ""
 
@@ -145,7 +145,7 @@ msgstr ""
 #: src/components/routes/organizer/Events/index.tsx:123
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:157
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:165
-#: src/components/routes/product-widget/SelectProducts/index.tsx:420
+#: src/components/routes/product-widget/SelectProducts/index.tsx:421
 msgid "{0} tickets"
 msgstr "{0} bilhetes"
 
@@ -378,6 +378,43 @@ msgstr "{minutos} minutos e {segundos} segundos"
 msgid "{minutes}:{seconds} /km"
 msgstr "{minutes}:{seconds} /km"
 
+#: src/components/common/Assistant/attachments.ts:291
+msgid "{name}: nothing to use in this ZIP (images, PDF, Word or text)."
+msgstr "{name}: nada para usar neste ZIP (imagens, PDF, Word ou texto)."
+
+#: src/components/common/Assistant/attachments.ts:264
+#: src/components/common/Assistant/attachments.ts:286
+msgid "{name}: this file can't be opened."
+msgstr "{name}: não é possível abrir este ficheiro."
+
+#: src/components/common/Assistant/attachments.ts:219
+msgid "{name}: this file has no text to read."
+msgstr "{name}: este ficheiro não tem texto para ler."
+
+#: src/components/common/Assistant/attachments.ts:193
+msgid "{name}: this image can't be read here. Export it as JPEG or PNG."
+msgstr "{name}: não é possível ler esta imagem aqui. Exporte-a em JPEG ou PNG."
+
+#: src/components/common/Assistant/attachments.ts:154
+msgid "{name}: this image is too large (30 MB at most)."
+msgstr "{name}: esta imagem é demasiado grande (30 MB no máximo)."
+
+#: src/components/common/Assistant/attachments.ts:202
+msgid "{name}: this PDF is too large (10 MB at most)."
+msgstr "{name}: este PDF é demasiado grande (10 MB no máximo)."
+
+#: src/components/common/Assistant/attachments.ts:222
+msgid "{name}: this text is too long. Keep only the useful part."
+msgstr "{name}: este texto é demasiado longo. Mantenha apenas a parte útil."
+
+#: src/components/common/Assistant/attachments.ts:311
+msgid "{name}: this type of file isn't supported. Send images, PDF, Word, text or a ZIP."
+msgstr "{name}: este tipo de ficheiro não é suportado. Envie imagens, PDF, Word, texto ou um ZIP."
+
+#: src/components/common/Assistant/attachments.ts:273
+msgid "{name}: this ZIP is too large (100 MB at most)."
+msgstr "{name}: este ZIP é demasiado grande (100 MB no máximo)."
+
 #: src/components/modals/TransferTicketModal/index.tsx:150
 msgid "{newName} receives the ticket by email."
 msgstr ""
@@ -476,6 +513,10 @@ msgstr ""
 msgid "{sold} sold"
 msgstr "{sold} vendidos"
 
+#: src/components/modals/ReuseProductsModal/index.tsx:245
+msgid "{sold} sold last time"
+msgstr "{sold} vendidos da última vez"
+
 #: src/components/routes/organizer/Reports/reportPanels.tsx:249
 msgid "{sold} tickets"
 msgstr ""
@@ -540,15 +581,15 @@ msgstr ""
 msgid "+ Add another address"
 msgstr ""
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:621
+#: src/components/routes/product-widget/SelectProducts/index.tsx:622
 msgid "+ Security deposit of {0} per unit, sent separately and returned after the event"
 msgstr "+ Caução de {0} por unidade, enviada separadamente e devolvida após o evento"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:682
+#: src/components/routes/product-widget/SelectProducts/index.tsx:685
 msgid "+ service fees"
 msgstr ""
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:682
+#: src/components/routes/product-widget/SelectProducts/index.tsx:685
 msgid "+ taxes and fees"
 msgstr ""
 
@@ -588,13 +629,13 @@ msgstr "1 hora antes do evento"
 msgid "1 outing this year"
 msgstr ""
 
-#: src/components/common/Assistant/Answer.tsx:126
+#: src/components/common/Assistant/Answer.tsx:136
 msgid "1 step"
 msgstr ""
 
 #: src/components/layouts/EventHomepage/StickyBuyBar/index.tsx:123
 #: src/components/routes/my-tickets/index.tsx:85
-#: src/components/routes/product-widget/SelectProducts/index.tsx:419
+#: src/components/routes/product-widget/SelectProducts/index.tsx:420
 msgid "1 ticket"
 msgstr "1 bilhete"
 
@@ -796,7 +837,7 @@ msgstr "Uma pequena equipa do Quebeque, pronta para te ajudar a lançar o teu pr
 msgid "A standard tax, like VAT or GST"
 msgstr "Um imposto padrão, como IVA ou GST"
 
-#: src/components/routes/event/products.tsx:54
+#: src/components/routes/event/products.tsx:56
 msgid "A ticket gives access to the event. A product (e.g. a t-shirt) is sold on its own, as an extra, at checkout."
 msgstr ""
 
@@ -869,7 +910,7 @@ msgstr "Bilhetes aceites"
 msgid "Access to the event"
 msgstr "Acesso ao evento"
 
-#: src/components/common/Assistant/assistant.ts:251
+#: src/components/common/Assistant/assistant.ts:290
 msgid "account"
 msgstr ""
 
@@ -996,7 +1037,7 @@ msgid "Activity ended"
 msgstr "Atividade terminada"
 
 #: src/components/routes/event/EventDashboard/SetupCard.tsx:84
-#: src/components/routes/event/products.tsx:96
+#: src/components/routes/event/products.tsx:103
 msgid "Add"
 msgstr "Adicionar"
 
@@ -1030,7 +1071,7 @@ msgstr "Adicionar uma rede"
 #: src/components/common/ProductsTable/index.tsx:101
 #: src/components/common/ProductsTable/index.tsx:208
 #: src/components/modals/CreateProductModal/index.tsx:91
-#: src/components/routes/event/products.tsx:88
+#: src/components/routes/event/products.tsx:95
 msgid "Add a product"
 msgstr "Adicionar um produto"
 
@@ -1048,7 +1089,7 @@ msgstr "Adicione um percurso em « Percursos » para ver até onde chegou cada p
 #: src/components/modals/CreateProductModal/index.tsx:91
 #: src/components/routes/event/EventDashboard/SetupCard.tsx:82
 #: src/components/routes/event/EventDashboard/SetupCard.tsx:159
-#: src/components/routes/event/products.tsx:91
+#: src/components/routes/event/products.tsx:98
 msgid "Add a ticket"
 msgstr "Adicionar um bilhete"
 
@@ -1096,6 +1137,10 @@ msgstr "Adicione o DEHORS ao seu ecrã principal"
 msgid "Add description"
 msgstr "Adicionar descrição"
 
+#: src/components/common/Assistant/index.tsx:278
+msgid "Add my logo, my photos or my brand kit"
+msgstr "Adicionar o meu logótipo, as minhas fotos ou o meu kit de marca"
+
 #: src/components/common/HeadingCard/index.tsx:27
 msgid "Add New"
 msgstr "Adicionar novo"
@@ -1123,6 +1168,11 @@ msgstr "Adicionar ficheiros PDF"
 #: src/components/routes/event/HomepageDesigner/GalleryPicker.tsx:116
 msgid "Add photos"
 msgstr ""
+
+#: src/components/common/Assistant/index.tsx:345
+#: src/components/common/Assistant/index.tsx:345
+msgid "Add photos or files"
+msgstr "Adicionar fotos ou ficheiros"
 
 #: src/components/common/QuestionsTable/index.tsx:171
 #: src/components/common/QuestionsTable/index.tsx:329
@@ -1184,9 +1234,10 @@ msgstr "Adicionar ao Google Wallet"
 msgid "Add to my draft"
 msgstr "Adicionar ao meu rascunho"
 
+#: src/components/modals/ReuseProductsModal/index.tsx:285
 #: src/components/routes/event/Courses/CourseMaker.tsx:1362
 msgid "Add to the event"
-msgstr ""
+msgstr "Adicionar ao evento"
 
 #: src/components/routes/product-widget/CollectInformation/OrderAddOns/index.tsx:87
 msgid "Add to your order"
@@ -1218,6 +1269,10 @@ msgstr "Somados ao preço dos produtos que escolher, em todos os seus eventos."
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:165
 msgid "Added to your draft. Check the preview, then publish."
 msgstr "Adicionado ao rascunho. Verifique a pré-visualização e depois publique."
+
+#: src/components/modals/ReuseProductsModal/index.tsx:133
+msgid "Added to your event"
+msgstr "Adicionado ao seu evento"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:819
 msgid "Additional Information"
@@ -1313,7 +1368,7 @@ msgstr "As vendas do afiliado não serão rastreadas. Isto irá desativar o afil
 msgid "Affiliate updated successfully"
 msgstr "Afiliado atualizado com sucesso"
 
-#: src/components/common/Assistant/assistant.ts:245
+#: src/components/common/Assistant/assistant.ts:284
 msgid "affiliates"
 msgstr ""
 
@@ -1520,6 +1575,10 @@ msgstr "Já tem uma conta? <0>{0}</0>"
 msgid "Already have your ticket? Open it from your confirmation email and join with the code {inviteCode}."
 msgstr "Já tem o seu bilhete? Abra-o a partir do e-mail de confirmação e junte-se com o código {inviteCode}."
 
+#: src/components/modals/ReuseProductsModal/index.tsx:207
+msgid "Already in this event"
+msgstr "Já está neste evento"
+
 #: src/components/modals/RefundOrderModal/index.tsx:85
 msgid "Already Refunded"
 msgstr "Já reembolsado"
@@ -1676,7 +1735,7 @@ msgstr "Aparência"
 msgid "Application Fees Configuration"
 msgstr "Configuração de Taxas de Aplicação"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:801
+#: src/components/routes/product-widget/SelectProducts/index.tsx:821
 msgid "applied"
 msgstr "aplicado"
 
@@ -1703,7 +1762,7 @@ msgstr "Aplica-se a 1 produto"
 msgid "Apply"
 msgstr "Aplicar"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:848
+#: src/components/routes/product-widget/SelectProducts/index.tsx:868
 msgid "Apply Promo Code"
 msgstr "Aplicar código promocional"
 
@@ -1711,11 +1770,11 @@ msgstr "Aplicar código promocional"
 msgid "Apply this {type} to all new products"
 msgstr "Aplicar este {type} a todos os novos produtos"
 
-#: src/components/common/Assistant/Answer.tsx:159
+#: src/components/common/Assistant/Answer.tsx:170
 msgid "Approve"
 msgstr ""
 
-#: src/components/common/Assistant/Answer.tsx:188
+#: src/components/common/Assistant/Answer.tsx:199
 msgid "Approve all ({0})"
 msgstr ""
 
@@ -1914,8 +1973,8 @@ msgid "Ask for name and email for each ticket purchased"
 msgstr "Solicitar nome e email para cada ingresso comprado"
 
 #: src/components/common/Assistant/index.tsx:140
-msgid "Ask me to look something up in your ticketing or to change it. I show you every change before making it."
-msgstr ""
+#~ msgid "Ask me to look something up in your ticketing or to change it. I show you every change before making it."
+#~ msgstr ""
 
 #: src/components/forms/QuestionForm/index.tsx:85
 msgid "Ask once per order"
@@ -1957,9 +2016,8 @@ msgstr "Configuração Atribuída"
 msgid "Assigned Tier"
 msgstr "Nível atribuído"
 
-#: src/components/common/Assistant/index.tsx:107
-#: src/components/common/Assistant/index.tsx:111
-#: src/components/common/Assistant/index.tsx:191
+#: src/components/common/Assistant/index.tsx:245
+#: src/components/common/Assistant/index.tsx:247
 #: src/components/layouts/Admin/index.tsx:28
 #: src/components/layouts/AppLayout/MobileNav/index.tsx:249
 msgid "Assistant"
@@ -2105,7 +2163,7 @@ msgstr "Bilhete do participante"
 msgid "Attendee's ticket not included in this list"
 msgstr "O bilhete do participante não está incluído nesta lista"
 
-#: src/components/common/Assistant/assistant.ts:237
+#: src/components/common/Assistant/assistant.ts:276
 msgid "attendees"
 msgstr ""
 
@@ -2257,9 +2315,10 @@ msgid "B"
 msgstr ""
 
 #: src/components/modals/PostponeEventModal/index.tsx:245
+#: src/components/modals/ReuseProductsModal/index.tsx:283
 #: src/components/modals/TransferTicketModal/index.tsx:157
 msgid "Back"
-msgstr ""
+msgstr "Voltar"
 
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:128
 msgid "Back to Accounts"
@@ -2716,7 +2775,7 @@ msgctxt "waitlist filter"
 msgid "Cancelled"
 msgstr "Canceladas"
 
-#: src/components/common/Assistant/Answer.tsx:110
+#: src/components/common/Assistant/Answer.tsx:120
 msgid "Cancelled: nothing changed."
 msgstr ""
 
@@ -2748,7 +2807,7 @@ msgstr "Atribuição de Capacidade criada com sucesso"
 msgid "Capacity Assignment deleted successfully"
 msgstr "Atribuição de Capacidade excluída com sucesso"
 
-#: src/components/common/Assistant/assistant.ts:244
+#: src/components/common/Assistant/assistant.ts:283
 msgid "capacity assignments"
 msgstr ""
 
@@ -2794,6 +2853,18 @@ msgstr ""
 msgid "Change"
 msgstr ""
 
+#: src/components/common/Assistant/Answer.tsx:100
+msgid "Change in progress"
+msgstr "Alteração em curso"
+
+#: src/components/common/Assistant/Answer.tsx:98
+msgid "Change made"
+msgstr "Alteração feita"
+
+#: src/components/common/Assistant/Answer.tsx:100
+msgid "Change not made"
+msgstr "Alteração não feita"
+
 #: src/components/routes/profile/ManageProfile/index.tsx:263
 msgid "Change password"
 msgstr "Alterar a senha"
@@ -2802,7 +2873,7 @@ msgstr "Alterar a senha"
 msgid "Change the text of this email. The automatic info is filled in when it is sent."
 msgstr "Altere o texto deste e-mail. As informações automáticas são preenchidas no envio."
 
-#: src/components/common/Assistant/Answer.tsx:149
+#: src/components/common/Assistant/Answer.tsx:95
 msgid "Change to approve"
 msgstr ""
 
@@ -2867,6 +2938,10 @@ msgstr ""
 msgid "Check out this event!"
 msgstr "Confira este evento!"
 
+#: src/components/modals/ReuseProductsModal/index.tsx:310
+msgid "Check the price and the quantity. Your past events do not change."
+msgstr "Verifique o preço e a quantidade. Os seus eventos anteriores não mudam."
+
 #: src/components/routes/my-tickets/index.tsx:515
 msgid "Check your connection, then try again. Your link still works."
 msgstr ""
@@ -2914,7 +2989,7 @@ msgstr "Lista de registro excluída com sucesso"
 msgid "Check-in list not found"
 msgstr "Lista de check-in não encontrada"
 
-#: src/components/common/Assistant/assistant.ts:243
+#: src/components/common/Assistant/assistant.ts:282
 msgid "check-in lists"
 msgstr ""
 
@@ -3105,8 +3180,6 @@ msgstr "Clique para copiar"
 msgid "Climb"
 msgstr "Desnível positivo"
 
-#: src/components/common/Assistant/index.tsx:122
-#: src/components/common/Assistant/index.tsx:122
 #: src/components/common/AttendeeCheckInTable/PermissionDeniedMessage.tsx:27
 #: src/components/common/CookieConsentBanner/index.tsx:145
 #: src/components/common/DehorsPopup/index.tsx:27
@@ -3129,8 +3202,8 @@ msgstr "Desnível positivo"
 msgid "Close"
 msgstr "Fechar"
 
-#: src/components/common/Assistant/index.tsx:191
-#: src/components/common/Assistant/index.tsx:192
+#: src/components/common/Assistant/index.tsx:258
+#: src/components/common/Assistant/index.tsx:258
 msgid "Close the assistant"
 msgstr ""
 
@@ -3490,8 +3563,9 @@ msgstr ""
 #: src/components/common/WidgetEditor/index.tsx:221
 #: src/components/layouts/EventHomepage/StickyBuyBar/index.tsx:115
 #: src/components/modals/PostponeEventModal/index.tsx:213
+#: src/components/modals/ReuseProductsModal/index.tsx:225
 #: src/components/modals/TransferTicketModal/index.tsx:206
-#: src/components/routes/product-widget/SelectProducts/index.tsx:434
+#: src/components/routes/product-widget/SelectProducts/index.tsx:435
 #: src/components/routes/welcome/index.tsx:258
 #: src/components/routes/welcome/index.tsx:485
 msgid "Continue"
@@ -3506,7 +3580,7 @@ msgstr "Texto do botão Continuar"
 msgid "Continue Setup"
 msgstr "Continuar configuração"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:519
+#: src/components/routes/product-widget/SelectProducts/index.tsx:520
 msgid "Continue to Checkout"
 msgstr "Continuar para o pagamento"
 
@@ -3733,7 +3807,7 @@ msgstr "Criar {0}"
 msgid "Create {0} Template"
 msgstr "Criar modelo {0}"
 
-#: src/components/common/Assistant/index.tsx:42
+#: src/components/common/Assistant/index.tsx:77
 msgid "Create a 15% promo code for my next event."
 msgstr ""
 
@@ -4169,7 +4243,7 @@ msgstr "calendário DEHORS"
 msgid "Dehors Contributions"
 msgstr "Contribuições Dehors"
 
-#: src/components/common/Assistant/Answer.tsx:159
+#: src/components/common/Assistant/Answer.tsx:170
 #: src/components/common/ProductsTable/ProductRow.tsx:241
 #: src/components/common/PromoCodeTable/index.tsx:74
 #: src/components/common/QuestionsTable/index.tsx:119
@@ -4267,7 +4341,7 @@ msgstr "Elimina o evento, os seus bilhetes e o seu histórico. Não pode ser anu
 msgid "Deletes the page, the events, the orders and the history. This cannot be undone."
 msgstr ""
 
-#: src/components/common/Assistant/Answer.tsx:149
+#: src/components/common/Assistant/Answer.tsx:95
 msgid "Deletion to approve"
 msgstr ""
 
@@ -4288,7 +4362,7 @@ msgstr "Caução atualizada"
 msgid "Deposit: {0}. Return the difference to the participant."
 msgstr "Caução: {0}. Devolva a diferença ao participante."
 
-#: src/components/common/Assistant/assistant.ts:255
+#: src/components/common/Assistant/assistant.ts:294
 msgid "deposits"
 msgstr ""
 
@@ -4402,7 +4476,7 @@ msgstr ""
 msgid "Discover events"
 msgstr ""
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:536
+#: src/components/routes/product-widget/SelectProducts/index.tsx:537
 msgid "Dismiss this message"
 msgstr "Dispensar esta mensagem"
 
@@ -4492,7 +4566,7 @@ msgstr "Valor do donativo"
 msgid "Donation link"
 msgstr "Link de doação"
 
-#: src/components/common/Assistant/Answer.tsx:108
+#: src/components/common/Assistant/Answer.tsx:118
 #: src/components/common/DateTimeField/index.tsx:165
 #: src/components/modals/CreateOrganizerWebhookModal/index.tsx:72
 #: src/components/modals/CreateWebhookModal/index.tsx:72
@@ -4624,6 +4698,10 @@ msgstr ""
 #: src/components/routes/event/Courses/CourseMaker.tsx:1175
 msgid "Draw it myself"
 msgstr ""
+
+#: src/components/common/Assistant/index.tsx:325
+msgid "Drop your files here"
+msgstr "Largue os seus ficheiros aqui"
 
 #: src/components/common/QuestionsTable/index.tsx:55
 #: src/components/forms/QuestionForm/index.tsx:124
@@ -5026,7 +5104,7 @@ msgstr "Visualização do e-mail"
 msgid "Email saved"
 msgstr "Email guardado"
 
-#: src/components/common/Assistant/assistant.ts:254
+#: src/components/common/Assistant/assistant.ts:293
 msgid "email templates"
 msgstr ""
 
@@ -5230,7 +5308,7 @@ msgid "Enter unique affiliate code"
 msgstr "Introduza um código de afiliado único"
 
 #: src/components/common/InlineOrderSummary/index.tsx:176
-#: src/components/routes/product-widget/SelectProducts/index.tsx:836
+#: src/components/routes/product-widget/SelectProducts/index.tsx:856
 msgid "Enter your code"
 msgstr "Introduza o seu código"
 
@@ -5455,7 +5533,7 @@ msgstr "Evento atualizado"
 msgid "Event:"
 msgstr ""
 
-#: src/components/common/Assistant/assistant.ts:234
+#: src/components/common/Assistant/assistant.ts:273
 msgid "events"
 msgstr ""
 
@@ -5951,7 +6029,7 @@ msgstr "Tarifas"
 msgid "Fees Bypassed"
 msgstr "Taxas ignoradas"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:423
+#: src/components/routes/product-widget/SelectProducts/index.tsx:424
 msgid "Fees calculated at the next step"
 msgstr "As taxas são calculadas no passo seguinte"
 
@@ -6157,11 +6235,11 @@ msgstr "Esqueceu sua senha?"
 #: src/components/common/OrderSummary/index.tsx:99
 #: src/components/common/ProductsTable/ProductRow.tsx:37
 #: src/components/layouts/EventHomepage/StickyBuyBar/index.tsx:160
-#: src/components/layouts/OrganizerHomepage/EventCard/index.tsx:64
+#: src/components/layouts/OrganizerHomepage/EventCard/index.tsx:63
 #: src/components/routes/product-widget/CollectInformation/OrderAddOns/index.tsx:33
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:93
 #: src/components/routes/product-widget/OrderSummaryAndProducts/OtherEvents/index.tsx:27
-#: src/components/routes/product-widget/SelectProducts/index.tsx:114
+#: src/components/routes/product-widget/SelectProducts/index.tsx:115
 #: src/components/routes/product-widget/SelectProducts/Prices/Sized/index.tsx:28
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:53
 msgid "Free"
@@ -6320,7 +6398,7 @@ msgstr "Presente"
 msgid "GitHub"
 msgstr "GitHub"
 
-#: src/components/common/Assistant/Answer.tsx:171
+#: src/components/common/Assistant/Answer.tsx:182
 msgid "Give up"
 msgstr "Desistir"
 
@@ -6443,8 +6521,8 @@ msgid "Hat Trick"
 msgstr "Hat-trick"
 
 #: src/components/common/InlineOrderSummary/index.tsx:170
-#: src/components/routes/product-widget/SelectProducts/index.tsx:819
-#: src/components/routes/product-widget/SelectProducts/index.tsx:827
+#: src/components/routes/product-widget/SelectProducts/index.tsx:839
+#: src/components/routes/product-widget/SelectProducts/index.tsx:847
 msgid "Have a promo code?"
 msgstr "Tem um código promocional?"
 
@@ -6480,7 +6558,7 @@ msgstr "Olá {name},"
 msgid "hello@awesome-events.com"
 msgstr "olá@awesome-events.com"
 
-#: src/components/layouts/AppLayout/index.tsx:86
+#: src/components/layouts/AppLayout/index.tsx:94
 #: src/components/routes/help/HelpGuide.tsx:32
 #: src/components/routes/help/index.tsx:36
 msgid "Help center"
@@ -6533,8 +6611,8 @@ msgstr "As perguntas ocultas são visíveis apenas para o organizador do evento 
 #: src/components/routes/event/EventDashboard/SetupCard.tsx:130
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:444
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:445
-#: src/components/routes/product-widget/SelectProducts/index.tsx:557
-#: src/components/routes/product-widget/SelectProducts/index.tsx:649
+#: src/components/routes/product-widget/SelectProducts/index.tsx:558
+#: src/components/routes/product-widget/SelectProducts/index.tsx:650
 msgid "Hide"
 msgstr "Esconder"
 
@@ -6562,7 +6640,7 @@ msgstr ""
 msgid "Hide this category?"
 msgstr "Ocultar esta categoria?"
 
-#: src/components/routes/event/products.tsx:57
+#: src/components/routes/event/products.tsx:59
 msgid "Hide this explanation"
 msgstr ""
 
@@ -6616,7 +6694,7 @@ msgstr "Homero"
 msgid "Hover over a ticket to show its QR code."
 msgstr ""
 
-#: src/components/common/Assistant/index.tsx:40
+#: src/components/common/Assistant/index.tsx:75
 msgid "How are ticket sales going for my next event?"
 msgstr ""
 
@@ -6636,6 +6714,11 @@ msgstr ""
 #: src/components/routes/landing/index.tsx:1141
 msgid "How it works"
 msgstr "Como funciona"
+
+#: src/components/modals/ReuseProductsModal/index.tsx:254
+#: src/components/modals/ReuseProductsModal/index.tsx:261
+msgid "How many this time?"
+msgstr "Quantos desta vez?"
 
 #: src/components/forms/PromoCodeForm/index.tsx:114
 msgid "How many times can this code be used?"
@@ -6740,7 +6823,7 @@ msgstr "Ícone"
 msgid "If {name} answers back, it arrives at {organizerEmail}."
 msgstr "Se {name} responder, a resposta chegará a {organizerEmail}."
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:496
+#: src/components/routes/product-widget/SelectProducts/index.tsx:497
 msgid "If a new tab did not open automatically, please click the button below to continue to checkout."
 msgstr "Se uma nova aba não abriu automaticamente, clique no botão abaixo para continuar para o pagamento."
 
@@ -6789,7 +6872,7 @@ msgstr "URL da imagem"
 msgid "Image, description and color."
 msgstr "Imagem, descrição e cor."
 
-#: src/components/common/Assistant/assistant.ts:256
+#: src/components/common/Assistant/assistant.ts:295
 msgid "images"
 msgstr ""
 
@@ -7092,8 +7175,12 @@ msgid "It knows Billetterie Dehors and can read your events and orders. Sign in 
 msgstr "Conhece a Billetterie Dehors e pode ler os teus eventos e encomendas. Inicia sessão na tua conta de organizador para lhe perguntar."
 
 #: src/components/routes/help/AskAssistant.tsx:113
-msgid "It knows Billetterie Dehors and your account: it reads your events and orders, and only changes something once you approve it."
-msgstr "Conhece a Billetterie Dehors e a tua conta: lê os teus eventos e encomendas, e só muda algo depois de aprovares."
+msgid "It knows Billetterie Dehors and your account: it reads your events and orders and makes the changes you ask for. For money, emails and deletions, it asks you first."
+msgstr "Conhece a Billetterie Dehors e a sua conta: lê os seus eventos e encomendas e faz as alterações que pedir. Para dinheiro, e-mails e eliminações, pergunta-lhe primeiro."
+
+#: src/components/routes/help/AskAssistant.tsx:113
+#~ msgid "It knows Billetterie Dehors and your account: it reads your events and orders, and only changes something once you approve it."
+#~ msgstr "Conhece a Billetterie Dehors e a tua conta: lê os teus eventos e encomendas, e só muda algo depois de aprovares."
 
 #: src/components/routes/partner/index.tsx:107
 msgid "It may have been revoked. Ask the organizer for a new link."
@@ -7673,7 +7760,7 @@ msgstr ""
 msgid "Looking for your tickets?"
 msgstr "Procura os seus bilhetes?"
 
-#: src/components/common/Assistant/Answer.tsx:138
+#: src/components/common/Assistant/Answer.tsx:148
 msgid "Looking…"
 msgstr ""
 
@@ -7901,7 +7988,7 @@ msgstr "Mensagem enviada"
 msgid "Message to the participants"
 msgstr ""
 
-#: src/components/common/Assistant/assistant.ts:242
+#: src/components/common/Assistant/assistant.ts:281
 msgid "messages"
 msgstr ""
 
@@ -7941,6 +8028,7 @@ msgid "Minimum per order"
 msgstr "Mínimo por encomenda"
 
 #: src/components/forms/ProductForm/index.tsx:298
+#: src/components/modals/ReuseProductsModal/index.tsx:164
 msgid "Minimum Price"
 msgstr "Preço minimo"
 
@@ -8209,8 +8297,8 @@ msgstr "Nunca"
 msgid "New Brunswick"
 msgstr "Nova Brunswick"
 
-#: src/components/common/Assistant/index.tsx:117
-#: src/components/common/Assistant/index.tsx:117
+#: src/components/common/Assistant/index.tsx:253
+#: src/components/common/Assistant/index.tsx:253
 #: src/components/routes/help/AskAssistant.tsx:143
 msgid "New conversation"
 msgstr ""
@@ -8493,6 +8581,7 @@ msgid "No invoice"
 msgstr "Sem fatura"
 
 #: src/components/forms/ProductForm/index.tsx:416
+#: src/components/modals/ReuseProductsModal/index.tsx:271
 #: src/components/routes/event/Settings/cards/WaitlistCard.tsx:70
 msgid "No limit"
 msgstr "Sem limite"
@@ -8563,6 +8652,10 @@ msgstr "Nenhum participante partilha ainda a sua posição. Fazem-no a partir do
 msgid "No past events"
 msgstr "Nenhum evento passado"
 
+#: src/components/modals/ReuseProductsModal/index.tsx:298
+msgid "No past products yet. The ones from your other events will show up here."
+msgstr "Ainda não há produtos anteriores. Os dos seus outros eventos aparecerão aqui."
+
 #: src/components/routes/product-widget/Payment/index.tsx:198
 msgid "No payment methods are currently available. Please contact the event organizer for assistance."
 msgstr "Nenhum método de pagamento está disponível no momento. Entre em contato com o organizador do evento para obter assistência."
@@ -8579,6 +8672,10 @@ msgstr "Sem eventos populares nos últimos 14 dias"
 #: src/components/modals/ManageAttendeeModal/index.tsx:177
 msgid "No product associated with this attendee."
 msgstr "Nenhum produto associado a este participante."
+
+#: src/components/modals/ReuseProductsModal/index.tsx:223
+msgid "No product found."
+msgstr "Nenhum produto encontrado."
 
 #: src/components/common/ProductSelector/index.tsx:34
 msgid "No products available for selection"
@@ -9106,11 +9203,13 @@ msgid "Only {0} can use this link."
 msgstr "Apenas {0} pode usar este link."
 
 #: src/components/layouts/OrganizerHomepage/EventCard/index.tsx:94
-#: src/components/routes/product-widget/SelectProducts/index.tsx:678
+#: src/components/routes/product-widget/SelectProducts/index.tsx:681
+#: src/components/routes/product-widget/SelectProducts/index.tsx:732
 msgid "Only {count} spots left"
 msgstr "Apenas {count} lugares"
 
 #: src/components/layouts/OrganizerHomepage/EventCard/index.tsx:94
+#: src/components/routes/product-widget/SelectProducts/index.tsx:732
 msgid "Only 1 spot left"
 msgstr "Apenas 1 lugar"
 
@@ -9186,8 +9285,8 @@ msgid "Open Stripe Dashboard"
 msgstr "Abrir painel do Stripe"
 
 #: src/components/common/Assistant/index.tsx:192
-msgid "Open the assistant"
-msgstr ""
+#~ msgid "Open the assistant"
+#~ msgstr ""
 
 #: src/components/routes/welcome/index.tsx:514
 msgid "Open the draft"
@@ -9206,7 +9305,7 @@ msgstr "Abrir o leitor"
 msgid "Opening"
 msgstr "Abertura"
 
-#: src/components/common/Assistant/useAssistantConversation.ts:157
+#: src/components/common/Assistant/useAssistantConversation.ts:176
 msgid "Opening {path}"
 msgstr ""
 
@@ -9442,7 +9541,7 @@ msgstr "Pedido atualizado com sucesso"
 msgid "Order was cancelled"
 msgstr "O pedido foi cancelado"
 
-#: src/components/common/Assistant/assistant.ts:236
+#: src/components/common/Assistant/assistant.ts:275
 msgid "orders"
 msgstr ""
 
@@ -9584,7 +9683,7 @@ msgstr "Falha ao atualizar o status do organizador. Por favor, tente novamente m
 msgid "Organizer status updated"
 msgstr "Status do organizador atualizado"
 
-#: src/components/common/Assistant/assistant.ts:235
+#: src/components/common/Assistant/assistant.ts:274
 msgid "organizers"
 msgstr ""
 
@@ -10190,7 +10289,7 @@ msgstr "Verifique seu e-mail para confirmar seu endereço de e-mail"
 msgid "Please contact the organizer, or try again later."
 msgstr ""
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:487
+#: src/components/routes/product-widget/SelectProducts/index.tsx:488
 msgid "Please continue in the new tab"
 msgstr "Continue na nova aba"
 
@@ -10249,7 +10348,7 @@ msgstr "Por favor, selecione um intervalo de datas"
 msgid "Please select an image."
 msgstr "Por favor, selecione uma imagem."
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:368
+#: src/components/routes/product-widget/SelectProducts/index.tsx:369
 msgid "Please select at least one product"
 msgstr "Por favor, selecione pelo menos um produto"
 
@@ -10398,6 +10497,7 @@ msgstr ""
 #: src/components/forms/ProductForm/index.tsx:75
 #: src/components/forms/ProductForm/index.tsx:298
 #: src/components/forms/ProductForm/SizedProductForm.tsx:95
+#: src/components/modals/ReuseProductsModal/index.tsx:164
 msgid "Price"
 msgstr "Preço"
 
@@ -10477,7 +10577,7 @@ msgstr "A processar..."
 #: src/components/forms/ProductForm/index.tsx:251
 #: src/components/modals/ManageAttendeeModal/index.tsx:119
 #: src/components/modals/OfferWaitlistModal/index.tsx:159
-#: src/components/routes/event/products.tsx:106
+#: src/components/routes/event/products.tsx:113
 #: src/components/routes/event/Reports/ProductSalesReport/index.tsx:21
 #: src/components/routes/organizer/Reports/reportPanels.tsx:407
 msgid "Product"
@@ -10560,7 +10660,7 @@ msgstr ""
 msgid "Profile updated successfully"
 msgstr "Perfil atualizado com sucesso"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:309
+#: src/components/routes/product-widget/SelectProducts/index.tsx:310
 msgid "Promo {promo_code} code applied"
 msgstr "Código promocional {promo_code} aplicado"
 
@@ -10592,7 +10692,7 @@ msgstr "Código promocional removido"
 msgid "Promo code usage and discount breakdown"
 msgstr "Uso de códigos promocionais e detalhamento de descontos"
 
-#: src/components/common/Assistant/assistant.ts:240
+#: src/components/common/Assistant/assistant.ts:279
 msgid "promo codes"
 msgstr ""
 
@@ -10737,7 +10837,7 @@ msgstr "A pergunta é obrigatória"
 msgid "Question Title"
 msgstr "título da questão"
 
-#: src/components/common/Assistant/assistant.ts:241
+#: src/components/common/Assistant/assistant.ts:280
 msgid "questions"
 msgstr ""
 
@@ -10814,7 +10914,7 @@ msgstr "Ler mais"
 msgid "Read the message"
 msgstr "Ler a mensagem"
 
-#: src/components/common/Assistant/assistant.ts:229
+#: src/components/common/Assistant/assistant.ts:268
 msgid "Reading"
 msgstr ""
 
@@ -10823,13 +10923,17 @@ msgstr ""
 msgid "Reading the page… This can take up to 30 seconds."
 msgstr "A ler a página… Pode demorar até 30 segundos."
 
-#: src/components/common/Assistant/assistant.ts:259
+#: src/components/common/Assistant/assistant.ts:298
 msgid "Reading: {name}"
 msgstr ""
 
-#: src/components/common/Assistant/assistant.ts:259
+#: src/components/common/Assistant/assistant.ts:298
 msgid "Reading: report"
 msgstr ""
+
+#: src/components/common/Assistant/index.tsx:313
+msgid "Reading…"
+msgstr "A ler…"
 
 #: src/components/routes/landing/index.tsx:1129
 msgid "Ready to gather your people?"
@@ -11027,15 +11131,15 @@ msgstr "Reembolsos"
 msgid "Refunds until {deadline}"
 msgstr ""
 
-#: src/components/common/Assistant/Answer.tsx:161
+#: src/components/common/Assistant/Answer.tsx:172
 msgid "Refuse"
 msgstr ""
 
-#: src/components/common/Assistant/Answer.tsx:191
+#: src/components/common/Assistant/Answer.tsx:202
 msgid "Refuse all"
 msgstr ""
 
-#: src/components/common/Assistant/Answer.tsx:109
+#: src/components/common/Assistant/Answer.tsx:119
 msgid "Refused: nothing changed."
 msgstr ""
 
@@ -11088,19 +11192,24 @@ msgstr "Lembrete uma semana antes"
 msgid "Reminder the day before"
 msgstr "Lembrete na véspera"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:805
+#: src/components/routes/product-widget/SelectProducts/index.tsx:825
 msgid "remove"
 msgstr "remover"
 
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:146
 #: src/components/common/WaitlistTable/index.tsx:97
 #: src/components/common/WaitlistTable/index.tsx:130
+#: src/components/modals/ReuseProductsModal/index.tsx:87
 #: src/components/routes/organizer/OrganizerHomepageDesigner/ImagesSection.tsx:82
 #: src/components/routes/organizer/OrganizerHomepageDesigner/SocialLinksSection.tsx:94
 #: src/components/routes/product-widget/CollectInformation/OrderAddOns/index.tsx:114
-#: src/components/routes/product-widget/SelectProducts/index.tsx:806
+#: src/components/routes/product-widget/SelectProducts/index.tsx:826
 msgid "Remove"
 msgstr "Remover"
+
+#: src/components/modals/ReuseProductsModal/index.tsx:82
+msgid "Remove “{0}” from this list? It stays in its past events."
+msgstr "Remover “{0}” desta lista? Continua nos seus eventos anteriores."
 
 #: src/components/routes/event/Teams/index.tsx:96
 msgid "Remove {fullName} from the team? Their ticket stays valid."
@@ -11115,10 +11224,19 @@ msgstr "Remover {label}"
 msgid "Remove {memberName} from the team? Their ticket stays valid."
 msgstr "Remover {memberName} da equipa? O bilhete mantém-se válido."
 
+#: src/components/common/Assistant/index.tsx:49
+msgid "Remove {name}"
+msgstr "Remover {name}"
+
 #: src/components/routes/event/Teams/index.tsx:94
 #: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:97
 msgid "Remove from the team"
 msgstr "Remover da equipa"
+
+#: src/components/modals/ReuseProductsModal/index.tsx:216
+#: src/components/modals/ReuseProductsModal/index.tsx:216
+msgid "Remove from this list"
+msgstr "Remover desta lista"
 
 #: src/components/common/NumberSelector/index.tsx:90
 msgid "Remove one"
@@ -11219,6 +11337,7 @@ msgid "Requested at payment."
 msgstr "Pedida no pagamento."
 
 #: src/components/common/QuestionsTable/index.tsx:91
+#: src/components/modals/ReuseProductsModal/index.tsx:99
 #: src/components/routes/organizer/Documents/DocumentEditor/index.tsx:683
 msgid "Required"
 msgstr "Obrigatório"
@@ -11360,7 +11479,7 @@ msgstr "Reter caução"
 msgid "Retained"
 msgstr "Retida"
 
-#: src/components/common/Assistant/Answer.tsx:169
+#: src/components/common/Assistant/Answer.tsx:180
 #: src/components/routes/admin/FailedJobs/index.tsx:199
 msgid "Retry"
 msgstr "Tentar novamente"
@@ -11392,6 +11511,12 @@ msgstr "Voltar para a página do evento"
 #: src/components/routes/event/Deposits/index.tsx:269
 msgid "Returned"
 msgstr "Devolvida"
+
+#: src/components/modals/ReuseProductsModal/index.tsx:306
+#: src/components/routes/event/products.tsx:91
+#: src/components/routes/event/products.tsx:117
+msgid "Reuse a past product"
+msgstr "Reutilizar um produto anterior"
 
 #: src/components/common/AffiliateTable/index.tsx:89
 #: src/components/common/EventCard/index.tsx:232
@@ -11675,6 +11800,11 @@ msgstr ""
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:166
 msgid "Search a name, an email, an order number or a bib"
 msgstr ""
+
+#: src/components/modals/ReuseProductsModal/index.tsx:184
+#: src/components/modals/ReuseProductsModal/index.tsx:185
+msgid "Search a product or an event"
+msgstr "Procurar um produto ou evento"
 
 #: src/components/routes/event/Teams/index.tsx:165
 msgid "Search a team or a participant"
@@ -12051,14 +12181,20 @@ msgstr "Vende o teu merch"
 msgid "Sell your merch with the tickets, handed over at the event."
 msgstr "Vende o teu merch com os bilhetes, entregue no evento."
 
+#: src/components/layouts/OrganizerHomepage/EventCard/index.tsx:98
+#: src/components/routes/product-widget/SelectProducts/index.tsx:726
+#: src/components/routes/product-widget/SelectProducts/index.tsx:774
+msgid "Selling fast"
+msgstr "A vender rápido"
+
 #: src/components/forms/ProductForm/index.tsx:509
 msgid "Selling fast 🔥"
 msgstr "Vendendo rápido 🔥"
 
 #: src/components/common/Assistant/Answer.tsx:74
 #: src/components/common/Assistant/Answer.tsx:74
-#: src/components/common/Assistant/index.tsx:175
-#: src/components/common/Assistant/index.tsx:175
+#: src/components/common/Assistant/index.tsx:355
+#: src/components/common/Assistant/index.tsx:355
 #: src/components/common/TicketLookupCard/index.tsx:67
 #: src/components/routes/my-tickets/index.tsx:542
 #: src/components/routes/organizer/Messages/ReplyModal.tsx:111
@@ -12144,7 +12280,7 @@ msgstr "A enviar"
 msgid "Sending..."
 msgstr "A enviar..."
 
-#: src/components/common/Assistant/Answer.tsx:107
+#: src/components/common/Assistant/Answer.tsx:117
 msgid "Sending…"
 msgstr ""
 
@@ -12218,7 +12354,7 @@ msgstr "Defina uma caução num produto para começar a receber cauções para e
 msgid "Setting updated"
 msgstr "Configuração atualizada"
 
-#: src/components/common/Assistant/assistant.ts:246
+#: src/components/common/Assistant/assistant.ts:285
 msgid "settings"
 msgstr ""
 
@@ -12320,8 +12456,8 @@ msgstr "Mostrar {label} na minha página"
 msgid "Show available product quantity"
 msgstr "Mostrar quantidade disponível do produto"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:557
-#: src/components/routes/product-widget/SelectProducts/index.tsx:648
+#: src/components/routes/product-widget/SelectProducts/index.tsx:558
+#: src/components/routes/product-widget/SelectProducts/index.tsx:649
 msgid "Show more"
 msgstr "Mostre mais"
 
@@ -12600,6 +12736,9 @@ msgstr "Algo correu mal. Por favor, tente novamente mais tarde."
 #: src/components/common/TicketLookupCard/index.tsx:29
 #: src/components/layouts/Event/index.tsx:75
 #: src/components/layouts/OrganizerLayout/index.tsx:222
+#: src/components/modals/ReuseProductsModal/index.tsx:85
+#: src/components/modals/ReuseProductsModal/index.tsx:137
+#: src/components/modals/ReuseProductsModal/index.tsx:292
 #: src/components/routes/event/LiveTracking/index.tsx:180
 #: src/components/routes/event/Teams/index.tsx:36
 #: src/components/routes/event/Teams/index.tsx:70
@@ -12617,7 +12756,7 @@ msgstr "Algo correu mal. Por favor, tente novamente mais tarde."
 msgid "Something went wrong. Please try again."
 msgstr "Algo deu errado. Por favor, tente novamente."
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:377
+#: src/components/routes/product-widget/SelectProducts/index.tsx:378
 msgid "Sorry, this promo code is not recognized"
 msgstr "Desculpe, este código promocional não é reconhecido"
 
@@ -12723,7 +12862,7 @@ msgstr ""
 msgid "State or Region"
 msgstr "Estado ou Região"
 
-#: src/components/common/Assistant/assistant.ts:247
+#: src/components/common/Assistant/assistant.ts:286
 msgid "statistics"
 msgstr ""
 
@@ -12801,8 +12940,8 @@ msgstr ""
 msgid "Still stuck? Write to us:"
 msgstr "Ainda com dúvidas? Escreve-nos:"
 
-#: src/components/common/Assistant/index.tsx:170
-#: src/components/common/Assistant/index.tsx:170
+#: src/components/common/Assistant/index.tsx:350
+#: src/components/common/Assistant/index.tsx:350
 #: src/components/routes/help/AskAssistant.tsx:117
 msgid "Stop"
 msgstr ""
@@ -12825,7 +12964,7 @@ msgstr "Parar Personificação"
 msgid "Stop sharing"
 msgstr "Parar de partilhar"
 
-#: src/components/common/Assistant/Answer.tsx:196
+#: src/components/common/Assistant/Answer.tsx:207
 msgid "Stopped."
 msgstr ""
 
@@ -12910,7 +13049,7 @@ msgstr "Assunto:"
 
 #: src/components/common/InlineOrderSummary/index.tsx:203
 #: src/components/common/OrderSummary/index.tsx:41
-#: src/components/routes/product-widget/SelectProducts/index.tsx:418
+#: src/components/routes/product-widget/SelectProducts/index.tsx:419
 msgid "Subtotal"
 msgstr "Subtotal"
 
@@ -13125,7 +13264,7 @@ msgstr "Impostos"
 msgid "Taxes and additional fees"
 msgstr "Impostos e taxas adicionais"
 
-#: src/components/common/Assistant/assistant.ts:252
+#: src/components/common/Assistant/assistant.ts:291
 msgid "taxes and fees"
 msgstr ""
 
@@ -13209,6 +13348,10 @@ msgstr "Equipas"
 msgid "Telegram"
 msgstr "Telegram"
 
+#: src/components/common/Assistant/index.tsx:275
+msgid "Tell me what to change, or send me your logo, your photos, a poster or your documents: I put them in place. For money, emails and deletions, I ask you first."
+msgstr "Diga-me o que mudar, ou envie-me o seu logótipo, as suas fotos, um cartaz ou os seus documentos: eu coloco-os no sítio. Para dinheiro, e-mails e eliminações, pergunto-lhe primeiro."
+
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:182
 msgid "Template Active"
 msgstr "Modelo ativo"
@@ -13284,8 +13427,8 @@ msgid "That PIN is not correct."
 msgstr "Esse PIN não está correto."
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:361
-#: src/components/routes/product-widget/SelectProducts/index.tsx:242
-#: src/components/routes/product-widget/SelectProducts/index.tsx:317
+#: src/components/routes/product-widget/SelectProducts/index.tsx:243
+#: src/components/routes/product-widget/SelectProducts/index.tsx:318
 msgid "That promo code is invalid"
 msgstr "Esse código promocional é inválido"
 
@@ -13297,35 +13440,35 @@ msgstr "O valor define-se em cada produto, em Bilhetes e produtos."
 msgid "The answer could not be sent. Please try again."
 msgstr "Não foi possível enviar a resposta. Tente novamente."
 
-#: src/components/common/Assistant/assistant.ts:126
+#: src/components/common/Assistant/assistant.ts:134
 msgid "The answer stopped halfway. Please try again."
 msgstr ""
 
-#: src/components/common/Assistant/assistant.ts:258
+#: src/components/common/Assistant/assistant.ts:297
 msgid "the API"
 msgstr ""
 
-#: src/components/common/Assistant/index.tsx:180
+#: src/components/common/Assistant/index.tsx:300
 #: src/components/routes/help/AskAssistant.tsx:138
 msgid "The assistant can make mistakes: check its answers."
 msgstr ""
 
-#: src/components/common/Assistant/index.tsx:129
+#: src/components/common/Assistant/index.tsx:264
 #: src/components/routes/help/AskAssistant.tsx:102
 msgid "The assistant can't be reached right now."
 msgstr ""
 
-#: src/components/common/Assistant/index.tsx:135
+#: src/components/common/Assistant/index.tsx:270
 #: src/components/routes/help/AskAssistant.tsx:108
 msgid "The assistant has reached its daily limit for this account. It will be back tomorrow."
 msgstr ""
 
-#: src/components/common/Assistant/index.tsx:134
+#: src/components/common/Assistant/index.tsx:269
 #: src/components/routes/help/AskAssistant.tsx:107
 msgid "The assistant has used its budget for this week on this account. It will be back on Monday."
 msgstr ""
 
-#: src/components/common/Assistant/index.tsx:130
+#: src/components/common/Assistant/index.tsx:265
 #: src/components/routes/help/AskAssistant.tsx:104
 msgid "The assistant is not available yet."
 msgstr ""
@@ -13558,7 +13701,7 @@ msgstr ""
 msgid "The map could not load. Please reload the page."
 msgstr ""
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:630
+#: src/components/routes/product-widget/SelectProducts/index.tsx:631
 msgid "The maximum number of products for {0}is {1}"
 msgstr "O número máximo de produtos para {0} é {1}"
 
@@ -13672,6 +13815,10 @@ msgstr ""
 msgid "The PDF could not be imported. Please try again."
 msgstr "Não foi possível importar o PDF. Tente novamente."
 
+#: src/components/common/Assistant/assistant.ts:261
+msgid "The PDF could not be read. Check that it opens, then try again."
+msgstr "Não foi possível ler o PDF. Verifique se abre e tente novamente."
+
 #: src/components/routes/organizer/Documents/index.tsx:125
 msgid "The PDF must be 10 MB or less."
 msgstr "O PDF deve ter 10 MB ou menos."
@@ -13758,7 +13905,7 @@ msgstr "A hora agendada deve ser no futuro"
 msgid "The search could not reach the map server. Check your connection and try again."
 msgstr ""
 
-#: src/components/common/Assistant/assistant.ts:93
+#: src/components/common/Assistant/assistant.ts:101
 msgid "The server answered {0}."
 msgstr ""
 
@@ -13799,13 +13946,17 @@ msgstr ""
 msgid "The ticket has been transferred to {name}."
 msgstr ""
 
-#: src/components/common/Assistant/Answer.tsx:112
+#: src/components/common/Assistant/Answer.tsx:122
 msgid "The ticketing isn't answering right now (it may be restarting). Nothing has changed yet."
 msgstr "A bilheteira não está a responder neste momento (talvez esteja a reiniciar). Ainda nada mudou."
 
-#: src/components/common/Assistant/Answer.tsx:111
+#: src/components/common/Assistant/Answer.tsx:121
 msgid "The ticketing refused:"
 msgstr ""
+
+#: src/components/modals/ReuseProductsModal/index.tsx:311
+msgid "The tickets and products of your other events."
+msgstr "Os bilhetes e produtos dos seus outros eventos."
 
 #: src/components/modals/TransferTicketModal/index.tsx:69
 msgid "The two email addresses do not match."
@@ -13823,11 +13974,11 @@ msgstr "As declarações de isenção e os formulários deste evento: assinados 
 msgid "Their message"
 msgstr "A mensagem dele(a)"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:453
+#: src/components/routes/product-widget/SelectProducts/index.tsx:454
 msgid "There are no products available for this event"
 msgstr "Não há produtos disponíveis para este evento"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:566
+#: src/components/routes/product-widget/SelectProducts/index.tsx:567
 msgid "There are no products available in this category"
 msgstr "Não há produtos disponíveis nesta categoria"
 
@@ -13853,6 +14004,10 @@ msgstr "Houve um erro ao processar seu pedido. Por favor, tente novamente."
 msgid "There was an error sending your message"
 msgstr "Houve um erro ao enviar a sua mensagem"
 
+#: src/components/common/Assistant/index.tsx:177
+msgid "These files are too heavy for this conversation. Send fewer, or start a new conversation."
+msgstr "Estes ficheiros são demasiado pesados para esta conversa. Envie menos ou comece uma nova conversa."
+
 #: src/components/common/WidgetEditor/index.tsx:202
 msgid "These settings apply only to copied embed code and won't be stored."
 msgstr "Estas configurações se aplicam apenas ao código de incorporação copiado e não serão armazenadas."
@@ -13873,7 +14028,7 @@ msgstr "Podem alterar os dados do bilhete com uma ligação segura."
 msgid "Things are moving on the box office!"
 msgstr ""
 
-#: src/components/common/Assistant/Answer.tsx:127
+#: src/components/common/Assistant/Answer.tsx:137
 msgid "Thinking"
 msgstr ""
 
@@ -13925,6 +14080,10 @@ msgstr ""
 #: src/components/routes/organizer/Settings/SettingsUi.tsx:85
 msgid "This field is required."
 msgstr "Este campo é obrigatório."
+
+#: src/components/common/Assistant/attachments.ts:322
+msgid "This file can't be opened."
+msgstr "Não é possível abrir este ficheiro."
 
 #: src/components/routes/event/Courses/index.tsx:76
 msgid "This GPX has no route to edit."
@@ -14164,7 +14323,7 @@ msgstr ""
 #: src/components/modals/CreateAttendeeModal/index.tsx:174
 #: src/components/routes/event/OrdersAndAttendees/AttendeesTab.tsx:286
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:90
-#: src/components/routes/event/products.tsx:102
+#: src/components/routes/event/products.tsx:109
 #: src/components/routes/organizer/Settings/payments/FeesCard.tsx:100
 #: src/components/routes/organizer/Settings/tabs/TabSkeletons.tsx:98
 #: src/components/routes/product-widget/OrderSummaryAndProducts/ConfirmationTicket/index.tsx:181
@@ -14187,7 +14346,7 @@ msgstr "Bilhete cancelado"
 msgid "Ticket Cancelled"
 msgstr "Bilhete Cancelado"
 
-#: src/components/common/Assistant/assistant.ts:239
+#: src/components/common/Assistant/assistant.ts:278
 msgid "ticket categories"
 msgstr ""
 
@@ -14282,15 +14441,15 @@ msgid "Tickets"
 msgstr "Bilhetes"
 
 #: src/components/layouts/Event/index.tsx:115
-#: src/components/routes/event/products.tsx:112
+#: src/components/routes/event/products.tsx:123
 msgid "Tickets & Products"
 msgstr "Ingressos e produtos"
 
-#: src/components/routes/event/products.tsx:53
+#: src/components/routes/event/products.tsx:55
 msgid "Tickets and extras"
 msgstr ""
 
-#: src/components/common/Assistant/assistant.ts:238
+#: src/components/common/Assistant/assistant.ts:277
 msgid "tickets and products"
 msgstr ""
 
@@ -14838,12 +14997,13 @@ msgstr "Participante desconhecido"
 #: src/components/forms/ProductForm/SizedProductForm.tsx:157
 #: src/components/forms/PromoCodeForm/index.tsx:112
 #: src/components/modals/OfferWaitlistModal/index.tsx:187
+#: src/components/modals/ReuseProductsModal/index.tsx:151
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:80
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:86
 msgid "Unlimited"
 msgstr "Ilimitado"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:759
+#: src/components/routes/product-widget/SelectProducts/index.tsx:779
 msgid "Unlimited available"
 msgstr "Ilimitado disponível"
 
@@ -14888,6 +15048,10 @@ msgstr ""
 #: src/components/common/AdminAccountsTable/index.tsx:94
 msgid "Untrusted"
 msgstr "Não confiável"
+
+#: src/components/common/Assistant/attachments.ts:334
+msgid "Up to {MAX_ATTACHMENTS} files per message: the others were left out."
+msgstr "Até {MAX_ATTACHMENTS} ficheiros por mensagem: os restantes foram deixados de fora."
 
 #: src/components/routes/event/HomepageDesigner/GalleryPicker.tsx:87
 msgid "Up to {MAX_GALLERY_IMAGES} photos. They follow the cover at the top of the page and appear under the description."
@@ -14936,7 +15100,7 @@ msgstr "Atualizar perfil"
 msgid "Updated {date}"
 msgstr "Atualizado em {date}"
 
-#: src/components/layouts/AppLayout/index.tsx:179
+#: src/components/layouts/AppLayout/index.tsx:213
 msgid "Updated by the assistant"
 msgstr "Atualizado pelo assistente"
 
@@ -15066,7 +15230,7 @@ msgstr "Nome de utilizador"
 msgid "Username or link"
 msgstr "Nome de utilizador ou ligação"
 
-#: src/components/common/Assistant/assistant.ts:249
+#: src/components/common/Assistant/assistant.ts:288
 msgid "users"
 msgstr ""
 
@@ -15402,7 +15566,7 @@ msgstr "A aguardar pagamento"
 msgid "Waiting for the start"
 msgstr "A aguardar a partida"
 
-#: src/components/common/Assistant/assistant.ts:248
+#: src/components/common/Assistant/assistant.ts:287
 msgid "waitlist"
 msgstr ""
 
@@ -15469,7 +15633,7 @@ msgstr "Não foi possível encontrar este pedido. Pode ter sido removido."
 msgid "We couldn't load the data. Please try again."
 msgstr "Não foi possível carregar os dados. Por favor, tente novamente."
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:229
+#: src/components/routes/product-widget/SelectProducts/index.tsx:230
 msgid "We couldn't reserve these tickets. Please try again."
 msgstr ""
 
@@ -15571,7 +15735,7 @@ msgstr "O webhook não enviará notificações"
 msgid "Webhook will send notifications"
 msgstr "O webhook enviará notificações"
 
-#: src/components/common/Assistant/assistant.ts:253
+#: src/components/common/Assistant/assistant.ts:292
 msgid "webhooks"
 msgstr ""
 
@@ -15655,7 +15819,7 @@ msgstr "O que é uma Categoria?"
 msgid "What kinds of events do you organize?"
 msgstr "Que tipos de eventos organiza?"
 
-#: src/components/routes/event/products.tsx:82
+#: src/components/routes/event/products.tsx:85
 msgid "What participants can buy for this event."
 msgstr ""
 
@@ -15857,7 +16021,7 @@ msgstr "Por onde começar? O resto pode esperar."
 msgid "Which ones to show and in what order"
 msgstr "Quais mostrar e por que ordem"
 
-#: src/components/common/Assistant/index.tsx:41
+#: src/components/common/Assistant/index.tsx:76
 msgid "Which orders are waiting for an offline payment?"
 msgstr ""
 
@@ -15987,7 +16151,7 @@ msgstr ""
 msgid "Write your answer first."
 msgstr "Escreva primeiro a sua resposta."
 
-#: src/components/common/Assistant/index.tsx:159
+#: src/components/common/Assistant/index.tsx:326
 msgid "Write your answer…"
 msgstr "Escreva a sua resposta…"
 
@@ -15995,7 +16159,7 @@ msgstr "Escreva a sua resposta…"
 msgid "Write your message here..."
 msgstr "Escreva sua mensagem aqui..."
 
-#: src/components/common/Assistant/index.tsx:159
+#: src/components/common/Assistant/index.tsx:326
 msgid "Write your request…"
 msgstr ""
 
@@ -16437,7 +16601,7 @@ msgstr "Seu pagamento não foi bem-sucedido. Por favor, tente novamente."
 msgid "Your PDF was rebuilt. Read it over before linking it to an event."
 msgstr "O seu PDF foi refeito. Reveja-o antes de o associar a um evento."
 
-#: src/components/common/Assistant/assistant.ts:250
+#: src/components/common/Assistant/assistant.ts:289
 msgid "your profile"
 msgstr ""
 
@@ -16449,7 +16613,7 @@ msgstr "A tua pergunta"
 msgid "Your refund is processing."
 msgstr "Seu reembolso está sendo processado."
 
-#: src/components/common/Assistant/index.tsx:160
+#: src/components/common/Assistant/index.tsx:327
 msgid "Your request"
 msgstr ""
 

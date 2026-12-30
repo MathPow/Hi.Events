@@ -107,7 +107,7 @@ msgstr "{0} <0>签退</0>成功"
 msgid "{0} achievements unlocked!"
 msgstr ""
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:764
+#: src/components/routes/product-widget/SelectProducts/index.tsx:784
 msgid "{0} available"
 msgstr "{0}可用"
 
@@ -129,7 +129,7 @@ msgstr "剩余 {0}"
 msgid "{0} orders"
 msgstr "{0} 笔订单"
 
-#: src/components/common/Assistant/index.tsx:113
+#: src/components/common/Assistant/index.tsx:249
 msgid "{0} requests left today"
 msgstr ""
 
@@ -137,7 +137,7 @@ msgstr ""
 msgid "{0} signs before coming in"
 msgstr ""
 
-#: src/components/common/Assistant/Answer.tsx:126
+#: src/components/common/Assistant/Answer.tsx:136
 msgid "{0} steps"
 msgstr ""
 
@@ -145,7 +145,7 @@ msgstr ""
 #: src/components/routes/organizer/Events/index.tsx:123
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:157
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:165
-#: src/components/routes/product-widget/SelectProducts/index.tsx:420
+#: src/components/routes/product-widget/SelectProducts/index.tsx:421
 msgid "{0} tickets"
 msgstr "{0}张门票"
 
@@ -378,6 +378,43 @@ msgstr "{分}分钟和{秒}秒钟"
 msgid "{minutes}:{seconds} /km"
 msgstr "{minutes}:{seconds} /km"
 
+#: src/components/common/Assistant/attachments.ts:291
+msgid "{name}: nothing to use in this ZIP (images, PDF, Word or text)."
+msgstr "{name}：此 ZIP 中没有可用的内容（图片、PDF、Word 或文本）。"
+
+#: src/components/common/Assistant/attachments.ts:264
+#: src/components/common/Assistant/attachments.ts:286
+msgid "{name}: this file can't be opened."
+msgstr "{name}：无法打开此文件。"
+
+#: src/components/common/Assistant/attachments.ts:219
+msgid "{name}: this file has no text to read."
+msgstr "{name}：此文件没有可读取的文本。"
+
+#: src/components/common/Assistant/attachments.ts:193
+msgid "{name}: this image can't be read here. Export it as JPEG or PNG."
+msgstr "{name}：无法在此读取该图片。请导出为 JPEG 或 PNG。"
+
+#: src/components/common/Assistant/attachments.ts:154
+msgid "{name}: this image is too large (30 MB at most)."
+msgstr "{name}：图片过大（最大 30 MB）。"
+
+#: src/components/common/Assistant/attachments.ts:202
+msgid "{name}: this PDF is too large (10 MB at most)."
+msgstr "{name}：PDF 过大（最大 10 MB）。"
+
+#: src/components/common/Assistant/attachments.ts:222
+msgid "{name}: this text is too long. Keep only the useful part."
+msgstr "{name}：文本过长。请只保留有用的部分。"
+
+#: src/components/common/Assistant/attachments.ts:311
+msgid "{name}: this type of file isn't supported. Send images, PDF, Word, text or a ZIP."
+msgstr "{name}：不支持此文件类型。请发送图片、PDF、Word、文本或 ZIP。"
+
+#: src/components/common/Assistant/attachments.ts:273
+msgid "{name}: this ZIP is too large (100 MB at most)."
+msgstr "{name}：ZIP 过大（最大 100 MB）。"
+
 #: src/components/modals/TransferTicketModal/index.tsx:150
 msgid "{newName} receives the ticket by email."
 msgstr ""
@@ -476,6 +513,10 @@ msgstr ""
 msgid "{sold} sold"
 msgstr "已售 {sold}"
 
+#: src/components/modals/ReuseProductsModal/index.tsx:245
+msgid "{sold} sold last time"
+msgstr "上次售出 {sold} 件"
+
 #: src/components/routes/organizer/Reports/reportPanels.tsx:249
 msgid "{sold} tickets"
 msgstr ""
@@ -540,15 +581,15 @@ msgstr ""
 msgid "+ Add another address"
 msgstr ""
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:621
+#: src/components/routes/product-widget/SelectProducts/index.tsx:622
 msgid "+ Security deposit of {0} per unit, sent separately and returned after the event"
 msgstr "+ 每件押金 {0}，单独支付，活动结束后退还"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:682
+#: src/components/routes/product-widget/SelectProducts/index.tsx:685
 msgid "+ service fees"
 msgstr ""
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:682
+#: src/components/routes/product-widget/SelectProducts/index.tsx:685
 msgid "+ taxes and fees"
 msgstr ""
 
@@ -588,13 +629,13 @@ msgstr "活动前1小时"
 msgid "1 outing this year"
 msgstr ""
 
-#: src/components/common/Assistant/Answer.tsx:126
+#: src/components/common/Assistant/Answer.tsx:136
 msgid "1 step"
 msgstr ""
 
 #: src/components/layouts/EventHomepage/StickyBuyBar/index.tsx:123
 #: src/components/routes/my-tickets/index.tsx:85
-#: src/components/routes/product-widget/SelectProducts/index.tsx:419
+#: src/components/routes/product-widget/SelectProducts/index.tsx:420
 msgid "1 ticket"
 msgstr "1张门票"
 
@@ -796,7 +837,7 @@ msgstr "一个魁北克的小团队，随时帮你办好第一场活动。"
 msgid "A standard tax, like VAT or GST"
 msgstr "标准税，如增值税或消费税"
 
-#: src/components/routes/event/products.tsx:54
+#: src/components/routes/event/products.tsx:56
 msgid "A ticket gives access to the event. A product (e.g. a t-shirt) is sold on its own, as an extra, at checkout."
 msgstr ""
 
@@ -869,7 +910,7 @@ msgstr "接受的票"
 msgid "Access to the event"
 msgstr "活动入场权限"
 
-#: src/components/common/Assistant/assistant.ts:251
+#: src/components/common/Assistant/assistant.ts:290
 msgid "account"
 msgstr ""
 
@@ -996,7 +1037,7 @@ msgid "Activity ended"
 msgstr "活动已结束"
 
 #: src/components/routes/event/EventDashboard/SetupCard.tsx:84
-#: src/components/routes/event/products.tsx:96
+#: src/components/routes/event/products.tsx:103
 msgid "Add"
 msgstr "添加"
 
@@ -1030,7 +1071,7 @@ msgstr "添加社交网络"
 #: src/components/common/ProductsTable/index.tsx:101
 #: src/components/common/ProductsTable/index.tsx:208
 #: src/components/modals/CreateProductModal/index.tsx:91
-#: src/components/routes/event/products.tsx:88
+#: src/components/routes/event/products.tsx:95
 msgid "Add a product"
 msgstr "添加产品"
 
@@ -1048,7 +1089,7 @@ msgstr "在「路线」中添加路线，即可查看每位参与者的进度。
 #: src/components/modals/CreateProductModal/index.tsx:91
 #: src/components/routes/event/EventDashboard/SetupCard.tsx:82
 #: src/components/routes/event/EventDashboard/SetupCard.tsx:159
-#: src/components/routes/event/products.tsx:91
+#: src/components/routes/event/products.tsx:98
 msgid "Add a ticket"
 msgstr "添加门票"
 
@@ -1096,6 +1137,10 @@ msgstr "将 DEHORS 添加到主屏幕"
 msgid "Add description"
 msgstr "添加描述"
 
+#: src/components/common/Assistant/index.tsx:278
+msgid "Add my logo, my photos or my brand kit"
+msgstr "添加我的徽标、照片或品牌资料"
+
 #: src/components/common/HeadingCard/index.tsx:27
 msgid "Add New"
 msgstr "添加新内容"
@@ -1123,6 +1168,11 @@ msgstr "添加 PDF 文件"
 #: src/components/routes/event/HomepageDesigner/GalleryPicker.tsx:116
 msgid "Add photos"
 msgstr ""
+
+#: src/components/common/Assistant/index.tsx:345
+#: src/components/common/Assistant/index.tsx:345
+msgid "Add photos or files"
+msgstr "添加照片或文件"
 
 #: src/components/common/QuestionsTable/index.tsx:171
 #: src/components/common/QuestionsTable/index.tsx:329
@@ -1184,9 +1234,10 @@ msgstr "添加到 Google 钱包"
 msgid "Add to my draft"
 msgstr "添加到我的草稿"
 
+#: src/components/modals/ReuseProductsModal/index.tsx:285
 #: src/components/routes/event/Courses/CourseMaker.tsx:1362
 msgid "Add to the event"
-msgstr ""
+msgstr "添加到活动"
 
 #: src/components/routes/product-widget/CollectInformation/OrderAddOns/index.tsx:87
 msgid "Add to your order"
@@ -1218,6 +1269,10 @@ msgstr "加在您所选商品的价格上，适用于您的所有活动。"
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:165
 msgid "Added to your draft. Check the preview, then publish."
 msgstr "已添加到草稿。请检查预览，然后发布。"
+
+#: src/components/modals/ReuseProductsModal/index.tsx:133
+msgid "Added to your event"
+msgstr "已添加到您的活动"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:819
 msgid "Additional Information"
@@ -1313,7 +1368,7 @@ msgstr "将不会跟踪推广员销售。这将停用该推广员。"
 msgid "Affiliate updated successfully"
 msgstr "推广员更新成功"
 
-#: src/components/common/Assistant/assistant.ts:245
+#: src/components/common/Assistant/assistant.ts:284
 msgid "affiliates"
 msgstr ""
 
@@ -1520,6 +1575,10 @@ msgstr "已有账户？<0>{0}</0>"
 msgid "Already have your ticket? Open it from your confirmation email and join with the code {inviteCode}."
 msgstr "已经有票了？请从确认邮件中打开，并使用邀请码 {inviteCode} 加入。"
 
+#: src/components/modals/ReuseProductsModal/index.tsx:207
+msgid "Already in this event"
+msgstr "已在此活动中"
+
 #: src/components/modals/RefundOrderModal/index.tsx:85
 msgid "Already Refunded"
 msgstr "已退款"
@@ -1676,7 +1735,7 @@ msgstr "外观"
 msgid "Application Fees Configuration"
 msgstr "应用费用配置"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:801
+#: src/components/routes/product-widget/SelectProducts/index.tsx:821
 msgid "applied"
 msgstr "应用"
 
@@ -1703,7 +1762,7 @@ msgstr "适用于1个产品"
 msgid "Apply"
 msgstr "应用"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:848
+#: src/components/routes/product-widget/SelectProducts/index.tsx:868
 msgid "Apply Promo Code"
 msgstr "应用促销代码"
 
@@ -1711,11 +1770,11 @@ msgstr "应用促销代码"
 msgid "Apply this {type} to all new products"
 msgstr "将此{type}应用于所有新产品"
 
-#: src/components/common/Assistant/Answer.tsx:159
+#: src/components/common/Assistant/Answer.tsx:170
 msgid "Approve"
 msgstr ""
 
-#: src/components/common/Assistant/Answer.tsx:188
+#: src/components/common/Assistant/Answer.tsx:199
 msgid "Approve all ({0})"
 msgstr ""
 
@@ -1914,8 +1973,8 @@ msgid "Ask for name and email for each ticket purchased"
 msgstr "为每张购买的门票询问姓名和电子邮件"
 
 #: src/components/common/Assistant/index.tsx:140
-msgid "Ask me to look something up in your ticketing or to change it. I show you every change before making it."
-msgstr ""
+#~ msgid "Ask me to look something up in your ticketing or to change it. I show you every change before making it."
+#~ msgstr ""
 
 #: src/components/forms/QuestionForm/index.tsx:85
 msgid "Ask once per order"
@@ -1957,9 +2016,8 @@ msgstr "已分配配置"
 msgid "Assigned Tier"
 msgstr "分配的级别"
 
-#: src/components/common/Assistant/index.tsx:107
-#: src/components/common/Assistant/index.tsx:111
-#: src/components/common/Assistant/index.tsx:191
+#: src/components/common/Assistant/index.tsx:245
+#: src/components/common/Assistant/index.tsx:247
 #: src/components/layouts/Admin/index.tsx:28
 #: src/components/layouts/AppLayout/MobileNav/index.tsx:249
 msgid "Assistant"
@@ -2105,7 +2163,7 @@ msgstr "参与者门票"
 msgid "Attendee's ticket not included in this list"
 msgstr "参与者的票不包含在此列表中"
 
-#: src/components/common/Assistant/assistant.ts:237
+#: src/components/common/Assistant/assistant.ts:276
 msgid "attendees"
 msgstr ""
 
@@ -2257,9 +2315,10 @@ msgid "B"
 msgstr ""
 
 #: src/components/modals/PostponeEventModal/index.tsx:245
+#: src/components/modals/ReuseProductsModal/index.tsx:283
 #: src/components/modals/TransferTicketModal/index.tsx:157
 msgid "Back"
-msgstr ""
+msgstr "返回"
 
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:128
 msgid "Back to Accounts"
@@ -2716,7 +2775,7 @@ msgctxt "waitlist filter"
 msgid "Cancelled"
 msgstr "已取消"
 
-#: src/components/common/Assistant/Answer.tsx:110
+#: src/components/common/Assistant/Answer.tsx:120
 msgid "Cancelled: nothing changed."
 msgstr ""
 
@@ -2748,7 +2807,7 @@ msgstr "容量分配创建成功"
 msgid "Capacity Assignment deleted successfully"
 msgstr "容量分配删除成功"
 
-#: src/components/common/Assistant/assistant.ts:244
+#: src/components/common/Assistant/assistant.ts:283
 msgid "capacity assignments"
 msgstr ""
 
@@ -2794,6 +2853,18 @@ msgstr ""
 msgid "Change"
 msgstr ""
 
+#: src/components/common/Assistant/Answer.tsx:100
+msgid "Change in progress"
+msgstr "正在更改"
+
+#: src/components/common/Assistant/Answer.tsx:98
+msgid "Change made"
+msgstr "已更改"
+
+#: src/components/common/Assistant/Answer.tsx:100
+msgid "Change not made"
+msgstr "未更改"
+
 #: src/components/routes/profile/ManageProfile/index.tsx:263
 msgid "Change password"
 msgstr "更改密码"
@@ -2802,7 +2873,7 @@ msgstr "更改密码"
 msgid "Change the text of this email. The automatic info is filled in when it is sent."
 msgstr "修改此邮件的文字。自动信息会在发送时填入。"
 
-#: src/components/common/Assistant/Answer.tsx:149
+#: src/components/common/Assistant/Answer.tsx:95
 msgid "Change to approve"
 msgstr ""
 
@@ -2867,6 +2938,10 @@ msgstr ""
 msgid "Check out this event!"
 msgstr "看看这个活动吧！"
 
+#: src/components/modals/ReuseProductsModal/index.tsx:310
+msgid "Check the price and the quantity. Your past events do not change."
+msgstr "请核对价格和数量。您过去的活动不会改变。"
+
 #: src/components/routes/my-tickets/index.tsx:515
 msgid "Check your connection, then try again. Your link still works."
 msgstr ""
@@ -2914,7 +2989,7 @@ msgstr "签到列表删除成功"
 msgid "Check-in list not found"
 msgstr "未找到签到列表"
 
-#: src/components/common/Assistant/assistant.ts:243
+#: src/components/common/Assistant/assistant.ts:282
 msgid "check-in lists"
 msgstr ""
 
@@ -3105,8 +3180,6 @@ msgstr "点击复制"
 msgid "Climb"
 msgstr "爬升"
 
-#: src/components/common/Assistant/index.tsx:122
-#: src/components/common/Assistant/index.tsx:122
 #: src/components/common/AttendeeCheckInTable/PermissionDeniedMessage.tsx:27
 #: src/components/common/CookieConsentBanner/index.tsx:145
 #: src/components/common/DehorsPopup/index.tsx:27
@@ -3129,8 +3202,8 @@ msgstr "爬升"
 msgid "Close"
 msgstr "关闭"
 
-#: src/components/common/Assistant/index.tsx:191
-#: src/components/common/Assistant/index.tsx:192
+#: src/components/common/Assistant/index.tsx:258
+#: src/components/common/Assistant/index.tsx:258
 msgid "Close the assistant"
 msgstr ""
 
@@ -3490,8 +3563,9 @@ msgstr ""
 #: src/components/common/WidgetEditor/index.tsx:221
 #: src/components/layouts/EventHomepage/StickyBuyBar/index.tsx:115
 #: src/components/modals/PostponeEventModal/index.tsx:213
+#: src/components/modals/ReuseProductsModal/index.tsx:225
 #: src/components/modals/TransferTicketModal/index.tsx:206
-#: src/components/routes/product-widget/SelectProducts/index.tsx:434
+#: src/components/routes/product-widget/SelectProducts/index.tsx:435
 #: src/components/routes/welcome/index.tsx:258
 #: src/components/routes/welcome/index.tsx:485
 msgid "Continue"
@@ -3506,7 +3580,7 @@ msgstr "继续按钮文字"
 msgid "Continue Setup"
 msgstr "继续设置"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:519
+#: src/components/routes/product-widget/SelectProducts/index.tsx:520
 msgid "Continue to Checkout"
 msgstr "继续结账"
 
@@ -3733,7 +3807,7 @@ msgstr "创建 {0}"
 msgid "Create {0} Template"
 msgstr "创建{0}模板"
 
-#: src/components/common/Assistant/index.tsx:42
+#: src/components/common/Assistant/index.tsx:77
 msgid "Create a 15% promo code for my next event."
 msgstr ""
 
@@ -4169,7 +4243,7 @@ msgstr "DEHORS 日历"
 msgid "Dehors Contributions"
 msgstr "Dehors 捐助"
 
-#: src/components/common/Assistant/Answer.tsx:159
+#: src/components/common/Assistant/Answer.tsx:170
 #: src/components/common/ProductsTable/ProductRow.tsx:241
 #: src/components/common/PromoCodeTable/index.tsx:74
 #: src/components/common/QuestionsTable/index.tsx:119
@@ -4267,7 +4341,7 @@ msgstr "删除活动、其门票及历史记录。此操作无法撤销。"
 msgid "Deletes the page, the events, the orders and the history. This cannot be undone."
 msgstr ""
 
-#: src/components/common/Assistant/Answer.tsx:149
+#: src/components/common/Assistant/Answer.tsx:95
 msgid "Deletion to approve"
 msgstr ""
 
@@ -4288,7 +4362,7 @@ msgstr "押金已更新"
 msgid "Deposit: {0}. Return the difference to the participant."
 msgstr "押金：{0}。请将差额退还给参与者。"
 
-#: src/components/common/Assistant/assistant.ts:255
+#: src/components/common/Assistant/assistant.ts:294
 msgid "deposits"
 msgstr ""
 
@@ -4402,7 +4476,7 @@ msgstr ""
 msgid "Discover events"
 msgstr ""
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:536
+#: src/components/routes/product-widget/SelectProducts/index.tsx:537
 msgid "Dismiss this message"
 msgstr "关闭此消息"
 
@@ -4492,7 +4566,7 @@ msgstr "捐赠金额"
 msgid "Donation link"
 msgstr "捐款链接"
 
-#: src/components/common/Assistant/Answer.tsx:108
+#: src/components/common/Assistant/Answer.tsx:118
 #: src/components/common/DateTimeField/index.tsx:165
 #: src/components/modals/CreateOrganizerWebhookModal/index.tsx:72
 #: src/components/modals/CreateWebhookModal/index.tsx:72
@@ -4624,6 +4698,10 @@ msgstr ""
 #: src/components/routes/event/Courses/CourseMaker.tsx:1175
 msgid "Draw it myself"
 msgstr ""
+
+#: src/components/common/Assistant/index.tsx:325
+msgid "Drop your files here"
+msgstr "将文件拖放到此处"
 
 #: src/components/common/QuestionsTable/index.tsx:55
 #: src/components/forms/QuestionForm/index.tsx:124
@@ -5026,7 +5104,7 @@ msgstr "邮件预览"
 msgid "Email saved"
 msgstr "邮件已保存"
 
-#: src/components/common/Assistant/assistant.ts:254
+#: src/components/common/Assistant/assistant.ts:293
 msgid "email templates"
 msgstr ""
 
@@ -5230,7 +5308,7 @@ msgid "Enter unique affiliate code"
 msgstr "输入唯一推广码"
 
 #: src/components/common/InlineOrderSummary/index.tsx:176
-#: src/components/routes/product-widget/SelectProducts/index.tsx:836
+#: src/components/routes/product-widget/SelectProducts/index.tsx:856
 msgid "Enter your code"
 msgstr "输入您的优惠码"
 
@@ -5455,7 +5533,7 @@ msgstr "活动已更新"
 msgid "Event:"
 msgstr ""
 
-#: src/components/common/Assistant/assistant.ts:234
+#: src/components/common/Assistant/assistant.ts:273
 msgid "events"
 msgstr ""
 
@@ -5951,7 +6029,7 @@ msgstr "费用"
 msgid "Fees Bypassed"
 msgstr "费用已绕过"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:423
+#: src/components/routes/product-widget/SelectProducts/index.tsx:424
 msgid "Fees calculated at the next step"
 msgstr "费用将在下一步计算"
 
@@ -6157,11 +6235,11 @@ msgstr "忘记密码？"
 #: src/components/common/OrderSummary/index.tsx:99
 #: src/components/common/ProductsTable/ProductRow.tsx:37
 #: src/components/layouts/EventHomepage/StickyBuyBar/index.tsx:160
-#: src/components/layouts/OrganizerHomepage/EventCard/index.tsx:64
+#: src/components/layouts/OrganizerHomepage/EventCard/index.tsx:63
 #: src/components/routes/product-widget/CollectInformation/OrderAddOns/index.tsx:33
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:93
 #: src/components/routes/product-widget/OrderSummaryAndProducts/OtherEvents/index.tsx:27
-#: src/components/routes/product-widget/SelectProducts/index.tsx:114
+#: src/components/routes/product-widget/SelectProducts/index.tsx:115
 #: src/components/routes/product-widget/SelectProducts/Prices/Sized/index.tsx:28
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:53
 msgid "Free"
@@ -6320,7 +6398,7 @@ msgstr "礼物"
 msgid "GitHub"
 msgstr "GitHub"
 
-#: src/components/common/Assistant/Answer.tsx:171
+#: src/components/common/Assistant/Answer.tsx:182
 msgid "Give up"
 msgstr "放弃"
 
@@ -6443,8 +6521,8 @@ msgid "Hat Trick"
 msgstr "帽子戏法"
 
 #: src/components/common/InlineOrderSummary/index.tsx:170
-#: src/components/routes/product-widget/SelectProducts/index.tsx:819
-#: src/components/routes/product-widget/SelectProducts/index.tsx:827
+#: src/components/routes/product-widget/SelectProducts/index.tsx:839
+#: src/components/routes/product-widget/SelectProducts/index.tsx:847
 msgid "Have a promo code?"
 msgstr "有促销代码吗？"
 
@@ -6480,7 +6558,7 @@ msgstr "{name}，您好："
 msgid "hello@awesome-events.com"
 msgstr "hello@awesome-events.com"
 
-#: src/components/layouts/AppLayout/index.tsx:86
+#: src/components/layouts/AppLayout/index.tsx:94
 #: src/components/routes/help/HelpGuide.tsx:32
 #: src/components/routes/help/index.tsx:36
 msgid "Help center"
@@ -6533,8 +6611,8 @@ msgstr "隐藏问题只有活动组织者可以看到，客户看不到。"
 #: src/components/routes/event/EventDashboard/SetupCard.tsx:130
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:444
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:445
-#: src/components/routes/product-widget/SelectProducts/index.tsx:557
-#: src/components/routes/product-widget/SelectProducts/index.tsx:649
+#: src/components/routes/product-widget/SelectProducts/index.tsx:558
+#: src/components/routes/product-widget/SelectProducts/index.tsx:650
 msgid "Hide"
 msgstr "隐藏"
 
@@ -6562,7 +6640,7 @@ msgstr ""
 msgid "Hide this category?"
 msgstr "隐藏此类别？"
 
-#: src/components/routes/event/products.tsx:57
+#: src/components/routes/event/products.tsx:59
 msgid "Hide this explanation"
 msgstr ""
 
@@ -6616,7 +6694,7 @@ msgstr "荷马"
 msgid "Hover over a ticket to show its QR code."
 msgstr ""
 
-#: src/components/common/Assistant/index.tsx:40
+#: src/components/common/Assistant/index.tsx:75
 msgid "How are ticket sales going for my next event?"
 msgstr ""
 
@@ -6636,6 +6714,11 @@ msgstr ""
 #: src/components/routes/landing/index.tsx:1141
 msgid "How it works"
 msgstr "如何运作"
+
+#: src/components/modals/ReuseProductsModal/index.tsx:254
+#: src/components/modals/ReuseProductsModal/index.tsx:261
+msgid "How many this time?"
+msgstr "这次要多少？"
 
 #: src/components/forms/PromoCodeForm/index.tsx:114
 msgid "How many times can this code be used?"
@@ -6740,7 +6823,7 @@ msgstr "图标"
 msgid "If {name} answers back, it arrives at {organizerEmail}."
 msgstr "如果 {name} 回信，回复将发送到 {organizerEmail}。"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:496
+#: src/components/routes/product-widget/SelectProducts/index.tsx:497
 msgid "If a new tab did not open automatically, please click the button below to continue to checkout."
 msgstr "如果没有自动打开新标签页，请点击下方按钮继续结账。"
 
@@ -6789,7 +6872,7 @@ msgstr "图片网址"
 msgid "Image, description and color."
 msgstr "图片、描述和颜色。"
 
-#: src/components/common/Assistant/assistant.ts:256
+#: src/components/common/Assistant/assistant.ts:295
 msgid "images"
 msgstr ""
 
@@ -7092,8 +7175,12 @@ msgid "It knows Billetterie Dehors and can read your events and orders. Sign in 
 msgstr "它了解 Billetterie Dehors，可以读取你的活动和订单。登录你的主办方账户即可提问。"
 
 #: src/components/routes/help/AskAssistant.tsx:113
-msgid "It knows Billetterie Dehors and your account: it reads your events and orders, and only changes something once you approve it."
-msgstr "它了解 Billetterie Dehors 和你的账户：读取你的活动和订单，只有在你批准后才会更改内容。"
+msgid "It knows Billetterie Dehors and your account: it reads your events and orders and makes the changes you ask for. For money, emails and deletions, it asks you first."
+msgstr "它了解 Billetterie Dehors 和您的账户：可读取您的活动和订单，并按您的要求进行更改。涉及金钱、电子邮件和删除时，会先征求您的同意。"
+
+#: src/components/routes/help/AskAssistant.tsx:113
+#~ msgid "It knows Billetterie Dehors and your account: it reads your events and orders, and only changes something once you approve it."
+#~ msgstr "它了解 Billetterie Dehors 和你的账户：读取你的活动和订单，只有在你批准后才会更改内容。"
 
 #: src/components/routes/partner/index.tsx:107
 msgid "It may have been revoked. Ask the organizer for a new link."
@@ -7673,7 +7760,7 @@ msgstr ""
 msgid "Looking for your tickets?"
 msgstr "在找您的门票？"
 
-#: src/components/common/Assistant/Answer.tsx:138
+#: src/components/common/Assistant/Answer.tsx:148
 msgid "Looking…"
 msgstr ""
 
@@ -7901,7 +7988,7 @@ msgstr "发送的信息"
 msgid "Message to the participants"
 msgstr ""
 
-#: src/components/common/Assistant/assistant.ts:242
+#: src/components/common/Assistant/assistant.ts:281
 msgid "messages"
 msgstr ""
 
@@ -7941,6 +8028,7 @@ msgid "Minimum per order"
 msgstr "每个订单最少"
 
 #: src/components/forms/ProductForm/index.tsx:298
+#: src/components/modals/ReuseProductsModal/index.tsx:164
 msgid "Minimum Price"
 msgstr "最低价格"
 
@@ -8209,8 +8297,8 @@ msgstr "从不"
 msgid "New Brunswick"
 msgstr "新不伦瑞克"
 
-#: src/components/common/Assistant/index.tsx:117
-#: src/components/common/Assistant/index.tsx:117
+#: src/components/common/Assistant/index.tsx:253
+#: src/components/common/Assistant/index.tsx:253
 #: src/components/routes/help/AskAssistant.tsx:143
 msgid "New conversation"
 msgstr ""
@@ -8493,6 +8581,7 @@ msgid "No invoice"
 msgstr "无发票"
 
 #: src/components/forms/ProductForm/index.tsx:416
+#: src/components/modals/ReuseProductsModal/index.tsx:271
 #: src/components/routes/event/Settings/cards/WaitlistCard.tsx:70
 msgid "No limit"
 msgstr "不限"
@@ -8563,6 +8652,10 @@ msgstr "目前还没有参与者分享位置。他们会在门票上操作，通
 msgid "No past events"
 msgstr "没有过去的活动"
 
+#: src/components/modals/ReuseProductsModal/index.tsx:298
+msgid "No past products yet. The ones from your other events will show up here."
+msgstr "还没有过去的产品。您其他活动的产品会显示在这里。"
+
 #: src/components/routes/product-widget/Payment/index.tsx:198
 msgid "No payment methods are currently available. Please contact the event organizer for assistance."
 msgstr "当前没有可用的支付方式。请联系活动组织者以获取帮助。"
@@ -8579,6 +8672,10 @@ msgstr "过去14天没有热门活动"
 #: src/components/modals/ManageAttendeeModal/index.tsx:177
 msgid "No product associated with this attendee."
 msgstr "此参会者没有关联的产品。"
+
+#: src/components/modals/ReuseProductsModal/index.tsx:223
+msgid "No product found."
+msgstr "未找到产品。"
 
 #: src/components/common/ProductSelector/index.tsx:34
 msgid "No products available for selection"
@@ -9106,11 +9203,13 @@ msgid "Only {0} can use this link."
 msgstr "只有 {0} 可以使用此链接。"
 
 #: src/components/layouts/OrganizerHomepage/EventCard/index.tsx:94
-#: src/components/routes/product-widget/SelectProducts/index.tsx:678
+#: src/components/routes/product-widget/SelectProducts/index.tsx:681
+#: src/components/routes/product-widget/SelectProducts/index.tsx:732
 msgid "Only {count} spots left"
 msgstr "仅剩 {count} 个名额"
 
 #: src/components/layouts/OrganizerHomepage/EventCard/index.tsx:94
+#: src/components/routes/product-widget/SelectProducts/index.tsx:732
 msgid "Only 1 spot left"
 msgstr "仅剩 1 个名额"
 
@@ -9186,8 +9285,8 @@ msgid "Open Stripe Dashboard"
 msgstr "打开 Stripe 仪表板"
 
 #: src/components/common/Assistant/index.tsx:192
-msgid "Open the assistant"
-msgstr ""
+#~ msgid "Open the assistant"
+#~ msgstr ""
 
 #: src/components/routes/welcome/index.tsx:514
 msgid "Open the draft"
@@ -9206,7 +9305,7 @@ msgstr "打开扫描器"
 msgid "Opening"
 msgstr "开放时间"
 
-#: src/components/common/Assistant/useAssistantConversation.ts:157
+#: src/components/common/Assistant/useAssistantConversation.ts:176
 msgid "Opening {path}"
 msgstr ""
 
@@ -9442,7 +9541,7 @@ msgstr "订单更新成功"
 msgid "Order was cancelled"
 msgstr "订单已被取消"
 
-#: src/components/common/Assistant/assistant.ts:236
+#: src/components/common/Assistant/assistant.ts:275
 msgid "orders"
 msgstr ""
 
@@ -9584,7 +9683,7 @@ msgstr "组织者状态更新失败。请稍后再试"
 msgid "Organizer status updated"
 msgstr "组织者状态已更新"
 
-#: src/components/common/Assistant/assistant.ts:235
+#: src/components/common/Assistant/assistant.ts:274
 msgid "organizers"
 msgstr ""
 
@@ -10190,7 +10289,7 @@ msgstr "请检查您的电子邮件以确认您的电子邮件地址"
 msgid "Please contact the organizer, or try again later."
 msgstr ""
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:487
+#: src/components/routes/product-widget/SelectProducts/index.tsx:488
 msgid "Please continue in the new tab"
 msgstr "请在新标签页中继续"
 
@@ -10249,7 +10348,7 @@ msgstr "请选择日期范围"
 msgid "Please select an image."
 msgstr "请选择一张图片。"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:368
+#: src/components/routes/product-widget/SelectProducts/index.tsx:369
 msgid "Please select at least one product"
 msgstr "请选择至少一个产品"
 
@@ -10398,6 +10497,7 @@ msgstr ""
 #: src/components/forms/ProductForm/index.tsx:75
 #: src/components/forms/ProductForm/index.tsx:298
 #: src/components/forms/ProductForm/SizedProductForm.tsx:95
+#: src/components/modals/ReuseProductsModal/index.tsx:164
 msgid "Price"
 msgstr "价格"
 
@@ -10477,7 +10577,7 @@ msgstr "处理中..."
 #: src/components/forms/ProductForm/index.tsx:251
 #: src/components/modals/ManageAttendeeModal/index.tsx:119
 #: src/components/modals/OfferWaitlistModal/index.tsx:159
-#: src/components/routes/event/products.tsx:106
+#: src/components/routes/event/products.tsx:113
 #: src/components/routes/event/Reports/ProductSalesReport/index.tsx:21
 #: src/components/routes/organizer/Reports/reportPanels.tsx:407
 msgid "Product"
@@ -10560,7 +10660,7 @@ msgstr ""
 msgid "Profile updated successfully"
 msgstr "成功更新个人资料"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:309
+#: src/components/routes/product-widget/SelectProducts/index.tsx:310
 msgid "Promo {promo_code} code applied"
 msgstr "已使用促销 {promo_code} 代码"
 
@@ -10592,7 +10692,7 @@ msgstr "优惠码已移除"
 msgid "Promo code usage and discount breakdown"
 msgstr "促销码使用情况及折扣明细"
 
-#: src/components/common/Assistant/assistant.ts:240
+#: src/components/common/Assistant/assistant.ts:279
 msgid "promo codes"
 msgstr ""
 
@@ -10737,7 +10837,7 @@ msgstr "问题为必填项"
 msgid "Question Title"
 msgstr "问题标题"
 
-#: src/components/common/Assistant/assistant.ts:241
+#: src/components/common/Assistant/assistant.ts:280
 msgid "questions"
 msgstr ""
 
@@ -10814,7 +10914,7 @@ msgstr "阅读更多"
 msgid "Read the message"
 msgstr "阅读消息"
 
-#: src/components/common/Assistant/assistant.ts:229
+#: src/components/common/Assistant/assistant.ts:268
 msgid "Reading"
 msgstr ""
 
@@ -10823,13 +10923,17 @@ msgstr ""
 msgid "Reading the page… This can take up to 30 seconds."
 msgstr "正在读取页面… 最多可能需要 30 秒。"
 
-#: src/components/common/Assistant/assistant.ts:259
+#: src/components/common/Assistant/assistant.ts:298
 msgid "Reading: {name}"
 msgstr ""
 
-#: src/components/common/Assistant/assistant.ts:259
+#: src/components/common/Assistant/assistant.ts:298
 msgid "Reading: report"
 msgstr ""
+
+#: src/components/common/Assistant/index.tsx:313
+msgid "Reading…"
+msgstr "正在读取…"
 
 #: src/components/routes/landing/index.tsx:1129
 msgid "Ready to gather your people?"
@@ -11027,15 +11131,15 @@ msgstr "退款"
 msgid "Refunds until {deadline}"
 msgstr ""
 
-#: src/components/common/Assistant/Answer.tsx:161
+#: src/components/common/Assistant/Answer.tsx:172
 msgid "Refuse"
 msgstr ""
 
-#: src/components/common/Assistant/Answer.tsx:191
+#: src/components/common/Assistant/Answer.tsx:202
 msgid "Refuse all"
 msgstr ""
 
-#: src/components/common/Assistant/Answer.tsx:109
+#: src/components/common/Assistant/Answer.tsx:119
 msgid "Refused: nothing changed."
 msgstr ""
 
@@ -11088,19 +11192,24 @@ msgstr "提前一周提醒"
 msgid "Reminder the day before"
 msgstr "提前一天提醒"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:805
+#: src/components/routes/product-widget/SelectProducts/index.tsx:825
 msgid "remove"
 msgstr "去除"
 
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:146
 #: src/components/common/WaitlistTable/index.tsx:97
 #: src/components/common/WaitlistTable/index.tsx:130
+#: src/components/modals/ReuseProductsModal/index.tsx:87
 #: src/components/routes/organizer/OrganizerHomepageDesigner/ImagesSection.tsx:82
 #: src/components/routes/organizer/OrganizerHomepageDesigner/SocialLinksSection.tsx:94
 #: src/components/routes/product-widget/CollectInformation/OrderAddOns/index.tsx:114
-#: src/components/routes/product-widget/SelectProducts/index.tsx:806
+#: src/components/routes/product-widget/SelectProducts/index.tsx:826
 msgid "Remove"
 msgstr "移除"
+
+#: src/components/modals/ReuseProductsModal/index.tsx:82
+msgid "Remove “{0}” from this list? It stays in its past events."
+msgstr "从此列表中移除“{0}”？它仍保留在过去的活动中。"
 
 #: src/components/routes/event/Teams/index.tsx:96
 msgid "Remove {fullName} from the team? Their ticket stays valid."
@@ -11115,10 +11224,19 @@ msgstr "移除 {label}"
 msgid "Remove {memberName} from the team? Their ticket stays valid."
 msgstr "将 {memberName} 移出队伍？其票仍然有效。"
 
+#: src/components/common/Assistant/index.tsx:49
+msgid "Remove {name}"
+msgstr "移除 {name}"
+
 #: src/components/routes/event/Teams/index.tsx:94
 #: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:97
 msgid "Remove from the team"
 msgstr "移出队伍"
+
+#: src/components/modals/ReuseProductsModal/index.tsx:216
+#: src/components/modals/ReuseProductsModal/index.tsx:216
+msgid "Remove from this list"
+msgstr "从此列表中移除"
 
 #: src/components/common/NumberSelector/index.tsx:90
 msgid "Remove one"
@@ -11219,6 +11337,7 @@ msgid "Requested at payment."
 msgstr "付款时要求填写。"
 
 #: src/components/common/QuestionsTable/index.tsx:91
+#: src/components/modals/ReuseProductsModal/index.tsx:99
 #: src/components/routes/organizer/Documents/DocumentEditor/index.tsx:683
 msgid "Required"
 msgstr "必填"
@@ -11360,7 +11479,7 @@ msgstr "扣留押金"
 msgid "Retained"
 msgstr "已扣留"
 
-#: src/components/common/Assistant/Answer.tsx:169
+#: src/components/common/Assistant/Answer.tsx:180
 #: src/components/routes/admin/FailedJobs/index.tsx:199
 msgid "Retry"
 msgstr "重试"
@@ -11392,6 +11511,12 @@ msgstr "返回活动页面"
 #: src/components/routes/event/Deposits/index.tsx:269
 msgid "Returned"
 msgstr "已退还"
+
+#: src/components/modals/ReuseProductsModal/index.tsx:306
+#: src/components/routes/event/products.tsx:91
+#: src/components/routes/event/products.tsx:117
+msgid "Reuse a past product"
+msgstr "重新使用过去的产品"
 
 #: src/components/common/AffiliateTable/index.tsx:89
 #: src/components/common/EventCard/index.tsx:232
@@ -11675,6 +11800,11 @@ msgstr ""
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:166
 msgid "Search a name, an email, an order number or a bib"
 msgstr ""
+
+#: src/components/modals/ReuseProductsModal/index.tsx:184
+#: src/components/modals/ReuseProductsModal/index.tsx:185
+msgid "Search a product or an event"
+msgstr "搜索产品或活动"
 
 #: src/components/routes/event/Teams/index.tsx:165
 msgid "Search a team or a participant"
@@ -12051,14 +12181,20 @@ msgstr "售卖你的周边"
 msgid "Sell your merch with the tickets, handed over at the event."
 msgstr "随门票一起售卖周边，在活动现场领取。"
 
+#: src/components/layouts/OrganizerHomepage/EventCard/index.tsx:98
+#: src/components/routes/product-widget/SelectProducts/index.tsx:726
+#: src/components/routes/product-widget/SelectProducts/index.tsx:774
+msgid "Selling fast"
+msgstr "热卖中"
+
 #: src/components/forms/ProductForm/index.tsx:509
 msgid "Selling fast 🔥"
 msgstr "热卖中 🔥"
 
 #: src/components/common/Assistant/Answer.tsx:74
 #: src/components/common/Assistant/Answer.tsx:74
-#: src/components/common/Assistant/index.tsx:175
-#: src/components/common/Assistant/index.tsx:175
+#: src/components/common/Assistant/index.tsx:355
+#: src/components/common/Assistant/index.tsx:355
 #: src/components/common/TicketLookupCard/index.tsx:67
 #: src/components/routes/my-tickets/index.tsx:542
 #: src/components/routes/organizer/Messages/ReplyModal.tsx:111
@@ -12144,7 +12280,7 @@ msgstr "发送中"
 msgid "Sending..."
 msgstr "正在发送..."
 
-#: src/components/common/Assistant/Answer.tsx:107
+#: src/components/common/Assistant/Answer.tsx:117
 msgid "Sending…"
 msgstr ""
 
@@ -12218,7 +12354,7 @@ msgstr "在产品上设置押金，即可开始为此活动收取押金。"
 msgid "Setting updated"
 msgstr "设置已更新"
 
-#: src/components/common/Assistant/assistant.ts:246
+#: src/components/common/Assistant/assistant.ts:285
 msgid "settings"
 msgstr ""
 
@@ -12320,8 +12456,8 @@ msgstr "在我的页面上显示 {label}"
 msgid "Show available product quantity"
 msgstr "显示可用产品数量"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:557
-#: src/components/routes/product-widget/SelectProducts/index.tsx:648
+#: src/components/routes/product-widget/SelectProducts/index.tsx:558
+#: src/components/routes/product-widget/SelectProducts/index.tsx:649
 msgid "Show more"
 msgstr "显示更多"
 
@@ -12600,6 +12736,9 @@ msgstr "出了点问题。请稍后再试。"
 #: src/components/common/TicketLookupCard/index.tsx:29
 #: src/components/layouts/Event/index.tsx:75
 #: src/components/layouts/OrganizerLayout/index.tsx:222
+#: src/components/modals/ReuseProductsModal/index.tsx:85
+#: src/components/modals/ReuseProductsModal/index.tsx:137
+#: src/components/modals/ReuseProductsModal/index.tsx:292
 #: src/components/routes/event/LiveTracking/index.tsx:180
 #: src/components/routes/event/Teams/index.tsx:36
 #: src/components/routes/event/Teams/index.tsx:70
@@ -12617,7 +12756,7 @@ msgstr "出了点问题。请稍后再试。"
 msgid "Something went wrong. Please try again."
 msgstr "出错了。请重试。"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:377
+#: src/components/routes/product-widget/SelectProducts/index.tsx:378
 msgid "Sorry, this promo code is not recognized"
 msgstr "对不起，此优惠代码不可用"
 
@@ -12723,7 +12862,7 @@ msgstr ""
 msgid "State or Region"
 msgstr "州或地区"
 
-#: src/components/common/Assistant/assistant.ts:247
+#: src/components/common/Assistant/assistant.ts:286
 msgid "statistics"
 msgstr ""
 
@@ -12801,8 +12940,8 @@ msgstr ""
 msgid "Still stuck? Write to us:"
 msgstr "还有问题？写信给我们："
 
-#: src/components/common/Assistant/index.tsx:170
-#: src/components/common/Assistant/index.tsx:170
+#: src/components/common/Assistant/index.tsx:350
+#: src/components/common/Assistant/index.tsx:350
 #: src/components/routes/help/AskAssistant.tsx:117
 msgid "Stop"
 msgstr ""
@@ -12825,7 +12964,7 @@ msgstr "停止模拟"
 msgid "Stop sharing"
 msgstr "停止分享"
 
-#: src/components/common/Assistant/Answer.tsx:196
+#: src/components/common/Assistant/Answer.tsx:207
 msgid "Stopped."
 msgstr ""
 
@@ -12910,7 +13049,7 @@ msgstr "主题："
 
 #: src/components/common/InlineOrderSummary/index.tsx:203
 #: src/components/common/OrderSummary/index.tsx:41
-#: src/components/routes/product-widget/SelectProducts/index.tsx:418
+#: src/components/routes/product-widget/SelectProducts/index.tsx:419
 msgid "Subtotal"
 msgstr "小计"
 
@@ -13125,7 +13264,7 @@ msgstr "税收"
 msgid "Taxes and additional fees"
 msgstr "税费与附加费用"
 
-#: src/components/common/Assistant/assistant.ts:252
+#: src/components/common/Assistant/assistant.ts:291
 msgid "taxes and fees"
 msgstr ""
 
@@ -13209,6 +13348,10 @@ msgstr "队伍"
 msgid "Telegram"
 msgstr "Telegram"
 
+#: src/components/common/Assistant/index.tsx:275
+msgid "Tell me what to change, or send me your logo, your photos, a poster or your documents: I put them in place. For money, emails and deletions, I ask you first."
+msgstr "告诉我要更改什么，或把您的徽标、照片、海报或文档发给我：我会放到合适的位置。涉及金钱、电子邮件和删除时，我会先征求您的同意。"
+
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:182
 msgid "Template Active"
 msgstr "模板已激活"
@@ -13284,8 +13427,8 @@ msgid "That PIN is not correct."
 msgstr "PIN 码不正确。"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:361
-#: src/components/routes/product-widget/SelectProducts/index.tsx:242
-#: src/components/routes/product-widget/SelectProducts/index.tsx:317
+#: src/components/routes/product-widget/SelectProducts/index.tsx:243
+#: src/components/routes/product-widget/SelectProducts/index.tsx:318
 msgid "That promo code is invalid"
 msgstr "促销代码无效"
 
@@ -13297,35 +13440,35 @@ msgstr "金额在每个产品上设置，位于“票和产品”中。"
 msgid "The answer could not be sent. Please try again."
 msgstr "回复发送失败。请重试。"
 
-#: src/components/common/Assistant/assistant.ts:126
+#: src/components/common/Assistant/assistant.ts:134
 msgid "The answer stopped halfway. Please try again."
 msgstr ""
 
-#: src/components/common/Assistant/assistant.ts:258
+#: src/components/common/Assistant/assistant.ts:297
 msgid "the API"
 msgstr ""
 
-#: src/components/common/Assistant/index.tsx:180
+#: src/components/common/Assistant/index.tsx:300
 #: src/components/routes/help/AskAssistant.tsx:138
 msgid "The assistant can make mistakes: check its answers."
 msgstr ""
 
-#: src/components/common/Assistant/index.tsx:129
+#: src/components/common/Assistant/index.tsx:264
 #: src/components/routes/help/AskAssistant.tsx:102
 msgid "The assistant can't be reached right now."
 msgstr ""
 
-#: src/components/common/Assistant/index.tsx:135
+#: src/components/common/Assistant/index.tsx:270
 #: src/components/routes/help/AskAssistant.tsx:108
 msgid "The assistant has reached its daily limit for this account. It will be back tomorrow."
 msgstr ""
 
-#: src/components/common/Assistant/index.tsx:134
+#: src/components/common/Assistant/index.tsx:269
 #: src/components/routes/help/AskAssistant.tsx:107
 msgid "The assistant has used its budget for this week on this account. It will be back on Monday."
 msgstr ""
 
-#: src/components/common/Assistant/index.tsx:130
+#: src/components/common/Assistant/index.tsx:265
 #: src/components/routes/help/AskAssistant.tsx:104
 msgid "The assistant is not available yet."
 msgstr ""
@@ -13558,7 +13701,7 @@ msgstr ""
 msgid "The map could not load. Please reload the page."
 msgstr ""
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:630
+#: src/components/routes/product-widget/SelectProducts/index.tsx:631
 msgid "The maximum number of products for {0}is {1}"
 msgstr "{0}的最大产品数量是{1}"
 
@@ -13672,6 +13815,10 @@ msgstr ""
 msgid "The PDF could not be imported. Please try again."
 msgstr "无法导入该 PDF，请重试。"
 
+#: src/components/common/Assistant/assistant.ts:261
+msgid "The PDF could not be read. Check that it opens, then try again."
+msgstr "无法读取该 PDF。请确认它能打开，然后重试。"
+
 #: src/components/routes/organizer/Documents/index.tsx:125
 msgid "The PDF must be 10 MB or less."
 msgstr "PDF 不能超过 10 MB。"
@@ -13758,7 +13905,7 @@ msgstr "定时时间必须是将来的时间"
 msgid "The search could not reach the map server. Check your connection and try again."
 msgstr ""
 
-#: src/components/common/Assistant/assistant.ts:93
+#: src/components/common/Assistant/assistant.ts:101
 msgid "The server answered {0}."
 msgstr ""
 
@@ -13799,13 +13946,17 @@ msgstr ""
 msgid "The ticket has been transferred to {name}."
 msgstr ""
 
-#: src/components/common/Assistant/Answer.tsx:112
+#: src/components/common/Assistant/Answer.tsx:122
 msgid "The ticketing isn't answering right now (it may be restarting). Nothing has changed yet."
 msgstr "票务系统暂时没有响应（可能正在重启）。目前还没有任何更改。"
 
-#: src/components/common/Assistant/Answer.tsx:111
+#: src/components/common/Assistant/Answer.tsx:121
 msgid "The ticketing refused:"
 msgstr ""
+
+#: src/components/modals/ReuseProductsModal/index.tsx:311
+msgid "The tickets and products of your other events."
+msgstr "您其他活动的门票和产品。"
 
 #: src/components/modals/TransferTicketModal/index.tsx:69
 msgid "The two email addresses do not match."
@@ -13823,11 +13974,11 @@ msgstr "此活动的免责声明和表格：在结账时在线签署，或随门
 msgid "Their message"
 msgstr "对方的留言"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:453
+#: src/components/routes/product-widget/SelectProducts/index.tsx:454
 msgid "There are no products available for this event"
 msgstr "此活动没有可用产品"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:566
+#: src/components/routes/product-widget/SelectProducts/index.tsx:567
 msgid "There are no products available in this category"
 msgstr "此类别中没有可用产品"
 
@@ -13853,6 +14004,10 @@ msgstr "处理您的请求时出现错误。请重试。"
 msgid "There was an error sending your message"
 msgstr "发送信息时出现错误"
 
+#: src/components/common/Assistant/index.tsx:177
+msgid "These files are too heavy for this conversation. Send fewer, or start a new conversation."
+msgstr "这些文件对此对话来说过大。请减少文件，或开始新的对话。"
+
 #: src/components/common/WidgetEditor/index.tsx:202
 msgid "These settings apply only to copied embed code and won't be stored."
 msgstr "这些设置仅适用于复制的嵌入代码，不会被保存。"
@@ -13873,7 +14028,7 @@ msgstr "他们可以通过安全链接修改门票信息。"
 msgid "Things are moving on the box office!"
 msgstr ""
 
-#: src/components/common/Assistant/Answer.tsx:127
+#: src/components/common/Assistant/Answer.tsx:137
 msgid "Thinking"
 msgstr ""
 
@@ -13925,6 +14080,10 @@ msgstr ""
 #: src/components/routes/organizer/Settings/SettingsUi.tsx:85
 msgid "This field is required."
 msgstr "此字段为必填项。"
+
+#: src/components/common/Assistant/attachments.ts:322
+msgid "This file can't be opened."
+msgstr "无法打开此文件。"
 
 #: src/components/routes/event/Courses/index.tsx:76
 msgid "This GPX has no route to edit."
@@ -14164,7 +14323,7 @@ msgstr ""
 #: src/components/modals/CreateAttendeeModal/index.tsx:174
 #: src/components/routes/event/OrdersAndAttendees/AttendeesTab.tsx:286
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:90
-#: src/components/routes/event/products.tsx:102
+#: src/components/routes/event/products.tsx:109
 #: src/components/routes/organizer/Settings/payments/FeesCard.tsx:100
 #: src/components/routes/organizer/Settings/tabs/TabSkeletons.tsx:98
 #: src/components/routes/product-widget/OrderSummaryAndProducts/ConfirmationTicket/index.tsx:181
@@ -14187,7 +14346,7 @@ msgstr "门票已取消"
 msgid "Ticket Cancelled"
 msgstr "门票已取消"
 
-#: src/components/common/Assistant/assistant.ts:239
+#: src/components/common/Assistant/assistant.ts:278
 msgid "ticket categories"
 msgstr ""
 
@@ -14282,15 +14441,15 @@ msgid "Tickets"
 msgstr "门票"
 
 #: src/components/layouts/Event/index.tsx:115
-#: src/components/routes/event/products.tsx:112
+#: src/components/routes/event/products.tsx:123
 msgid "Tickets & Products"
 msgstr "票务与商品"
 
-#: src/components/routes/event/products.tsx:53
+#: src/components/routes/event/products.tsx:55
 msgid "Tickets and extras"
 msgstr ""
 
-#: src/components/common/Assistant/assistant.ts:238
+#: src/components/common/Assistant/assistant.ts:277
 msgid "tickets and products"
 msgstr ""
 
@@ -14838,12 +14997,13 @@ msgstr "未知参会者"
 #: src/components/forms/ProductForm/SizedProductForm.tsx:157
 #: src/components/forms/PromoCodeForm/index.tsx:112
 #: src/components/modals/OfferWaitlistModal/index.tsx:187
+#: src/components/modals/ReuseProductsModal/index.tsx:151
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:80
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:86
 msgid "Unlimited"
 msgstr "无限制"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:759
+#: src/components/routes/product-widget/SelectProducts/index.tsx:779
 msgid "Unlimited available"
 msgstr "无限供应"
 
@@ -14888,6 +15048,10 @@ msgstr ""
 #: src/components/common/AdminAccountsTable/index.tsx:94
 msgid "Untrusted"
 msgstr "不受信任"
+
+#: src/components/common/Assistant/attachments.ts:334
+msgid "Up to {MAX_ATTACHMENTS} files per message: the others were left out."
+msgstr "每条消息最多 {MAX_ATTACHMENTS} 个文件：其余文件未添加。"
 
 #: src/components/routes/event/HomepageDesigner/GalleryPicker.tsx:87
 msgid "Up to {MAX_GALLERY_IMAGES} photos. They follow the cover at the top of the page and appear under the description."
@@ -14936,7 +15100,7 @@ msgstr "更新个人资料"
 msgid "Updated {date}"
 msgstr "更新于 {date}"
 
-#: src/components/layouts/AppLayout/index.tsx:179
+#: src/components/layouts/AppLayout/index.tsx:213
 msgid "Updated by the assistant"
 msgstr "已由助手更新"
 
@@ -15066,7 +15230,7 @@ msgstr "用户名"
 msgid "Username or link"
 msgstr "用户名或链接"
 
-#: src/components/common/Assistant/assistant.ts:249
+#: src/components/common/Assistant/assistant.ts:288
 msgid "users"
 msgstr ""
 
@@ -15402,7 +15566,7 @@ msgstr "等待付款"
 msgid "Waiting for the start"
 msgstr "等待出发"
 
-#: src/components/common/Assistant/assistant.ts:248
+#: src/components/common/Assistant/assistant.ts:287
 msgid "waitlist"
 msgstr ""
 
@@ -15469,7 +15633,7 @@ msgstr "我们找不到此订单。它可能已被删除。"
 msgid "We couldn't load the data. Please try again."
 msgstr "我们无法加载数据。请重试。"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:229
+#: src/components/routes/product-widget/SelectProducts/index.tsx:230
 msgid "We couldn't reserve these tickets. Please try again."
 msgstr ""
 
@@ -15571,7 +15735,7 @@ msgstr "Webhook 不会发送通知"
 msgid "Webhook will send notifications"
 msgstr "Webhook 将发送通知"
 
-#: src/components/common/Assistant/assistant.ts:253
+#: src/components/common/Assistant/assistant.ts:292
 msgid "webhooks"
 msgstr ""
 
@@ -15655,7 +15819,7 @@ msgstr "什么是类别？"
 msgid "What kinds of events do you organize?"
 msgstr "您组织哪些类型的活动？"
 
-#: src/components/routes/event/products.tsx:82
+#: src/components/routes/event/products.tsx:85
 msgid "What participants can buy for this event."
 msgstr ""
 
@@ -15857,7 +16021,7 @@ msgstr "从哪里开始？其余的可以稍后再做。"
 msgid "Which ones to show and in what order"
 msgstr "显示哪些以及显示顺序"
 
-#: src/components/common/Assistant/index.tsx:41
+#: src/components/common/Assistant/index.tsx:76
 msgid "Which orders are waiting for an offline payment?"
 msgstr ""
 
@@ -15987,7 +16151,7 @@ msgstr ""
 msgid "Write your answer first."
 msgstr "请先写下您的回复。"
 
-#: src/components/common/Assistant/index.tsx:159
+#: src/components/common/Assistant/index.tsx:326
 msgid "Write your answer…"
 msgstr "填写你的回答…"
 
@@ -15995,7 +16159,7 @@ msgstr "填写你的回答…"
 msgid "Write your message here..."
 msgstr "请在此输入您的消息..."
 
-#: src/components/common/Assistant/index.tsx:159
+#: src/components/common/Assistant/index.tsx:326
 msgid "Write your request…"
 msgstr ""
 
@@ -16437,7 +16601,7 @@ msgstr "您的付款未成功。请重试。"
 msgid "Your PDF was rebuilt. Read it over before linking it to an event."
 msgstr "您的 PDF 已重建。在关联到活动之前请先检查。"
 
-#: src/components/common/Assistant/assistant.ts:250
+#: src/components/common/Assistant/assistant.ts:289
 msgid "your profile"
 msgstr ""
 
@@ -16449,7 +16613,7 @@ msgstr "你的问题"
 msgid "Your refund is processing."
 msgstr "您的退款正在处理中。"
 
-#: src/components/common/Assistant/index.tsx:160
+#: src/components/common/Assistant/index.tsx:327
 msgid "Your request"
 msgstr ""
 

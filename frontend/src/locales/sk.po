@@ -107,7 +107,7 @@ msgstr "{0} úspešne <0>odhlásený</0>"
 msgid "{0} achievements unlocked!"
 msgstr ""
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:764
+#: src/components/routes/product-widget/SelectProducts/index.tsx:784
 msgid "{0} available"
 msgstr "{0} dostupných"
 
@@ -129,7 +129,7 @@ msgstr "{0} zostáva"
 msgid "{0} orders"
 msgstr "{0} objednávok"
 
-#: src/components/common/Assistant/index.tsx:113
+#: src/components/common/Assistant/index.tsx:249
 msgid "{0} requests left today"
 msgstr ""
 
@@ -137,7 +137,7 @@ msgstr ""
 msgid "{0} signs before coming in"
 msgstr ""
 
-#: src/components/common/Assistant/Answer.tsx:126
+#: src/components/common/Assistant/Answer.tsx:136
 msgid "{0} steps"
 msgstr ""
 
@@ -145,7 +145,7 @@ msgstr ""
 #: src/components/routes/organizer/Events/index.tsx:123
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:157
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:165
-#: src/components/routes/product-widget/SelectProducts/index.tsx:420
+#: src/components/routes/product-widget/SelectProducts/index.tsx:421
 msgid "{0} tickets"
 msgstr "{0} lístkov"
 
@@ -378,6 +378,43 @@ msgstr "{minutes} minút a {seconds} sekúnd"
 msgid "{minutes}:{seconds} /km"
 msgstr "{minutes}:{seconds} /km"
 
+#: src/components/common/Assistant/attachments.ts:291
+msgid "{name}: nothing to use in this ZIP (images, PDF, Word or text)."
+msgstr ""
+
+#: src/components/common/Assistant/attachments.ts:264
+#: src/components/common/Assistant/attachments.ts:286
+msgid "{name}: this file can't be opened."
+msgstr ""
+
+#: src/components/common/Assistant/attachments.ts:219
+msgid "{name}: this file has no text to read."
+msgstr ""
+
+#: src/components/common/Assistant/attachments.ts:193
+msgid "{name}: this image can't be read here. Export it as JPEG or PNG."
+msgstr ""
+
+#: src/components/common/Assistant/attachments.ts:154
+msgid "{name}: this image is too large (30 MB at most)."
+msgstr ""
+
+#: src/components/common/Assistant/attachments.ts:202
+msgid "{name}: this PDF is too large (10 MB at most)."
+msgstr ""
+
+#: src/components/common/Assistant/attachments.ts:222
+msgid "{name}: this text is too long. Keep only the useful part."
+msgstr ""
+
+#: src/components/common/Assistant/attachments.ts:311
+msgid "{name}: this type of file isn't supported. Send images, PDF, Word, text or a ZIP."
+msgstr ""
+
+#: src/components/common/Assistant/attachments.ts:273
+msgid "{name}: this ZIP is too large (100 MB at most)."
+msgstr ""
+
 #: src/components/modals/TransferTicketModal/index.tsx:150
 msgid "{newName} receives the ticket by email."
 msgstr ""
@@ -476,6 +513,10 @@ msgstr ""
 msgid "{sold} sold"
 msgstr "Predané: {sold}"
 
+#: src/components/modals/ReuseProductsModal/index.tsx:245
+msgid "{sold} sold last time"
+msgstr "Naposledy predaných: {sold}"
+
 #: src/components/routes/organizer/Reports/reportPanels.tsx:249
 msgid "{sold} tickets"
 msgstr ""
@@ -540,15 +581,15 @@ msgstr ""
 msgid "+ Add another address"
 msgstr ""
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:621
+#: src/components/routes/product-widget/SelectProducts/index.tsx:622
 msgid "+ Security deposit of {0} per unit, sent separately and returned after the event"
 msgstr "+ Kaucia {0} za kus, posiela sa samostatne a vracia sa po podujatí"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:682
+#: src/components/routes/product-widget/SelectProducts/index.tsx:685
 msgid "+ service fees"
 msgstr ""
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:682
+#: src/components/routes/product-widget/SelectProducts/index.tsx:685
 msgid "+ taxes and fees"
 msgstr ""
 
@@ -588,13 +629,13 @@ msgstr "1 hodinu pred udalosťou"
 msgid "1 outing this year"
 msgstr ""
 
-#: src/components/common/Assistant/Answer.tsx:126
+#: src/components/common/Assistant/Answer.tsx:136
 msgid "1 step"
 msgstr ""
 
 #: src/components/layouts/EventHomepage/StickyBuyBar/index.tsx:123
 #: src/components/routes/my-tickets/index.tsx:85
-#: src/components/routes/product-widget/SelectProducts/index.tsx:419
+#: src/components/routes/product-widget/SelectProducts/index.tsx:420
 msgid "1 ticket"
 msgstr "1 lístok"
 
@@ -796,7 +837,7 @@ msgstr "Malý tím z Quebecu, pripravený pomôcť ti spustiť tvoje prvé poduj
 msgid "A standard tax, like VAT or GST"
 msgstr "Štandardná daň, napríklad DPH alebo GST"
 
-#: src/components/routes/event/products.tsx:54
+#: src/components/routes/event/products.tsx:56
 msgid "A ticket gives access to the event. A product (e.g. a t-shirt) is sold on its own, as an extra, at checkout."
 msgstr ""
 
@@ -869,7 +910,7 @@ msgstr "Akceptované vstupenky"
 msgid "Access to the event"
 msgstr "Prístup na udalosť"
 
-#: src/components/common/Assistant/assistant.ts:251
+#: src/components/common/Assistant/assistant.ts:290
 msgid "account"
 msgstr ""
 
@@ -996,7 +1037,7 @@ msgid "Activity ended"
 msgstr "Aktivita skončila"
 
 #: src/components/routes/event/EventDashboard/SetupCard.tsx:84
-#: src/components/routes/event/products.tsx:96
+#: src/components/routes/event/products.tsx:103
 msgid "Add"
 msgstr "Pridať"
 
@@ -1030,7 +1071,7 @@ msgstr "Pridať sieť"
 #: src/components/common/ProductsTable/index.tsx:101
 #: src/components/common/ProductsTable/index.tsx:208
 #: src/components/modals/CreateProductModal/index.tsx:91
-#: src/components/routes/event/products.tsx:88
+#: src/components/routes/event/products.tsx:95
 msgid "Add a product"
 msgstr "Pridať produkt"
 
@@ -1048,7 +1089,7 @@ msgstr "Pridajte trasu v « Trasách », aby ste videli, ako ďaleko je každý 
 #: src/components/modals/CreateProductModal/index.tsx:91
 #: src/components/routes/event/EventDashboard/SetupCard.tsx:82
 #: src/components/routes/event/EventDashboard/SetupCard.tsx:159
-#: src/components/routes/event/products.tsx:91
+#: src/components/routes/event/products.tsx:98
 msgid "Add a ticket"
 msgstr "Pridať lístok"
 
@@ -1096,6 +1137,10 @@ msgstr "Pridajte DEHORS na plochu"
 msgid "Add description"
 msgstr "Pridať popis"
 
+#: src/components/common/Assistant/index.tsx:278
+msgid "Add my logo, my photos or my brand kit"
+msgstr ""
+
 #: src/components/common/HeadingCard/index.tsx:27
 msgid "Add New"
 msgstr "Pridať nové"
@@ -1122,6 +1167,11 @@ msgstr "Pridať súbory PDF"
 
 #: src/components/routes/event/HomepageDesigner/GalleryPicker.tsx:116
 msgid "Add photos"
+msgstr ""
+
+#: src/components/common/Assistant/index.tsx:345
+#: src/components/common/Assistant/index.tsx:345
+msgid "Add photos or files"
 msgstr ""
 
 #: src/components/common/QuestionsTable/index.tsx:171
@@ -1184,9 +1234,10 @@ msgstr "Pridať do Peňaženky Google"
 msgid "Add to my draft"
 msgstr "Pridať do môjho konceptu"
 
+#: src/components/modals/ReuseProductsModal/index.tsx:285
 #: src/components/routes/event/Courses/CourseMaker.tsx:1362
 msgid "Add to the event"
-msgstr ""
+msgstr "Pridať do podujatia"
 
 #: src/components/routes/product-widget/CollectInformation/OrderAddOns/index.tsx:87
 msgid "Add to your order"
@@ -1218,6 +1269,10 @@ msgstr "Pripočítajú sa k cene vybraných produktov vo všetkých vašich podu
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:165
 msgid "Added to your draft. Check the preview, then publish."
 msgstr "Pridané do konceptu. Skontrolujte náhľad a potom zverejnite."
+
+#: src/components/modals/ReuseProductsModal/index.tsx:133
+msgid "Added to your event"
+msgstr "Pridané do vášho podujatia"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:819
 msgid "Additional Information"
@@ -1313,7 +1368,7 @@ msgstr "Predaje partnera nebudú sledované. Tým sa partner deaktivuje."
 msgid "Affiliate updated successfully"
 msgstr "Partner bol úspešne aktualizovaný"
 
-#: src/components/common/Assistant/assistant.ts:245
+#: src/components/common/Assistant/assistant.ts:284
 msgid "affiliates"
 msgstr ""
 
@@ -1520,6 +1575,10 @@ msgstr "Už máte účet? <0>{0}</0>"
 msgid "Already have your ticket? Open it from your confirmation email and join with the code {inviteCode}."
 msgstr "Už máte lístok? Otvorte ho z potvrdzovacieho e-mailu a pripojte sa pomocou kódu {inviteCode}."
 
+#: src/components/modals/ReuseProductsModal/index.tsx:207
+msgid "Already in this event"
+msgstr "Už je v tomto podujatí"
+
 #: src/components/modals/RefundOrderModal/index.tsx:85
 msgid "Already Refunded"
 msgstr "Už vrátené"
@@ -1676,7 +1735,7 @@ msgstr "Vzhľad"
 msgid "Application Fees Configuration"
 msgstr "Konfigurácia poplatkov aplikácie"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:801
+#: src/components/routes/product-widget/SelectProducts/index.tsx:821
 msgid "applied"
 msgstr "použité"
 
@@ -1703,7 +1762,7 @@ msgstr "Platí pre 1 produkt"
 msgid "Apply"
 msgstr "Použiť"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:848
+#: src/components/routes/product-widget/SelectProducts/index.tsx:868
 msgid "Apply Promo Code"
 msgstr "Použiť promo kód"
 
@@ -1711,11 +1770,11 @@ msgstr "Použiť promo kód"
 msgid "Apply this {type} to all new products"
 msgstr "Použiť tento {type} na všetky nové produkty"
 
-#: src/components/common/Assistant/Answer.tsx:159
+#: src/components/common/Assistant/Answer.tsx:170
 msgid "Approve"
 msgstr ""
 
-#: src/components/common/Assistant/Answer.tsx:188
+#: src/components/common/Assistant/Answer.tsx:199
 msgid "Approve all ({0})"
 msgstr ""
 
@@ -1914,8 +1973,8 @@ msgid "Ask for name and email for each ticket purchased"
 msgstr "Požiadať o meno a e-mail pre každý zakúpený lístok"
 
 #: src/components/common/Assistant/index.tsx:140
-msgid "Ask me to look something up in your ticketing or to change it. I show you every change before making it."
-msgstr ""
+#~ msgid "Ask me to look something up in your ticketing or to change it. I show you every change before making it."
+#~ msgstr ""
 
 #: src/components/forms/QuestionForm/index.tsx:85
 msgid "Ask once per order"
@@ -1957,9 +2016,8 @@ msgstr "Priradená konfigurácia"
 msgid "Assigned Tier"
 msgstr "Priradená úroveň"
 
-#: src/components/common/Assistant/index.tsx:107
-#: src/components/common/Assistant/index.tsx:111
-#: src/components/common/Assistant/index.tsx:191
+#: src/components/common/Assistant/index.tsx:245
+#: src/components/common/Assistant/index.tsx:247
 #: src/components/layouts/Admin/index.tsx:28
 #: src/components/layouts/AppLayout/MobileNav/index.tsx:249
 msgid "Assistant"
@@ -2105,7 +2163,7 @@ msgstr "Lístok účastníka"
 msgid "Attendee's ticket not included in this list"
 msgstr "Lístok účastníka nie je zahrnutý v tomto zozname"
 
-#: src/components/common/Assistant/assistant.ts:237
+#: src/components/common/Assistant/assistant.ts:276
 msgid "attendees"
 msgstr ""
 
@@ -2257,9 +2315,10 @@ msgid "B"
 msgstr ""
 
 #: src/components/modals/PostponeEventModal/index.tsx:245
+#: src/components/modals/ReuseProductsModal/index.tsx:283
 #: src/components/modals/TransferTicketModal/index.tsx:157
 msgid "Back"
-msgstr ""
+msgstr "Späť"
 
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:128
 msgid "Back to Accounts"
@@ -2716,7 +2775,7 @@ msgctxt "waitlist filter"
 msgid "Cancelled"
 msgstr "Zrušené"
 
-#: src/components/common/Assistant/Answer.tsx:110
+#: src/components/common/Assistant/Answer.tsx:120
 msgid "Cancelled: nothing changed."
 msgstr ""
 
@@ -2748,7 +2807,7 @@ msgstr "Priradenie kapacity bolo úspešne vytvorené"
 msgid "Capacity Assignment deleted successfully"
 msgstr "Priradenie kapacity bolo úspešne odstránené"
 
-#: src/components/common/Assistant/assistant.ts:244
+#: src/components/common/Assistant/assistant.ts:283
 msgid "capacity assignments"
 msgstr ""
 
@@ -2794,6 +2853,18 @@ msgstr ""
 msgid "Change"
 msgstr ""
 
+#: src/components/common/Assistant/Answer.tsx:100
+msgid "Change in progress"
+msgstr ""
+
+#: src/components/common/Assistant/Answer.tsx:98
+msgid "Change made"
+msgstr ""
+
+#: src/components/common/Assistant/Answer.tsx:100
+msgid "Change not made"
+msgstr ""
+
 #: src/components/routes/profile/ManageProfile/index.tsx:263
 msgid "Change password"
 msgstr "Zmeniť heslo"
@@ -2802,7 +2873,7 @@ msgstr "Zmeniť heslo"
 msgid "Change the text of this email. The automatic info is filled in when it is sent."
 msgstr "Upravte text tohto e-mailu. Automatické údaje sa doplnia pri odoslaní."
 
-#: src/components/common/Assistant/Answer.tsx:149
+#: src/components/common/Assistant/Answer.tsx:95
 msgid "Change to approve"
 msgstr ""
 
@@ -2867,6 +2938,10 @@ msgstr ""
 msgid "Check out this event!"
 msgstr "Pozrite si túto udalosť!"
 
+#: src/components/modals/ReuseProductsModal/index.tsx:310
+msgid "Check the price and the quantity. Your past events do not change."
+msgstr "Skontrolujte cenu a množstvo. Vaše minulé podujatia sa nezmenia."
+
 #: src/components/routes/my-tickets/index.tsx:515
 msgid "Check your connection, then try again. Your link still works."
 msgstr ""
@@ -2914,7 +2989,7 @@ msgstr "Zoznam odbavení bol úspešne odstránený"
 msgid "Check-in list not found"
 msgstr "Zoznam odbavení nenájdený"
 
-#: src/components/common/Assistant/assistant.ts:243
+#: src/components/common/Assistant/assistant.ts:282
 msgid "check-in lists"
 msgstr ""
 
@@ -3105,8 +3180,6 @@ msgstr "Kliknite na kopírovanie"
 msgid "Climb"
 msgstr "Stúpanie"
 
-#: src/components/common/Assistant/index.tsx:122
-#: src/components/common/Assistant/index.tsx:122
 #: src/components/common/AttendeeCheckInTable/PermissionDeniedMessage.tsx:27
 #: src/components/common/CookieConsentBanner/index.tsx:145
 #: src/components/common/DehorsPopup/index.tsx:27
@@ -3129,8 +3202,8 @@ msgstr "Stúpanie"
 msgid "Close"
 msgstr "Zavrieť"
 
-#: src/components/common/Assistant/index.tsx:191
-#: src/components/common/Assistant/index.tsx:192
+#: src/components/common/Assistant/index.tsx:258
+#: src/components/common/Assistant/index.tsx:258
 msgid "Close the assistant"
 msgstr ""
 
@@ -3490,8 +3563,9 @@ msgstr ""
 #: src/components/common/WidgetEditor/index.tsx:221
 #: src/components/layouts/EventHomepage/StickyBuyBar/index.tsx:115
 #: src/components/modals/PostponeEventModal/index.tsx:213
+#: src/components/modals/ReuseProductsModal/index.tsx:225
 #: src/components/modals/TransferTicketModal/index.tsx:206
-#: src/components/routes/product-widget/SelectProducts/index.tsx:434
+#: src/components/routes/product-widget/SelectProducts/index.tsx:435
 #: src/components/routes/welcome/index.tsx:258
 #: src/components/routes/welcome/index.tsx:485
 msgid "Continue"
@@ -3506,7 +3580,7 @@ msgstr "Text tlačidla Pokračovať"
 msgid "Continue Setup"
 msgstr "Pokračovať v nastavení"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:519
+#: src/components/routes/product-widget/SelectProducts/index.tsx:520
 msgid "Continue to Checkout"
 msgstr "Pokračovať na pokladňu"
 
@@ -3733,7 +3807,7 @@ msgstr "Vytvoriť {0}"
 msgid "Create {0} Template"
 msgstr "Vytvoriť šablónu {0}"
 
-#: src/components/common/Assistant/index.tsx:42
+#: src/components/common/Assistant/index.tsx:77
 msgid "Create a 15% promo code for my next event."
 msgstr ""
 
@@ -4169,7 +4243,7 @@ msgstr "kalendári DEHORS"
 msgid "Dehors Contributions"
 msgstr "Príspevky Dehors"
 
-#: src/components/common/Assistant/Answer.tsx:159
+#: src/components/common/Assistant/Answer.tsx:170
 #: src/components/common/ProductsTable/ProductRow.tsx:241
 #: src/components/common/PromoCodeTable/index.tsx:74
 #: src/components/common/QuestionsTable/index.tsx:119
@@ -4267,7 +4341,7 @@ msgstr "Odstráni podujatie, jeho vstupenky a históriu. Nedá sa to vrátiť sp
 msgid "Deletes the page, the events, the orders and the history. This cannot be undone."
 msgstr ""
 
-#: src/components/common/Assistant/Answer.tsx:149
+#: src/components/common/Assistant/Answer.tsx:95
 msgid "Deletion to approve"
 msgstr ""
 
@@ -4288,7 +4362,7 @@ msgstr "Kaucia aktualizovaná"
 msgid "Deposit: {0}. Return the difference to the participant."
 msgstr "Kaucia: {0}. Rozdiel vráťte účastníkovi."
 
-#: src/components/common/Assistant/assistant.ts:255
+#: src/components/common/Assistant/assistant.ts:294
 msgid "deposits"
 msgstr ""
 
@@ -4402,7 +4476,7 @@ msgstr ""
 msgid "Discover events"
 msgstr ""
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:536
+#: src/components/routes/product-widget/SelectProducts/index.tsx:537
 msgid "Dismiss this message"
 msgstr "Zamietnuť túto správu"
 
@@ -4492,7 +4566,7 @@ msgstr "Suma daru"
 msgid "Donation link"
 msgstr "Odkaz na darovanie"
 
-#: src/components/common/Assistant/Answer.tsx:108
+#: src/components/common/Assistant/Answer.tsx:118
 #: src/components/common/DateTimeField/index.tsx:165
 #: src/components/modals/CreateOrganizerWebhookModal/index.tsx:72
 #: src/components/modals/CreateWebhookModal/index.tsx:72
@@ -4623,6 +4697,10 @@ msgstr ""
 
 #: src/components/routes/event/Courses/CourseMaker.tsx:1175
 msgid "Draw it myself"
+msgstr ""
+
+#: src/components/common/Assistant/index.tsx:325
+msgid "Drop your files here"
 msgstr ""
 
 #: src/components/common/QuestionsTable/index.tsx:55
@@ -5026,7 +5104,7 @@ msgstr "Náhľad e-mailu"
 msgid "Email saved"
 msgstr "E-mail uložený"
 
-#: src/components/common/Assistant/assistant.ts:254
+#: src/components/common/Assistant/assistant.ts:293
 msgid "email templates"
 msgstr ""
 
@@ -5230,7 +5308,7 @@ msgid "Enter unique affiliate code"
 msgstr "Zadajte jedinečný partnerský kód"
 
 #: src/components/common/InlineOrderSummary/index.tsx:176
-#: src/components/routes/product-widget/SelectProducts/index.tsx:836
+#: src/components/routes/product-widget/SelectProducts/index.tsx:856
 msgid "Enter your code"
 msgstr "Zadajte svoj kód"
 
@@ -5455,7 +5533,7 @@ msgstr "Udalosť aktualizovaná"
 msgid "Event:"
 msgstr ""
 
-#: src/components/common/Assistant/assistant.ts:234
+#: src/components/common/Assistant/assistant.ts:273
 msgid "events"
 msgstr ""
 
@@ -5951,7 +6029,7 @@ msgstr "Poplatky"
 msgid "Fees Bypassed"
 msgstr "Poplatky obídené"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:423
+#: src/components/routes/product-widget/SelectProducts/index.tsx:424
 msgid "Fees calculated at the next step"
 msgstr "Poplatky sa vypočítajú v ďalšom kroku"
 
@@ -6157,11 +6235,11 @@ msgstr "Zabudli ste heslo?"
 #: src/components/common/OrderSummary/index.tsx:99
 #: src/components/common/ProductsTable/ProductRow.tsx:37
 #: src/components/layouts/EventHomepage/StickyBuyBar/index.tsx:160
-#: src/components/layouts/OrganizerHomepage/EventCard/index.tsx:64
+#: src/components/layouts/OrganizerHomepage/EventCard/index.tsx:63
 #: src/components/routes/product-widget/CollectInformation/OrderAddOns/index.tsx:33
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:93
 #: src/components/routes/product-widget/OrderSummaryAndProducts/OtherEvents/index.tsx:27
-#: src/components/routes/product-widget/SelectProducts/index.tsx:114
+#: src/components/routes/product-widget/SelectProducts/index.tsx:115
 #: src/components/routes/product-widget/SelectProducts/Prices/Sized/index.tsx:28
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:53
 msgid "Free"
@@ -6320,7 +6398,7 @@ msgstr "Darček"
 msgid "GitHub"
 msgstr "GitHub"
 
-#: src/components/common/Assistant/Answer.tsx:171
+#: src/components/common/Assistant/Answer.tsx:182
 msgid "Give up"
 msgstr "Vzdať sa"
 
@@ -6443,8 +6521,8 @@ msgid "Hat Trick"
 msgstr "Hetrik"
 
 #: src/components/common/InlineOrderSummary/index.tsx:170
-#: src/components/routes/product-widget/SelectProducts/index.tsx:819
-#: src/components/routes/product-widget/SelectProducts/index.tsx:827
+#: src/components/routes/product-widget/SelectProducts/index.tsx:839
+#: src/components/routes/product-widget/SelectProducts/index.tsx:847
 msgid "Have a promo code?"
 msgstr "Máte promo kód?"
 
@@ -6480,7 +6558,7 @@ msgstr "Dobrý deň {name},"
 msgid "hello@awesome-events.com"
 msgstr "hello@awesome-events.com"
 
-#: src/components/layouts/AppLayout/index.tsx:86
+#: src/components/layouts/AppLayout/index.tsx:94
 #: src/components/routes/help/HelpGuide.tsx:32
 #: src/components/routes/help/index.tsx:36
 msgid "Help center"
@@ -6533,8 +6611,8 @@ msgstr "Skryté otázky sú viditeľné iba pre organizátora udalosti, nie pre 
 #: src/components/routes/event/EventDashboard/SetupCard.tsx:130
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:444
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:445
-#: src/components/routes/product-widget/SelectProducts/index.tsx:557
-#: src/components/routes/product-widget/SelectProducts/index.tsx:649
+#: src/components/routes/product-widget/SelectProducts/index.tsx:558
+#: src/components/routes/product-widget/SelectProducts/index.tsx:650
 msgid "Hide"
 msgstr "Skryť"
 
@@ -6562,7 +6640,7 @@ msgstr ""
 msgid "Hide this category?"
 msgstr "Skryť túto kategóriu?"
 
-#: src/components/routes/event/products.tsx:57
+#: src/components/routes/event/products.tsx:59
 msgid "Hide this explanation"
 msgstr ""
 
@@ -6616,7 +6694,7 @@ msgstr "Homer"
 msgid "Hover over a ticket to show its QR code."
 msgstr ""
 
-#: src/components/common/Assistant/index.tsx:40
+#: src/components/common/Assistant/index.tsx:75
 msgid "How are ticket sales going for my next event?"
 msgstr ""
 
@@ -6636,6 +6714,11 @@ msgstr ""
 #: src/components/routes/landing/index.tsx:1141
 msgid "How it works"
 msgstr "Ako to funguje"
+
+#: src/components/modals/ReuseProductsModal/index.tsx:254
+#: src/components/modals/ReuseProductsModal/index.tsx:261
+msgid "How many this time?"
+msgstr "Koľko tentoraz?"
 
 #: src/components/forms/PromoCodeForm/index.tsx:114
 msgid "How many times can this code be used?"
@@ -6740,7 +6823,7 @@ msgstr "Ikona"
 msgid "If {name} answers back, it arrives at {organizerEmail}."
 msgstr "Ak {name} odpíše, odpoveď príde na {organizerEmail}."
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:496
+#: src/components/routes/product-widget/SelectProducts/index.tsx:497
 msgid "If a new tab did not open automatically, please click the button below to continue to checkout."
 msgstr "Ak sa nová karta neotvorila automaticky, kliknite na tlačidlo nižšie a pokračujte na pokladňu."
 
@@ -6789,7 +6872,7 @@ msgstr "URL obrázka"
 msgid "Image, description and color."
 msgstr "Obrázok, popis a farba."
 
-#: src/components/common/Assistant/assistant.ts:256
+#: src/components/common/Assistant/assistant.ts:295
 msgid "images"
 msgstr ""
 
@@ -7092,8 +7175,12 @@ msgid "It knows Billetterie Dehors and can read your events and orders. Sign in 
 msgstr "Pozná Billetterie Dehors a môže čítať tvoje podujatia a objednávky. Prihlás sa do svojho organizátorského účtu a opýtaj sa ho."
 
 #: src/components/routes/help/AskAssistant.tsx:113
-msgid "It knows Billetterie Dehors and your account: it reads your events and orders, and only changes something once you approve it."
-msgstr "Pozná Billetterie Dehors aj tvoj účet: číta tvoje podujatia a objednávky a niečo zmení až po tvojom schválení."
+msgid "It knows Billetterie Dehors and your account: it reads your events and orders and makes the changes you ask for. For money, emails and deletions, it asks you first."
+msgstr ""
+
+#: src/components/routes/help/AskAssistant.tsx:113
+#~ msgid "It knows Billetterie Dehors and your account: it reads your events and orders, and only changes something once you approve it."
+#~ msgstr "Pozná Billetterie Dehors aj tvoj účet: číta tvoje podujatia a objednávky a niečo zmení až po tvojom schválení."
 
 #: src/components/routes/partner/index.tsx:107
 msgid "It may have been revoked. Ask the organizer for a new link."
@@ -7673,7 +7760,7 @@ msgstr ""
 msgid "Looking for your tickets?"
 msgstr "Hľadáte svoje vstupenky?"
 
-#: src/components/common/Assistant/Answer.tsx:138
+#: src/components/common/Assistant/Answer.tsx:148
 msgid "Looking…"
 msgstr ""
 
@@ -7901,7 +7988,7 @@ msgstr "Správa odoslaná"
 msgid "Message to the participants"
 msgstr ""
 
-#: src/components/common/Assistant/assistant.ts:242
+#: src/components/common/Assistant/assistant.ts:281
 msgid "messages"
 msgstr ""
 
@@ -7941,6 +8028,7 @@ msgid "Minimum per order"
 msgstr "Minimum na objednávku"
 
 #: src/components/forms/ProductForm/index.tsx:298
+#: src/components/modals/ReuseProductsModal/index.tsx:164
 msgid "Minimum Price"
 msgstr "Minimálna cena"
 
@@ -8209,8 +8297,8 @@ msgstr "Nikdy"
 msgid "New Brunswick"
 msgstr "Nový Brunswick"
 
-#: src/components/common/Assistant/index.tsx:117
-#: src/components/common/Assistant/index.tsx:117
+#: src/components/common/Assistant/index.tsx:253
+#: src/components/common/Assistant/index.tsx:253
 #: src/components/routes/help/AskAssistant.tsx:143
 msgid "New conversation"
 msgstr ""
@@ -8493,6 +8581,7 @@ msgid "No invoice"
 msgstr "Žiadna faktúra"
 
 #: src/components/forms/ProductForm/index.tsx:416
+#: src/components/modals/ReuseProductsModal/index.tsx:271
 #: src/components/routes/event/Settings/cards/WaitlistCard.tsx:70
 msgid "No limit"
 msgstr "Bez limitu"
@@ -8563,6 +8652,10 @@ msgstr "Zatiaľ nikto z účastníkov nezdieľa svoju polohu. Robia to zo svojho
 msgid "No past events"
 msgstr "Žiadne minulé udalosti"
 
+#: src/components/modals/ReuseProductsModal/index.tsx:298
+msgid "No past products yet. The ones from your other events will show up here."
+msgstr "Zatiaľ žiadne minulé produkty. Zobrazia sa tu produkty z vašich ostatných podujatí."
+
 #: src/components/routes/product-widget/Payment/index.tsx:198
 msgid "No payment methods are currently available. Please contact the event organizer for assistance."
 msgstr "Momentálne nie sú dostupné žiadne platobné metódy. Kontaktujte organizátora udalosti."
@@ -8579,6 +8672,10 @@ msgstr "Žiadne populárne udalosti za posledných 14 dní"
 #: src/components/modals/ManageAttendeeModal/index.tsx:177
 msgid "No product associated with this attendee."
 msgstr "S týmto účastníkom nie je spojený žiadny produkt."
+
+#: src/components/modals/ReuseProductsModal/index.tsx:223
+msgid "No product found."
+msgstr "Nenašiel sa žiadny produkt."
 
 #: src/components/common/ProductSelector/index.tsx:34
 msgid "No products available for selection"
@@ -9106,11 +9203,13 @@ msgid "Only {0} can use this link."
 msgstr "Tento odkaz môže použiť len {0}."
 
 #: src/components/layouts/OrganizerHomepage/EventCard/index.tsx:94
-#: src/components/routes/product-widget/SelectProducts/index.tsx:678
+#: src/components/routes/product-widget/SelectProducts/index.tsx:681
+#: src/components/routes/product-widget/SelectProducts/index.tsx:732
 msgid "Only {count} spots left"
 msgstr "Zostáva iba {count} miest"
 
 #: src/components/layouts/OrganizerHomepage/EventCard/index.tsx:94
+#: src/components/routes/product-widget/SelectProducts/index.tsx:732
 msgid "Only 1 spot left"
 msgstr "Zostáva iba 1 miesto"
 
@@ -9186,8 +9285,8 @@ msgid "Open Stripe Dashboard"
 msgstr "Otvoriť Stripe Dashboard"
 
 #: src/components/common/Assistant/index.tsx:192
-msgid "Open the assistant"
-msgstr ""
+#~ msgid "Open the assistant"
+#~ msgstr ""
 
 #: src/components/routes/welcome/index.tsx:514
 msgid "Open the draft"
@@ -9206,7 +9305,7 @@ msgstr "Otvoriť skener"
 msgid "Opening"
 msgstr "Otvorenie"
 
-#: src/components/common/Assistant/useAssistantConversation.ts:157
+#: src/components/common/Assistant/useAssistantConversation.ts:176
 msgid "Opening {path}"
 msgstr ""
 
@@ -9442,7 +9541,7 @@ msgstr "Objednávka bola úspešne aktualizovaná"
 msgid "Order was cancelled"
 msgstr "Objednávka bola zrušená"
 
-#: src/components/common/Assistant/assistant.ts:236
+#: src/components/common/Assistant/assistant.ts:275
 msgid "orders"
 msgstr ""
 
@@ -9584,7 +9683,7 @@ msgstr "Aktualizácia stavu organizátora zlyhala. Skúste to neskôr."
 msgid "Organizer status updated"
 msgstr "Stav organizátora aktualizovaný"
 
-#: src/components/common/Assistant/assistant.ts:235
+#: src/components/common/Assistant/assistant.ts:274
 msgid "organizers"
 msgstr ""
 
@@ -10190,7 +10289,7 @@ msgstr "Skontrolujte e-mail na potvrdenie e-mailovej adresy"
 msgid "Please contact the organizer, or try again later."
 msgstr ""
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:487
+#: src/components/routes/product-widget/SelectProducts/index.tsx:488
 msgid "Please continue in the new tab"
 msgstr "Pokračujte na novej karte"
 
@@ -10249,7 +10348,7 @@ msgstr "Vyberte rozsah dátumov"
 msgid "Please select an image."
 msgstr "Vyberte obrázok."
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:368
+#: src/components/routes/product-widget/SelectProducts/index.tsx:369
 msgid "Please select at least one product"
 msgstr "Vyberte aspoň jeden produkt"
 
@@ -10398,6 +10497,7 @@ msgstr ""
 #: src/components/forms/ProductForm/index.tsx:75
 #: src/components/forms/ProductForm/index.tsx:298
 #: src/components/forms/ProductForm/SizedProductForm.tsx:95
+#: src/components/modals/ReuseProductsModal/index.tsx:164
 msgid "Price"
 msgstr "Cena"
 
@@ -10477,7 +10577,7 @@ msgstr "Spracováva sa..."
 #: src/components/forms/ProductForm/index.tsx:251
 #: src/components/modals/ManageAttendeeModal/index.tsx:119
 #: src/components/modals/OfferWaitlistModal/index.tsx:159
-#: src/components/routes/event/products.tsx:106
+#: src/components/routes/event/products.tsx:113
 #: src/components/routes/event/Reports/ProductSalesReport/index.tsx:21
 #: src/components/routes/organizer/Reports/reportPanels.tsx:407
 msgid "Product"
@@ -10560,7 +10660,7 @@ msgstr ""
 msgid "Profile updated successfully"
 msgstr "Profil bol úspešne aktualizovaný"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:309
+#: src/components/routes/product-widget/SelectProducts/index.tsx:310
 msgid "Promo {promo_code} code applied"
 msgstr "Promo kód {promo_code} bol uplatnený"
 
@@ -10592,7 +10692,7 @@ msgstr "Promo kód bol odstránený"
 msgid "Promo code usage and discount breakdown"
 msgstr "Použitie promo kódu a rozklad zliav"
 
-#: src/components/common/Assistant/assistant.ts:240
+#: src/components/common/Assistant/assistant.ts:279
 msgid "promo codes"
 msgstr ""
 
@@ -10737,7 +10837,7 @@ msgstr "Otázka je povinná"
 msgid "Question Title"
 msgstr "Názov otázky"
 
-#: src/components/common/Assistant/assistant.ts:241
+#: src/components/common/Assistant/assistant.ts:280
 msgid "questions"
 msgstr ""
 
@@ -10814,7 +10914,7 @@ msgstr "Čítať ďalej"
 msgid "Read the message"
 msgstr "Prečítať správu"
 
-#: src/components/common/Assistant/assistant.ts:229
+#: src/components/common/Assistant/assistant.ts:268
 msgid "Reading"
 msgstr ""
 
@@ -10823,12 +10923,16 @@ msgstr ""
 msgid "Reading the page… This can take up to 30 seconds."
 msgstr "Čítanie stránky… Môže to trvať až 30 sekúnd."
 
-#: src/components/common/Assistant/assistant.ts:259
+#: src/components/common/Assistant/assistant.ts:298
 msgid "Reading: {name}"
 msgstr ""
 
-#: src/components/common/Assistant/assistant.ts:259
+#: src/components/common/Assistant/assistant.ts:298
 msgid "Reading: report"
+msgstr ""
+
+#: src/components/common/Assistant/index.tsx:313
+msgid "Reading…"
 msgstr ""
 
 #: src/components/routes/landing/index.tsx:1129
@@ -11027,15 +11131,15 @@ msgstr "Vrátenia"
 msgid "Refunds until {deadline}"
 msgstr ""
 
-#: src/components/common/Assistant/Answer.tsx:161
+#: src/components/common/Assistant/Answer.tsx:172
 msgid "Refuse"
 msgstr ""
 
-#: src/components/common/Assistant/Answer.tsx:191
+#: src/components/common/Assistant/Answer.tsx:202
 msgid "Refuse all"
 msgstr ""
 
-#: src/components/common/Assistant/Answer.tsx:109
+#: src/components/common/Assistant/Answer.tsx:119
 msgid "Refused: nothing changed."
 msgstr ""
 
@@ -11088,19 +11192,24 @@ msgstr "Pripomienka týždeň vopred"
 msgid "Reminder the day before"
 msgstr "Pripomienka deň vopred"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:805
+#: src/components/routes/product-widget/SelectProducts/index.tsx:825
 msgid "remove"
 msgstr "odstrániť"
 
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:146
 #: src/components/common/WaitlistTable/index.tsx:97
 #: src/components/common/WaitlistTable/index.tsx:130
+#: src/components/modals/ReuseProductsModal/index.tsx:87
 #: src/components/routes/organizer/OrganizerHomepageDesigner/ImagesSection.tsx:82
 #: src/components/routes/organizer/OrganizerHomepageDesigner/SocialLinksSection.tsx:94
 #: src/components/routes/product-widget/CollectInformation/OrderAddOns/index.tsx:114
-#: src/components/routes/product-widget/SelectProducts/index.tsx:806
+#: src/components/routes/product-widget/SelectProducts/index.tsx:826
 msgid "Remove"
 msgstr "Odstrániť"
+
+#: src/components/modals/ReuseProductsModal/index.tsx:82
+msgid "Remove “{0}” from this list? It stays in its past events."
+msgstr "Odstrániť „{0}“ z tohto zoznamu? V minulých podujatiach zostane."
 
 #: src/components/routes/event/Teams/index.tsx:96
 msgid "Remove {fullName} from the team? Their ticket stays valid."
@@ -11115,10 +11224,19 @@ msgstr "Odstrániť {label}"
 msgid "Remove {memberName} from the team? Their ticket stays valid."
 msgstr "Odstrániť {memberName} z tímu? Jeho lístok zostáva platný."
 
+#: src/components/common/Assistant/index.tsx:49
+msgid "Remove {name}"
+msgstr ""
+
 #: src/components/routes/event/Teams/index.tsx:94
 #: src/components/routes/product-widget/AttendeeProductAndInformation/TeamCard.tsx:97
 msgid "Remove from the team"
 msgstr "Odstrániť z tímu"
+
+#: src/components/modals/ReuseProductsModal/index.tsx:216
+#: src/components/modals/ReuseProductsModal/index.tsx:216
+msgid "Remove from this list"
+msgstr "Odstrániť z tohto zoznamu"
 
 #: src/components/common/NumberSelector/index.tsx:90
 msgid "Remove one"
@@ -11219,6 +11337,7 @@ msgid "Requested at payment."
 msgstr "Vyžaduje sa pri platbe."
 
 #: src/components/common/QuestionsTable/index.tsx:91
+#: src/components/modals/ReuseProductsModal/index.tsx:99
 #: src/components/routes/organizer/Documents/DocumentEditor/index.tsx:683
 msgid "Required"
 msgstr "Povinné"
@@ -11360,7 +11479,7 @@ msgstr "Zadržať kauciu"
 msgid "Retained"
 msgstr "Zadržaná"
 
-#: src/components/common/Assistant/Answer.tsx:169
+#: src/components/common/Assistant/Answer.tsx:180
 #: src/components/routes/admin/FailedJobs/index.tsx:199
 msgid "Retry"
 msgstr "Zopakovať"
@@ -11392,6 +11511,12 @@ msgstr "Vrátiť sa na stránku udalosti"
 #: src/components/routes/event/Deposits/index.tsx:269
 msgid "Returned"
 msgstr "Vrátená"
+
+#: src/components/modals/ReuseProductsModal/index.tsx:306
+#: src/components/routes/event/products.tsx:91
+#: src/components/routes/event/products.tsx:117
+msgid "Reuse a past product"
+msgstr "Znova použiť minulý produkt"
 
 #: src/components/common/AffiliateTable/index.tsx:89
 #: src/components/common/EventCard/index.tsx:232
@@ -11675,6 +11800,11 @@ msgstr ""
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:166
 msgid "Search a name, an email, an order number or a bib"
 msgstr ""
+
+#: src/components/modals/ReuseProductsModal/index.tsx:184
+#: src/components/modals/ReuseProductsModal/index.tsx:185
+msgid "Search a product or an event"
+msgstr "Hľadať produkt alebo podujatie"
 
 #: src/components/routes/event/Teams/index.tsx:165
 msgid "Search a team or a participant"
@@ -12051,14 +12181,20 @@ msgstr "Predávaj svoj merch"
 msgid "Sell your merch with the tickets, handed over at the event."
 msgstr "Predávaj merch spolu so vstupenkami, odovzdaný na podujatí."
 
+#: src/components/layouts/OrganizerHomepage/EventCard/index.tsx:98
+#: src/components/routes/product-widget/SelectProducts/index.tsx:726
+#: src/components/routes/product-widget/SelectProducts/index.tsx:774
+msgid "Selling fast"
+msgstr "Rýchlo sa predáva"
+
 #: src/components/forms/ProductForm/index.tsx:509
 msgid "Selling fast 🔥"
 msgstr "Rýchlo sa predáva 🔥"
 
 #: src/components/common/Assistant/Answer.tsx:74
 #: src/components/common/Assistant/Answer.tsx:74
-#: src/components/common/Assistant/index.tsx:175
-#: src/components/common/Assistant/index.tsx:175
+#: src/components/common/Assistant/index.tsx:355
+#: src/components/common/Assistant/index.tsx:355
 #: src/components/common/TicketLookupCard/index.tsx:67
 #: src/components/routes/my-tickets/index.tsx:542
 #: src/components/routes/organizer/Messages/ReplyModal.tsx:111
@@ -12144,7 +12280,7 @@ msgstr "Odosiela sa"
 msgid "Sending..."
 msgstr "Odosielanie..."
 
-#: src/components/common/Assistant/Answer.tsx:107
+#: src/components/common/Assistant/Answer.tsx:117
 msgid "Sending…"
 msgstr ""
 
@@ -12218,7 +12354,7 @@ msgstr "Nastavte kauciu pri produkte a začnite prijímať kaucie na toto poduja
 msgid "Setting updated"
 msgstr "Nastavenie aktualizované"
 
-#: src/components/common/Assistant/assistant.ts:246
+#: src/components/common/Assistant/assistant.ts:285
 msgid "settings"
 msgstr ""
 
@@ -12320,8 +12456,8 @@ msgstr "Zobraziť {label} na mojej stránke"
 msgid "Show available product quantity"
 msgstr "Zobraziť dostupné množstvo produktu"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:557
-#: src/components/routes/product-widget/SelectProducts/index.tsx:648
+#: src/components/routes/product-widget/SelectProducts/index.tsx:558
+#: src/components/routes/product-widget/SelectProducts/index.tsx:649
 msgid "Show more"
 msgstr "Zobraziť viac"
 
@@ -12600,6 +12736,9 @@ msgstr "Niečo sa pokazilo. Skúste to neskôr."
 #: src/components/common/TicketLookupCard/index.tsx:29
 #: src/components/layouts/Event/index.tsx:75
 #: src/components/layouts/OrganizerLayout/index.tsx:222
+#: src/components/modals/ReuseProductsModal/index.tsx:85
+#: src/components/modals/ReuseProductsModal/index.tsx:137
+#: src/components/modals/ReuseProductsModal/index.tsx:292
 #: src/components/routes/event/LiveTracking/index.tsx:180
 #: src/components/routes/event/Teams/index.tsx:36
 #: src/components/routes/event/Teams/index.tsx:70
@@ -12617,7 +12756,7 @@ msgstr "Niečo sa pokazilo. Skúste to neskôr."
 msgid "Something went wrong. Please try again."
 msgstr "Niečo sa pokazilo. Skúste to znovu."
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:377
+#: src/components/routes/product-widget/SelectProducts/index.tsx:378
 msgid "Sorry, this promo code is not recognized"
 msgstr "Ľutujeme, tento promo kód nie je rozpoznaný"
 
@@ -12723,7 +12862,7 @@ msgstr ""
 msgid "State or Region"
 msgstr "Štát alebo región"
 
-#: src/components/common/Assistant/assistant.ts:247
+#: src/components/common/Assistant/assistant.ts:286
 msgid "statistics"
 msgstr ""
 
@@ -12801,8 +12940,8 @@ msgstr ""
 msgid "Still stuck? Write to us:"
 msgstr "Stále si nevieš rady? Napíš nám:"
 
-#: src/components/common/Assistant/index.tsx:170
-#: src/components/common/Assistant/index.tsx:170
+#: src/components/common/Assistant/index.tsx:350
+#: src/components/common/Assistant/index.tsx:350
 #: src/components/routes/help/AskAssistant.tsx:117
 msgid "Stop"
 msgstr ""
@@ -12825,7 +12964,7 @@ msgstr "Zastaviť zosobnenie"
 msgid "Stop sharing"
 msgstr "Prestať zdieľať"
 
-#: src/components/common/Assistant/Answer.tsx:196
+#: src/components/common/Assistant/Answer.tsx:207
 msgid "Stopped."
 msgstr ""
 
@@ -12910,7 +13049,7 @@ msgstr "Predmet:"
 
 #: src/components/common/InlineOrderSummary/index.tsx:203
 #: src/components/common/OrderSummary/index.tsx:41
-#: src/components/routes/product-widget/SelectProducts/index.tsx:418
+#: src/components/routes/product-widget/SelectProducts/index.tsx:419
 msgid "Subtotal"
 msgstr "Medzisúčet"
 
@@ -13125,7 +13264,7 @@ msgstr "Dane"
 msgid "Taxes and additional fees"
 msgstr "Dane a ďalšie poplatky"
 
-#: src/components/common/Assistant/assistant.ts:252
+#: src/components/common/Assistant/assistant.ts:291
 msgid "taxes and fees"
 msgstr ""
 
@@ -13209,6 +13348,10 @@ msgstr "Tímy"
 msgid "Telegram"
 msgstr "Telegram"
 
+#: src/components/common/Assistant/index.tsx:275
+msgid "Tell me what to change, or send me your logo, your photos, a poster or your documents: I put them in place. For money, emails and deletions, I ask you first."
+msgstr ""
+
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:182
 msgid "Template Active"
 msgstr "Šablóna aktívna"
@@ -13284,8 +13427,8 @@ msgid "That PIN is not correct."
 msgstr "Tento PIN nie je správny."
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:361
-#: src/components/routes/product-widget/SelectProducts/index.tsx:242
-#: src/components/routes/product-widget/SelectProducts/index.tsx:317
+#: src/components/routes/product-widget/SelectProducts/index.tsx:243
+#: src/components/routes/product-widget/SelectProducts/index.tsx:318
 msgid "That promo code is invalid"
 msgstr "Tento promo kód je neplatný"
 
@@ -13297,35 +13440,35 @@ msgstr "Suma sa nastavuje pri každom produkte, v Vstupenky a produkty."
 msgid "The answer could not be sent. Please try again."
 msgstr "Odpoveď sa nepodarilo odoslať. Skúste to znova."
 
-#: src/components/common/Assistant/assistant.ts:126
+#: src/components/common/Assistant/assistant.ts:134
 msgid "The answer stopped halfway. Please try again."
 msgstr ""
 
-#: src/components/common/Assistant/assistant.ts:258
+#: src/components/common/Assistant/assistant.ts:297
 msgid "the API"
 msgstr ""
 
-#: src/components/common/Assistant/index.tsx:180
+#: src/components/common/Assistant/index.tsx:300
 #: src/components/routes/help/AskAssistant.tsx:138
 msgid "The assistant can make mistakes: check its answers."
 msgstr ""
 
-#: src/components/common/Assistant/index.tsx:129
+#: src/components/common/Assistant/index.tsx:264
 #: src/components/routes/help/AskAssistant.tsx:102
 msgid "The assistant can't be reached right now."
 msgstr ""
 
-#: src/components/common/Assistant/index.tsx:135
+#: src/components/common/Assistant/index.tsx:270
 #: src/components/routes/help/AskAssistant.tsx:108
 msgid "The assistant has reached its daily limit for this account. It will be back tomorrow."
 msgstr ""
 
-#: src/components/common/Assistant/index.tsx:134
+#: src/components/common/Assistant/index.tsx:269
 #: src/components/routes/help/AskAssistant.tsx:107
 msgid "The assistant has used its budget for this week on this account. It will be back on Monday."
 msgstr ""
 
-#: src/components/common/Assistant/index.tsx:130
+#: src/components/common/Assistant/index.tsx:265
 #: src/components/routes/help/AskAssistant.tsx:104
 msgid "The assistant is not available yet."
 msgstr ""
@@ -13558,7 +13701,7 @@ msgstr ""
 msgid "The map could not load. Please reload the page."
 msgstr ""
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:630
+#: src/components/routes/product-widget/SelectProducts/index.tsx:631
 msgid "The maximum number of products for {0}is {1}"
 msgstr "Maximálny počet produktov pre {0} je {1}"
 
@@ -13672,6 +13815,10 @@ msgstr ""
 msgid "The PDF could not be imported. Please try again."
 msgstr "PDF sa nepodarilo importovať. Skúste to znova."
 
+#: src/components/common/Assistant/assistant.ts:261
+msgid "The PDF could not be read. Check that it opens, then try again."
+msgstr ""
+
 #: src/components/routes/organizer/Documents/index.tsx:125
 msgid "The PDF must be 10 MB or less."
 msgstr "PDF môže mať najviac 10 MB."
@@ -13758,7 +13905,7 @@ msgstr "Naplánovaný čas musí byť v budúcnosti"
 msgid "The search could not reach the map server. Check your connection and try again."
 msgstr ""
 
-#: src/components/common/Assistant/assistant.ts:93
+#: src/components/common/Assistant/assistant.ts:101
 msgid "The server answered {0}."
 msgstr ""
 
@@ -13799,13 +13946,17 @@ msgstr ""
 msgid "The ticket has been transferred to {name}."
 msgstr ""
 
-#: src/components/common/Assistant/Answer.tsx:112
+#: src/components/common/Assistant/Answer.tsx:122
 msgid "The ticketing isn't answering right now (it may be restarting). Nothing has changed yet."
 msgstr "Predaj vstupeniek práve neodpovedá (možno sa reštartuje). Zatiaľ sa nič nezmenilo."
 
-#: src/components/common/Assistant/Answer.tsx:111
+#: src/components/common/Assistant/Answer.tsx:121
 msgid "The ticketing refused:"
 msgstr ""
+
+#: src/components/modals/ReuseProductsModal/index.tsx:311
+msgid "The tickets and products of your other events."
+msgstr "Vstupenky a produkty z vašich ostatných podujatí."
 
 #: src/components/modals/TransferTicketModal/index.tsx:69
 msgid "The two email addresses do not match."
@@ -13823,11 +13974,11 @@ msgstr "Vyhlásenia o zrieknutí sa zodpovednosti a formuláre tohto podujatia: 
 msgid "Their message"
 msgstr "Jeho/jej správa"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:453
+#: src/components/routes/product-widget/SelectProducts/index.tsx:454
 msgid "There are no products available for this event"
 msgstr "Pre túto udalosť nie sú dostupné žiadne produkty"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:566
+#: src/components/routes/product-widget/SelectProducts/index.tsx:567
 msgid "There are no products available in this category"
 msgstr "V tejto kategórii nie sú dostupné žiadne produkty"
 
@@ -13853,6 +14004,10 @@ msgstr "Nastala chyba pri spracovaní vašej požiadavky. Skúste to znovu."
 msgid "There was an error sending your message"
 msgstr "Nastala chyba pri odosielaní vašej správy"
 
+#: src/components/common/Assistant/index.tsx:177
+msgid "These files are too heavy for this conversation. Send fewer, or start a new conversation."
+msgstr ""
+
 #: src/components/common/WidgetEditor/index.tsx:202
 msgid "These settings apply only to copied embed code and won't be stored."
 msgstr "Tieto nastavenia sa vzťahujú iba na skopírovaný kód na vloženie a nebudú uložené."
@@ -13873,7 +14028,7 @@ msgstr "Môžu zmeniť údaje lístka cez zabezpečený odkaz."
 msgid "Things are moving on the box office!"
 msgstr ""
 
-#: src/components/common/Assistant/Answer.tsx:127
+#: src/components/common/Assistant/Answer.tsx:137
 msgid "Thinking"
 msgstr ""
 
@@ -13925,6 +14080,10 @@ msgstr ""
 #: src/components/routes/organizer/Settings/SettingsUi.tsx:85
 msgid "This field is required."
 msgstr "Toto pole je povinné."
+
+#: src/components/common/Assistant/attachments.ts:322
+msgid "This file can't be opened."
+msgstr ""
 
 #: src/components/routes/event/Courses/index.tsx:76
 msgid "This GPX has no route to edit."
@@ -14164,7 +14323,7 @@ msgstr ""
 #: src/components/modals/CreateAttendeeModal/index.tsx:174
 #: src/components/routes/event/OrdersAndAttendees/AttendeesTab.tsx:286
 #: src/components/routes/event/OrdersAndAttendees/index.tsx:90
-#: src/components/routes/event/products.tsx:102
+#: src/components/routes/event/products.tsx:109
 #: src/components/routes/organizer/Settings/payments/FeesCard.tsx:100
 #: src/components/routes/organizer/Settings/tabs/TabSkeletons.tsx:98
 #: src/components/routes/product-widget/OrderSummaryAndProducts/ConfirmationTicket/index.tsx:181
@@ -14187,7 +14346,7 @@ msgstr "Lístok zrušený"
 msgid "Ticket Cancelled"
 msgstr "Lístok zrušený"
 
-#: src/components/common/Assistant/assistant.ts:239
+#: src/components/common/Assistant/assistant.ts:278
 msgid "ticket categories"
 msgstr ""
 
@@ -14282,15 +14441,15 @@ msgid "Tickets"
 msgstr "Lístky"
 
 #: src/components/layouts/Event/index.tsx:115
-#: src/components/routes/event/products.tsx:112
+#: src/components/routes/event/products.tsx:123
 msgid "Tickets & Products"
 msgstr "Lístky a produkty"
 
-#: src/components/routes/event/products.tsx:53
+#: src/components/routes/event/products.tsx:55
 msgid "Tickets and extras"
 msgstr ""
 
-#: src/components/common/Assistant/assistant.ts:238
+#: src/components/common/Assistant/assistant.ts:277
 msgid "tickets and products"
 msgstr ""
 
@@ -14838,12 +14997,13 @@ msgstr "Neznámy účastník"
 #: src/components/forms/ProductForm/SizedProductForm.tsx:157
 #: src/components/forms/PromoCodeForm/index.tsx:112
 #: src/components/modals/OfferWaitlistModal/index.tsx:187
+#: src/components/modals/ReuseProductsModal/index.tsx:151
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:80
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:86
 msgid "Unlimited"
 msgstr "Neobmedzené"
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:759
+#: src/components/routes/product-widget/SelectProducts/index.tsx:779
 msgid "Unlimited available"
 msgstr "Neobmedzene dostupné"
 
@@ -14888,6 +15048,10 @@ msgstr ""
 #: src/components/common/AdminAccountsTable/index.tsx:94
 msgid "Untrusted"
 msgstr "Nedôveryhodné"
+
+#: src/components/common/Assistant/attachments.ts:334
+msgid "Up to {MAX_ATTACHMENTS} files per message: the others were left out."
+msgstr ""
 
 #: src/components/routes/event/HomepageDesigner/GalleryPicker.tsx:87
 msgid "Up to {MAX_GALLERY_IMAGES} photos. They follow the cover at the top of the page and appear under the description."
@@ -14936,7 +15100,7 @@ msgstr "Aktualizovať profil"
 msgid "Updated {date}"
 msgstr "Aktualizované {date}"
 
-#: src/components/layouts/AppLayout/index.tsx:179
+#: src/components/layouts/AppLayout/index.tsx:213
 msgid "Updated by the assistant"
 msgstr "Aktualizované asistentom"
 
@@ -15066,7 +15230,7 @@ msgstr "Používateľské meno"
 msgid "Username or link"
 msgstr "Používateľské meno alebo odkaz"
 
-#: src/components/common/Assistant/assistant.ts:249
+#: src/components/common/Assistant/assistant.ts:288
 msgid "users"
 msgstr ""
 
@@ -15402,7 +15566,7 @@ msgstr "Čaká na platbu"
 msgid "Waiting for the start"
 msgstr "Čaká sa na štart"
 
-#: src/components/common/Assistant/assistant.ts:248
+#: src/components/common/Assistant/assistant.ts:287
 msgid "waitlist"
 msgstr ""
 
@@ -15469,7 +15633,7 @@ msgstr "Nenašla sa táto objednávka. Mohla byť odstránená."
 msgid "We couldn't load the data. Please try again."
 msgstr "Nepodarilo sa načítať dáta. Skúste to znovu."
 
-#: src/components/routes/product-widget/SelectProducts/index.tsx:229
+#: src/components/routes/product-widget/SelectProducts/index.tsx:230
 msgid "We couldn't reserve these tickets. Please try again."
 msgstr ""
 
@@ -15571,7 +15735,7 @@ msgstr "Webhook nebude odosielať notifikácie"
 msgid "Webhook will send notifications"
 msgstr "Webhook bude odosielať notifikácie"
 
-#: src/components/common/Assistant/assistant.ts:253
+#: src/components/common/Assistant/assistant.ts:292
 msgid "webhooks"
 msgstr ""
 
@@ -15655,7 +15819,7 @@ msgstr "Čo je kategória?"
 msgid "What kinds of events do you organize?"
 msgstr "Aké typy podujatí organizujete?"
 
-#: src/components/routes/event/products.tsx:82
+#: src/components/routes/event/products.tsx:85
 msgid "What participants can buy for this event."
 msgstr ""
 
@@ -15857,7 +16021,7 @@ msgstr "Kde začať? Zvyšok počká."
 msgid "Which ones to show and in what order"
 msgstr "Ktoré zobraziť a v akom poradí"
 
-#: src/components/common/Assistant/index.tsx:41
+#: src/components/common/Assistant/index.tsx:76
 msgid "Which orders are waiting for an offline payment?"
 msgstr ""
 
@@ -15987,7 +16151,7 @@ msgstr ""
 msgid "Write your answer first."
 msgstr "Najprv napíšte odpoveď."
 
-#: src/components/common/Assistant/index.tsx:159
+#: src/components/common/Assistant/index.tsx:326
 msgid "Write your answer…"
 msgstr "Napíšte odpoveď…"
 
@@ -15995,7 +16159,7 @@ msgstr "Napíšte odpoveď…"
 msgid "Write your message here..."
 msgstr "Napíšte správu tu..."
 
-#: src/components/common/Assistant/index.tsx:159
+#: src/components/common/Assistant/index.tsx:326
 msgid "Write your request…"
 msgstr ""
 
@@ -16437,7 +16601,7 @@ msgstr "Vaša platba bola neúspešná. Skúste to znovu."
 msgid "Your PDF was rebuilt. Read it over before linking it to an event."
 msgstr "Vaše PDF bolo znovu vytvorené. Prečítajte si ho pred prepojením s udalosťou."
 
-#: src/components/common/Assistant/assistant.ts:250
+#: src/components/common/Assistant/assistant.ts:289
 msgid "your profile"
 msgstr ""
 
@@ -16449,7 +16613,7 @@ msgstr "Tvoja otázka"
 msgid "Your refund is processing."
 msgstr "Vaše vrátenie sa spracováva."
 
-#: src/components/common/Assistant/index.tsx:160
+#: src/components/common/Assistant/index.tsx:327
 msgid "Your request"
 msgstr ""
 
