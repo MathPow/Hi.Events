@@ -9,6 +9,8 @@ use HiEvents\DomainObjects\Generated\WaitlistEntryDomainObjectAbstract;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\ProductPriceDomainObject;
+use HiEvents\DomainObjects\Status\EventStatus;
+use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\DomainObjects\Status\WaitlistEntryStatus;
 use HiEvents\DomainObjects\WaitlistEntryDomainObject;
 use HiEvents\Http\DTO\QueryParamsDTO;
@@ -16,8 +18,10 @@ use HiEvents\Models\WaitlistEntry;
 use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\WaitlistEntryRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Waitlist\DTO\WaitlistStatsDTO;
+use HiEvents\Services\Domain\Waitlist\DTO\ReleasedProductDTO;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class WaitlistEntryRepository extends BaseRepository implements WaitlistEntryRepositoryInterface
@@ -134,6 +138,34 @@ class WaitlistEntryRepository extends BaseRepository implements WaitlistEntryRep
         }
 
         return $this->handleSingleResult($model);
+    }
+
+    public function findAwaitedProductsReleasedSince(Carbon $since): \Illuminate\Support\Collection
+    {
+        return DB::table('waitlist_entries')
+            ->join('events', 'events.id', '=', 'waitlist_entries.event_id')
+            ->join('order_items', 'order_items.product_price_id', '=', 'waitlist_entries.product_price_id')
+            ->join('orders', 'orders.id', '=', 'order_items.order_id')
+            ->where('waitlist_entries.status', WaitlistEntryStatus::WAITING->name)
+            ->where('events.status', EventStatus::LIVE->name)
+            ->whereNull('waitlist_entries.deleted_at')
+            ->whereNull('events.deleted_at')
+            ->whereNull('order_items.deleted_at')
+            ->whereNull('orders.deleted_at')
+            ->where(fn($query) => $query
+                ->where(fn($expired) => $expired
+                    ->where('orders.status', OrderStatus::RESERVED->name)
+                    ->where('orders.reserved_until', '>', $since)
+                    ->where('orders.reserved_until', '<=', now()))
+                ->orWhere(fn($abandoned) => $abandoned
+                    ->where('orders.status', OrderStatus::ABANDONED->name)
+                    ->where('orders.updated_at', '>', $since)))
+            ->distinct()
+            ->get(['waitlist_entries.event_id', 'order_items.product_id'])
+            ->map(fn($row) => new ReleasedProductDTO(
+                eventId: (int) $row->event_id,
+                productId: (int) $row->product_id,
+            ));
     }
 
     public function findByEventId(int $eventId, QueryParamsDTO $params): LengthAwarePaginator

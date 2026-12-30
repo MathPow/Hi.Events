@@ -5,6 +5,8 @@ namespace HiEvents\Repository\Interfaces;
 use HiEvents\DomainObjects\WaitlistEntryDomainObject;
 use HiEvents\Http\DTO\QueryParamsDTO;
 use HiEvents\Services\Application\Handlers\Waitlist\DTO\WaitlistStatsDTO;
+use HiEvents\Services\Domain\Waitlist\DTO\ReleasedProductDTO;
+use Illuminate\Support\Carbon;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
@@ -29,4 +31,11 @@ interface WaitlistEntryRepositoryInterface extends RepositoryInterface
     public function lockForProductPrice(int $productPriceId): void;
 
     public function findByIdLocked(int $id): ?WaitlistEntryDomainObject;
+
+    /**
+     * Products someone is waiting for, held by an order that expired or was abandoned since the given time.
+     *
+     * @return Collection<int, ReleasedProductDTO>
+     */
+    public function findAwaitedProductsReleasedSince(Carbon $since): Collection;
 }
