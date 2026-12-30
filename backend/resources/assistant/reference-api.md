@@ -268,11 +268,11 @@ GET /events/{event_id}/products
 POST /events/{event_id}/products
   title: required|max:255
   initial_quantity_available: integer|nullable
-  quantity_sold: integer|default:0
   sale_start_date: date|nullable
   sale_end_date: date|nullable|after:sale_start_date
   max_per_order: integer|nullable
   prices: required|array
+  prices.*.id: integer|nullable
   prices.*.price: gte:0|numeric|decimal:0,2|max:999999999999|required
   prices.*.label: nullable|string|max:100|min:1|nullable|required_if:type,TIERED,SIZED
   prices.*.sale_start_date: date|nullable|after:sale_start_date
@@ -309,11 +309,11 @@ GET /events/{event_id}/products/{ticket_id}
 PUT /events/{event_id}/products/{ticket_id}
   title: required|max:255
   initial_quantity_available: integer|nullable
-  quantity_sold: integer|default:0
   sale_start_date: date|nullable
   sale_end_date: date|nullable|after:sale_start_date
   max_per_order: integer|nullable
   prices: required|array
+  prices.*.id: integer|nullable
   prices.*.price: gte:0|numeric|decimal:0,2|max:999999999999|required
   prices.*.label: nullable|string|max:100|min:1|nullable|required_if:type,TIERED,SIZED
   prices.*.sale_start_date: date|nullable|after:sale_start_date

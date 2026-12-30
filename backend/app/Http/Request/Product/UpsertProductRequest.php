@@ -100,11 +100,11 @@ class UpsertProductRequest extends BaseRequest
         return [
             'title' => 'required|max:255',
             'initial_quantity_available' => 'integer|nullable',
-            'quantity_sold' => 'integer|default:0',
             'sale_start_date' => 'date|nullable',
             'sale_end_date' => 'date|nullable|after:sale_start_date',
             'max_per_order' => 'integer|nullable',
             'prices' => ['required', 'array'],
+            'prices.*.id' => ['integer', 'nullable'],
             'prices.*.price' => [...RulesHelper::MONEY, 'required'],
             'prices.*.label' => ['nullable', ...RulesHelper::STRING, 'required_if:type,' . ProductPriceType::TIERED->name . ',' . ProductPriceType::SIZED->name],
             'prices.*.sale_start_date' => ['date', 'nullable', 'after:sale_start_date'],
