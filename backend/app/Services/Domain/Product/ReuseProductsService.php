@@ -126,6 +126,8 @@ class ReuseProductsService
             ->setCharityAmount($isCharity && $charityAmount <= $price ? $charityAmount : null)
             ->setDepositAmount($depositAmount < $price ? $depositAmount : null)
             ->setOptionHeading($source->getOptionHeading())
+            ->setTeamType($source->getTeamType())
+            ->setTeamSize($source->getTeamSize())
             ->setProductPrices($prices);
     }
 

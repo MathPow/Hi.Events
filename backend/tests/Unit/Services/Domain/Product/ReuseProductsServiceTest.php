@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\Services\Domain\Product;
 
+use HiEvents\DomainObjects\Enums\TeamType;
 use HiEvents\DomainObjects\Enums\ProductPriceType;
 use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\EventDomainObject;
@@ -76,6 +77,16 @@ class ReuseProductsServiceTest extends TestCase
         $this->assertSame(40, $price->getInitialQuantityAvailable());
         $this->assertNull($price->getSaleEndDate());
         $this->assertNull($price->getBibNumberStart());
+    }
+
+    public function testATeamTicketStaysOne(): void
+    {
+        $this->reusable($this->cap()->setTeamType(TeamType::RELAY->name)->setTeamSize(4));
+
+        $copy = $this->reuse([new ReusedPriceDTO(id: 71, price: 30.0, quantity: 5)], expectedTaxes: [1]);
+
+        $this->assertSame(TeamType::RELAY->name, $copy->getTeamType());
+        $this->assertSame(4, $copy->getTeamSize());
     }
 
     public function testNoQuantityMeansNoLimit(): void
