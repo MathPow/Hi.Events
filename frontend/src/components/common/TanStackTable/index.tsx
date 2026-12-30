@@ -1,8 +1,9 @@
 import {ColumnDef, flexRender, getCoreRowModel, useReactTable, VisibilityState,} from '@tanstack/react-table';
 import {Table as MantineTable} from '@mantine/core';
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import classNames from "classnames";
 import classes from './TanStackTable.module.scss';
+import {useCrampedTable} from "../../../hooks/useCrampedTable.ts";
 
 export interface TanStackTableColumnMeta {
     sticky?: 'left' | 'right';
@@ -20,7 +21,7 @@ interface TanStackTableProps<TData> {
     storageKey?: string;
     enableColumnVisibility?: boolean;
     renderColumnVisibilityToggle?: (table: ReturnType<typeof useReactTable<TData>>) => React.ReactNode;
-    // Phones (< 768px): each row drawn as a line of a cream card instead of the table, which would
+    // Phones (< 768px), or columns that don't fit: each row drawn as a line of a cream card instead of the table, which would
     // only show its first columns. Without it the table scrolls sideways.
     renderMobileRow?: (row: TData) => React.ReactNode;
     // Shown on the left of the column toggle (filter chips…).
@@ -50,6 +51,9 @@ export function TanStackTable<TData>({
         return {};
     });
 
+    const wrapperRef = useRef<HTMLDivElement>(null);
+    useCrampedTable(wrapperRef);
+
     const table = useReactTable({
         data,
         columns,
@@ -72,7 +76,7 @@ export function TanStackTable<TData>({
         : null;
 
     return (
-        <div className={classes.tableWrapper}>
+        <div className={classes.tableWrapper} ref={wrapperRef}>
             {(toolbarStart || columnToggle) && (
                 <div className={classes.toolbar}>
                     {toolbarStart && <div className={classes.toolbarStart}>{toolbarStart}</div>}

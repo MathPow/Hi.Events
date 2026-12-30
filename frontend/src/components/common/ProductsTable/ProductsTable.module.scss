@@ -3,6 +3,9 @@
 
 // Figma « Admin · Événement · Billets et produits » (542:2074, phone 542:2720).
 
+// Below this width of the card (phones included), a row keeps its name, one line of details and its status.
+$short-row: 759px;
+
 .sections {
   display: flex;
   flex-direction: column;
@@ -14,6 +17,7 @@
 }
 
 .section {
+  container-type: inline-size;
   @include ui.card(1.5rem);
   display: flex;
   flex-direction: column;
@@ -280,7 +284,7 @@
   flex-shrink: 0;
   width: 6rem;
 
-  @include mixins.respond-below(md) {
+  @container (max-width: #{$short-row}) {
     width: auto;
   }
 }
@@ -298,13 +302,13 @@
 }
 
 .desktopOnly {
-  @include mixins.respond-below(md) {
+  @container (max-width: #{$short-row}) {
     display: none !important;
   }
 }
 
 .phoneOnly {
-  @include mixins.respond-above(md) {
+  @container (min-width: #{$short-row + 1px}) {
     display: none !important;
   }
 }

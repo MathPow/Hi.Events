@@ -8,15 +8,45 @@ $pale: rgb(247 220 205 / 0.45);
 $field: rgb(228 170 150 / 0.32);
 $cream-text: #fbf2e3;
 
+// Width of the table's card below which its rows are drawn like on phones (always the case there).
+$order-lines: 819px;
+$attendee-lines: 719px;
+
 .desktopOnly {
   @include mixins.respond-below(md) {
     display: none !important;
+  }
+
+  .orderGrid & {
+    @container (max-width: #{$order-lines}) {
+      display: none !important;
+    }
+  }
+
+  .attendeeGrid & {
+    @container (max-width: #{$attendee-lines}) {
+      display: none !important;
+    }
   }
 }
 
 .phoneOnly {
   @include mixins.respond-above(md) {
-    display: none !important;
+    &:not(.row *) {
+      display: none !important;
+    }
+  }
+
+  .orderGrid & {
+    @container (min-width: #{$order-lines + 1px}) {
+      display: none !important;
+    }
+  }
+
+  .attendeeGrid & {
+    @container (min-width: #{$attendee-lines + 1px}) {
+      display: none !important;
+    }
   }
 }
 
@@ -207,6 +237,7 @@ $cream-text: #fbf2e3;
 
 .toolbar {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.75rem;
   margin-bottom: 1.75rem;
 
@@ -215,9 +246,10 @@ $cream-text: #fbf2e3;
   }
 }
 
+// The menus go under the search when it would get too short.
 .searchLine {
   display: flex;
-  flex: 1;
+  flex: 1 1 20rem;
   align-items: center;
   gap: 0.625rem;
   min-width: 0;
@@ -239,6 +271,7 @@ $cream-text: #fbf2e3;
 
 .desktopMenus {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.75rem;
 
   @include mixins.respond-below(md) {
@@ -579,6 +612,7 @@ $cream-text: #fbf2e3;
 // ── Table ──────────────────────────────────────────────────────────────────────────────────────
 
 .card {
+  container-type: inline-size;
   @include ui.card(1.25rem);
   display: flex;
   flex-direction: column;
@@ -614,7 +648,7 @@ $cream-text: #fbf2e3;
 .orderGrid {
   grid-template-columns: 8.125rem minmax(0, 1fr) minmax(0, 15.625rem) 5.5rem 9.375rem 1.25rem;
 
-  @media (max-width: 1180px) {
+  @container (max-width: 959px) {
     grid-template-columns: 7rem minmax(0, 1fr) minmax(0, 12rem) 5.5rem 8.5rem 1.25rem;
   }
 }
@@ -632,14 +666,36 @@ $cream-text: #fbf2e3;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 
-  @include mixins.respond-below(md) {
-    display: none;
+  &.orderGrid {
+    @container (max-width: #{$order-lines}) {
+      display: none;
+    }
+  }
+
+  &.attendeeGrid {
+    @container (max-width: #{$attendee-lines}) {
+      display: none;
+    }
   }
 }
 
 .list {
   display: flex;
   flex-direction: column;
+}
+
+@mixin line {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.75rem;
+  padding: 1rem 0;
+
+  .orderCell,
+  .contentsCell,
+  .statusCell,
+  .chevronCell {
+    display: none;
+  }
 }
 
 .row {
@@ -664,18 +720,16 @@ $cream-text: #fbf2e3;
     outline-offset: -3px;
   }
 
-  // Phone: a line of a card; the order's amount and date on the right.
-  @include mixins.respond-below(md) {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: start;
-    gap: 0.75rem;
-    padding: 1rem 0;
+  // Without the room for the columns: a line of a card; the order's amount and date on the right.
+  &.orderGrid {
+    @container (max-width: #{$order-lines}) {
+      @include line;
+    }
+  }
 
-    .orderCell,
-    .contentsCell,
-    .statusCell,
-    .chevronCell {
-      display: none;
+  &.attendeeGrid {
+    @container (max-width: #{$attendee-lines}) {
+      @include line;
     }
   }
 }
@@ -703,13 +757,18 @@ $cream-text: #fbf2e3;
   overflow-wrap: anywhere;
 }
 
+.personText > .small.desktopOnly {
+  max-width: 100%;
+  @include mixins.ellipsis;
+}
+
 .personCell {
   display: flex;
   align-items: center;
   gap: 0.625rem;
   min-width: 0;
 
-  @include mixins.respond-below(md) {
+  @container (max-width: #{$order-lines}) {
     align-items: flex-start;
   }
 }
@@ -749,7 +808,7 @@ $cream-text: #fbf2e3;
   font-weight: 700;
   white-space: nowrap;
 
-  @include mixins.respond-below(md) {
+  @container (max-width: #{$order-lines}) {
     font-size: 1rem;
   }
 }

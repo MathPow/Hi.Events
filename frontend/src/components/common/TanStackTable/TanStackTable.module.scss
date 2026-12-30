@@ -43,6 +43,11 @@
   @include mixins.respond-below(md) {
     display: none !important;
   }
+
+  // Columns that don't fit in the card (hooks/useCrampedTable).
+  [data-cramped] & {
+    display: none !important;
+  }
 }
 
 // Phones: the rows as the lines of one cream card (renderMobileRow).
@@ -53,6 +58,10 @@
   @include mixins.respond-below(md) {
     display: block;
     padding: 0.25rem 1rem;
+  }
+
+  [data-cramped] & {
+    display: block;
   }
 }
 

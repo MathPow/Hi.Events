@@ -12,6 +12,9 @@ $shadow: 0 10px 16px rgb(55 39 33 / 0.08);
 $green-bg: #ddeed8;
 $green-text: #2f6b3a;
 
+// Width of a report below which its table keeps the label and the main figure only (always on phones).
+$two-columns: 719px;
+
 .page {
   display: flex;
   flex-direction: column;
@@ -395,14 +398,13 @@ $green-text: #2f6b3a;
 
 .barLabel {
   max-width: 100%;
-  overflow: hidden;
   font-size: 0.75rem;
-  text-overflow: clip;
   white-space: nowrap;
 }
 
 // Les tableaux: en-tete pale, lignes separees d'un trait, total en accent doux.
 .table {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
 }
@@ -422,7 +424,7 @@ $green-text: #2f6b3a;
     text-align: right;
   }
 
-  @include mixins.respond-below(md) {
+  @container (max-width: #{$two-columns}) {
     display: none;
   }
 }
@@ -449,7 +451,7 @@ $green-text: #2f6b3a;
   padding: 0.875rem 0.75rem;
   font-size: 0.9375rem;
 
-  @include mixins.respond-below(md) {
+  @container (max-width: #{$two-columns}) {
     display: none;
   }
 }
@@ -469,7 +471,7 @@ $green-text: #2f6b3a;
 .tableMobile {
   display: none;
 
-  @include mixins.respond-below(md) {
+  @container (max-width: #{$two-columns}) {
     display: flex;
     align-items: center;
     justify-content: space-between;

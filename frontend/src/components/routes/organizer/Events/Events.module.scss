@@ -147,6 +147,10 @@ $shadow: 0 10px 16px rgb(55 39 33 / 0.08);
     margin-inline: -1rem;
     padding-inline: 1rem;
   }
+
+  @include mixins.respond-above(md) {
+    flex-wrap: wrap;
+  }
 }
 
 .viewToggle {

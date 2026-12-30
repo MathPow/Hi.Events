@@ -14,6 +14,11 @@ $yellow-text: #7a5200;
 $neutral-bg: #ede6dd;
 $neutral-text: #6e625a;
 
+// Width of the table's card below which an order loses its « Contents », then is drawn like on phones
+// (always the case there).
+$no-contents: 939px;
+$lines: 779px;
+
 .headerRow {
   display: flex;
   align-items: flex-end;
@@ -56,11 +61,18 @@ $neutral-text: #6e625a;
 
 // Recherche, puis les deux menus (événement, dates) à leur largeur.
 .filters {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.75rem;
 
+  // The menus go under the search when it would get too short.
+  > :first-child {
+    flex: 1 1 20rem;
+    min-width: 0;
+  }
+
   @include mixins.respond-below(md) {
+    display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 0.625rem;
   }
@@ -103,6 +115,7 @@ $neutral-text: #6e625a;
 
 // La carte du tableau
 .card {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   padding: 1.25rem;
@@ -134,8 +147,16 @@ $neutral-text: #6e625a;
   gap: 1rem;
   padding-inline: 0.75rem;
 
-  @media (max-width: 1180px) {
+  @container (max-width: 1059px) {
     grid-template-columns: 6.25rem minmax(0, 1fr) 10rem 7.5rem 5.75rem 9rem 1.25rem;
+  }
+
+  @container (max-width: #{$no-contents}) {
+    grid-template-columns: 6.25rem minmax(0, 1fr) 10rem 5.75rem 9rem 1.25rem;
+
+    .colContents {
+      display: none;
+    }
   }
 }
 
@@ -148,7 +169,7 @@ $neutral-text: #6e625a;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 
-  @include mixins.respond-below(md) {
+  @container (max-width: #{$lines}) {
     display: none;
   }
 }
@@ -179,8 +200,8 @@ $neutral-text: #6e625a;
     outline-offset: -3px;
   }
 
-  // Téléphone : la pastille, le nom, « #1048 · événement » et le statut ; le montant et la date à droite.
-  @include mixins.respond-below(md) {
+  // Sans la place des colonnes : la pastille, le nom, « #1048 · événement » et le statut ; le montant et la date à droite.
+  @container (max-width: #{$lines}) {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: start;
     gap: 0.75rem;
@@ -250,7 +271,7 @@ $neutral-text: #6e625a;
 .mobileDate {
   display: none !important;
 
-  @include mixins.respond-below(md) {
+  @container (max-width: #{$lines}) {
     display: inline-flex !important;
   }
 }
@@ -277,7 +298,7 @@ $neutral-text: #6e625a;
   font-weight: 700;
   white-space: nowrap;
 
-  @include mixins.respond-below(md) {
+  @container (max-width: #{$lines}) {
     align-items: flex-end;
     font-size: 1rem;
   }

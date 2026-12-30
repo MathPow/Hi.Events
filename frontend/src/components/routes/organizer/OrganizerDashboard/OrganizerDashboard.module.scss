@@ -15,6 +15,11 @@ $yellow-text: #7a5200;
 $neutral-bg: #ede6dd;
 $neutral-text: #6e625a;
 
+// Largeur de la carte, pas de l'écran: le menu et la carte voisine lui en prennent.
+$events-compact: 579px;
+$orders-compact: 999px;
+$orders-list: 759px;
+
 .page {
   display: flex;
   flex-direction: column;
@@ -220,6 +225,11 @@ $neutral-text: #6e625a;
   gap: 1.25rem;
   transition: opacity 0.2s ease;
 
+  // Two by two rather than three and one, with the amounts in full.
+  @media (max-width: 1240px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   @include mixins.respond-below(md) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.75rem;
@@ -264,7 +274,7 @@ $neutral-text: #6e625a;
   gap: 1.5rem;
   height: 35rem;
 
-  @media (max-width: 1100px) {
+  @media (max-width: 1240px) {
     grid-template-columns: minmax(0, 1fr);
     height: auto;
   }
@@ -390,6 +400,11 @@ $neutral-text: #6e625a;
 }
 
 // Événements
+.eventsCard,
+.ordersCard {
+  container-type: inline-size;
+}
+
 .eventsList .scroll {
   display: flex;
   flex-direction: column;
@@ -421,7 +436,7 @@ $neutral-text: #6e625a;
     outline-offset: -3px;
   }
 
-  @include mixins.respond-below(md) {
+  @container (max-width: #{$events-compact}) {
     gap: 0.875rem;
   }
 }
@@ -436,7 +451,7 @@ $neutral-text: #6e625a;
   background: $accent-soft center / cover no-repeat;
   color: $accent-dark;
 
-  @include mixins.respond-below(md) {
+  @container (max-width: #{$events-compact}) {
     width: 3.5rem;
     height: 3.5rem;
     border-radius: 0.875rem;
@@ -461,12 +476,13 @@ $neutral-text: #6e625a;
 .eventTitle {
   font-size: 1.0625rem;
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .eventLocation {
   font-size: 0.875rem;
 
-  @include mixins.respond-below(md) {
+  @container (max-width: #{$events-compact}) {
     display: none;
   }
 }
@@ -480,7 +496,7 @@ $neutral-text: #6e625a;
   font-size: 0.875rem;
   font-weight: 500;
 
-  @include mixins.respond-below(md) {
+  @container (max-width: #{$events-compact}) {
     display: none;
   }
 }
@@ -505,7 +521,7 @@ $neutral-text: #6e625a;
 .eventProgressMobile {
   display: none;
 
-  @include mixins.respond-below(md) {
+  @container (max-width: #{$events-compact}) {
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -524,7 +540,11 @@ $neutral-text: #6e625a;
   flex-shrink: 0;
   width: 7.625rem;
 
-  @include mixins.respond-below(md) {
+  @container (max-width: #{$events-compact}) {
+    width: auto;
+  }
+
+  @container (max-width: 379px) {
     display: none;
   }
 }
@@ -532,7 +552,7 @@ $neutral-text: #6e625a;
 .eventChevron {
   flex-shrink: 0;
 
-  @include mixins.respond-below(md) {
+  @container (max-width: #{$events-compact}) {
     display: none;
   }
 }
@@ -698,7 +718,7 @@ $neutral-text: #6e625a;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 
-  @include mixins.respond-below(md) {
+  @container (max-width: #{$orders-list}) {
     display: none;
   }
 }
@@ -733,7 +753,7 @@ $neutral-text: #6e625a;
     outline-offset: -3px;
   }
 
-  @include mixins.respond-below(md) {
+  @container (max-width: #{$orders-list}) {
     padding-inline: 0;
   }
 }
@@ -746,7 +766,11 @@ $neutral-text: #6e625a;
   width: 15.625rem;
   min-width: 0;
 
-  @include mixins.respond-below(md) {
+  @container (max-width: #{$orders-compact}) {
+    width: 12rem;
+  }
+
+  @container (max-width: #{$orders-list}) {
     flex: 1 1 0;
     width: auto;
   }
@@ -755,8 +779,9 @@ $neutral-text: #6e625a;
 .colEvent {
   flex: 1 1 0;
   min-width: 0;
+  overflow-wrap: anywhere;
 
-  @include mixins.respond-below(md) {
+  @container (max-width: #{$orders-list}) {
     display: none;
   }
 }
@@ -765,7 +790,7 @@ $neutral-text: #6e625a;
   flex-shrink: 0;
   width: 5rem;
 
-  @include mixins.respond-below(md) {
+  @container (max-width: #{$orders-list}) {
     display: none;
   }
 }
@@ -777,7 +802,7 @@ $neutral-text: #6e625a;
   width: 6.875rem;
   font-weight: 700;
 
-  @include mixins.respond-below(md) {
+  @container (max-width: #{$orders-list}) {
     align-items: flex-end;
     width: auto;
   }
@@ -787,7 +812,7 @@ $neutral-text: #6e625a;
   flex-shrink: 0;
   width: 8.125rem;
 
-  @include mixins.respond-below(md) {
+  @container (max-width: #{$orders-compact}) {
     display: none;
   }
 }
@@ -797,7 +822,15 @@ $neutral-text: #6e625a;
   flex-shrink: 0;
   width: 12.5rem;
 
-  @include mixins.respond-below(md) {
+  @container (max-width: #{$orders-compact}) {
+    width: 11rem;
+  }
+
+  @container (max-width: #{$orders-list}) {
+    width: auto;
+  }
+
+  @container (max-width: 559px) {
     display: none;
   }
 }
@@ -829,7 +862,7 @@ $neutral-text: #6e625a;
 .orderId {
   font-size: 0.8125rem;
 
-  @include mixins.respond-below(md) {
+  @container (max-width: #{$orders-list}) {
     display: none;
   }
 }
@@ -837,7 +870,7 @@ $neutral-text: #6e625a;
 .orderEventMobile {
   display: none;
 
-  @include mixins.respond-below(md) {
+  @container (max-width: #{$orders-list}) {
     display: block;
     font-size: 0.875rem;
     font-weight: 400;
@@ -848,7 +881,7 @@ $neutral-text: #6e625a;
 .orderDateMobile {
   display: none;
 
-  @include mixins.respond-below(md) {
+  @container (max-width: #{$orders-compact}) {
     display: block;
     font-size: 0.8125rem;
     font-weight: 400;

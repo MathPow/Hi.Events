@@ -1,9 +1,13 @@
 @use "../../../styles/mixins";
 @use "../../../styles/admin-ui" as ui;
 
-// The webhooks, like « Commandes récentes »: a pale header row, rows with thin separators; on phones a
+// Below this width of the card, the columns no longer fit side by side.
+$stacked: 819px;
+
+// The webhooks, like « Commandes récentes »: a pale header row, rows with thin separators; without the room, a
 // card per webhook with its labels.
 .table {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   @include ui.card(1.25rem 1.5rem);
@@ -28,7 +32,7 @@
   text-transform: uppercase;
   white-space: nowrap;
 
-  @include mixins.respond-below(lg) {
+  @container (max-width: #{$stacked}) {
     display: none;
   }
 }
@@ -43,7 +47,7 @@
     border-bottom: none;
   }
 
-  @include mixins.respond-below(lg) {
+  @container (max-width: #{$stacked}) {
     grid-template-columns: minmax(0, 1fr) 2.75rem;
     gap: 0.5rem 1rem;
     padding: 1rem 0.25rem;
@@ -55,7 +59,7 @@
   font-weight: 700;
   @include mixins.ellipsis();
 
-  @include mixins.respond-below(lg) {
+  @container (max-width: #{$stacked}) {
     grid-column: 1;
     grid-row: 1;
   }
@@ -66,7 +70,7 @@
   align-items: center;
   min-width: 0;
 
-  @include mixins.respond-below(lg) {
+  @container (max-width: #{$stacked}) {
     grid-column: 1 / -1;
     justify-content: space-between;
     gap: 1rem;
@@ -84,7 +88,7 @@
   display: flex;
   justify-content: flex-end;
 
-  @include mixins.respond-below(lg) {
+  @container (max-width: #{$stacked}) {
     grid-column: 2;
     grid-row: 1;
   }

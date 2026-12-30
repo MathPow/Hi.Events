@@ -1,6 +1,20 @@
 @use "../../../styles/mixins";
 @use "../../../styles/admin-ui" as ui;
 
+@mixin stacked-rows {
+  @include mixins.stacked-table;
+
+  tbody tr {
+    padding: 0.875rem 0 !important;
+  }
+
+  tbody tr td::before {
+    color: ui.$ink;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+}
+
 .tableHead {
   white-space: nowrap;
 
@@ -44,16 +58,11 @@
   }
 
   @include mixins.respond-below(md) {
-    @include mixins.stacked-table;
+    @include stacked-rows;
+  }
 
-    tbody tr {
-      padding: 0.875rem 0 !important;
-    }
-
-    tbody tr td::before {
-      color: ui.$ink;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
+  // Columns that don't fit in the card (hooks/useCrampedTable).
+  [data-cramped] & {
+    @include stacked-rows;
   }
 }

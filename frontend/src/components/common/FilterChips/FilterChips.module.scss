@@ -19,4 +19,8 @@
     margin-inline: -1rem;
     padding-inline: 1rem;
   }
+
+  @include mixins.respond-above(md) {
+    flex-wrap: wrap;
+  }
 }

@@ -43,10 +43,22 @@
     --sidebar-width: 5.5rem;
   }
 
+  // Opened by hand in a narrow window: the sidebar covers the page instead of squeezing it.
+  &.navOverPage {
+    @include mixins.respond-above(md) {
+      grid-template-columns: 7rem minmax(0, 1fr);
+    }
+
+    > aside {
+      position: relative;
+      z-index: 160;
+    }
+  }
+
   .main {
     grid-area: main;
     min-width: 0;
-    padding: 1rem 2.5rem 2.5rem;
+    padding: 1rem 2.5rem max(2.5rem, calc(var(--assistant-h, 0px) + 1.25rem));
     overflow: auto;
     background-color: var(--dehors-creme);
 
@@ -62,6 +74,17 @@
     @include mixins.respond-below(md) {
       padding-bottom: calc(11.5rem + env(safe-area-inset-bottom));
     }
+  }
+}
+
+.navVeil {
+  position: fixed;
+  inset: 0;
+  z-index: 155;
+  background: rgb(53 41 36 / 0.25);
+
+  @include mixins.respond-below(md) {
+    display: none;
   }
 }
 

@@ -15,6 +15,7 @@ import {useDehorsAppTheme} from "../../../hooks/useDehorsAppTheme.ts";
 import {PageStatusProvider} from "./PageStatus.tsx";
 import {isPageRefreshHeld, PAGE_REFRESH_EVENT} from "./pageRefresh.ts";
 import {IconCheck} from "@tabler/icons-react";
+import {useMediaQuery} from "@mantine/hooks";
 
 interface AppLayoutProps {
     navItems: NavItem[];
@@ -33,6 +34,8 @@ interface AppLayoutProps {
 }
 
 const COLLAPSED_STORAGE_KEY = 'dehors-nav-collapsed';
+// Half a laptop screen: the open sidebar would leave the page too little room, so it starts folded.
+const NARROW_WINDOW = '(max-width: 1099px)';
 // A bit longer than the sidebar's folding (Sidebar.module.scss, nav.$fold-duration).
 const FOLD_ANIMATION_MS = 400;
 // How long a page freshly changed by the assistant stays highlighted.
@@ -72,7 +75,12 @@ const AppLayout: React.FC<AppLayoutProps> = ({
     const breadcrumbsWithCurrentPage = (detail: string | null) => currentNavItem
         ? [...breadcrumbItems, {content: detail ? `${currentPageName} / ${detail}` : currentPageName}]
         : (detail ? [...breadcrumbItems, {content: detail}] : breadcrumbItems);
-    const [collapsed, setCollapsed] = useState(false);
+    const isNarrow = !!useMediaQuery(NARROW_WINDOW);
+    const [collapsedByChoice, setCollapsedByChoice] = useState(false);
+    // Opened by hand in a narrow window: not remembered, the choice of the wide window stays.
+    const [openedInNarrow, setOpenedInNarrow] = useState(false);
+    const collapsed = isNarrow ? !openedInNarrow : collapsedByChoice;
+    const navOverPage = isNarrow && openedInNarrow;
     // Only a click animates the sidebar: the choice read at load applies at once.
     const [navAnimating, setNavAnimating] = useState(false);
     const navAnimationTimer = useRef<number | undefined>(undefined);
@@ -92,13 +100,34 @@ const AppLayout: React.FC<AppLayoutProps> = ({
     // Read after the first render: the server does not know the choice.
     useEffect(() => {
         try {
-            setCollapsed(localStorage.getItem(COLLAPSED_STORAGE_KEY) === '1');
+            setCollapsedByChoice(localStorage.getItem(COLLAPSED_STORAGE_KEY) === '1');
         } catch {
             // localStorage unavailable
         }
     }, []);
 
     useEffect(() => () => window.clearTimeout(navAnimationTimer.current), []);
+
+    // Over the page, the menu gives way as soon as another page opens.
+    useEffect(() => setOpenedInNarrow(false), [location.pathname, isNarrow]);
+
+    useEffect(() => {
+        if (!navOverPage) {
+            return;
+        }
+        const closeOnEscape = (event: KeyboardEvent) => event.key === 'Escape' && setOpenedInNarrow(false);
+        window.addEventListener('keydown', closeOnEscape);
+        return () => window.removeEventListener('keydown', closeOnEscape);
+    }, [navOverPage]);
+
+    // The assistant's field sits outside this layout, in the middle of the page's column.
+    useEffect(() => {
+        const {style} = document.documentElement;
+        style.setProperty('--assistant-left', collapsed || navOverPage ? '7rem' : '17.5rem');
+        return () => {
+            style.removeProperty('--assistant-left');
+        };
+    }, [collapsed, navOverPage]);
 
     useEffect(() => {
         const refresh = () => {
@@ -123,7 +152,11 @@ const AppLayout: React.FC<AppLayoutProps> = ({
             window.clearTimeout(navAnimationTimer.current);
             navAnimationTimer.current = window.setTimeout(() => setNavAnimating(false), FOLD_ANIMATION_MS);
         }
-        setCollapsed((current) => {
+        if (isNarrow) {
+            setOpenedInNarrow((current) => !current);
+            return;
+        }
+        setCollapsedByChoice((current) => {
             try {
                 localStorage.setItem(COLLAPSED_STORAGE_KEY, current ? '0' : '1');
             } catch {
@@ -158,6 +191,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({
             <div id={`${entityType}-manage-container`}
                  className={classNames(classes.container, {
                      [classes.collapsed]: collapsed,
+                     [classes.navOverPage]: navOverPage,
                      [classes.withPrimaryAction]: !!mobilePrimaryAction,
                  })}
                  data-nav-animating={navAnimating || undefined}>
@@ -181,6 +215,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({
                     )}
                 </PageStatusProvider>
 
+                {navOverPage && <div className={classes.navVeil} onClick={toggleCollapsed} aria-hidden/>}
                 <Sidebar
                     collapsed={collapsed}
                     onToggleCollapsed={toggleCollapsed}
