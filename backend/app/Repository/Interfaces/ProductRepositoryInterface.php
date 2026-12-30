@@ -89,4 +89,13 @@ interface ProductRepositoryInterface extends RepositoryInterface
     public function bulkUpdateProductsAndCategories(int $eventId, array $productUpdates, array $categoryUpdates): void;
 
     public function hasAssociatedOrders(int $productId): bool;
+
+    /**
+     * The latest version of each product of the organizer's other events (same type and name: same product).
+     *
+     * @return Collection<int, ProductDomainObject>
+     */
+    public function findReusableProducts(int $organizerId, int $accountId, int $excludedEventId): Collection;
+
+    public function hideFromReuse(int $productId, int $organizerId, int $accountId): void;
 }

@@ -229,6 +229,9 @@ use HiEvents\Http\Actions\Products\DeleteProductAction;
 use HiEvents\Http\Actions\Products\EditProductAction;
 use HiEvents\Http\Actions\Products\GetProductAction;
 use HiEvents\Http\Actions\Products\GetProductsAction;
+use HiEvents\Http\Actions\Products\GetReusableProductsAction;
+use HiEvents\Http\Actions\Products\HideReusableProductAction;
+use HiEvents\Http\Actions\Products\ReuseProductsAction;
 use HiEvents\Http\Actions\Products\SortProductsAction;
 use HiEvents\Http\Actions\PromoCodes\CreatePromoCodeAction;
 use HiEvents\Http\Actions\PromoCodes\DeletePromoCodeAction;
@@ -496,6 +499,9 @@ $router->middleware(['auth:api'])->group(
         $router->get('/events/{event_id}/products/{ticket_id}', GetProductAction::class);
         $router->delete('/events/{event_id}/products/{ticket_id}', DeleteProductAction::class);
         $router->get('/events/{event_id}/products', GetProductsAction::class);
+        $router->get('/events/{event_id}/reusable-products', GetReusableProductsAction::class);
+        $router->post('/events/{event_id}/reusable-products', ReuseProductsAction::class);
+        $router->delete('/events/{event_id}/reusable-products/{product_id}', HideReusableProductAction::class);
 
         // « Mauvaise météo ? »: postpone or cancel the event, participants told and refunded
         $router->get('/events/{event_id}/weather', GetEventChangeStatusAction::class);

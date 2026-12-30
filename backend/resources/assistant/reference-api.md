@@ -268,7 +268,6 @@ GET /events/{event_id}/products
 POST /events/{event_id}/products
   title: required|max:255
   initial_quantity_available: integer|nullable
-  quantity_sold: integer|default:0
   sale_start_date: date|nullable
   sale_end_date: date|nullable|after:sale_start_date
   max_per_order: integer|nullable
@@ -309,7 +308,6 @@ GET /events/{event_id}/products/{ticket_id}
 PUT /events/{event_id}/products/{ticket_id}
   title: required|max:255
   initial_quantity_available: integer|nullable
-  quantity_sold: integer|default:0
   sale_start_date: date|nullable
   sale_end_date: date|nullable|after:sale_start_date
   max_per_order: integer|nullable
@@ -392,6 +390,15 @@ PUT /events/{event_id}/questions/{question_id}/answers/{answer_id}
 GET /events/{event_id}/reports/{report_type}
   start_date: date|before:end_date|required_with:end_date|nullable
   end_date: date|after:start_date|required_with:start_date|nullable
+GET /events/{event_id}/reusable-products
+POST /events/{event_id}/reusable-products
+  products: required|array|max:50
+  products.*.product_id: required|integer|distinct
+  products.*.prices: required|array
+  products.*.prices.*.id: required|integer
+  products.*.prices.*.price: gte:0|numeric|decimal:0,2|max:999999999999|required
+  products.*.prices.*.quantity: present|nullable|integer|min:0
+DELETE /events/{event_id}/reusable-products/{product_id}
 GET /events/{event_id}/settings
 PATCH /events/{event_id}/settings
   post_checkout_message: string|nullable

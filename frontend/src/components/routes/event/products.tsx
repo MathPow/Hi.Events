@@ -2,9 +2,11 @@ import {useEffect, useState} from "react";
 import {useParams} from "react-router";
 import {Button, Menu} from "@mantine/core";
 import {t} from "@lingui/macro";
+import {IconHistory} from "@tabler/icons-react";
 import {PageTitle} from "../../common/PageTitle";
 import {PageBody} from "../../common/PageBody";
 import {CreateProductModal} from "../../modals/CreateProductModal";
+import {ReuseProductsModal} from "../../modals/ReuseProductsModal";
 import {ProductKind, ProductSections, ProductSectionsSkeleton} from "../../common/ProductsTable";
 import {useUrlHash} from "../../../hooks/useUrlHash.ts";
 import {useGetEvent} from "../../../queries/useGetEvent.ts";
@@ -71,6 +73,7 @@ export const Products = () => {
     const productCategoriesQuery = useGetEventProductCategories(eventId);
     const productCategories = productCategoriesQuery?.data?.data;
     const [creating, setCreating] = useState<ProductKind | null>(null);
+    const [reusing, setReusing] = useState(false);
 
     useUrlHash('create-product', () => setCreating('ticket'));
 
@@ -83,6 +86,10 @@ export const Products = () => {
                 mobileSubheading={null}
                 actions={(
                     <>
+                        <Button variant="outline" leftSection={<IconHistory size={20} stroke={1.75}/>}
+                                className={classes.desktopOnly} onClick={() => setReusing(true)}>
+                            {t`Reuse a past product`}
+                        </Button>
                         <Button variant="outline" leftSection={plusIcon} className={classes.desktopOnly}
                                 onClick={() => add('product')}>
                             {t`Add a product`}
@@ -105,6 +112,10 @@ export const Products = () => {
                                            leftSection={<img src={`${ICONS}/sac.svg`} width={20} height={20} alt=""/>}>
                                     {t`Product`}
                                 </Menu.Item>
+                                <Menu.Item onClick={() => setReusing(true)} className={classes.addChoice}
+                                           leftSection={<IconHistory size={20} stroke={1.75}/>}>
+                                    {t`Reuse a past product`}
+                                </Menu.Item>
                             </Menu.Dropdown>
                         </Menu>
                     </>
@@ -117,6 +128,12 @@ export const Products = () => {
 
             {event && productCategories && (
                 <ProductSections initialCategories={productCategories} event={event} onAdd={add}/>
+            )}
+
+            {reusing && event && (
+                <ReuseProductsModal event={event}
+                                    currentProducts={(productCategories ?? []).flatMap((category) => category.products ?? [])}
+                                    onClose={() => setReusing(false)}/>
             )}
 
             {creating && (

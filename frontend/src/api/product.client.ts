@@ -5,6 +5,8 @@ import {
     IdParam,
     QueryFilters, SortableItem,
     Product,
+    ReusableProduct,
+    ReusedProduct,
 } from "../types";
 import {queryParamsHelper} from "../utilites/queryParamsHelper.ts";
 import {publicApi} from "./public-client.ts";
@@ -31,6 +33,17 @@ export const productClient = {
     delete: async (eventId: IdParam, productId: IdParam) => {
         const response = await api.delete<GenericDataResponse<Product>>(`/events/${eventId}/products/${productId}`);
         return response.data;
+    },
+    reusable: async (eventId: IdParam) => {
+        const response = await api.get<GenericDataResponse<ReusableProduct[]>>(`/events/${eventId}/reusable-products`);
+        return response.data;
+    },
+    reuse: async (eventId: IdParam, products: ReusedProduct[]) => {
+        const response = await api.post<GenericDataResponse<Product[]>>(`/events/${eventId}/reusable-products`, {products});
+        return response.data;
+    },
+    hideReusable: async (eventId: IdParam, productId: IdParam) => {
+        await api.delete(`/events/${eventId}/reusable-products/${productId}`);
     },
     sortAllProducts: async (eventId: IdParam, sortedCategories: { product_category_id: IdParam, sorted_products: SortableItem[] }[]) => {
         return await api.post(`/events/${eventId}/products/sort`, {

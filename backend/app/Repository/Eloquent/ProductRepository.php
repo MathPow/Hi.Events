@@ -279,4 +279,49 @@ class ProductRepository extends BaseRepository implements ProductRepositoryInter
     {
         return ProductDomainObject::class;
     }
+
+    public function findReusableProducts(int $organizerId, int $accountId, int $excludedEventId): Collection
+    {
+        $latestIds = $this->db->table('products')
+            ->join('events', 'events.id', '=', 'products.event_id')
+            ->where('events.organizer_id', $organizerId)
+            ->where('events.account_id', $accountId)
+            ->where('events.id', '!=', $excludedEventId)
+            ->whereNull('events.deleted_at')
+            ->whereNull('products.deleted_at')
+            ->whereRaw('products.is_hidden_from_reuse = FALSE')
+            ->groupByRaw('products.product_type, LOWER(TRIM(products.title))')
+            ->selectRaw('MAX(products.id)');
+
+        $this->model = $this->model
+            ->whereIn('products.id', $latestIds)
+            ->orderByDesc('products.id');
+
+        $products = $this->model->get();
+        $this->resetModel();
+
+        return $this->handleResults($products);
+    }
+
+    public function hideFromReuse(int $productId, int $organizerId, int $accountId): void
+    {
+        $this->db->update(<<<SQL
+            UPDATE products
+            SET is_hidden_from_reuse = TRUE
+            FROM products AS chosen, events AS chosen_event, events
+            WHERE chosen.id = :productId
+            AND chosen_event.id = chosen.event_id
+            AND chosen_event.organizer_id = :organizerId
+            AND chosen_event.account_id = :accountId
+            AND events.id = products.event_id
+            AND events.organizer_id = chosen_event.organizer_id
+            AND events.account_id = chosen_event.account_id
+            AND products.product_type = chosen.product_type
+            AND LOWER(TRIM(products.title)) = LOWER(TRIM(chosen.title))
+        SQL, [
+            'productId' => $productId,
+            'organizerId' => $organizerId,
+            'accountId' => $accountId,
+        ]);
+    }
 }

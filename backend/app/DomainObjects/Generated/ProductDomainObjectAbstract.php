@@ -42,6 +42,7 @@ abstract class ProductDomainObjectAbstract extends \HiEvents\DomainObjects\Abstr
     final public const OPTION_HEADING = 'option_heading';
     final public const TEAM_TYPE = 'team_type';
     final public const TEAM_SIZE = 'team_size';
+    final public const IS_HIDDEN_FROM_REUSE = 'is_hidden_from_reuse';
 
     protected int $id;
     protected int $event_id;
@@ -75,6 +76,7 @@ abstract class ProductDomainObjectAbstract extends \HiEvents\DomainObjects\Abstr
     protected ?string $option_heading = null;
     protected ?string $team_type = null;
     protected ?int $team_size = null;
+    protected bool $is_hidden_from_reuse = false;
 
     public function toArray(): array
     {
@@ -111,6 +113,7 @@ abstract class ProductDomainObjectAbstract extends \HiEvents\DomainObjects\Abstr
                     'option_heading' => $this->option_heading ?? null,
                     'team_type' => $this->team_type ?? null,
                     'team_size' => $this->team_size ?? null,
+                    'is_hidden_from_reuse' => $this->is_hidden_from_reuse ?? null,
                 ];
     }
 
@@ -464,5 +467,16 @@ abstract class ProductDomainObjectAbstract extends \HiEvents\DomainObjects\Abstr
     public function getTeamSize(): ?int
     {
         return $this->team_size;
+    }
+
+    public function setIsHiddenFromReuse(bool $is_hidden_from_reuse): self
+    {
+        $this->is_hidden_from_reuse = $is_hidden_from_reuse;
+        return $this;
+    }
+
+    public function getIsHiddenFromReuse(): bool
+    {
+        return $this->is_hidden_from_reuse;
     }
 }
