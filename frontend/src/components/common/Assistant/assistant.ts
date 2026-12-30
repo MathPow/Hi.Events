@@ -199,16 +199,19 @@ export async function readApi(path: unknown, signal: AbortSignal): Promise<strin
 }
 
 /**
- * The change didn't reach the ticketing, or it couldn't answer: no connection, a server error, or the
+ * The change didn't reach the ticketing, or it couldn't answer: no connection, a gateway error, or the
  * proxy's plain « 404 page not found » while a new version starts. Trying again later can work, unlike
- * a refusal from the ticketing itself (validation, rights), which the assistant must read to fix it.
+ * an answer from the ticketing itself (validation, rights, or a JSON 500: a bug on that request, which
+ * the same request would hit again), which the assistant must read to fix it.
  */
 export class TicketingUnavailableError extends Error {
 }
 
-const isUnavailable = (response: Response) => response.status >= 500
+const isJson = (response: Response) => /json/.test(response.headers.get("Content-Type") ?? "");
+
+const isUnavailable = (response: Response) => response.status > 500
     || response.status === 429
-    || (response.status === 404 && !/json/.test(response.headers.get("Content-Type") ?? ""));
+    || ((response.status === 404 || response.status === 500) && !isJson(response));
 
 async function sendChange(path: string, init: RequestInit): Promise<string> {
     let response: Response;

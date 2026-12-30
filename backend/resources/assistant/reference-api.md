@@ -272,6 +272,7 @@ POST /events/{event_id}/products
   sale_end_date: date|nullable|after:sale_start_date
   max_per_order: integer|nullable
   prices: required|array
+  prices.*.id: integer|nullable
   prices.*.price: gte:0|numeric|decimal:0,2|max:999999999999|required
   prices.*.label: nullable|string|max:100|min:1|nullable|required_if:type,TIERED,SIZED
   prices.*.sale_start_date: date|nullable|after:sale_start_date
@@ -312,6 +313,7 @@ PUT /events/{event_id}/products/{ticket_id}
   sale_end_date: date|nullable|after:sale_start_date
   max_per_order: integer|nullable
   prices: required|array
+  prices.*.id: integer|nullable
   prices.*.price: gte:0|numeric|decimal:0,2|max:999999999999|required
   prices.*.label: nullable|string|max:100|min:1|nullable|required_if:type,TIERED,SIZED
   prices.*.sale_start_date: date|nullable|after:sale_start_date
