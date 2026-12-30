@@ -41,6 +41,8 @@ class OrganizerPageSuggestionDTO extends BaseDataObject
         public readonly ?array  $event = null,
         /** @var list<array{url: string, reason: string}> addresses that could not be read */
         public readonly array   $skipped = [],
+        /** Instagram did not show the account: its handle is kept, the organizer adds the rest. */
+        public readonly bool    $instagram_refused = false,
     )
     {
     }

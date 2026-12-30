@@ -34,6 +34,8 @@ class ImportOrganizerPageHandler
     /** En dessous, la page n'a presque rien montre (Instagram sans compte, page vide). */
     private const LIMITED_TEXT = 200;
 
+    private const INSTAGRAM_REFUSALS = [401, 403, 429];
+
     public function __construct(
         private readonly SafeWebFetcher        $fetcher,
         private readonly WebsiteReader         $reader,
@@ -131,6 +133,7 @@ class ImportOrganizerPageHandler
             location: $texts?->location,
             event: $texts?->event,
             skipped: $skipped,
+            instagram_refused: array_filter($pages, fn(ImportedPage $page) => $page->refused) !== [],
         );
     }
 
@@ -144,10 +147,17 @@ class ImportOrganizerPageHandler
         $social = $this->reader->socialLink($url);
         $isInstagram = $social !== null && $social[0] === 'instagram';
 
-        $page = $this->fetcher->fetch($url, self::MAX_PAGE_BYTES, truncate: true);
+        try {
+            $page = $this->fetcher->fetch($url, self::MAX_PAGE_BYTES, truncate: true);
+        } catch (WebPageFetchException $exception) {
+            if ($isInstagram && in_array($exception->getCode(), self::INSTAGRAM_REFUSALS, true)) {
+                return $this->refusedInstagram($url, $social);
+            }
+            throw $exception;
+        }
         // Instagram qui refuse de montrer le compte redirige vers sa connexion : son logo et son nom a lui.
         if ($isInstagram && preg_match('#^/(accounts/login|challenge)(/|$)#', (string)parse_url($page->url, PHP_URL_PATH))) {
-            throw new WebPageFetchException(__('Instagram is not showing this account right now. Try again in a few minutes, or paste the address of your website.'));
+            return $this->refusedInstagram($url, $social);
         }
         if (!$page->isHtml()) {
             throw new WebPageFetchException(__('This address is not a web page.'));
@@ -165,6 +175,27 @@ class ImportOrganizerPageHandler
             source: $isInstagram ? 'instagram' : ($platform !== null ? 'platform' : 'website'),
             platform: $platform,
             social: $social,
+        );
+    }
+
+    /** @param array{0: string, 1: string} $social */
+    private function refusedInstagram(string $url, array $social): ImportedPage
+    {
+        return new ImportedPage(
+            snapshot: new WebsiteSnapshot(
+                url: $url,
+                names: [],
+                descriptions: [],
+                themeColor: null,
+                logoCandidates: [],
+                coverCandidates: [],
+                socialLinks: [],
+                text: '',
+            ),
+            source: 'instagram',
+            platform: null,
+            social: $social,
+            refused: true,
         );
     }
 

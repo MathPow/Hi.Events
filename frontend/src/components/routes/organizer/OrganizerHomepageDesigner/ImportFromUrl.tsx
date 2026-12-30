@@ -1,12 +1,13 @@
 import {FormEvent, useState} from "react";
-import {ActionIcon, Button, Checkbox, Modal, TextInput} from "@mantine/core";
+import {ActionIcon, Button, Checkbox, Modal, Textarea, TextInput} from "@mantine/core";
 import {IconX} from "@tabler/icons-react";
 import {t} from "@lingui/macro";
 import {IdParam} from "../../../../types.ts";
 import {OrganizerPageSuggestion, SuggestedEvent, SuggestedPlace} from "../../../../api/organizer.client.ts";
 import {useImportOrganizerPage} from "../../../../mutations/useImportOrganizerPage.ts";
 import {socialPlatformLabel} from "./socialPlatforms.ts";
-import {INFO_PARTS, ImportPart, STYLE_PARTS} from "./homepageDraft.ts";
+import {DraftImage, INFO_PARTS, ImportPart, STYLE_PARTS} from "./homepageDraft.ts";
+import {ImagePicker} from "./ImagesSection.tsx";
 import classes from "./OrganizerHomepageDesigner.module.scss";
 
 export const MAX_IMPORT_URLS = 3;
@@ -20,6 +21,17 @@ interface ImportFromUrlProps {
 }
 
 const plainText = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+
+const htmlText = (text: string) => text.split(/\n+/).map(line => line.trim()).filter(Boolean)
+    .map(line => `<p>${line.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>`)
+    .join('');
+
+// What the organizer adds by hand when Instagram refuses to show the account.
+type OwnPart = 'logo' | 'description';
+
+const missingParts = (result: OrganizerPageSuggestion, allowed: ImportPart[]): OwnPart[] => result.instagram_refused
+    ? (['logo', 'description'] as OwnPart[]).filter(part => allowed.includes(part) && !result[part])
+    : [];
 
 const errorMessage = (error: any): string => {
     const errors = error?.response?.data?.errors ?? {};
@@ -58,6 +70,7 @@ export const useImportFromUrl = (organizerId: IdParam) => {
     const [suggestion, setSuggestion] = useState<OrganizerPageSuggestion | null>(null);
     const [shown, setShown] = useState<ImportPart[]>(ALL_PARTS);
     const [kept, setKept] = useState<ImportPart[]>([]);
+    const [missing, setMissing] = useState<OwnPart[]>([]);
 
     const filled = urls.map(url => url.trim()).filter(Boolean);
 
@@ -71,12 +84,18 @@ export const useImportFromUrl = (organizerId: IdParam) => {
                 setSuggestion(result);
                 setShown(parts);
                 setKept(foundParts(result, parts));
+                setMissing(missingParts(result, parts));
             },
         });
     };
 
     const toggle = (part: ImportPart) =>
         setKept(current => current.includes(part) ? current.filter(item => item !== part) : [...current, part]);
+
+    const complete = (part: OwnPart, value: string | null) => {
+        setSuggestion(current => current && {...current, [part]: value});
+        setKept(current => [...current.filter(item => item !== part), ...(value ? [part] : [])]);
+    };
 
     return {
         urls,
@@ -88,6 +107,8 @@ export const useImportFromUrl = (organizerId: IdParam) => {
         shown,
         kept,
         toggle,
+        missing,
+        complete,
         isPending: importPage.isPending,
         error: importPage.isError ? errorMessage(importPage.error) : undefined,
     };
@@ -158,15 +179,56 @@ const EventPreview = ({event}: { event: SuggestedEvent }) => {
     );
 };
 
+const OwnParts = ({missing, onComplete}: {
+    missing: OwnPart[],
+    onComplete: (part: OwnPart, value: string | null) => void,
+}) => {
+    const [logo, setLogo] = useState<DraftImage>(null);
+    const [text, setText] = useState('');
+
+    return (
+        <div className={classes.importOwn}>
+            {missing.includes('logo') && (
+                <ImagePicker
+                    kind="logo"
+                    label={t`Logo`}
+                    recommendation={t`We recommend dimensions of 400px by 400px, and a maximum file size of 30MB`}
+                    image={logo}
+                    onChange={(image) => {
+                        setLogo(image);
+                        onComplete('logo', image?.url ?? null);
+                    }}
+                />
+            )}
+            {missing.includes('description') && (
+                <Textarea
+                    className={classes.field}
+                    label={t`Introduction`}
+                    placeholder={t`Who are you, and what do you organize?`}
+                    autosize
+                    minRows={3}
+                    value={text}
+                    onChange={(event) => {
+                        setText(event.currentTarget.value);
+                        onComplete('description', htmlText(event.currentTarget.value) || null);
+                    }}
+                />
+            )}
+        </div>
+    );
+};
+
 // What was found, a checkbox per part, and what to know about it.
-export const ImportSuggestionReview = ({suggestion, shown, kept, onToggle}: {
+export const ImportSuggestionReview = ({suggestion, shown, kept, onToggle, missing, onComplete}: {
     suggestion: OrganizerPageSuggestion,
     shown: ImportPart[],
     kept: ImportPart[],
     onToggle: (part: ImportPart) => void,
+    missing: OwnPart[],
+    onComplete: (part: OwnPart, value: string | null) => void,
 }) => {
     const platform = suggestion.platform;
-    const rows = foundParts(suggestion, shown).map(part => {
+    const rows = foundParts(suggestion, shown.filter(part => !missing.includes(part as OwnPart))).map(part => {
         const labels: Record<ImportPart, string> = {
             name: t`Name`,
             description: t`Introduction`,
@@ -192,7 +254,9 @@ export const ImportSuggestionReview = ({suggestion, shown, kept, onToggle}: {
             cover: <img className={classes.importCover} src={suggestion.cover ?? undefined} alt=""/>,
             social: (
                 <span className={classes.importValue}>
-                    {suggestion.social_links.map(link => socialPlatformLabel(link.platform)).join(', ')}
+                    {suggestion.social_links.map(link => suggestion.instagram_refused && link.platform === 'instagram'
+                        ? `${socialPlatformLabel(link.platform)} (@${link.handle})`
+                        : socialPlatformLabel(link.platform)).join(', ')}
                 </span>
             ),
             faqs: <span className={classes.importValue}>{t`${faqCount} questions`}</span>,
@@ -211,11 +275,20 @@ export const ImportSuggestionReview = ({suggestion, shown, kept, onToggle}: {
 
     return (
         <>
-            {rows.length === 0 ? (
+            {suggestion.instagram_refused && (
+                <p className={classes.importNote}>
+                    {missing.length > 0
+                        ? t`Instagram isn't letting us read this account right now. We kept its link: add the rest here, or skip it for now.`
+                        : t`Instagram isn't letting us read this account right now. We kept its link.`}
+                </p>
+            )}
+            {rows.length === 0 ? missing.length === 0 && (
                 <p className={classes.importNote}>{t`Nothing usable was found on this page.`}</p>
             ) : (
                 <div className={classes.importRows}>{rows}</div>
             )}
+
+            {missing.length > 0 && <OwnParts missing={missing} onComplete={onComplete}/>}
 
             {suggestion.skipped.map(({url, reason}) => (
                 <p key={url} className={classes.importNote}>{t`Could not read ${url}: ${reason}`}</p>
@@ -225,14 +298,14 @@ export const ImportSuggestionReview = ({suggestion, shown, kept, onToggle}: {
                     {t`This page is hosted by ${platform}: its logo, color and networks were left out. Complete what is missing yourself.`}
                 </p>
             )}
-            {!platform && suggestion.limited && (
+            {!platform && suggestion.limited && !suggestion.instagram_refused && (
                 <p className={classes.importNote}>
                     {suggestion.source === 'instagram'
                         ? t`Without an account, Instagram only shows the profile picture and the bio: complete the text yourself.`
                         : t`This page shows little text: complete what is missing yourself.`}
                 </p>
             )}
-            {!suggestion.written_by_assistant && suggestion.description && (
+            {!suggestion.written_by_assistant && suggestion.description && !missing.includes('description') && (
                 <p className={classes.importNote}>{t`The texts are taken as is from the page.`}</p>
             )}
         </>
@@ -275,7 +348,7 @@ const ImportChoiceModal = ({opened, onClose, onChoose}: {
 // « Remplir depuis votre site ou votre Instagram »: the server reads the pages, the assistant writes
 // the texts, and what the organizer keeps goes into the draft. Nothing is published here.
 export const ImportFromUrl = ({organizerId, disabled, onApply}: ImportFromUrlProps) => {
-    const {urls, setUrls, filled, analyze, suggestion, setSuggestion, shown, kept, toggle, isPending, error} = useImportFromUrl(organizerId);
+    const {urls, setUrls, filled, analyze, suggestion, setSuggestion, shown, kept, toggle, missing, complete, isPending, error} = useImportFromUrl(organizerId);
     const [choosing, setChoosing] = useState(false);
     const [applying, setApplying] = useState(false);
 
@@ -336,7 +409,8 @@ export const ImportFromUrl = ({organizerId, disabled, onApply}: ImportFromUrlPro
 
                 {suggestion && (
                     <>
-                        <ImportSuggestionReview suggestion={suggestion} shown={shown} kept={kept} onToggle={toggle}/>
+                        <ImportSuggestionReview suggestion={suggestion} shown={shown} kept={kept} onToggle={toggle}
+                                                missing={missing} onComplete={complete}/>
 
                         <div className={classes.importActions}>
                             <Button

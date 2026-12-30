@@ -80,7 +80,7 @@ class SafeWebFetcher
             }
 
             if ($status >= 400) {
-                throw new WebPageFetchException(__('The address answered with an error (:status).', ['status' => $status]));
+                throw new WebPageFetchException(__('The address answered with an error (:status).', ['status' => $status]), $status);
             }
 
             $body = $response->getBody();

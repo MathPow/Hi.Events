@@ -276,7 +276,7 @@ const PageImportStep = ({organizerId, onDone}: { organizerId: IdParam, onDone: (
     const {data: settings} = useGetOrganizerSettings(organizerId);
     const saveDraft = useSaveHomepageDraft();
     const updateOrganizerSettings = useUpdateOrganizerSettings();
-    const {urls, setUrls, filled, analyze, suggestion, setSuggestion, shown, kept, toggle, isPending, error} = useImportFromUrl(organizerId);
+    const {urls, setUrls, filled, analyze, suggestion, setSuggestion, shown, kept, toggle, missing, complete, isPending, error} = useImportFromUrl(organizerId);
     const [saving, setSaving] = useState(false);
 
     const handleUse = async () => {
@@ -329,7 +329,8 @@ const PageImportStep = ({organizerId, onDone}: { organizerId: IdParam, onDone: (
             {suggestion ? (
                 <>
                     <div className={classes.importBox}>
-                        <ImportSuggestionReview suggestion={suggestion} shown={shown} kept={kept} onToggle={toggle}/>
+                        <ImportSuggestionReview suggestion={suggestion} shown={shown} kept={kept} onToggle={toggle}
+                                                missing={missing} onComplete={complete}/>
                     </div>
                     <div className={classes.actions}>
                         <Button variant="outline" className={classes.outlineButton} disabled={saving}

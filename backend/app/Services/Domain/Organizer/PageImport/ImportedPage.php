@@ -15,6 +15,8 @@ class ImportedPage extends BaseDataObject
         public readonly ?string         $platform,
         /** The account the pasted address points to: [network, handle]. */
         public readonly ?array          $social,
+        /** Instagram asked to sign in instead of showing the account: only its handle is known. */
+        public readonly bool            $refused = false,
     )
     {
     }

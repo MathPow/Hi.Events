@@ -67,6 +67,7 @@ export interface OrganizerPageSuggestion {
     location: SuggestedPlace | null;
     event: SuggestedEvent | null;
     skipped: { url: string, reason: string }[];
+    instagram_refused: boolean;
 }
 
 export const organizerClient = {

@@ -69,7 +69,7 @@ class ImportOrganizerPageHandlerTest extends TestCase
     }
 
     /** @param array<string, string|null> $pages address => HTML, null when the page cannot be read */
-    private function importAll(array $pages, bool $withTexts = true): OrganizerPageSuggestionDTO
+    private function importAll(array $pages, bool $withTexts = true, array $extraUrls = []): OrganizerPageSuggestionDTO
     {
         foreach ($pages as $url => $html) {
             $expectation = $this->fetcher->shouldReceive('fetch')->once()->with($url, m::any(), m::any());
@@ -78,7 +78,17 @@ class ImportOrganizerPageHandlerTest extends TestCase
                 : $expectation->andReturn(new FetchedWebPage(url: $url, contentType: 'text/html', charset: 'utf-8', body: $html));
         }
 
-        $handler = new ImportOrganizerPageHandler(
+        return $this->handler()->handle(new ImportOrganizerPageDTO(accountId: 1, userId: 2, urls: [...$extraUrls, ...array_keys($pages)], withTexts: $withTexts));
+    }
+
+    private function handleUrl(string $url): OrganizerPageSuggestionDTO
+    {
+        return $this->handler()->handle(new ImportOrganizerPageDTO(accountId: 1, userId: 2, urls: [$url]));
+    }
+
+    private function handler(): ImportOrganizerPageHandler
+    {
+        return new ImportOrganizerPageHandler(
             $this->fetcher,
             new WebsiteReader(),
             $this->imageChooser,
@@ -87,8 +97,6 @@ class ImportOrganizerPageHandlerTest extends TestCase
             $this->quota,
             new HostingPlatforms(),
         );
-
-        return $handler->handle(new ImportOrganizerPageDTO(accountId: 1, userId: 2, urls: array_keys($pages), withTexts: $withTexts));
     }
 
     private function image(string $url): ChosenImage
@@ -232,6 +240,66 @@ class ImportOrganizerPageHandlerTest extends TestCase
         $this->assertNotNull($suggestion->logo);
         $this->assertNull($suggestion->cover);
         $this->assertSame([['platform' => 'instagram', 'handle' => 'dehorsqc']], $suggestion->social_links);
+    }
+
+    public function testWhenInstagramAsksToSignInTheHandleIsKept(): void
+    {
+        $this->textWriter->shouldNotReceive('write');
+        $this->quota->shouldNotReceive('consume');
+        $this->imageChooser->shouldReceive('logo')->with([])->andReturnNull();
+        $this->accentPicker->shouldReceive('pick')->with(null, null)->andReturnNull();
+        $this->fetcher->shouldReceive('fetch')->once()->andReturn(new FetchedWebPage(
+            url: 'https://www.instagram.com/accounts/login/?next=/until.running/',
+            contentType: 'text/html',
+            charset: 'utf-8',
+            body: '<html><head><title>Login • Instagram</title><meta property="og:image" content="https://static.cdninstagram.com/logo.png"></head></html>',
+        ));
+
+        $suggestion = $this->handleUrl('https://www.instagram.com/until.running/');
+
+        $this->assertTrue($suggestion->instagram_refused);
+        $this->assertSame([['platform' => 'instagram', 'handle' => 'until.running']], $suggestion->social_links);
+        $this->assertNull($suggestion->name);
+        $this->assertNull($suggestion->description);
+        $this->assertNull($suggestion->logo);
+    }
+
+    public function testWhenInstagramLimitsRequestsTheHandleIsKept(): void
+    {
+        $this->imageChooser->shouldReceive('logo')->andReturnNull();
+        $this->accentPicker->shouldReceive('pick')->andReturnNull();
+        $this->fetcher->shouldReceive('fetch')->once()->andThrow(new WebPageFetchException('429', 429));
+
+        $suggestion = $this->handleUrl('https://www.instagram.com/until.running/');
+
+        $this->assertTrue($suggestion->instagram_refused);
+        $this->assertSame([['platform' => 'instagram', 'handle' => 'until.running']], $suggestion->social_links);
+    }
+
+    public function testAnInstagramAccountThatDoesNotExistIsStillAnError(): void
+    {
+        $this->fetcher->shouldReceive('fetch')->once()->andThrow(new WebPageFetchException('404', 404));
+
+        $this->expectException(WebPageFetchException::class);
+
+        $this->handleUrl('https://www.instagram.com/nexiste.pas/');
+    }
+
+    public function testARefusedInstagramLeavesTheWebsiteInCharge(): void
+    {
+        $this->textWriter->shouldReceive('isAvailable')->andReturnFalse();
+        $this->imageChooser->shouldReceive('logo')->andReturn($this->image('https://club.ca/logo.png'));
+        $this->imageChooser->shouldReceive('cover')->andReturnNull();
+        $this->accentPicker->shouldReceive('pick')->andReturnNull();
+        $this->fetcher->shouldReceive('fetch')->with('https://www.instagram.com/club/', m::any(), m::any())
+            ->andThrow(new WebPageFetchException('429', 429));
+
+        $suggestion = $this->importAll(['https://club.ca/' => '<html><head><title>Club de trail</title></head><body>Nos sorties</body></html>'], extraUrls: ['https://www.instagram.com/club/']);
+
+        $this->assertTrue($suggestion->instagram_refused);
+        $this->assertSame('Club de trail', $suggestion->name);
+        $this->assertNotNull($suggestion->logo);
+        $this->assertSame([['platform' => 'instagram', 'handle' => 'club']], $suggestion->social_links);
     }
 
     public function testSeveralAddressesAreReadTogether(): void
