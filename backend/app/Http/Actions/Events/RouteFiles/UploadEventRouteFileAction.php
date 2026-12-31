@@ -2,6 +2,7 @@
 
 namespace HiEvents\Http\Actions\Events\RouteFiles;
 
+use HiEvents\DomainObjects\Enums\AccountFeature;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\Exceptions\CouldNotStoreRouteFileException;
 use HiEvents\Exceptions\InvalidRouteFileException;
@@ -13,6 +14,7 @@ use HiEvents\Services\Application\Handlers\Event\RouteFile\DTO\UploadEventRouteF
 use HiEvents\Services\Application\Handlers\Event\RouteFile\UploadEventRouteFileHandler;
 use HiEvents\Services\Domain\Event\RouteFile\EventRouteFileService;
 use HiEvents\Services\Domain\Event\RouteFile\GpxFileValidator;
+use HiEvents\Services\Domain\Account\AccountFeatureService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -21,6 +23,7 @@ class UploadEventRouteFileAction extends BaseAction
 {
     public function __construct(
         private readonly UploadEventRouteFileHandler $handler,
+        private readonly AccountFeatureService $accountFeatureService,
     )
     {
     }
@@ -31,6 +34,7 @@ class UploadEventRouteFileAction extends BaseAction
     public function __invoke(Request $request, int $eventId): JsonResponse
     {
         $this->isActionAuthorized($eventId, EventDomainObject::class);
+        $this->accountFeatureService->assertEnabledForAccount($this->getAuthenticatedAccountId(), AccountFeature::COURSES);
 
         $this->validate($request, [
             'file' => 'required|file|max:' . GpxFileValidator::MAX_KILOBYTES,

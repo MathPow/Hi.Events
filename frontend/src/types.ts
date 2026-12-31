@@ -140,6 +140,8 @@ export interface Account {
     donation_receipts_allowed?: boolean;
     // A superadmin lets this account sell the federation's day licence on its events.
     day_licence_allowed?: boolean;
+    // The features still in trial that this account can use (a superadmin opens them; all of them on dev).
+    features?: AccountFeature[];
     // What Stripe takes on each card payment (percent, and fixed amount in the account currency).
     stripe_processing_fees?: {
         percentage: number;
@@ -1365,3 +1367,5 @@ export interface WaitlistStats {
     expired: number;
     products: WaitlistProductStats[];
 }
+
+export type AccountFeature = 'COURSES' | 'LIVE_TRACKING';

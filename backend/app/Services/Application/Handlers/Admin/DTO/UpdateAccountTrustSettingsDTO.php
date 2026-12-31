@@ -14,6 +14,8 @@ class UpdateAccountTrustSettingsDTO extends BaseDataObject
         public readonly ?bool $donationReceiptsAllowed = null,
         public readonly ?bool $suspended = null,
         public readonly ?bool $dayLicenceAllowed = null,
+        /** Les fonctionnalites en essai ouvertes au compte (AccountFeature), la liste entiere. */
+        public readonly ?array $features = null,
     )
     {
     }

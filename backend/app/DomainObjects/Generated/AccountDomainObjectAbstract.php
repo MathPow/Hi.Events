@@ -33,6 +33,7 @@ abstract class AccountDomainObjectAbstract extends \HiEvents\DomainObjects\Abstr
     final public const IS_PUBLIC_SIGNUP = 'is_public_signup';
     final public const EVENT_TYPES = 'event_types';
     final public const DAY_LICENCE_ALLOWED = 'day_licence_allowed';
+    final public const FEATURES = 'features';
 
     protected int $id;
     protected ?int $account_configuration_id = null;
@@ -57,6 +58,7 @@ abstract class AccountDomainObjectAbstract extends \HiEvents\DomainObjects\Abstr
     protected bool $is_public_signup = false;
     protected array|string|null $event_types = null;
     protected bool $day_licence_allowed = false;
+    protected array|string|null $features = null;
 
     public function toArray(): array
     {
@@ -84,6 +86,7 @@ abstract class AccountDomainObjectAbstract extends \HiEvents\DomainObjects\Abstr
                     'is_public_signup' => $this->is_public_signup ?? null,
                     'event_types' => $this->event_types ?? null,
                     'day_licence_allowed' => $this->day_licence_allowed ?? null,
+                    'features' => $this->features ?? null,
                 ];
     }
 
@@ -338,5 +341,16 @@ abstract class AccountDomainObjectAbstract extends \HiEvents\DomainObjects\Abstr
     public function getDayLicenceAllowed(): bool
     {
         return $this->day_licence_allowed;
+    }
+
+    public function setFeatures(array|string|null $features): self
+    {
+        $this->features = $features;
+        return $this;
+    }
+
+    public function getFeatures(): array|string|null
+    {
+        return $this->features;
     }
 }

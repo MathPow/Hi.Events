@@ -1,5 +1,5 @@
 import {api} from "./client";
-import {GenericDataResponse, GenericPaginatedResponse, IdParam, User} from "../types";
+import {AccountFeature, GenericDataResponse, GenericPaginatedResponse, IdParam, User} from "../types";
 
 export interface AdminUser extends User {
     accounts?: AccountWithRole[];
@@ -129,12 +129,17 @@ export interface AdminAccountDetail extends AdminAccount {
     platform_payments_allowed: boolean;
     donation_receipts_allowed: boolean;
     day_licence_allowed: boolean;
+    // The features still in trial a superadmin opened to this account.
+    features: AccountFeature[];
+    // True on dev: every account has every feature, whatever its list.
+    features_for_all_accounts: boolean;
 }
 
 export interface UpdateAccountTrustSettingsRequest {
     platform_payments_allowed?: boolean;
     donation_receipts_allowed?: boolean;
     day_licence_allowed?: boolean;
+    features?: AccountFeature[];
     suspended?: boolean;
 }
 

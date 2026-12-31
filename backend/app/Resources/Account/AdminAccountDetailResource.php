@@ -3,6 +3,7 @@
 namespace HiEvents\Resources\Account;
 
 use HiEvents\DomainObjects\AccountMessagingTierDomainObject;
+use HiEvents\DomainObjects\Enums\AccountFeature;
 use HiEvents\Http\Resources\Admin\AccountMessagingTierResource;
 use HiEvents\Models\Account;
 use HiEvents\Resources\BaseResource;
@@ -31,6 +32,8 @@ class AdminAccountDetailResource extends BaseResource
             'platform_payments_allowed' => (bool)$this->resource->platform_payments_allowed,
             'donation_receipts_allowed' => (bool)$this->resource->donation_receipts_allowed,
             'day_licence_allowed' => (bool)$this->resource->day_licence_allowed,
+            'features' => array_values(array_intersect(AccountFeature::valuesArray(), (array)($this->resource->features ?? []))),
+            'features_for_all_accounts' => (bool)config('features.all'),
             'suspended_at' => $this->resource->suspended_at,
             'configuration' => $configuration ? [
                 'id' => $configuration->id,

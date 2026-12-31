@@ -14,6 +14,22 @@ import {EditAccountVatSettingsModal} from "../../../../modals/EditAccountVatSett
 import {showSuccess, showError} from "../../../../../utilites/notifications";
 import {getCurrencySymbol} from "../../../../../utilites/currency";
 import classes from "./AccountDetail.module.scss";
+import {AccountFeature} from "../../../../../types.ts";
+
+
+// The features still in trial, each opened account by account (Admin → account).
+const trialFeatures = (): { feature: AccountFeature, label: string, description: string }[] => [
+    {
+        feature: 'COURSES',
+        label: t`Routes`,
+        description: t`The route maker and the GPX files of the events: participants download them from their ticket.`,
+    },
+    {
+        feature: 'LIVE_TRACKING',
+        label: t`Live tracking`,
+        description: t`Participants share their Garmin LiveTrack from their ticket, and the organizer follows them on the course.`,
+    },
+];
 
 const AccountDetail = () => {
     const {accountId} = useParams();
@@ -220,6 +236,25 @@ const AccountDetail = () => {
                                 label={t`Sell the Athlétisme Québec day licence`}
                                 description={t`Lets this account turn on the $5 day licence on its sanctioned events. Each participant then pays it at checkout, and the money goes to the platform to be remitted to Athlétisme Québec.`}
                             />
+
+                            <Text size="sm" fw={600} mt="xs">{t`Features in trial`}</Text>
+                            {account.features_for_all_accounts && (
+                                <Text size="sm" c="dimmed">{t`On this server, every account already has every feature in trial.`}</Text>
+                            )}
+                            {trialFeatures().map(({feature, label, description}) => (
+                                <Switch
+                                    key={feature}
+                                    checked={account.features?.includes(feature) ?? false}
+                                    onChange={(event) => handleTrustSettingChange({
+                                        features: event.currentTarget.checked
+                                            ? [...(account.features ?? []).filter((f) => f !== feature), feature]
+                                            : (account.features ?? []).filter((f) => f !== feature),
+                                    })}
+                                    disabled={updateTrustMutation.isPending}
+                                    label={label}
+                                    description={description}
+                                />
+                            ))}
 
                             <Switch
                                 color="red"

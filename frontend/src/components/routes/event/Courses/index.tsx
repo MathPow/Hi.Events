@@ -15,6 +15,7 @@ import {RouteFilesCard} from "../Settings/cards/RouteFilesCard.tsx";
 import {CourseMaker, CourseSetup, CourseToEdit, PendingRoute, SavedCourse} from "./CourseMaker.tsx";
 import {Place} from "./PlaceInput.tsx";
 import classes from "./Courses.module.scss";
+import {AccountFeatureGate} from "../../../common/AccountFeatureGate";
 
 /**
  * « Parcours »: draw a loop or a point-to-point route on real trails and streets (Dehors suggests some
@@ -148,4 +149,11 @@ const Courses = () => {
     );
 };
 
-export default Courses;
+// A feature still in trial: only for the accounts a superadmin opened it to (all of them on dev).
+const CoursesPage = () => (
+    <AccountFeatureGate feature="COURSES" fallback="../dashboard">
+        <Courses/>
+    </AccountFeatureGate>
+);
+
+export default CoursesPage;
