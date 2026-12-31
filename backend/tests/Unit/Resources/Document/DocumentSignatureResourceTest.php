@@ -37,6 +37,8 @@ class DocumentSignatureResourceTest extends TestCase
     {
         $copy = (new DocumentSignatureDomainObject())
             ->setId(6)
+            ->setAttendeeId(9)
+            ->setOrderId(3)
             ->setTitle('A imprimer')
             ->setSigningMode('PRINT')
             ->setBlocks([]);

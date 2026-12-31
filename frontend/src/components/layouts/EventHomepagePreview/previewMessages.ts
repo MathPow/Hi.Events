@@ -7,6 +7,8 @@ export interface EventPreviewDraft {
     event?: Partial<Pick<Event, 'title' | 'description'>>;
     accent?: string;
     cover?: string | null;
+    // The cover's video as it will be published, null when the cover is a picture.
+    coverVideo?: string | null;
     gallery?: string[];
     continue_button_text?: string;
 }

@@ -334,6 +334,20 @@ class DuplicateEventService
 
     private function cloneEventCoverImage(EventDomainObject $event, int $newEventId): void
     {
+        $coverVideo = $event->getImages()?->first(fn(ImageDomainObject $image) => $image->getType() === ImageType::EVENT_COVER_VIDEO->name);
+        if ($coverVideo) {
+            $this->imageRepository->create([
+                'entity_id' => $newEventId,
+                'entity_type' => EventDomainObject::class,
+                'type' => ImageType::EVENT_COVER_VIDEO->name,
+                'disk' => $coverVideo->getDisk(),
+                'path' => $coverVideo->getPath(),
+                'filename' => $coverVideo->getFileName(),
+                'size' => $coverVideo->getSize(),
+                'mime_type' => $coverVideo->getMimeType(),
+            ]);
+        }
+
         /** @var ImageDomainObject $coverImage */
         $coverImage = $event->getImages()?->first(fn(ImageDomainObject $image) => $image->getType() === ImageType::EVENT_COVER->name);
         if ($coverImage) {

@@ -53,6 +53,11 @@ export const eventCoverImageUrl = (event: Event) => {
     return event?.images?.find((image) => image.type === 'EVENT_COVER')?.url;
 }
 
+// The cover sent as a video, when it was; the cover image is then its first frame.
+export const eventCoverVideoUrl = (event: Event): string | undefined => {
+    return event?.images?.find((image) => image.type === 'EVENT_COVER_VIDEO')?.url;
+}
+
 export const eventCoverImage = (event: Event): Image | undefined => {
     return event?.images?.find((image) => image.type === 'EVENT_COVER');
 }

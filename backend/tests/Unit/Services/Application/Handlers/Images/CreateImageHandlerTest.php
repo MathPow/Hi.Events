@@ -16,6 +16,8 @@ use HiEvents\Services\Infrastructure\Image\Exception\CouldNotUploadImageExceptio
 use HiEvents\Services\Application\Handlers\Images\CreateImageHandler;
 use HiEvents\Services\Application\Handlers\Images\DTO\CreateImageDTO;
 use HiEvents\Services\Domain\Image\ImageUploadService;
+use HiEvents\Services\Infrastructure\Image\DTO\TranscodedVideoDTO;
+use HiEvents\Services\Infrastructure\Image\VideoTranscodingService;
 use Illuminate\Http\UploadedFile;
 use Mockery as m;
 use Tests\TestCase;
@@ -26,6 +28,7 @@ class CreateImageHandlerTest extends TestCase
     private EventRepositoryInterface $eventRepository;
     private ImageRepositoryInterface $imageRepository;
     private ProductRepositoryInterface $productRepository;
+    private VideoTranscodingService $videoTranscodingService;
     private CreateImageHandler $handler;
 
     protected function setUp(): void
@@ -37,6 +40,7 @@ class CreateImageHandlerTest extends TestCase
         $this->eventRepository = m::mock(EventRepositoryInterface::class);
         $this->imageRepository = m::mock(ImageRepositoryInterface::class);
         $this->productRepository = m::mock(ProductRepositoryInterface::class);
+        $this->videoTranscodingService = m::mock(VideoTranscodingService::class);
 
         $this->handler = new CreateImageHandler(
             $this->imageUploadService,
@@ -44,6 +48,7 @@ class CreateImageHandlerTest extends TestCase
             $this->eventRepository,
             $this->imageRepository,
             $this->productRepository,
+            $this->videoTranscodingService,
         );
     }
 
@@ -171,6 +176,62 @@ class CreateImageHandlerTest extends TestCase
             image: m::mock(UploadedFile::class),
             imageType: ImageType::PRODUCT_IMAGE,
             entityId: 9,
+        ));
+    }
+
+    public function testAVideoCoverReplacesTheCoverAndItsVideo(): void
+    {
+        $video = m::mock(UploadedFile::class);
+        $video->shouldReceive('getMimeType')->andReturn('video/quicktime');
+        $transcoded = new TranscodedVideoDTO(video: m::mock(UploadedFile::class), poster: m::mock(UploadedFile::class));
+        $cover = m::mock(ImageDomainObject::class);
+        $this->eventRepository->shouldReceive('findById')->with(7)->andReturn((new EventDomainObject())->setAccountId(123));
+
+        $this->videoTranscodingService->shouldReceive('transcode')->once()->with($video)->andReturn($transcoded);
+        foreach ([ImageType::EVENT_COVER, ImageType::EVENT_COVER_VIDEO] as $type) {
+            $this->imageRepository->shouldReceive('deleteWhere')->once()->with([
+                'entity_id' => 7,
+                'entity_type' => EventDomainObject::class,
+                'type' => $type->name,
+            ]);
+        }
+        $this->imageUploadService->shouldNotReceive('upload');
+        $this->imageUploadService->shouldReceive('uploadVideoCover')->once()->withArgs([
+            $transcoded,
+            7,
+            EventDomainObject::class,
+            ImageType::EVENT_COVER->name,
+            ImageType::EVENT_COVER_VIDEO->name,
+            123,
+        ])->andReturn($cover);
+
+        $result = $this->handler->handle(new CreateImageDTO(
+            userId: 42,
+            accountId: 123,
+            image: $video,
+            imageType: ImageType::EVENT_COVER,
+            entityId: 7,
+        ));
+
+        $this->assertSame($cover, $result);
+    }
+
+    public function testAVideoThatCannotBeReadKeepsTheCurrentCover(): void
+    {
+        $video = m::mock(UploadedFile::class);
+        $video->shouldReceive('getMimeType')->andReturn('video/mp4');
+        $this->eventRepository->shouldReceive('findById')->with(7)->andReturn((new EventDomainObject())->setAccountId(123));
+        $this->videoTranscodingService->shouldReceive('transcode')->once()->andThrow(new CouldNotUploadImageException('unreadable'));
+        $this->imageRepository->shouldNotReceive('deleteWhere');
+
+        $this->expectException(CouldNotUploadImageException::class);
+
+        $this->handler->handle(new CreateImageDTO(
+            userId: 42,
+            accountId: 123,
+            image: $video,
+            imageType: ImageType::EVENT_COVER,
+            entityId: 7,
         ));
     }
 

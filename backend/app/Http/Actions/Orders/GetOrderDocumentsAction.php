@@ -16,9 +16,7 @@ class GetOrderDocumentsAction extends BaseAction
 {
     public function __construct(
         private readonly DocumentSignatureRepositoryInterface $documentSignatureRepository,
-    )
-    {
-    }
+    ) {}
 
     public function __invoke(int $eventId, int $orderId): JsonResponse
     {
@@ -29,7 +27,7 @@ class GetOrderDocumentsAction extends BaseAction
             $this->documentSignatureRepository->findWhere([
                 'event_id' => $eventId,
                 'order_id' => $orderId,
-            ])->sortBy(fn($copy) => $copy->getId())->values(),
+            ])->sortBy(fn ($copy) => $copy->getId())->values(),
         );
     }
 }
