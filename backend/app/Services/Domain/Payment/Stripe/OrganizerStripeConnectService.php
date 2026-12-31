@@ -10,12 +10,14 @@ use HiEvents\DomainObjects\OrganizerDomainObject;
 use HiEvents\DomainObjects\OrganizerStripePlatformDomainObject;
 use HiEvents\Exceptions\CreateStripeConnectAccountFailedException;
 use HiEvents\Helper\Url;
+use HiEvents\Jobs\Payment\RegisterStripePaymentMethodDomainJob;
 use HiEvents\Exceptions\CreateStripeConnectAccountLinksFailedException;
 use HiEvents\Repository\Interfaces\OrganizerStripePlatformRepositoryInterface;
 use HiEvents\Services\Domain\Payment\Stripe\DTOs\OrganizerStripeConnectionDTO;
 use HiEvents\Services\Infrastructure\Stripe\StripeClientFactory;
 use HiEvents\Services\Infrastructure\Stripe\StripeConfigurationService;
 use Illuminate\Config\Repository;
+use Illuminate\Contracts\Bus\Dispatcher;
 use Psr\Log\LoggerInterface;
 use Stripe\Account;
 use Stripe\StripeClient;
@@ -37,6 +39,7 @@ class OrganizerStripeConnectService
         private readonly StripeAccountSyncService                   $stripeAccountSyncService,
         private readonly Repository                                 $config,
         private readonly LoggerInterface                            $logger,
+        private readonly Dispatcher                                 $dispatcher,
     )
     {
     }
@@ -226,6 +229,8 @@ class OrganizerStripeConnectService
 
     private function markComplete(OrganizerStripePlatformDomainObject $platform, Account $stripeAccount): void
     {
+        $wasComplete = $platform->getStripeSetupCompletedAt() !== null;
+
         $this->organizerStripePlatformRepository->updateFromArray($platform->getId(), [
             OrganizerStripePlatformDomainObjectAbstract::STRIPE_SETUP_COMPLETED_AT => now()->toDateTimeString(),
             OrganizerStripePlatformDomainObjectAbstract::STRIPE_ACCOUNT_ID => $stripeAccount->id,
@@ -237,5 +242,12 @@ class OrganizerStripeConnectService
                 'business_name' => $stripeAccount->business_profile?->name,
             ],
         ]);
+
+        if (!$wasComplete) {
+            $this->dispatcher->dispatch(new RegisterStripePaymentMethodDomainJob(
+                stripeAccountId: $stripeAccount->id,
+                stripePlatform: $platform->getStripeConnectPlatform(),
+            ));
+        }
     }
 }

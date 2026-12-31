@@ -4,11 +4,13 @@ namespace Tests\Unit\Services\Domain\Payment\Stripe;
 
 use HiEvents\DomainObjects\AccountDomainObject;
 use HiEvents\DomainObjects\AccountStripePlatformDomainObject;
+use HiEvents\Jobs\Payment\RegisterStripePaymentMethodDomainJob;
 use HiEvents\Repository\Interfaces\AccountRepositoryInterface;
 use HiEvents\Repository\Interfaces\AccountStripePlatformRepositoryInterface;
 use HiEvents\Repository\Interfaces\AccountVatSettingRepositoryInterface;
 use HiEvents\Services\Domain\Payment\Stripe\StripeAccountSyncService;
 use Illuminate\Config\Repository;
+use Illuminate\Contracts\Bus\Dispatcher;
 use Mockery as m;
 use Psr\Log\LoggerInterface;
 use Stripe\Account;
@@ -22,6 +24,7 @@ class StripeAccountSyncServiceTest extends TestCase
     private AccountStripePlatformRepositoryInterface $accountStripePlatformRepository;
     private AccountVatSettingRepositoryInterface $vatSettingRepository;
     private Repository $config;
+    private Dispatcher $dispatcher;
 
     protected function setUp(): void
     {
@@ -32,6 +35,7 @@ class StripeAccountSyncServiceTest extends TestCase
         $this->accountStripePlatformRepository = m::mock(AccountStripePlatformRepositoryInterface::class);
         $this->vatSettingRepository = m::mock(AccountVatSettingRepositoryInterface::class);
         $this->config = m::mock(Repository::class);
+        $this->dispatcher = m::mock(Dispatcher::class);
 
         $this->service = new StripeAccountSyncService(
             $this->logger,
@@ -39,6 +43,7 @@ class StripeAccountSyncServiceTest extends TestCase
             $this->accountStripePlatformRepository,
             $this->vatSettingRepository,
             $this->config,
+            $this->dispatcher,
         );
     }
 
@@ -84,6 +89,40 @@ class StripeAccountSyncServiceTest extends TestCase
         $result = $this->service->isStripeAccountComplete($stripeAccount);
 
         $this->assertFalse($result);
+    }
+
+    public function testMarkAccountAsCompleteRegistersThePaymentMethodDomain(): void
+    {
+        $stripeAccount = new Account('acct_123');
+        $stripeAccount->charges_enabled = true;
+        $stripeAccount->payouts_enabled = true;
+        $stripeAccount->country = 'CA';
+
+        $accountStripePlatform = (new AccountStripePlatformDomainObject())
+            ->setId(7)
+            ->setAccountId(3)
+            ->setStripeAccountId('acct_123')
+            ->setStripeConnectPlatform('ca')
+            ->setStripeAccountDetails(['country' => 'CA']);
+
+        $account = m::mock(AccountDomainObject::class);
+        $account->shouldReceive('getCountry')->andReturn('CA');
+        $account->shouldReceive('getIsManuallyVerified')->andReturn(true);
+
+        $this->logger->shouldReceive('info');
+        $this->accountStripePlatformRepository->shouldReceive('updateWhere')->once();
+        $this->accountRepository->shouldReceive('findById')->with(3)->andReturn($account);
+        $this->config->shouldReceive('get')->with('app.tax.eu_vat_handling_enabled')->andReturn(false);
+
+        $this->dispatcher->shouldReceive('dispatch')
+            ->once()
+            ->with(m::on(fn($job) => $job instanceof RegisterStripePaymentMethodDomainJob
+                && $job->stripeAccountId === 'acct_123'
+                && $job->stripePlatform === 'ca'));
+
+        $this->service->markAccountAsComplete($accountStripePlatform, $stripeAccount);
+
+        $this->assertTrue(true);
     }
 
     protected function tearDown(): void

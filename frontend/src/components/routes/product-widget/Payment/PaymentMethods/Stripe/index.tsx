@@ -23,7 +23,7 @@ const ENCRE = '#372721';
 const CHAMP = 'rgba(227, 173, 146, 0.3)';
 
 // Le Payment Element aux couleurs de la maquette: champs sur fond sable, libelles gras, coins de 14px.
-// Stripe y montre lui-meme Apple Pay ou Google Pay selon l'appareil.
+// Apple Pay et Google Pay passent par les boutons express de StripeCheckoutForm.
 const stripeAppearance = (accent: string): Appearance => ({
     theme: 'stripe',
     variables: {
