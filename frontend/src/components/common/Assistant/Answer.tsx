@@ -1,7 +1,7 @@
 import {FormEvent, MouseEvent, ReactNode, useState} from "react";
 import {useNavigate} from "react-router";
 import {Button, Loader} from "@mantine/core";
-import {IconArrowUp, IconCheck, IconRefresh} from "@tabler/icons-react";
+import {IconArrowUp, IconCheck, IconClock, IconRefresh} from "@tabler/icons-react";
 import {t} from "@lingui/macro";
 import {Markdown} from "./Markdown.tsx";
 import {Approval, Question} from "./assistant.ts";
@@ -100,6 +100,29 @@ const approvalTitle = ({direct, state, method}: Approval) => {
     return state === "sending" ? t`Change in progress` : t`Change not made`;
 };
 
+/**
+ * What the assistant is doing, under its answer until it is really over: a text on screen or a change
+ * marked done doesn't mean it has finished. When it waits for the person, it says so.
+ */
+const LiveStatus = ({bubble}: { bubble: AssistantBubble }) => {
+    const step = bubble.steps.find((s) => s.state === "running");
+    const approvals = bubble.pieces.filter((p): p is Approval => p.type === "approval");
+    const working = !!step || approvals.some((p) => p.state === "sending");
+
+    if (!working && approvals.some((p) => p.state === "waiting" || p.state === "unreachable")) {
+        return <p className={classes.pending}><IconClock size={14}/> {t`Waiting for your approval`}</p>;
+    }
+    if (!working && bubble.pieces.some((p) => p.type === "question" && p.state === "waiting")) {
+        return <p className={classes.pending}><IconClock size={14}/> {t`Waiting for your answer`}</p>;
+    }
+    return (
+        <p className={classes.pending}>
+            <Loader size={12} color="currentColor"/>
+            {step ? step.label : working ? t`Change in progress` : t`Thinking…`}
+        </p>
+    );
+};
+
 /** One answer of the assistant: its steps, its text, its questions and its changes, made or to approve. */
 export const Answer = ({bubble, link, decide, respond}: {
     bubble: AssistantBubble;
@@ -108,9 +131,7 @@ export const Answer = ({bubble, link, decide, respond}: {
     respond: (id: string, answer: string | null) => void;
 }) => {
     const waiting = bubble.pieces.filter((p): p is Approval => p.type === "approval" && p.state === "waiting");
-    const lastStep = bubble.steps[bubble.steps.length - 1];
     const work = bubble.steps.length > 0 || bubble.thinking;
-    const nothing = !bubble.pieces.length && !work;
 
     const stateText: Record<Approval["state"], string> = {
         waiting: "",
@@ -124,17 +145,13 @@ export const Answer = ({bubble, link, decide, respond}: {
 
     return (
         <div className={classes.answer}>
-            {work && (
+            {work && (bubble.steps.length > 0 || bubble.pieces.length > 0 || !bubble.running) && (
                 <details className={classes.work}>
                     <summary>
-                        {bubble.running && (lastStep?.state === "running" || !bubble.pieces.length)
-                            ? <Loader size={12} color="currentColor"/>
-                            : <IconCheck size={14}/>}
-                        {bubble.running && lastStep?.state === "running"
-                            ? lastStep.label
-                            : bubble.steps.length
-                                ? (bubble.steps.length > 1 ? t`${bubble.steps.length} steps` : t`1 step`)
-                                : t`Thinking`}
+                        {!bubble.running && <IconCheck size={14}/>}
+                        {bubble.steps.length
+                            ? (bubble.steps.length > 1 ? t`${bubble.steps.length} steps` : t`1 step`)
+                            : t`Thinking`}
                     </summary>
                     {bubble.steps.length > 0 && (
                         <ul>
@@ -144,10 +161,6 @@ export const Answer = ({bubble, link, decide, respond}: {
                     {bubble.thinking && <p className={classes.thinking}>{bubble.thinking}</p>}
                 </details>
             )}
-            {nothing && bubble.running && (
-                <p className={classes.pending}><Loader size={12} color="currentColor"/> {t`Looking…`}</p>
-            )}
-
             {bubble.pieces.map((p, i) =>
                 p.type === "text" ? (
                     <div key={i} className={classes.markdown}><Markdown text={p.text} link={link}/></div>
@@ -203,6 +216,7 @@ export const Answer = ({bubble, link, decide, respond}: {
                     </Button>
                 </div>
             )}
+            {bubble.running && <LiveStatus bubble={bubble}/>}
             {bubble.error && <p className={classes.error}>{bubble.error}</p>}
             {bubble.stopped && <p className={classes.note}>{t`Stopped.`}</p>}
         </div>
