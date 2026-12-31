@@ -25,9 +25,15 @@ class ApplePassBuilder
 
     private const LOGO_TEXT_MAX_RATIO = 1.6;
 
+    // The card of the platform's tickets: cream, brown text; the accent color is in the strip.
+    private const CARD = '#fffcf8';
+    private const CARD_TEXT = '#352924';
+    private const CARD_LABEL = '#80766f';
+
     public function __construct(
         private readonly WalletConfig       $config,
         private readonly WalletImageService $images,
+        private readonly WalletStripService $strips,
     )
     {
     }
@@ -38,14 +44,15 @@ class ApplePassBuilder
     public function build(WalletOrderDTO $order): WalletFileDTO
     {
         $credentials = $this->config->appleSigningCredentials();
-        $images = $this->images($order->event);
+        $strip = $this->strips->render($order->event);
+        $images = $this->images($order->event, $strip);
         $baseName = Str::slug($order->event->title) ?: 'billets';
         $ratio = $order->event->logo ? $this->images->aspectRatio($order->event->logo) : null;
         // The organizer's name beside the logo when it fits (no logo, or a squarish one).
         $withLogoText = $order->event->logo === null || ($ratio !== null && $ratio <= self::LOGO_TEXT_MAX_RATIO);
 
         $passes = array_map(
-            fn(WalletTicketDTO $ticket) => $this->pass($order, $ticket, $withLogoText, $images, $credentials),
+            fn(WalletTicketDTO $ticket) => $this->pass($order, $ticket, $withLogoText, $strip !== null, $images, $credentials),
             $order->tickets,
         );
 
@@ -61,8 +68,11 @@ class ApplePassBuilder
         return new WalletFileDTO(content: $this->zip($files), mimeType: self::MIME_BUNDLE, filename: $baseName . '.pkpasses');
     }
 
-    /** pass.json: the front shows the event, the date, the place, the attendee and the QR code. */
-    public function passJson(WalletOrderDTO $order, WalletTicketDTO $ticket, bool $withLogoText): array
+    /**
+     * pass.json: the front shows the event, the date, the place, the attendee and the QR code.
+     * With a strip, the title is drawn in it and the card is cream; without, Wallet writes it on the accent color.
+     */
+    public function passJson(WalletOrderDTO $order, WalletTicketDTO $ticket, bool $withLogoText, bool $withStrip): array
     {
         $event = $order->event;
 
@@ -74,9 +84,9 @@ class ApplePassBuilder
             'organizationName' => $event->organizerName,
             'description' => __('Ticket for :event', ['event' => $event->title]),
             'logoText' => $withLogoText ? $event->organizerName : null,
-            'backgroundColor' => $this->rgb($event->backgroundColor),
-            'foregroundColor' => $this->rgb($event->foregroundColor),
-            'labelColor' => $this->rgb($event->labelColor),
+            'backgroundColor' => $this->rgb($withStrip ? self::CARD : $event->backgroundColor),
+            'foregroundColor' => $this->rgb($withStrip ? self::CARD_TEXT : $event->foregroundColor),
+            'labelColor' => $this->rgb($withStrip ? self::CARD_LABEL : $event->labelColor),
             'relevantDate' => $event->startDate,
             'barcodes' => [[
                 'format' => 'PKBarcodeFormatQR',
@@ -86,13 +96,13 @@ class ApplePassBuilder
             ]],
             'eventTicket' => array_filter([
                 'headerFields' => $this->fields([
-                    ['key' => 'date', 'label' => __('Date'), 'value' => $event->shortDate],
+                    ['key' => 'date', 'label' => $event->weekday ?? __('Date'), 'value' => $event->shortDate],
                 ]),
-                'primaryFields' => $this->fields([
+                'primaryFields' => $withStrip ? [] : $this->fields([
                     ['key' => 'event', 'label' => __('Event'), 'value' => $event->title],
                 ]),
                 'secondaryFields' => $this->fields([
-                    ['key' => 'when', 'label' => __('When'), 'value' => $event->dateTimeLine],
+                    ['key' => 'time', 'label' => __('Time'), 'value' => $event->timeLine],
                     ['key' => 'where', 'label' => __('Where'), 'value' => $event->placeLine, 'textAlignment' => 'PKTextAlignmentRight'],
                 ]),
                 'auxiliaryFields' => $this->fields([
@@ -100,6 +110,7 @@ class ApplePassBuilder
                     ['key' => 'ticket', 'label' => __('Ticket'), 'value' => $ticket->ticketName, 'textAlignment' => 'PKTextAlignmentRight'],
                 ]),
                 'backFields' => $this->fields([
+                    ['key' => 'event-name', 'label' => __('Event'), 'value' => $event->title],
                     ['key' => 'date-full', 'label' => __('Date'), 'value' => $this->lines($event->dateLine, $event->timezoneLine)],
                     ['key' => 'address', 'label' => __('Address'), 'value' => $this->lines($event->placeLine, $event->addressLine)],
                     ['key' => 'ticket-number', 'label' => __('Ticket number'), 'value' => $ticket->publicId],
@@ -112,8 +123,11 @@ class ApplePassBuilder
         ], fn($value) => $value !== null);
     }
 
-    /** @return array<string, string> file name => PNG */
-    private function images(WalletEventDTO $event): array
+    /**
+     * @param array<int, string>|null $strip
+     * @return array<string, string> file name => PNG
+     */
+    private function images(WalletEventDTO $event, ?array $strip): array
     {
         $images = [];
         foreach ([1 => 'icon.png', 2 => 'icon@2x.png', 3 => 'icon@3x.png'] as $scale => $name) {
@@ -127,6 +141,14 @@ class ApplePassBuilder
             if ($logo !== null) {
                 $images[$name] = $logo;
             }
+        }
+
+        if ($strip !== null) {
+            foreach ([1 => 'strip.png', 2 => 'strip@2x.png', 3 => 'strip@3x.png'] as $scale => $name) {
+                $images[$name] = $strip[$scale];
+            }
+
+            return $images;
         }
 
         foreach ([1 => 'thumbnail.png', 2 => 'thumbnail@2x.png', 3 => 'thumbnail@3x.png'] as $scale => $name) {
@@ -143,13 +165,14 @@ class ApplePassBuilder
         WalletOrderDTO             $order,
         WalletTicketDTO            $ticket,
         bool                       $withLogoText,
+        bool                       $withStrip,
         array                      $images,
         AppleSigningCredentialsDTO $credentials,
     ): string
     {
         $files = [
             'pass.json' => json_encode(
-                $this->passJson($order, $ticket, $withLogoText),
+                $this->passJson($order, $ticket, $withLogoText, $withStrip),
                 JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR,
             ),
             ...$images,
