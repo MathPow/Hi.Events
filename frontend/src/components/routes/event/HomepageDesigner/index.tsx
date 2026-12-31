@@ -13,7 +13,8 @@ import {useUpdateEvent} from "../../../../mutations/useUpdateEvent.ts";
 import {useUpdateEventSettings} from "../../../../mutations/useUpdateEventSettings.ts";
 import {useUploadImage} from "../../../../mutations/useUploadImage.ts";
 import {useDeleteImage} from "../../../../mutations/useDeleteImage.ts";
-import {Event, HomepageThemeSettings} from "../../../../types.ts";
+import {useReorderEventGallery} from "../../../../mutations/useReorderEventGallery.ts";
+import {Event, HomepageThemeSettings, IdParam} from "../../../../types.ts";
 import {eventHomepagePath, eventHomepageUrl, eventPreviewPath} from "../../../../utilites/urlHelper.ts";
 import {utcToTz} from "../../../../utilites/dates.ts";
 import {showError, showSuccess} from "../../../../utilites/notifications.tsx";
@@ -62,6 +63,7 @@ const HomepageDesigner = () => {
     const updateSettings = useUpdateEventSettings();
     const uploadImage = useUploadImage();
     const deleteImage = useDeleteImage();
+    const reorderGallery = useReorderEventGallery();
 
     const published = useMemo(
         () => event && settings && images ? publishedEventDraft(event, settings, images) : null,
@@ -192,6 +194,7 @@ const HomepageDesigner = () => {
                         await deleteImage.mutateAsync({imageId: image.id});
                     }
                 }
+                const ordered: IdParam[] = [];
                 for (const image of draft.gallery) {
                     if (image.kind === 'new') {
                         const {data} = await uploadImage.mutateAsync({image: image.file, imageType: 'EVENT_GALLERY', entityId: eventId});
@@ -200,7 +203,14 @@ const HomepageDesigner = () => {
                             gallery: current.gallery.map(other => other === image ? {kind: 'saved', id: data.id, url: data.url} : other),
                         });
                         URL.revokeObjectURL(image.url);
+                        ordered.push(data.id);
+                    } else {
+                        ordered.push(image.id);
                     }
+                }
+                // The order of the draft, dragged or not, becomes the page's.
+                if (ordered.length > 0) {
+                    await reorderGallery.mutateAsync({eventId, imageIds: ordered});
                 }
             }
 

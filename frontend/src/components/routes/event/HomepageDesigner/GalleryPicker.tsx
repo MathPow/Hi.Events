@@ -2,6 +2,9 @@ import {useState} from "react";
 import {t} from "@lingui/macro";
 import {Dropzone, FileRejection, IMAGE_MIME_TYPE} from "@mantine/dropzone";
 import {IconX} from "@tabler/icons-react";
+import {closestCenter, DndContext, DragEndEvent, KeyboardSensor, PointerSensor, TouchSensor, useSensor, useSensors} from "@dnd-kit/core";
+import {arrayMove, rectSortingStrategy, SortableContext, sortableKeyboardCoordinates, useSortable} from "@dnd-kit/sortable";
+import {CSS} from "@dnd-kit/utilities";
 import {GalleryDraftImage} from "./eventPageDraft.ts";
 import designer from "../../organizer/OrganizerHomepageDesigner/OrganizerHomepageDesigner.module.scss";
 import classes from "./GalleryPicker.module.scss";
@@ -18,6 +21,34 @@ const imageSize = (url: string) => new Promise<{ width: number, height: number }
     image.onerror = reject;
     image.src = url;
 });
+
+// A photo of the gallery: dragged (or moved with the keyboard) to change its place.
+const SortableTile = ({image, number, disabled, onRemove}: {
+    image: GalleryDraftImage,
+    number: number,
+    disabled?: boolean,
+    onRemove: () => void,
+}) => {
+    const {attributes, listeners, setNodeRef, transform, transition, isDragging} = useSortable({id: image.url, disabled});
+
+    return (
+        <div ref={setNodeRef}
+             className={isDragging ? `${classes.tile} ${classes.dragging}` : classes.tile}
+             style={{transform: CSS.Transform.toString(transform), transition}}
+             {...attributes}
+             {...listeners}
+             aria-label={t`Photo ${number}: drag to change its place`}>
+            <img src={image.url} alt="" className={classes.thumbnail} draggable={false}/>
+            <button type="button" className={classes.remove} disabled={disabled}
+                    aria-label={t`Remove photo ${number}`}
+                    onPointerDown={(event) => event.stopPropagation()}
+                    onKeyDown={(event) => event.stopPropagation()}
+                    onClick={onRemove}>
+                <IconX size={14} stroke={2.5}/>
+            </button>
+        </div>
+    );
+};
 
 interface GalleryPickerProps {
     images: GalleryDraftImage[];
@@ -73,6 +104,24 @@ export const GalleryPicker = ({images, onChange, disabled}: GalleryPickerProps) 
         onChange(images.filter(other => other !== image));
     };
 
+    // A small move starts a drag on a mouse; on a phone, a press of a moment, so the page still scrolls.
+    const sensors = useSensors(
+        useSensor(PointerSensor, {activationConstraint: {distance: 6}}),
+        useSensor(TouchSensor, {activationConstraint: {delay: 200, tolerance: 8}}),
+        useSensor(KeyboardSensor, {coordinateGetter: sortableKeyboardCoordinates}),
+    );
+
+    const move = ({active, over}: DragEndEvent) => {
+        if (!over || active.id === over.id) {
+            return;
+        }
+        const from = images.findIndex(image => image.url === active.id);
+        const to = images.findIndex(image => image.url === over.id);
+        if (from >= 0 && to >= 0) {
+            onChange(arrayMove(images, from, to));
+        }
+    };
+
     const handleReject = (rejections: FileRejection[]) => {
         const code = rejections[0]?.errors[0]?.code;
         setError(code === 'file-too-large'
@@ -85,21 +134,18 @@ export const GalleryPicker = ({images, onChange, disabled}: GalleryPickerProps) 
             <p className={designer.fieldLabel}>{t`Photos`}</p>
             <p className={designer.fieldHint}>
                 {t`Up to ${MAX_GALLERY_IMAGES} photos. They follow the cover at the top of the page and appear under the description.`}
+                {images.length > 1 && <> {t`Drag a photo to change its place.`}</>}
             </p>
 
             <div className={classes.grid}>
-                {images.map((image, index) => {
-                    const number = index + 1;
-                    return (
-                        <div key={image.url} className={classes.tile}>
-                            <img src={image.url} alt="" className={classes.thumbnail}/>
-                            <button type="button" className={classes.remove} disabled={disabled}
-                                    aria-label={t`Remove photo ${number}`} onClick={() => remove(image)}>
-                                <IconX size={14} stroke={2.5}/>
-                            </button>
-                        </div>
-                    );
-                })}
+                <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={move}>
+                    <SortableContext items={images.map(image => image.url)} strategy={rectSortingStrategy}>
+                        {images.map((image, index) => (
+                            <SortableTile key={image.url} image={image} number={index + 1} disabled={disabled}
+                                          onRemove={() => remove(image)}/>
+                        ))}
+                    </SortableContext>
+                </DndContext>
 
                 {room > 0 && (
                     <Dropzone

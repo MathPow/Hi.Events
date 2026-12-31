@@ -65,6 +65,11 @@ export const eventsClient = {
         return response.data;
     },
 
+    // Every gallery photo of the event, in its new order.
+    reorderEventGallery: async (eventId: IdParam, imageIds: IdParam[]) => {
+        await api.put('events/' + eventId + '/images/order', {image_ids: imageIds});
+    },
+
     deleteEventImage: async (eventId: IdParam, imageId: IdParam) => {
         const response = await api.delete<GenericDataResponse<Image>>('events/' + eventId + '/images/' + imageId);
         return response.data;

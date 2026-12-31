@@ -25,6 +25,7 @@ class ImageResource extends BaseResource
             'height' => $this->getHeight(),
             'avg_colour' => $this->getAvgColour(),
             'lqip_base64' => $this->getLqipBase64(),
+            'position' => $this->getPosition(),
         ];
     }
 }
