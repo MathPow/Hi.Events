@@ -10,6 +10,7 @@ import {GET_EVENT_QUESTIONS_QUERY_KEY} from "../../../queries/useGetEventQuestio
 import {Modal} from "../../common/Modal";
 import {t} from "@lingui/macro";
 import {QuestionForm, validateQuestionOptions} from "../../forms/QuestionForm";
+import {firstFieldErrors} from "../../../hooks/useFormErrorResponseHandler.tsx";
 import {showError} from "../../../utilites/notifications.tsx";
 
 interface CreateQuestionModalProps extends GenericModalProps {
@@ -60,7 +61,7 @@ export const CreateQuestionModal = ({onClose, onCompleted, defaultBelongsTo = 'O
 
         onError: (error: any) => {
             if (error?.response?.data?.errors) {
-                form.setErrors(error.response.data.errors);
+                form.setErrors(firstFieldErrors(error.response.data.errors));
             } else {
                 showError(t`Unable to create question. Please check the your details`);
             }

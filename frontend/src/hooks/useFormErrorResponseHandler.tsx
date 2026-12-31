@@ -5,11 +5,19 @@ import {t} from "@lingui/macro";
 type ErrorResponse = {
     response?: {
         data?: {
-            errors?: Record<string, string>;
+            errors?: Record<string, string | string[]>;
         };
         status?: number;
     };
 };
+
+// Laravel renvoie une liste de messages par champ: le formulaire n'en montre que le premier,
+// sinon ils s'affichent colles bout a bout.
+export const firstFieldErrors = (errors: Record<string, string | string[]>): Record<string, string> =>
+    Object.fromEntries(Object.entries(errors).map(([field, messages]) => [
+        field,
+        Array.isArray(messages) ? messages[0] : messages,
+    ]));
 
 export const useFormErrorResponseHandler = () => {
     return (
@@ -18,7 +26,7 @@ export const useFormErrorResponseHandler = () => {
         errorMessage = t`Please check the provided information is correct`
     ) => {
         if (error?.response?.data?.errors) {
-            form.setErrors(error.response.data.errors);
+            form.setErrors(firstFieldErrors(error.response.data.errors));
         }
 
         if (error?.response?.status && error.response.status >= 500) {

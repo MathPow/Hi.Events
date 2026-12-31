@@ -10,6 +10,7 @@ import {GET_EVENT_QUESTIONS_QUERY_KEY} from "../../../queries/useGetEventQuestio
 import {Modal} from "../../common/Modal";
 import {t} from "@lingui/macro";
 import {QuestionForm, validateQuestionOptions} from "../../forms/QuestionForm";
+import {firstFieldErrors} from "../../../hooks/useFormErrorResponseHandler.tsx";
 import {GET_QUESTION_QUERY_KEY, useGetQuestion} from "../../../queries/useGetQuestion.ts";
 import {useEffect} from "react";
 
@@ -83,7 +84,7 @@ export const EditQuestionModal = ({onClose, questionId}: EditQuestionModalProps)
 
         onError: (error: any) => {
             if (error?.response?.data?.errors) {
-                form.setErrors(error.response.data.errors);
+                form.setErrors(firstFieldErrors(error.response.data.errors));
             }
             notifications.show({
                 message: t`Unable to update question. Please check the your details`,
