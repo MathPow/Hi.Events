@@ -32,6 +32,7 @@ import {
     toRunner,
 } from "./liveStatus.ts";
 import classes from "./LiveTracking.module.scss";
+import {AccountFeatureGate} from "../../../common/AccountFeatureGate";
 
 // The « il y a 3 min » move on between two refreshes.
 const CLOCK_MS = 15000;
@@ -310,4 +311,11 @@ const LiveTracking = () => {
     );
 };
 
-export default LiveTracking;
+// A feature still in trial: only for the accounts a superadmin opened it to (all of them on dev).
+const LiveTrackingPage = () => (
+    <AccountFeatureGate feature="LIVE_TRACKING" fallback="../dashboard">
+        <LiveTracking/>
+    </AccountFeatureGate>
+);
+
+export default LiveTrackingPage;

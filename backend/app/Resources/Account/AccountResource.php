@@ -3,6 +3,7 @@
 namespace HiEvents\Resources\Account;
 
 use HiEvents\DomainObjects\AccountDomainObject;
+use HiEvents\Services\Domain\Account\AccountFeatureService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -44,6 +45,8 @@ class AccountResource extends JsonResource
             'platform_payments_allowed' => $this->getPlatformPaymentsAllowed(),
             'donation_receipts_allowed' => $this->getDonationReceiptsAllowed(),
             'day_licence_allowed' => $this->getDayLicenceAllowed(),
+            // Les fonctionnalites en essai ouvertes au compte (Parcours, Suivi en direct...).
+            'features' => app(AccountFeatureService::class)->enabledFeatures($this->resource),
             // What Stripe takes on each card payment, for the fee examples of Settings → Payments.
             'stripe_processing_fees' => [
                 'percentage' => (float)config('services.stripe.processing_fee_percentage', 0),

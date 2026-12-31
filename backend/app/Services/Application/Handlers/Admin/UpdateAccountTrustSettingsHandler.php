@@ -42,6 +42,10 @@ class UpdateAccountTrustSettingsHandler
             $attributes[AccountDomainObjectAbstract::DAY_LICENCE_ALLOWED] = $dto->dayLicenceAllowed;
         }
 
+        if ($dto->features !== null) {
+            $attributes[AccountDomainObjectAbstract::FEATURES] = $dto->features;
+        }
+
         // On garde la date de la premiere suspension tant qu'elle dure.
         if ($dto->suspended !== null && $dto->suspended !== $account->isSuspended()) {
             $attributes[AccountDomainObjectAbstract::SUSPENDED_AT] = $dto->suspended ? now()->toDateTimeString() : null;

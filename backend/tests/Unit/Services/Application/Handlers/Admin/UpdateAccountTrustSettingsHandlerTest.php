@@ -74,6 +74,18 @@ class UpdateAccountTrustSettingsHandlerTest extends TestCase
         ));
     }
 
+    public function testTheFeaturesAreSavedAsTheWholeList(): void
+    {
+        $this->givenAccount(suspendedAt: null);
+
+        $this->accountRepository->shouldReceive('updateFromArray')
+            ->once()
+            ->with(5, ['features' => ['COURSES', 'LIVE_TRACKING']])
+            ->andReturn(new AccountDomainObject());
+
+        $this->handler->handle(new UpdateAccountTrustSettingsDTO(accountId: 5, features: ['COURSES', 'LIVE_TRACKING']));
+    }
+
     private function givenAccount(?string $suspendedAt): void
     {
         $account = (new AccountDomainObject())->setId(5)->setSuspendedAt($suspendedAt);

@@ -3,6 +3,7 @@
 namespace HiEvents\Services\Application\Handlers\LiveTrack;
 
 use HiEvents\DomainObjects\AttendeeDomainObject;
+use HiEvents\DomainObjects\Enums\AccountFeature;
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\LiveTrackDomainObject;
 use HiEvents\DomainObjects\Status\AttendeeStatus;
@@ -11,6 +12,7 @@ use HiEvents\Exceptions\LiveTrackingDisabledException;
 use HiEvents\Repository\Interfaces\AttendeeRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventSettingsRepositoryInterface;
 use HiEvents\Services\Application\Handlers\LiveTrack\DTO\AttendeeLiveTrackDTO;
+use HiEvents\Services\Domain\Account\AccountFeatureService;
 use HiEvents\Services\Domain\LiveTrack\LiveTrackService;
 use Symfony\Component\Routing\Exception\ResourceNotFoundException;
 
@@ -23,6 +25,7 @@ class AttendeeLiveTrackPublicHandler
         private readonly AttendeeRepositoryInterface      $attendeeRepository,
         private readonly EventSettingsRepositoryInterface $eventSettingsRepository,
         private readonly LiveTrackService                 $liveTrackService,
+        private readonly AccountFeatureService            $accountFeatureService,
     )
     {
     }
@@ -60,7 +63,8 @@ class AttendeeLiveTrackPublicHandler
         /** @var EventSettingDomainObject|null $settings */
         $settings = $this->eventSettingsRepository->findFirstWhere([EventSettingDomainObject::EVENT_ID => $eventId]);
 
-        return (bool)$settings?->getLiveTrackingEnabled();
+        return $settings?->getLiveTrackingEnabled()
+            && $this->accountFeatureService->isEnabledForEvent($eventId, AccountFeature::LIVE_TRACKING);
     }
 
     private function findAttendee(int $eventId, string $attendeeShortId): AttendeeDomainObject

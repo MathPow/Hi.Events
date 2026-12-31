@@ -42,6 +42,7 @@ import {PublicIcon} from "../../common/PublicIcon";
 import {eventStartLabel} from "../../../utilites/eventStartLabel.ts";
 import {EventSwitcherMenu} from "./EventSwitcherMenu.tsx";
 import {useEventNotifications} from "../../routes/event/EventDashboard/eventNotifications.ts";
+import {useAccountFeature} from "../../../hooks/useAccountFeature.ts";
 
 const navIcon = (name: string) => adminIcon(`nav-evenement/${name}`);
 
@@ -80,6 +81,9 @@ const EventLayout = () => {
     const products = getProductsFromEvent(event);
     const hasDeposits = !!products?.some(product => (product.deposit_amount || 0) > 0);
     const hasTeams = !!products?.some(product => !!product.team_type);
+    // Features still in trial: only for the accounts a superadmin opened them to (all of them on dev).
+    const hasCourses = !!useAccountFeature('COURSES');
+    const hasLiveTracking = !!useAccountFeature('LIVE_TRACKING');
 
     // The steps of the dashboard's « Préparez votre événement »: point to the pages that still need work.
     const isSetupStatusKnown = isEventFetched && isEventImagesFetched;
@@ -131,7 +135,7 @@ const EventLayout = () => {
         // 3. ON SITE
         {label: t`On site`},
         {link: 'check-in', label: t`Check-in and scanning`, iconSrc: navIcon('scan'), mobileTab: true, mobileTabLabel: t`Check-in`},
-        {link: 'live-tracking', label: t`Live tracking`, icon: IconBroadcast},
+        ...(hasLiveTracking ? [{link: 'live-tracking', label: t`Live tracking`, icon: IconBroadcast}] : []),
 
         // 4. CONFIGURATION
         {label: t`Configuration`},
@@ -143,7 +147,7 @@ const EventLayout = () => {
             attention: needsDetails,
         },
         {link: 'homepage-designer', label: t`Event Page`, iconSrc: navIcon('page'), attention: needsImages},
-        {link: 'courses', label: t`Routes`, iconSrc: navIcon('parcours')},
+        ...(hasCourses ? [{link: 'courses', label: t`Routes`, iconSrc: navIcon('parcours')}] : []),
         {link: 'questions', label: t`Registration Questions`, iconSrc: navIcon('questions')},
 
         // 5. COMMUNICATION

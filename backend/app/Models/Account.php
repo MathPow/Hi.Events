@@ -21,6 +21,7 @@ class Account extends BaseModel
     {
         return [
             'event_types' => 'array',
+            'features' => 'array',
         ];
     }
 
