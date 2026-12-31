@@ -29,24 +29,37 @@ const CoverVideo = ({url, poster, title, className}: { url: string, poster: stri
             return;
         }
         video.muted = true;
-        if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-            video.play().catch(() => undefined);
+        if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+            return;
         }
+        // An iPhone saving its battery refuses to autoplay: the first touch on the page starts it.
+        const gestures = ['touchend', 'click'] as const;
+        const forget = () => gestures.forEach(name => document.removeEventListener(name, start));
+        const start = () => {
+            video.play().then(forget).catch(() => undefined);
+        };
+        gestures.forEach(name => document.addEventListener(name, start, {passive: true}));
+        start();
+        return forget;
     }, [url]);
 
+    // The first frame stays under the video: sharp while it loads, or if it can't play.
     return (
-        <video
-            ref={videoRef}
-            src={url}
-            poster={poster}
-            className={className}
-            aria-label={title}
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            disablePictureInPicture
-        />
+        <>
+            <img src={poster} alt="" aria-hidden className={className} draggable={false}/>
+            <video
+                ref={videoRef}
+                src={url}
+                poster={poster}
+                className={`${className} ${classes.coverVideo}`}
+                aria-label={title}
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                disablePictureInPicture
+            />
+        </>
     );
 };
 

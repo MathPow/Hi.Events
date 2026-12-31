@@ -2,6 +2,12 @@
 
 $affichage: FatFrank, 'Arial Black', sans-serif;
 
+// No big play button over the first frame when the phone holds the video back.
+.coverVideo::-webkit-media-controls-start-playback-button {
+  display: none;
+  appearance: none;
+}
+
 // Under the cover: the photos side by side, one per frame.
 .track {
   position: absolute;
