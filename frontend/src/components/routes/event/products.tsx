@@ -2,7 +2,6 @@ import {useEffect, useState} from "react";
 import {useParams} from "react-router";
 import {Button, Menu} from "@mantine/core";
 import {t} from "@lingui/macro";
-import {IconHistory} from "@tabler/icons-react";
 import {PageTitle} from "../../common/PageTitle";
 import {PageBody} from "../../common/PageBody";
 import {CreateProductModal} from "../../modals/CreateProductModal";
@@ -86,10 +85,6 @@ export const Products = () => {
                 mobileSubheading={null}
                 actions={(
                     <>
-                        <Button variant="outline" leftSection={<IconHistory size={20} stroke={1.75}/>}
-                                className={classes.desktopOnly} onClick={() => setReusing(true)}>
-                            {t`Reuse a past product`}
-                        </Button>
                         <Button variant="outline" leftSection={plusIcon} className={classes.desktopOnly}
                                 onClick={() => add('product')}>
                             {t`Add a product`}
@@ -111,10 +106,6 @@ export const Products = () => {
                                 <Menu.Item onClick={() => add('product')} className={classes.addChoice}
                                            leftSection={<img src={`${ICONS}/sac.svg`} width={20} height={20} alt=""/>}>
                                     {t`Product`}
-                                </Menu.Item>
-                                <Menu.Item onClick={() => setReusing(true)} className={classes.addChoice}
-                                           leftSection={<IconHistory size={20} stroke={1.75}/>}>
-                                    {t`Reuse a past product`}
                                 </Menu.Item>
                             </Menu.Dropdown>
                         </Menu>
