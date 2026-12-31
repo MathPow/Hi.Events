@@ -177,7 +177,8 @@ export const ConfirmationTicket = ({attendee, event, compact = false, details}: 
                         <p className={classes.hint}>
                             {compact ? t`Show this code at the entrance · max brightness` : t`Show this code at the entrance`}
                         </p>
-                        {appleWalletUrl && (
+                        {/* Ailleurs que dans Mes billets, un bouton sous le billet le dit deja. */}
+                        {compact && appleWalletUrl && (
                             <a className={classes.walletLink} href={appleWalletUrl}>
                                 <PublicIcon name={'portefeuille'} size={18}/>
                                 {t`Add to Apple Wallet`}

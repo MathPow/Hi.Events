@@ -126,14 +126,14 @@ const ConfirmationActions = ({event, order, ticketsUrl, appleWalletUrl, mapsUrl,
                 <PublicIcon name={'info'} size={20}/>
                 {t`View Event`}
             </a>
-            {(appleWalletUrl || ticketsUrl || mapsUrl) && (
+            {appleWalletUrl && (
+                <a className={`${classes.button} ${classes.buttonOutline}`} data-rough="button" href={appleWalletUrl}>
+                    <PublicIcon name={'portefeuille'} size={20}/>
+                    {t`Add to Apple Wallet`}
+                </a>
+            )}
+            {((!appleWalletUrl && ticketsUrl) || mapsUrl) && (
                 <div className={classes.secondaryActions}>
-                    {appleWalletUrl && (
-                        <a className={`${classes.button} ${classes.buttonOutline}`} data-rough="button" href={appleWalletUrl}>
-                            <PublicIcon name={'portefeuille'} size={20}/>
-                            {t`Add to Apple Wallet`}
-                        </a>
-                    )}
                     {!appleWalletUrl && ticketsUrl && (
                         <a className={`${classes.button} ${classes.buttonOutline}`} data-rough="button" href={ticketsUrl} target="_blank" rel="noreferrer">
                             <PublicIcon name={'telecharger'} size={20}/>
