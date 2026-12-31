@@ -76,6 +76,10 @@ export interface AttendeeDocumentCopy {
     guardian_name: string | null;
     signed_at: string | null;
     created_at: string;
+    blocks: DocumentBlock[];
+    // Ce que le participant a rempli, par id de bloc: texte d'un champ, case cochee, nom signe.
+    answers: Record<string, string | boolean>;
+    auto_values: Partial<Record<string, string>>;
 }
 
 export const organizerDocumentClient = {
@@ -165,6 +169,11 @@ export const organizerDocumentClient = {
 
     attendeeCopies: async (eventId: IdParam, attendeeId: IdParam) => {
         const response = await api.get<{ data: AttendeeDocumentCopy[] }>(`events/${eventId}/attendees/${attendeeId}/documents`);
+        return response.data.data;
+    },
+
+    orderCopies: async (eventId: IdParam, orderId: IdParam) => {
+        const response = await api.get<{ data: AttendeeDocumentCopy[] }>(`events/${eventId}/orders/${orderId}/documents`);
         return response.data.data;
     },
 

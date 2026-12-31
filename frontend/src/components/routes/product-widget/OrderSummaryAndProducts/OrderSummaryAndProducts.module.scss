@@ -13,7 +13,8 @@ $font-titre: FatFrank, 'Arial Black', sans-serif;
   min-height: 100vh;
   min-height: 100dvh;
   // clip, pas hidden: hidden en ferait un conteneur de defilement, et le billet ne collerait plus.
-  overflow-x: clip;
+  // Les deux axes: le halo (1708 px) depasse une page plus courte et laissait une bande orange sous le pied.
+  overflow: clip;
   color: var(--dehors-brun);
   background: var(--dehors-creme);
 }

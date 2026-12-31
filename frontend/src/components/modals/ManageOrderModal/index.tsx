@@ -8,7 +8,7 @@ import {OrderDetails} from "../../common/OrderDetails";
 import {t} from "@lingui/macro";
 import {QuestionAndAnswerList} from "../../common/QuestionAndAnswerList";
 import {Box, Stack, Tabs, Text, Textarea, TextInput} from "@mantine/core";
-import {IconEdit, IconInfoCircle, IconNotebook, IconQuestionMark, IconReceipt, IconUsers} from "@tabler/icons-react";
+import {IconEdit, IconFileText, IconInfoCircle, IconNotebook, IconQuestionMark, IconReceipt, IconUsers} from "@tabler/icons-react";
 import {OrderStatusBadge} from "../../common/OrderStatusBadge";
 import {Accordion, AccordionItem} from "../../common/Accordion";
 import {useForm} from "@mantine/form";
@@ -23,6 +23,8 @@ import classes from './ManageOrderModal.module.scss';
 import {EditOrderPayload} from "../../../api/order.client.ts";
 import {SideDrawer} from "../../common/SideDrawer";
 import {OrderActionsMenu} from "../../common/OrderActionsMenu";
+import {OrderDocuments} from "../../common/OrderDocuments";
+import {useGetOrderDocuments} from "../../../queries/useGetOrganizerDocuments.ts";
 
 interface ManageOrderModalProps {
     orderId: IdParam;
@@ -38,6 +40,7 @@ export const ManageOrderModal = ({onClose, orderId}: GenericModalProps & ManageO
     const [activeTab, setActiveTab] = useState("view");
     const errorHandler = useFormErrorResponseHandler();
     const mutation = useEditOrder();
+    const {data: documentCopies} = useGetOrderDocuments(eventId, orderId);
 
     const form = useForm({
         initialValues: {
@@ -120,6 +123,19 @@ export const ManageOrderModal = ({onClose, orderId}: GenericModalProps & ManageO
                     {t`No questions have been asked for this order.`}
                 </Text>
             )
+        },
+        {
+            value: 'documents',
+            icon: IconFileText,
+            title: t`Documents`,
+            hidden: !documentCopies?.length,
+            count: documentCopies?.length || undefined,
+            content: (
+                <OrderDocuments
+                    eventId={eventId}
+                    copies={documentCopies ?? []}
+                    attendees={order.attendees ?? []}/>
+            ),
         },
         {
             value: 'attendees',
