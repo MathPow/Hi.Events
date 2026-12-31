@@ -34,7 +34,13 @@
   flex: 1 1 0;
   min-width: 0;
   height: 48px;
-  font-size: 16px;
+  font-size: 18px;
+  text-decoration: none;
+
+  // Stacked, a zero basis would squash the height.
+  @include mixins.respond-below(sm) {
+    flex: none;
+  }
 }
 
 .poweredByInTicket {
