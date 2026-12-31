@@ -22,6 +22,7 @@ use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\Exceptions\ResourceNotFoundException;
 use HiEvents\Exceptions\WalletPassUnavailableException;
 use HiEvents\Repository\Eloquent\Value\Relationship;
+use HiEvents\Repository\Interfaces\AttendeeRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Services\Domain\Mail\EventEmailBrandingService;
 use HiEvents\Services\Domain\Wallet\DTO\WalletEventDTO;
@@ -43,6 +44,7 @@ class WalletPassDataService
     public function __construct(
         private readonly OrderRepositoryInterface   $orderRepository,
         private readonly EventEmailBrandingService $brandingService,
+        private readonly AttendeeRepositoryInterface $attendeeRepository,
     )
     {
     }
@@ -53,8 +55,39 @@ class WalletPassDataService
      */
     public function forOrder(int $eventId, string $orderShortId): WalletOrderDTO
     {
-        $order = $this->loadOrder($orderShortId);
+        return $this->walletOrder($eventId, $this->orders()->findByShortId($orderShortId));
+    }
 
+    /**
+     * One ticket of the order alone, from its own link.
+     *
+     * @throws ResourceNotFoundException
+     * @throws WalletPassUnavailableException
+     */
+    public function forAttendee(int $eventId, string $attendeeShortId): WalletOrderDTO
+    {
+        $attendee = $this->attendeeRepository->findFirstWhere([
+            'event_id' => $eventId,
+            'short_id' => $attendeeShortId,
+        ]);
+
+        if ($attendee === null) {
+            throw new ResourceNotFoundException(__('Order not found'));
+        }
+
+        return $this->walletOrder(
+            $eventId,
+            $this->orders()->findFirstWhere(['id' => $attendee->getOrderId(), 'event_id' => $eventId]),
+            $attendee->getId(),
+        );
+    }
+
+    /**
+     * @throws ResourceNotFoundException
+     * @throws WalletPassUnavailableException
+     */
+    private function walletOrder(int $eventId, ?OrderDomainObject $order, ?int $onlyAttendeeId = null): WalletOrderDTO
+    {
         if ($order === null || $order->getEventId() !== $eventId || $order->getEvent() === null) {
             throw new ResourceNotFoundException(__('Order not found'));
         }
@@ -64,7 +97,8 @@ class WalletPassDataService
         }
 
         $attendees = ($order->getAttendees() ?? collect())
-            ->filter(fn(AttendeeDomainObject $attendee) => $attendee->getStatus() === AttendeeStatus::ACTIVE->name)
+            ->filter(fn(AttendeeDomainObject $attendee) => $attendee->getStatus() === AttendeeStatus::ACTIVE->name
+                && ($onlyAttendeeId === null || $attendee->getId() === $onlyAttendeeId))
             ->values();
 
         if ($attendees->isEmpty()) {
@@ -117,7 +151,7 @@ class WalletPassDataService
         );
     }
 
-    private function loadOrder(string $orderShortId): ?OrderDomainObject
+    private function orders(): OrderRepositoryInterface
     {
         return $this->orderRepository
             ->loadRelation(new Relationship(
@@ -144,8 +178,7 @@ class WalletPassDataService
                     ),
                 ],
                 name: EventDomainObjectAbstract::SINGULAR_NAME,
-            ))
-            ->findByShortId($orderShortId);
+            ));
     }
 
     private function findImage(?Collection $images, ImageType $type): ?ImageDomainObject

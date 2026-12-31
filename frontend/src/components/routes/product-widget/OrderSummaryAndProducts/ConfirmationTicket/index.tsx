@@ -10,6 +10,8 @@ import {shortDayLabel, shortTimeLabel} from "../confirmationDates.ts";
 import {canSaveImageToPhotos, downloadQrCode, qrCodePng, shareImage} from "../../../../../utilites/download.ts";
 import {isLightColor, toHexColor} from "../../../../../utilites/themeUtils.ts";
 import {EventDateRange} from "../../../../common/EventDateRange";
+import {usePhoneWallet} from "../../../../../hooks/usePhoneWallet.ts";
+import {orderClientPublic} from "../../../../../api/order.client.ts";
 import classes from "./ConfirmationTicket.module.scss";
 
 // Ce que montre en plus le billet seul (AttendeeTicket: page du billet, apercu du concepteur de
@@ -53,6 +55,10 @@ export const ConfirmationTicket = ({attendee, event, compact = false, details}: 
     const dateMode = details?.dateMode ?? 'START_DATE_TIME';
     const ticketPath = `/product/${event.id}/${attendee.short_id}`;
     const showQr = !isCancelled && !isAwaitingPayment;
+    // Sur iPhone, le code mene a Apple Wallet; ailleurs, il s'enregistre en image.
+    const appleWalletUrl = usePhoneWallet() === 'apple' && showQr && attendee.apple_wallet_pass && attendee.short_id
+        ? orderClientPublic.attendeeAppleWalletPassUrl(event.id, attendee.short_id)
+        : null;
     const qrFileName = `qr-${attendee.public_id}.png`;
     const qrButton = useRef<HTMLButtonElement>(null);
     // Sur iPhone, l'image est prete avant le toucher: Safari n'ouvre le partage que dans le toucher meme.
@@ -85,6 +91,16 @@ export const ConfirmationTicket = ({attendee, event, compact = false, details}: 
         }
     };
     const qrLabel = qrPhoto ? t`Save the QR code to Photos` : t`Download the QR code`;
+
+    const qrCode = (
+        <QRCode
+            value={String(attendee.public_id)}
+            size={180}
+            level="M"
+            fgColor="currentColor"
+            bgColor="transparent"
+        />
+    );
 
     return (
         <article className={compact ? `${classes.ticket} ${classes.compact}` : classes.ticket}
@@ -147,19 +163,26 @@ export const ConfirmationTicket = ({attendee, event, compact = false, details}: 
                     </div>
                 ) : (
                     <>
-                        <button type="button" ref={qrButton} className={classes.qr} data-rough title={qrLabel}
-                                aria-label={qrLabel} onClick={saveQrCode}>
-                            <QRCode
-                                value={String(attendee.public_id)}
-                                size={180}
-                                level="M"
-                                fgColor="currentColor"
-                                bgColor="transparent"
-                            />
-                        </button>
+                        {appleWalletUrl ? (
+                            <a className={classes.qr} data-rough href={appleWalletUrl} title={t`Add to Apple Wallet`}
+                               aria-label={t`Add to Apple Wallet`}>
+                                {qrCode}
+                            </a>
+                        ) : (
+                            <button type="button" ref={qrButton} className={classes.qr} data-rough title={qrLabel}
+                                    aria-label={qrLabel} onClick={saveQrCode}>
+                                {qrCode}
+                            </button>
+                        )}
                         <p className={classes.hint}>
                             {compact ? t`Show this code at the entrance · max brightness` : t`Show this code at the entrance`}
                         </p>
+                        {appleWalletUrl && (
+                            <a className={classes.walletLink} href={appleWalletUrl}>
+                                <PublicIcon name={'portefeuille'} size={18}/>
+                                {t`Add to Apple Wallet`}
+                            </a>
+                        )}
                     </>
                 )}
 

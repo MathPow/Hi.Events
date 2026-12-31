@@ -13,7 +13,7 @@ use Throwable;
 
 /**
  * The band of the Apple pass, drawn like the platform's tickets: a hand-cut ticket in the accent
- * color, the event's title in FatFrank, and the cover as the stub past the perforation.
+ * color with a mountain ridge of the event's own, the title in FatFrank, and the cover as the stub past the perforation.
  * Null when the title cannot be written in FatFrank: the pass then keeps Wallet's own layout.
  */
 class WalletStripService
@@ -36,7 +36,7 @@ class WalletStripService
 
     private const NOTCH = 9;
 
-    private const STUB = 262;
+    private const STUB = 250;
 
     private const PADDING = 18;
 
@@ -103,6 +103,7 @@ class WalletStripService
         $ticket->setFillColor(new ImagickPixel($event->backgroundColor));
         $ticket->polygon($this->outline());
         $canvas->drawImage($ticket);
+        $this->addLandscape($canvas, $event);
 
         $cover = $this->images->cover(
             $event->cover,
@@ -110,7 +111,7 @@ class WalletStripService
             $this->px(self::HEIGHT),
         );
         if ($cover !== null) {
-            $this->addStub($canvas, $cover, $event->backgroundColor);
+            $this->addStub($canvas, $cover);
         }
 
         $this->write($canvas, $title, $event->foregroundColor, ($cover !== null ? self::STUB : self::RIGHT) - self::PADDING);
@@ -118,8 +119,79 @@ class WalletStripService
         return $canvas;
     }
 
+    /** Two mountain ridges, tone on tone; they move away from the color of the title, so it stays readable. */
+    private function addLandscape(Imagick $canvas, WalletEventDTO $event): void
+    {
+        $accent = $event->backgroundColor;
+        $darkTitle = array_sum(sscanf($event->foregroundColor, '#%02x%02x%02x')) < 382;
+        $away = $darkTitle ? 255 : 0;
+        $layer = $this->layer();
+
+        foreach ([[1, 58, 0.1], [2, 38, 0.22]] as [$ridge, $height, $strength]) {
+            $mountains = new ImagickDraw;
+            $mountains->setFillColor(new ImagickPixel($this->mix($accent, $away, $strength)));
+            $mountains->polygon($this->ridge($event->eventId * 10 + $ridge, $height));
+            $layer->drawImage($mountains);
+        }
+
+        $this->cutToTicket($layer);
+        $canvas->compositeImage($layer, Imagick::COMPOSITE_OVER, 0, 0);
+    }
+
+    /**
+     * Rounded summits like those of the logo, the same ones each time for an event.
+     *
+     * @return array<int, array{x: float, y: float}>
+     */
+    private function ridge(int $seed, float $height): array
+    {
+        $summits = [];
+        for ($i = 0; $i < 6; $i++) {
+            $summits[] = [
+                $i * 75 + $this->seeded($seed, $i * 3) * 50 - 25,
+                $height * (0.5 + 0.5 * $this->seeded($seed, $i * 3 + 1)),
+                26 + 20 * $this->seeded($seed, $i * 3 + 2),
+            ];
+        }
+
+        $points = [['x' => 0, 'y' => $this->px(self::HEIGHT)]];
+        for ($x = 0; $x <= self::WIDTH; $x += 1.5) {
+            $rise = max(array_map(
+                fn (array $summit) => $summit[1] / (1 + (abs($x - $summit[0]) / $summit[2]) ** 1.7),
+                $summits,
+            ));
+            $points[] = ['x' => $x * self::SCALE, 'y' => (self::BOTTOM - $rise) * self::SCALE];
+        }
+        $points[] = ['x' => $this->px(self::WIDTH), 'y' => $this->px(self::HEIGHT)];
+
+        return $points;
+    }
+
+    private function seeded(int $seed, int $index): float
+    {
+        return crc32("$seed-$index") / 0xFFFFFFFF;
+    }
+
+    private function mix(string $hex, int $target, float $weight): string
+    {
+        return vsprintf('#%02x%02x%02x', array_map(
+            fn (int $channel) => (int) round($channel * (1 - $weight) + $target * $weight),
+            sscanf($hex, '#%02x%02x%02x'),
+        ));
+    }
+
+    private function cutToTicket(Imagick $layer): void
+    {
+        $mask = $this->layer();
+        $shape = new ImagickDraw;
+        $shape->setFillColor(new ImagickPixel('#ffffff'));
+        $shape->polygon($this->outline());
+        $mask->drawImage($shape);
+        $layer->compositeImage($mask, Imagick::COMPOSITE_DSTIN, 0, 0);
+    }
+
     /** The cover, cut by the outline of the ticket and by the perforation. */
-    private function addStub(Imagick $canvas, string $cover, string $accent): void
+    private function addStub(Imagick $canvas, string $cover): void
     {
         $photo = new Imagick;
         $photo->readImageBlob($cover);
@@ -127,20 +199,18 @@ class WalletStripService
         $layer = $this->layer();
         $layer->compositeImage($photo, Imagick::COMPOSITE_OVER, $this->px(self::STUB), 0);
 
-        $mask = $this->layer();
-        $shape = new ImagickDraw;
-        $shape->setFillColor(new ImagickPixel('#ffffff'));
-        $shape->polygon($this->outline());
-        $mask->drawImage($shape);
-        $layer->compositeImage($mask, Imagick::COMPOSITE_DSTIN, 0, 0);
-        $canvas->compositeImage($layer, Imagick::COMPOSITE_OVER, 0, 0);
+        $this->cutToTicket($layer);
 
-        $holes = new ImagickDraw;
-        $holes->setFillColor(new ImagickPixel($accent));
+        $teeth = new ImagickDraw;
+        $teeth->setFillColor(new ImagickPixel('#ffffff'));
         for ($y = self::TOP + 4; $y < self::BOTTOM; $y += 7) {
-            $holes->circle($this->px(self::STUB), $this->px($y), $this->px(self::STUB + 2.4), $this->px($y));
+            $teeth->circle($this->px(self::STUB), $this->px($y), $this->px(self::STUB + 2.4), $this->px($y));
         }
-        $canvas->drawImage($holes);
+        $perforation = $this->layer();
+        $perforation->drawImage($teeth);
+        $layer->compositeImage($perforation, Imagick::COMPOSITE_DSTOUT, 0, 0);
+
+        $canvas->compositeImage($layer, Imagick::COMPOSITE_OVER, 0, 0);
     }
 
     private function write(Imagick $canvas, string $title, string $color, float $right): void

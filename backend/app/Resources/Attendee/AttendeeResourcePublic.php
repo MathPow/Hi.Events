@@ -3,7 +3,9 @@
 namespace HiEvents\Resources\Attendee;
 
 use HiEvents\DomainObjects\AttendeeDomainObject;
+use HiEvents\DomainObjects\Status\AttendeeStatus;
 use HiEvents\Resources\Product\ProductMinimalResourcePublic;
+use HiEvents\Services\Infrastructure\Wallet\WalletConfig;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -27,6 +29,8 @@ class AttendeeResourcePublic extends JsonResource
             'product_price_id' => $this->getProductPriceId(),
             'product' => $this->when((bool)$this->getProduct(), fn() => new ProductMinimalResourcePublic($this->getProduct())),
             'locale' => $this->getLocale(),
+            'apple_wallet_pass' => $this->getStatus() === AttendeeStatus::ACTIVE->name
+                && app(WalletConfig::class)->isAppleEnabled(),
             // Le premier passage a l'entree, quand les check-ins sont charges (Mes billets).
             'checked_in_at' => $this->when(
                 condition: $this->getCheckIns() !== null,

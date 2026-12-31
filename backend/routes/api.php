@@ -325,6 +325,7 @@ use HiEvents\Http\Actions\Waitlist\Organizer\OfferWaitlistEntryAction;
 use HiEvents\Http\Actions\Waitlist\Public\CancelWaitlistEntryActionPublic;
 use HiEvents\Http\Actions\Waitlist\Public\CreateWaitlistEntryActionPublic;
 use HiEvents\Http\Actions\Wallet\GetAppleWalletPassPublicAction;
+use HiEvents\Http\Actions\Wallet\GetAttendeeAppleWalletPassPublicAction;
 use HiEvents\Http\Actions\Wallet\GetGoogleWalletPassPublicAction;
 use HiEvents\Http\Actions\Webhooks\CreateWebhookAction;
 use HiEvents\Http\Actions\Webhooks\DeleteWebhookAction;
@@ -852,6 +853,8 @@ $router->prefix('/public')->group(
 
         // Wallet passes (Apple, Google) of a paid order
         $router->get('/events/{event_id}/order/{order_short_id}/wallet/apple', GetAppleWalletPassPublicAction::class)
+            ->middleware('throttle:wallet-pass');
+        $router->get('/events/{event_id}/attendees/{attendee_short_id}/wallet/apple', GetAttendeeAppleWalletPassPublicAction::class)
             ->middleware('throttle:wallet-pass');
         $router->get('/events/{event_id}/order/{order_short_id}/wallet/google', GetGoogleWalletPassPublicAction::class)
             ->middleware('throttle:wallet-pass');

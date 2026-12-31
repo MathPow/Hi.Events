@@ -749,6 +749,8 @@ export interface Attendee {
     checked_in_by?: number;
     question_answers?: QuestionAnswer[];
     locale?: SupportedLocales;
+    /** Public pages: the ticket can be added to Apple Wallet. */
+    apple_wallet_pass?: boolean;
     check_in?: AttendeeCheckIn; // Use in contexts where a single check is expected, like dealing with a check-in list
     check_ins?: AttendeeCheckIn[];
     bib_number?: number | null;

@@ -171,8 +171,9 @@
   }
 }
 
-// Un bouton: toucher ou cliquer le code l'enregistre en image.
+// Toucher ou cliquer le code l'enregistre en image, ou l'ajoute a Apple Wallet sur iPhone (un lien).
 .qr {
+  display: block;
   width: 200px;
   height: 200px;
   padding: 10px;
@@ -240,6 +241,18 @@
   @include mixins.respond-below(md) {
     font-size: 14px;
   }
+}
+
+.walletLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--dehors-brun);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 // Etroit (une grille de billets), le nom prend toute la ligne et les numeros passent dessous,
