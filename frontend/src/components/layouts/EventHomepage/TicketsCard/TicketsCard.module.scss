@@ -374,6 +374,30 @@ $deplie: 0.45s cubic-bezier(0.33, 1, 0.68, 1);
         .hi-product-head-side {
           grid-column: 3;
         }
+
+        // Sur telephone, le titre garde toute la largeur a cote de la photo: le prix passe
+        // dessous, la description sous la photo.
+        @include mixins.respond-below(md) {
+          grid-template-columns: auto minmax(0, 1fr);
+          column-gap: 12px;
+
+          .hi-product-heading {
+            grid-column: 2;
+            grid-row: 1;
+          }
+
+          .hi-product-head-side {
+            grid-column: 2;
+            grid-row: 2;
+            justify-self: start;
+          }
+
+          .hi-product-description-row, .hi-product-description-short {
+            grid-column: 1 / -1;
+            grid-row: 3;
+            margin-top: 6px;
+          }
+        }
       }
 
       .hi-product-image {
@@ -385,8 +409,8 @@ $deplie: 0.45s cubic-bezier(0.33, 1, 0.68, 1);
         object-fit: cover;
 
         @include mixins.respond-below(md) {
-          width: 60px;
-          height: 60px;
+          width: 56px;
+          height: 56px;
           border-radius: 12px;
         }
       }

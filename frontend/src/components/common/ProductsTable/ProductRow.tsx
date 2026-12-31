@@ -165,10 +165,16 @@ export const ProductRow = ({id, product, event, draggable}: ProductRowProps) => 
                     </button>
                 )}
 
-                <span className={classes.pastille} data-kind={isTicket ? 'ticket' : 'product'} aria-hidden>
-                    <img src={`${ICONS}/${isTicket ? 'billet' : hasSizes ? 'chandail' : 'sac'}.svg`}
-                         width={20} height={20} alt=""/>
-                </span>
+                {!isTicket && product.image?.url ? (
+                    <span className={classes.pastille} data-photo aria-hidden>
+                        <img src={product.image.url} alt="" loading="lazy"/>
+                    </span>
+                ) : (
+                    <span className={classes.pastille} data-kind={isTicket ? 'ticket' : 'product'} aria-hidden>
+                        <img src={`${ICONS}/${isTicket ? 'billet' : hasSizes ? 'chandail' : 'sac'}.svg`}
+                             width={20} height={20} alt=""/>
+                    </span>
+                )}
 
                 <div className={classes.main}>
                     <div className={classes.titleLine}>
