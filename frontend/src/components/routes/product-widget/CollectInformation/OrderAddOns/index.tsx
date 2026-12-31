@@ -43,7 +43,7 @@ const productPriceLabel = (prices: ProductPrice[], event: Event) => {
         : `${priceLabel(lowest, event)} – ${priceLabel(highest, event)}`;
 };
 
-// La photo du produit, s'il y en a une dans sa description.
+// A defaut de photo du produit, la premiere image de sa description.
 const descriptionImage = (description?: string): string | undefined => {
     const src = description?.match(/<img\b[^>]*?\ssrc\s*=\s*["']([^"']+)["']/i)?.[1];
 
@@ -97,7 +97,7 @@ export const OrderAddOns = ({number, event, order, products}: OrderAddOnsProps) 
             <div className={classes.grid}>
                 {offered.map((product) => {
                     const title = product.title;
-                    const image = descriptionImage(product.description);
+                    const image = product.image?.url ?? descriptionImage(product.description);
                     const onSale = (product.prices ?? []).filter(isPriceOnSale);
                     const single = onSale.length === 1 ? onSale[0] : null;
                     const singleQuantity = single ? quantityInOrder(single.id) : 0;
