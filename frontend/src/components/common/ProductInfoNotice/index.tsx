@@ -17,14 +17,14 @@ export const ProductInfoNotice = ({settings}: { settings?: Partial<EventSettings
     const Icon = getProductInfoIcon(settings?.product_info_icon);
 
     return (
-        <div className={classes.notice}>
+        <div className={classes.notice} data-rough>
             <Icon size={20} stroke={1.75} className={classes.icon} aria-hidden="true"/>
             <div className={classes.body}>
                 {message && (
                     <div className={classes.message} dangerouslySetInnerHTML={{__html: message}}/>
                 )}
                 {hasButton && (
-                    <a className={classes.button} href={buttonUrl as string} target="_blank" rel="noopener noreferrer">
+                    <a className={classes.button} data-rough="button" href={buttonUrl as string} target="_blank" rel="noopener noreferrer">
                         {buttonText}
                         <IconExternalLink size={14} stroke={1.75} aria-hidden="true"/>
                     </a>

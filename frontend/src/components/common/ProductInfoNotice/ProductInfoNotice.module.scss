@@ -1,35 +1,36 @@
+// Le bloc d'info de la page de l'evenement (TicketsCard), aux etapes du paiement: fond accent
+// doux, sans bordure, et un bouton brun plein.
 .notice {
+  --public-accent-fonce: color-mix(in srgb, var(--public-accent) 72%, var(--dehors-brun));
+
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  background-color: var(--checkout-surface, #FFFFFF);
-  border: 1px solid var(--checkout-border, #E5E7EB);
-  border-radius: 6px;
-  padding: 12px 14px;
   margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--public-accent-doux);
+  color: var(--dehors-brun);
 }
 
 .icon {
-  color: var(--checkout-accent, #059669);
   flex-shrink: 0;
   margin-top: 1px;
+  color: var(--public-accent-fonce);
 }
 
 .body {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
   flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
   min-width: 0;
 }
 
 .message {
-  flex: 1 1 14rem;
-  min-width: 0;
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--checkout-text-primary, #111827);
+  font-size: 14px;
+  line-height: 1.5;
   overflow-wrap: anywhere;
 
   // The editor writes its paragraph margins inline: kept tight here, the block is compact.
@@ -42,31 +43,31 @@
   }
 
   a {
-    color: inherit;
+    color: var(--public-accent-fonce);
+    font-weight: 700;
   }
 }
 
 .button {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-  padding: 5px 12px;
-  border: 1px solid var(--checkout-accent, #059669);
+  gap: 8px;
+  padding: 8px 16px;
   border-radius: 999px;
-  font-size: 13px;
-  font-weight: 500;
+  background: var(--dehors-brun);
+  color: var(--dehors-creme);
+  font-size: 14px;
+  font-weight: 700;
   line-height: 1.2;
-  color: var(--checkout-text-primary, #111827);
   text-decoration: none;
-  transition: background-color 150ms ease;
+  transition: filter 150ms ease;
 
   &:hover {
-    background-color: var(--checkout-accent-soft, #ECFDF5);
+    filter: brightness(1.15);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--checkout-accent, #059669);
+    outline: 2px solid var(--public-accent-fonce);
     outline-offset: 2px;
   }
 }
