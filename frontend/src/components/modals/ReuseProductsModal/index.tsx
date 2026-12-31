@@ -46,7 +46,11 @@ const newDraft = ({product, event}: ReusableProduct, currency: string): Draft =>
     quantities: Object.fromEntries(pricesOf(product).map(({id}) => [id, ''])),
 });
 
-const ProductIcon = ({product}: { product: Product }) => (
+const ProductIcon = ({product}: { product: Product }) => product.image?.url ? (
+    <span className={classes.pastille} data-photo>
+        <img src={product.image.url} alt="" loading="lazy"/>
+    </span>
+) : (
     <span className={classes.pastille} data-kind={product.product_type === ProductType.Ticket ? 'ticket' : 'product'}>
         <img src={`${ICONS}/${product.product_type === ProductType.Ticket ? 'billet' : 'sac'}.svg`} width={20} height={20} alt=""/>
     </span>

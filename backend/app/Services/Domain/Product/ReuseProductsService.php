@@ -10,6 +10,7 @@ use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\ProductPriceDomainObject;
 use HiEvents\DomainObjects\TaxAndFeesDomainObject;
 use HiEvents\Exceptions\ProductReuseException;
+use HiEvents\Repository\Interfaces\ImageRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrganizerSettingsRepositoryInterface;
 use HiEvents\Repository\Interfaces\ProductCategoryRepositoryInterface;
 use HiEvents\Services\Domain\Product\DTO\ReusableProductDTO;
@@ -30,6 +31,7 @@ class ReuseProductsService
         private readonly CreateProductService                 $createProductService,
         private readonly ProductCategoryRepositoryInterface   $productCategoryRepository,
         private readonly OrganizerSettingsRepositoryInterface $organizerSettingsRepository,
+        private readonly ImageRepositoryInterface             $imageRepository,
         private readonly DatabaseManager                      $databaseManager,
     )
     {
@@ -73,7 +75,7 @@ class ReuseProductsService
                     );
                 }
 
-                return $this->createProductService->createProduct(
+                $copy = $this->createProductService->createProduct(
                     product: $this->copyProduct($source, $reused, $event->getId(), $category->getId(), $isCharity),
                     accountId: $event->getAccountId(),
                     taxAndFeeIds: $source->getTaxAndFees()
@@ -82,6 +84,10 @@ class ReuseProductsService
                         ->values()
                         ->all(),
                 );
+
+                $this->copyImage($source, $copy);
+
+                return $copy;
             }
         ));
     }
@@ -162,6 +168,31 @@ class ReuseProductsService
                     });
             }
         );
+    }
+
+    private function copyImage(ProductDomainObject $source, ProductDomainObject $copy): void
+    {
+        $image = $source->getImage();
+
+        if ($image === null) {
+            return;
+        }
+
+        $this->imageRepository->create([
+            'account_id' => $image->getAccountId(),
+            'entity_id' => $copy->getId(),
+            'entity_type' => ProductDomainObject::class,
+            'type' => $image->getType(),
+            'disk' => $image->getDisk(),
+            'path' => $image->getPath(),
+            'filename' => $image->getFileName(),
+            'size' => $image->getSize(),
+            'mime_type' => $image->getMimeType(),
+            'width' => $image->getWidth(),
+            'height' => $image->getHeight(),
+            'avg_colour' => $image->getAvgColour(),
+            'lqip_base64' => $image->getLqipBase64(),
+        ]);
     }
 
     private function isRegisteredCharity(int $organizerId): bool

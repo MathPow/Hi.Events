@@ -1,6 +1,7 @@
 import {Button} from "@mantine/core";
 import {GenericModalProps, IdParam, Product, ProductPriceType, ProductType, TaxAndFee} from "../../../types.ts";
 import {useForm} from "@mantine/form";
+import {IconHistory} from "@tabler/icons-react";
 import {useParams} from "react-router";
 import {DehorsPopup} from "../../common/DehorsPopup";
 import formClasses from "../../forms/ProductForm/ProductForm.module.scss";
@@ -8,6 +9,7 @@ import {ProductForm} from "../../forms/ProductForm";
 import {useEffect, useState} from "react";
 import {useGetTaxesAndFees} from "../../../queries/useGetTaxesAndFees.ts";
 import {t} from "@lingui/macro";
+import {useGetReusableProducts} from "../../../queries/useGetReusableProducts.ts";
 import {useCreateProduct} from "../../../mutations/useCreateProduct.ts";
 import {showError, showSuccess} from "../../../utilites/notifications.tsx";
 import {useUploadImage} from "../../../mutations/useUploadImage.ts";
@@ -19,15 +21,19 @@ interface CreateProductModalProps extends GenericModalProps {
     selectedCategoryId?: IdParam;
     // « Ajouter un billet » or « Ajouter un produit »: the type chosen before opening.
     productType?: ProductType;
+    // Opens « Reprendre un ancien produit » instead of an empty form.
+    onReuse?: () => void;
 }
 
 export const CreateProductModal = ({
                                        onClose,
                                        selectedCategoryId = undefined,
                                        productType = ProductType.Ticket,
+                                       onReuse,
                                    }: CreateProductModalProps) => {
     const {eventId} = useParams();
     const {data: taxesAndFees, isFetched: taxesAndFeesLoaded} = useGetTaxesAndFees();
+    const {data: reusable} = useGetReusableProducts(eventId);
     const createProductMutation = useCreateProduct();
     const uploadImage = useUploadImage();
     const [pendingImage, setPendingImage] = useState<File | null>(null);
@@ -107,6 +113,12 @@ export const CreateProductModal = ({
     return (
         <DehorsPopup onClose={onClose} title={isTicket ? t`Add a ticket` : t`Add a product`}>
             <form onSubmit={form.onSubmit((values) => handleCreateProduct(values))} className={formClasses.form}>
+                {onReuse && !!reusable?.length && (
+                    <Button variant="outline" leftSection={<IconHistory size={20} stroke={1.75}/>}
+                            className={formClasses.reuse} onClick={onReuse}>
+                        {t`Reuse a past product`}
+                    </Button>
+                )}
                 <ProductForm form={form} pendingImage={pendingImage} onPendingImageChange={setPendingImage}/>
                 <div className={formClasses.actions} data-end>
                     <Button type="submit" loading={createProductMutation.isPending || uploadImage.isPending}>

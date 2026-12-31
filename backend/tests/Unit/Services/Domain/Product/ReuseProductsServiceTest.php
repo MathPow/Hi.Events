@@ -2,16 +2,19 @@
 
 namespace Tests\Unit\Services\Domain\Product;
 
+use HiEvents\DomainObjects\Enums\ImageType;
 use HiEvents\DomainObjects\Enums\TeamType;
 use HiEvents\DomainObjects\Enums\ProductPriceType;
 use HiEvents\DomainObjects\Enums\ProductType;
 use HiEvents\DomainObjects\EventDomainObject;
+use HiEvents\DomainObjects\ImageDomainObject;
 use HiEvents\DomainObjects\OrganizerSettingDomainObject;
 use HiEvents\DomainObjects\ProductCategoryDomainObject;
 use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\ProductPriceDomainObject;
 use HiEvents\DomainObjects\TaxAndFeesDomainObject;
 use HiEvents\Exceptions\ProductReuseException;
+use HiEvents\Repository\Interfaces\ImageRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrganizerSettingsRepositoryInterface;
 use HiEvents\Repository\Interfaces\ProductCategoryRepositoryInterface;
 use HiEvents\Services\Domain\Product\CreateProductService;
@@ -29,6 +32,7 @@ class ReuseProductsServiceTest extends TestCase
     private ReusableProductFetchService $fetchService;
     private CreateProductService $createProductService;
     private OrganizerSettingsRepositoryInterface $organizerSettingsRepository;
+    private ImageRepositoryInterface $imageRepository;
     private ReuseProductsService $service;
 
     protected function setUp(): void
@@ -38,6 +42,8 @@ class ReuseProductsServiceTest extends TestCase
         $this->fetchService = m::mock(ReusableProductFetchService::class);
         $this->createProductService = m::mock(CreateProductService::class);
         $this->organizerSettingsRepository = m::mock(OrganizerSettingsRepositoryInterface::class);
+
+        $this->imageRepository = m::mock(ImageRepositoryInterface::class);
 
         $categoryRepository = m::mock(ProductCategoryRepositoryInterface::class);
         $categoryRepository->shouldReceive('findWhere')->with(['event_id' => 20])->andReturn(collect([
@@ -53,6 +59,7 @@ class ReuseProductsServiceTest extends TestCase
             $this->createProductService,
             $categoryRepository,
             $this->organizerSettingsRepository,
+            $this->imageRepository,
             $databaseManager,
         );
     }
@@ -87,6 +94,33 @@ class ReuseProductsServiceTest extends TestCase
 
         $this->assertSame(TeamType::RELAY->name, $copy->getTeamType());
         $this->assertSame(4, $copy->getTeamSize());
+    }
+
+    public function testThePhotoComesAlong(): void
+    {
+        $this->reusable($this->cap()->setImages(collect([
+            (new ImageDomainObject())
+                ->setId(50)
+                ->setAccountId(3)
+                ->setEntityId(7)
+                ->setType(ImageType::PRODUCT_IMAGE->name)
+                ->setDisk('public')
+                ->setPath('product_image/cap.jpg')
+                ->setFilename('cap.jpg')
+                ->setSize(1000)
+                ->setMimeType('image/jpeg'),
+        ])));
+        $this->imageRepository->shouldReceive('create')
+            ->once()
+            ->withArgs(fn(array $image) => $image['entity_id'] === 70
+                && $image['entity_type'] === ProductDomainObject::class
+                && $image['account_id'] === 3
+                && $image['type'] === ImageType::PRODUCT_IMAGE->name
+                && $image['path'] === 'product_image/cap.jpg');
+
+        $copy = $this->reuse([new ReusedPriceDTO(id: 71, price: 30.0, quantity: 5)], expectedTaxes: [1]);
+
+        $this->assertSame('Casquette', $copy->getTitle());
     }
 
     public function testNoQuantityMeansNoLimit(): void
@@ -180,7 +214,7 @@ class ReuseProductsServiceTest extends TestCase
         $this->createProductService->shouldReceive('createProduct')
             ->once()
             ->withArgs(fn(ProductDomainObject $product, int $accountId, array $taxes) => $accountId === 3 && $taxes === $expectedTaxes)
-            ->andReturnUsing(fn(ProductDomainObject $product) => $product);
+            ->andReturnUsing(fn(ProductDomainObject $product) => $product->setId(70));
 
         return $this->service
             ->reuseProducts($this->event(), collect([new ReusedProductDTO(product_id: 7, prices: $prices)]))
