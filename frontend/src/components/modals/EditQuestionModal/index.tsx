@@ -9,7 +9,7 @@ import {useGetEvent} from "../../../queries/useGetEvent.ts";
 import {GET_EVENT_QUESTIONS_QUERY_KEY} from "../../../queries/useGetEventQuestions.ts";
 import {Modal} from "../../common/Modal";
 import {t} from "@lingui/macro";
-import {QuestionForm} from "../../forms/QuestionForm";
+import {QuestionForm, validateQuestionOptions} from "../../forms/QuestionForm";
 import {GET_QUESTION_QUERY_KEY, useGetQuestion} from "../../../queries/useGetQuestion.ts";
 import {useEffect} from "react";
 
@@ -36,6 +36,9 @@ export const EditQuestionModal = ({onClose, questionId}: EditQuestionModalProps)
             belongs_to: "ORDER",
             is_hidden: false,
             is_sensitive: false,
+        },
+        validate: {
+            options: validateQuestionOptions,
         },
     });
 

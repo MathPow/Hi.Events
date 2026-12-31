@@ -22,11 +22,29 @@ import {Editor} from "../../common/Editor";
 import {useState} from "react";
 import {ProductSelector} from "../../common/ProductSelector";
 
+const multiAnswerQuestionTypes = [
+    QuestionType.CHECKBOX.toString(),
+    QuestionType.RADIO.toString(),
+    QuestionType.DROPDOWN.toString(),
+];
+
+// Une question a choix sans option est refusee par l'API (422): le formulaire le dit avant.
+export const validateQuestionOptions = (options: string[] | undefined, values: { type: string }) =>
+    multiAnswerQuestionTypes.includes(values.type) && !(options ?? []).some((option) => option?.trim())
+        ? t`Please add at least one option`
+        : null;
+
 const Options = ({form}: { form: UseFormReturnType<any> }) => {
+    const error = form.errors.options;
+
     return (
         <Card>
             <h3 className={classes.optionsHeading}><Trans>Options</Trans></h3>
-            {form.values.options.length === 0 && (
+            {error ? (
+                <div className={`${classes.noOptionsMessage} ${classes.optionsError}`} role="alert">
+                    {error}
+                </div>
+            ) : form.values.options.length === 0 && (
                 <div className={classes.noOptionsMessage}>
                     <Trans>Please add at least one option</Trans>
                 </div>
@@ -138,12 +156,6 @@ export const QuestionForm = ({form, productCategories}: QuestionFormProps) => {
             description: t`A date input. Perfect for asking for a date of birth etc.`,
         }
     ];
-    const multiAnswerQuestionTypes = [
-        QuestionType.CHECKBOX.toString(),
-        QuestionType.RADIO.toString(),
-        QuestionType.DROPDOWN.toString(),
-    ];
-
     return (
         <>
             <CustomSelect

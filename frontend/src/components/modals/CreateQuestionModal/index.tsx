@@ -9,7 +9,7 @@ import {useGetEvent} from "../../../queries/useGetEvent.ts";
 import {GET_EVENT_QUESTIONS_QUERY_KEY} from "../../../queries/useGetEventQuestions.ts";
 import {Modal} from "../../common/Modal";
 import {t} from "@lingui/macro";
-import {QuestionForm} from "../../forms/QuestionForm";
+import {QuestionForm, validateQuestionOptions} from "../../forms/QuestionForm";
 import {showError} from "../../../utilites/notifications.tsx";
 
 interface CreateQuestionModalProps extends GenericModalProps {
@@ -36,6 +36,9 @@ export const CreateQuestionModal = ({onClose, onCompleted, defaultBelongsTo = 'O
             belongs_to: defaultBelongsTo,
             is_hidden: false,
             is_sensitive: false,
+        },
+        validate: {
+            options: validateQuestionOptions,
         },
     });
 
