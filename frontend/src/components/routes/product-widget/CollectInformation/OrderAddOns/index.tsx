@@ -43,6 +43,13 @@ const productPriceLabel = (prices: ProductPrice[], event: Event) => {
         : `${priceLabel(lowest, event)} – ${priceLabel(highest, event)}`;
 };
 
+// La photo du produit, s'il y en a une dans sa description.
+const descriptionImage = (description?: string): string | undefined => {
+    const src = description?.match(/<img\b[^>]*?\ssrc\s*=\s*["']([^"']+)["']/i)?.[1];
+
+    return src?.replace(/&amp;/g, '&');
+};
+
 const errorMessage = (error: unknown): string => {
     const data = (error as { response?: { data?: { message?: string, errors?: Record<string, string[] | string> } } })
         ?.response?.data;
@@ -90,6 +97,7 @@ export const OrderAddOns = ({number, event, order, products}: OrderAddOnsProps) 
             <div className={classes.grid}>
                 {offered.map((product) => {
                     const title = product.title;
+                    const image = descriptionImage(product.description);
                     const onSale = (product.prices ?? []).filter(isPriceOnSale);
                     const single = onSale.length === 1 ? onSale[0] : null;
                     const singleQuantity = single ? quantityInOrder(single.id) : 0;
@@ -101,7 +109,9 @@ export const OrderAddOns = ({number, event, order, products}: OrderAddOnsProps) 
                     return (
                         <div key={product.id} className={classes.card} data-rough>
                             <span className={classes.image} data-rough aria-hidden>
-                                <PublicIcon name={'etiquette'} size={24}/>
+                                {image
+                                    ? <img src={image} alt="" loading="lazy" className={classes.photo}/>
+                                    : <PublicIcon name={'etiquette'} size={24}/>}
                             </span>
 
                             <div className={classes.text}>
