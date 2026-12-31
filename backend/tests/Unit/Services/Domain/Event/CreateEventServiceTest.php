@@ -12,6 +12,7 @@ use HiEvents\Exceptions\OrganizerNotFoundException;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventSettingsRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventStatisticRepositoryInterface;
+use HiEvents\Repository\Interfaces\OrganizerDocumentRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrganizerRepositoryInterface;
 use HiEvents\Services\Domain\Event\CreateEventService;
 use HiEvents\Services\Infrastructure\HtmlPurifier\HtmlPurifierService;
@@ -34,6 +35,7 @@ class CreateEventServiceTest extends TestCase
     private ImageRepositoryInterface $imageRepository;
     private Repository $config;
     private FilesystemManager $filesystemManager;
+    private OrganizerDocumentRepositoryInterface $organizerDocumentRepository;
 
     protected function setUp(): void
     {
@@ -48,6 +50,8 @@ class CreateEventServiceTest extends TestCase
         $this->imageRepository = Mockery::mock(ImageRepositoryInterface::class);
         $this->config = Mockery::mock(Repository::class);
         $this->filesystemManager = Mockery::mock(FilesystemManager::class);
+        $this->organizerDocumentRepository = Mockery::mock(OrganizerDocumentRepositoryInterface::class);
+        $this->organizerDocumentRepository->shouldReceive('linkNewEvent')->byDefault();
 
         $this->createEventService = new CreateEventService(
             $this->eventRepository,
@@ -59,6 +63,7 @@ class CreateEventServiceTest extends TestCase
             $this->imageRepository,
             $this->config,
             $this->filesystemManager,
+            $this->organizerDocumentRepository,
         );
     }
 
@@ -136,6 +141,8 @@ class CreateEventServiceTest extends TestCase
             ->once();
 
         $this->purifier->shouldReceive('purify')->andReturn('Test Description');
+
+        $this->organizerDocumentRepository->shouldReceive('linkNewEvent')->once()->with($eventData->getOrganizerId(), $eventData->getId());
 
         $result = $this->createEventService->createEvent($eventData, $eventSettings);
 

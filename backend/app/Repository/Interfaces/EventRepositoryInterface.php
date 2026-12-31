@@ -17,6 +17,13 @@ interface EventRepositoryInterface extends RepositoryInterface
 
     public function findEvents(array $where, QueryParamsDTO $params): LengthAwarePaginator;
 
+    /**
+     * Not over yet, and not archived.
+     *
+     * @return int[]
+     */
+    public function findUpcomingEventIdsForOrganizer(int $organizerId): array;
+
     public function getUpcomingEventsForAdmin(int $perPage): LengthAwarePaginator;
 
     public function getAllEventsForAdmin(

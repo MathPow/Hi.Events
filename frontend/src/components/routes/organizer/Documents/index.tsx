@@ -247,7 +247,9 @@ const DocumentCard = ({document, onOpen}: { document: OrganizerDocument, onOpen:
     const modified = dayjs(document.updated_at).locale(getClientLocale()).format('D MMM');
     const title = document.title;
 
-    const linked = linkedCount === 0
+    const linked = document.all_events
+        ? t`Linked to all your events`
+        : linkedCount === 0
         ? t`Linked to no event`
         : linkedCount === 1 ? t`Linked to 1 event` : t`Linked to ${linkedCount} events`;
 

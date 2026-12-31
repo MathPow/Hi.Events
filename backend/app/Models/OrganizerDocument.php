@@ -17,6 +17,7 @@ class OrganizerDocument extends BaseModel
     {
         return [
             'blocks' => 'array',
+            'all_events' => 'boolean',
         ];
     }
 

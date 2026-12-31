@@ -48,12 +48,14 @@ export interface OrganizerDocument {
     // « Selon l'âge » (MINORS): under this age on the event's day; empty, the age of majority (18).
     audience_age: number | null;
     template: DocumentTemplateKey | null;
+    // For every event of the organizer: the upcoming ones, and each one created later.
+    all_events: boolean;
     event_ids: number[];
     created_at: string;
     updated_at: string;
 }
 
-export type OrganizerDocumentChanges = Partial<Pick<OrganizerDocument, 'title' | 'blocks' | 'signing_mode' | 'audience' | 'audience_age' | 'event_ids'>>;
+export type OrganizerDocumentChanges = Partial<Pick<OrganizerDocument, 'title' | 'blocks' | 'signing_mode' | 'audience' | 'audience_age' | 'all_events' | 'event_ids'>>;
 
 // Ce que l'acheteur lit et remplit a la caisse.
 export interface PublicOrganizerDocument {

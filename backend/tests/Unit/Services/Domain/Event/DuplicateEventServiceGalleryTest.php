@@ -8,6 +8,7 @@ use HiEvents\DomainObjects\ImageDomainObject;
 use HiEvents\Repository\Interfaces\AffiliateRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\ImageRepositoryInterface;
+use HiEvents\Repository\Interfaces\OrganizerDocumentRepositoryInterface;
 use HiEvents\Services\Domain\CapacityAssignment\CreateCapacityAssignmentService;
 use HiEvents\Services\Domain\CheckInList\CreateCheckInListService;
 use HiEvents\Services\Domain\CreateWebhookService;
@@ -77,6 +78,9 @@ class DuplicateEventServiceGalleryTest extends TestCase
             return new ImageDomainObject();
         });
 
+        $documentRepository = m::mock(OrganizerDocumentRepositoryInterface::class);
+        $documentRepository->shouldReceive('copyEventLinks')->once()->with(12, 34);
+
         $service = new DuplicateEventService(
             eventRepository: $eventRepository,
             createEventService: $createEventService,
@@ -93,6 +97,7 @@ class DuplicateEventServiceGalleryTest extends TestCase
             affiliateRepository: m::mock(AffiliateRepositoryInterface::class),
             recurringEventDateService: $recurringEventDateService,
             eventRouteFileService: $routeFileService,
+            organizerDocumentRepository: $documentRepository,
         );
 
         $result = $service->duplicateEvent(

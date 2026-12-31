@@ -22,6 +22,9 @@ export interface OrganizerStripeConnection {
 }
 
 
+// The cards of default values for new events, « Valeurs par défaut des événements » and « Frais de billetterie ».
+export type OrganizerDefaultsGroup = 'EVENT_DEFAULTS' | 'FEES';
+
 export interface SuggestedPlace {
     venue: string | null;
     address: string | null;
@@ -71,6 +74,11 @@ export interface OrganizerPageSuggestion {
 }
 
 export const organizerClient = {
+    applyDefaultsToEvents: async (organizerId: IdParam, group: OrganizerDefaultsGroup) => {
+        const response = await api.post<GenericDataResponse<{ updated_count: number }>>(`organizers/${organizerId}/settings/apply-to-events`, {group});
+        return response.data;
+    },
+
     importPage: async (organizerId: IdParam, urls: string[], texts: boolean = true) => {
         const response = await api.post<OrganizerPageSuggestion>(`organizers/${organizerId}/page-import`, {urls, texts});
         return response.data;
