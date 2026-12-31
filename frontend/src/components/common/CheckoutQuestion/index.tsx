@@ -119,6 +119,29 @@ const RadioInput = ({question, name, form}: QuestionInputProps) => {
 }
 
 const CheckBoxInput = ({question, name, form}: QuestionInputProps) => {
+    // Une seule option (« Oui ») : une case a cocher, le titre de la question pour libelle.
+    if (question.options?.length === 1) {
+        const option = question.options[0];
+
+        return (
+            <Checkbox.Group
+                classNames={{
+                    description: classes.descriptionWithNoStyle,
+                }}
+                {...form.getInputProps(`${name}.answer`)}
+                description={question.description
+                    ? <UserGeneratedContent dangerouslySetInnerHTML={{__html: question.description}}/>
+                    : undefined}
+            >
+                <Checkbox
+                    mt="xs"
+                    value={option}
+                    label={question.required ? <>{question.title} <span className={classes.requiredMark}>*</span></> : question.title}
+                />
+            </Checkbox.Group>
+        );
+    }
+
     return (
         <Checkbox.Group
             classNames={{
