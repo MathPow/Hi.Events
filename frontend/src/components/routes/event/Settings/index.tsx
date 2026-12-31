@@ -1,4 +1,5 @@
 import {useEffect, useRef} from "react";
+import {useScrollTopOnTabChange} from "../../../../hooks/useScrollTopOnTabChange.ts";
 import {Link, Navigate, useLocation, useParams} from "react-router";
 import {t} from "@lingui/macro";
 import classNames from "classnames";
@@ -124,6 +125,8 @@ const Settings = () => {
         const timer = window.setTimeout(() => document.getElementById(anchor)?.scrollIntoView({behavior: 'smooth', block: 'start'}), 150);
         return () => window.clearTimeout(timer);
     }, [ready, anchor, active]);
+
+    useScrollTopOnTabChange(tabsRef, active, !!anchor);
 
     // On phones the tabs scroll sideways: keep the current one in view.
     useEffect(() => {

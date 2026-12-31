@@ -1,4 +1,5 @@
 import {useEffect, useRef} from "react";
+import {useScrollTopOnTabChange} from "../../../../hooks/useScrollTopOnTabChange.ts";
 import {Link, Navigate, useLocation, useParams} from "react-router";
 import {t} from "@lingui/macro";
 import classNames from "classnames";
@@ -32,6 +33,8 @@ const Settings = () => {
     usePageDetail(settingsTabLabel(active));
     // The whole page saves by itself: « Changements enregistrés » on every tab.
     useAutosaveStatus();
+
+    useScrollTopOnTabChange(tabsRef, active);
 
     // On phones the tabs scroll sideways: keep the current one in view.
     useEffect(() => {
