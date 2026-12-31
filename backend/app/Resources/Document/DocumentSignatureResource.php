@@ -24,6 +24,9 @@ class DocumentSignatureResource extends JsonResource
             'signer_name' => $this->getSignerName(),
             'guardian_name' => $this->getGuardianName(),
             'signed_at' => $this->getSignedAt(),
+            'blocks' => $this->getBlocks(),
+            'answers' => (object) ($this->getAnswers() ?? []),
+            'auto_values' => (object) ($this->getAutoValues() ?? []),
             'created_at' => $this->getCreatedAt(),
         ];
     }
