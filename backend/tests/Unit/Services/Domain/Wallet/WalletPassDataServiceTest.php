@@ -64,8 +64,9 @@ class WalletPassDataServiceTest extends TestCase
         $this->assertSame('#1d6fd8', $event->backgroundColor);
         $this->assertSame('#fffcf8', $event->foregroundColor);
         $this->assertSame('2030-10-26T08:00:00-04:00', $event->startDate);
-        $this->assertSame('26 oct.', $event->shortDate);
-        $this->assertSame('Sam. 26 oct. · 08:00', $event->dateTimeLine);
+        $this->assertSame('26 oct. 2030', $event->shortDate);
+        $this->assertSame('Samedi', $event->weekday);
+        $this->assertSame('08:00', $event->timeLine);
         $this->assertSame('Mont Orford', $event->placeLine);
         $this->assertSame('logo.png', $event->logo?->getPath());
         $this->assertSame('cover.webp', $event->cover?->getPath());

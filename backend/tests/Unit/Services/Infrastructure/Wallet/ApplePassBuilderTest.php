@@ -35,7 +35,7 @@ class ApplePassBuilderTest extends TestCase
         $this->assertSame('backyard-boreal.pkpass', $file->filename);
 
         $files = $this->unzip($file->content);
-        foreach (['pass.json', 'manifest.json', 'signature', 'icon.png', 'icon@2x.png', 'icon@3x.png', 'logo.png'] as $name) {
+        foreach (['pass.json', 'manifest.json', 'signature', 'icon.png', 'icon@2x.png', 'icon@3x.png', 'logo.png', 'strip.png', 'strip@2x.png', 'strip@3x.png'] as $name) {
             $this->assertArrayHasKey($name, $files);
         }
 
@@ -51,15 +51,32 @@ class ApplePassBuilderTest extends TestCase
         $this->assertSame('A-TICKET1', $pass['serialNumber']);
         $this->assertSame('A-TICKET1', $pass['barcodes'][0]['message']);
         $this->assertSame('PKBarcodeFormatQR', $pass['barcodes'][0]['format']);
-        $this->assertSame('rgb(29, 111, 216)', $pass['backgroundColor']);
+        $this->assertSame('rgb(255, 252, 248)', $pass['backgroundColor']);
         $this->assertSame('Boréal', $pass['logoText']);
         $this->assertSame('Billet pour Backyard Boréal', $pass['description']);
-        $this->assertSame('Backyard Boréal', $pass['eventTicket']['primaryFields'][0]['value']);
+        $this->assertArrayNotHasKey('primaryFields', $pass['eventTicket']);
+        $this->assertSame('Samedi', $pass['eventTicket']['headerFields'][0]['label']);
+        $this->assertSame('26 oct. 2030', $pass['eventTicket']['headerFields'][0]['value']);
+        $this->assertSame('08:00', $pass['eventTicket']['secondaryFields'][0]['value']);
+        $this->assertSame([375, 98], array_slice(getimagesizefromstring($files['strip.png']), 0, 2));
+        $this->assertSame([1125, 294], array_slice(getimagesizefromstring($files['strip@3x.png']), 0, 2));
         $this->assertSame('Mont Orford', $pass['eventTicket']['secondaryFields'][1]['value']);
         $this->assertSame('Léa Tremblay 1', $pass['eventTicket']['auxiliaryFields'][0]['value']);
         $this->assertSame('Participant', $pass['eventTicket']['auxiliaryFields'][0]['label']);
 
         $this->assertTrue($this->signatureIsValid($files['manifest.json'], $files['signature']));
+    }
+
+    public function testATitleTheBrandFontCannotWriteKeepsTheWalletLayout(): void
+    {
+        $file = app(ApplePassBuilder::class)->build($this->walletOrder(title: '山のレース'));
+
+        $files = $this->unzip($file->content);
+        $this->assertArrayNotHasKey('strip.png', $files);
+
+        $pass = json_decode($files['pass.json'], true);
+        $this->assertSame('rgb(29, 111, 216)', $pass['backgroundColor']);
+        $this->assertSame('山のレース', $pass['eventTicket']['primaryFields'][0]['value']);
     }
 
     public function testSeveralTicketsComeInOneBundle(): void
