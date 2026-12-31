@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace HiEvents\Http\Actions\Products;
 
+use HiEvents\DomainObjects\ImageDomainObject;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\Generated\ProductDomainObjectAbstract;
 use HiEvents\DomainObjects\ProductPriceDomainObject;
@@ -30,6 +31,7 @@ class GetProductAction extends BaseAction
         $product = $this->productRepository
             ->loadRelation(TaxAndFeesDomainObject::class)
             ->loadRelation(ProductPriceDomainObject::class)
+            ->loadRelation(ImageDomainObject::class)
             ->findFirstWhere([
                 ProductDomainObjectAbstract::EVENT_ID => $eventId,
                 ProductDomainObjectAbstract::ID => $productId,

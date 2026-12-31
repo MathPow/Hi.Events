@@ -6,11 +6,13 @@ use HiEvents\DomainObjects\Enums\ImageType;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\ImageDomainObject;
 use HiEvents\DomainObjects\OrganizerDomainObject;
+use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\UserDomainObject;
 use HiEvents\Exceptions\ImageLimitReachedException;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\ImageRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrganizerRepositoryInterface;
+use HiEvents\Repository\Interfaces\ProductRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Images\DTO\CreateImageDTO;
 use HiEvents\Services\Domain\Image\ImageUploadService;
 use HiEvents\Services\Infrastructure\Image\Exception\CouldNotUploadImageException;
@@ -24,6 +26,7 @@ class CreateImageHandler
         ImageType::ORGANIZER_COVER,
         ImageType::EVENT_COVER,
         ImageType::TICKET_LOGO,
+        ImageType::PRODUCT_IMAGE,
     ];
 
     public function __construct(
@@ -31,6 +34,7 @@ class CreateImageHandler
         private readonly OrganizerRepositoryInterface $organizerRepository,
         private readonly EventRepositoryInterface     $eventRepository,
         private readonly ImageRepositoryInterface     $imageRepository,
+        private readonly ProductRepositoryInterface   $productRepository,
     )
     {
     }
@@ -90,6 +94,14 @@ class CreateImageHandler
                 $event = $this->eventRepository->findById($entityId);
                 if ($event->getAccountId() !== $accountId) {
                     throw new CouldNotUploadImageException('Event does not belong to the user.');
+                }
+                break;
+
+            case ProductDomainObject::class:
+                $product = $this->productRepository->findById($entityId);
+                $event = $this->eventRepository->findById($product->getEventId());
+                if ($event->getAccountId() !== $accountId) {
+                    throw new CouldNotUploadImageException('Product does not belong to the user.');
                 }
                 break;
         }

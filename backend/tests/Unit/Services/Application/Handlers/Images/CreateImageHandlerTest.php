@@ -5,11 +5,14 @@ namespace Tests\Unit\Services\Application\Handlers\Images;
 use HiEvents\DomainObjects\Enums\ImageType;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\ImageDomainObject;
+use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\UserDomainObject;
 use HiEvents\Exceptions\ImageLimitReachedException;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\ImageRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrganizerRepositoryInterface;
+use HiEvents\Repository\Interfaces\ProductRepositoryInterface;
+use HiEvents\Services\Infrastructure\Image\Exception\CouldNotUploadImageException;
 use HiEvents\Services\Application\Handlers\Images\CreateImageHandler;
 use HiEvents\Services\Application\Handlers\Images\DTO\CreateImageDTO;
 use HiEvents\Services\Domain\Image\ImageUploadService;
@@ -22,6 +25,7 @@ class CreateImageHandlerTest extends TestCase
     private ImageUploadService $imageUploadService;
     private EventRepositoryInterface $eventRepository;
     private ImageRepositoryInterface $imageRepository;
+    private ProductRepositoryInterface $productRepository;
     private CreateImageHandler $handler;
 
     protected function setUp(): void
@@ -32,12 +36,14 @@ class CreateImageHandlerTest extends TestCase
         $organizerRepository = m::mock(OrganizerRepositoryInterface::class);
         $this->eventRepository = m::mock(EventRepositoryInterface::class);
         $this->imageRepository = m::mock(ImageRepositoryInterface::class);
+        $this->productRepository = m::mock(ProductRepositoryInterface::class);
 
         $this->handler = new CreateImageHandler(
             $this->imageUploadService,
             $organizerRepository,
             $this->eventRepository,
-            $this->imageRepository
+            $this->imageRepository,
+            $this->productRepository,
         );
     }
 
@@ -116,6 +122,55 @@ class CreateImageHandlerTest extends TestCase
             image: m::mock(UploadedFile::class),
             imageType: ImageType::EVENT_GALLERY,
             entityId: 7,
+        ));
+    }
+
+    public function testAProductImageReplacesThePreviousOne(): void
+    {
+        $uploadedFile = m::mock(UploadedFile::class);
+        $imageDomainObject = m::mock(ImageDomainObject::class);
+        $this->productRepository->shouldReceive('findById')->with(9)->andReturn((new ProductDomainObject())->setEventId(7));
+        $this->eventRepository->shouldReceive('findById')->with(7)->andReturn((new EventDomainObject())->setAccountId(123));
+
+        $this->imageRepository->shouldReceive('deleteWhere')->once()->with([
+            'entity_id' => 9,
+            'entity_type' => ProductDomainObject::class,
+            'type' => ImageType::PRODUCT_IMAGE->name,
+        ]);
+
+        $this->imageUploadService->shouldReceive('upload')->once()->withArgs([
+            $uploadedFile,
+            9,
+            ProductDomainObject::class,
+            ImageType::PRODUCT_IMAGE->name,
+            123,
+        ])->andReturn($imageDomainObject);
+
+        $result = $this->handler->handle(new CreateImageDTO(
+            userId: 42,
+            accountId: 123,
+            image: $uploadedFile,
+            imageType: ImageType::PRODUCT_IMAGE,
+            entityId: 9,
+        ));
+
+        $this->assertSame($imageDomainObject, $result);
+    }
+
+    public function testAProductOfAnotherAccountRefusesTheImage(): void
+    {
+        $this->productRepository->shouldReceive('findById')->with(9)->andReturn((new ProductDomainObject())->setEventId(7));
+        $this->eventRepository->shouldReceive('findById')->with(7)->andReturn((new EventDomainObject())->setAccountId(999));
+        $this->imageUploadService->shouldNotReceive('upload');
+
+        $this->expectException(CouldNotUploadImageException::class);
+
+        $this->handler->handle(new CreateImageDTO(
+            userId: 42,
+            accountId: 123,
+            image: m::mock(UploadedFile::class),
+            imageType: ImageType::PRODUCT_IMAGE,
+            entityId: 9,
         ));
     }
 

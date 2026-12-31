@@ -2,6 +2,7 @@
 
 namespace HiEvents\Services\Application\Handlers\Product;
 
+use HiEvents\DomainObjects\ImageDomainObject;
 use HiEvents\DomainObjects\ProductPriceDomainObject;
 use HiEvents\DomainObjects\TaxAndFeesDomainObject;
 use HiEvents\Http\DTO\QueryParamsDTO;
@@ -22,6 +23,7 @@ class GetProductsHandler
     {
         $productPaginator = $this->productRepository
             ->loadRelation(ProductPriceDomainObject::class)
+            ->loadRelation(ImageDomainObject::class)
             ->loadRelation(TaxAndFeesDomainObject::class)
             ->findByEventId($eventId, $queryParamsDTO);
 
