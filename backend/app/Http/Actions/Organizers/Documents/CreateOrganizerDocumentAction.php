@@ -9,6 +9,7 @@ use HiEvents\Services\Application\Handlers\Organizer\Documents\OrganizerDocument
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\App;
 use Symfony\Component\Routing\Exception\ResourceNotFoundException;
 use HiEvents\Services\Domain\Document\DocumentTemplates;
 
@@ -29,12 +30,13 @@ class CreateOrganizerDocumentAction extends BaseAction
 
         $data = $this->validate($request, [
             'template' => 'nullable|string|in:' . implode(',', DocumentTemplates::KEYS),
+            'locale' => 'nullable|string|max:10',
         ]);
 
         $document = $this->handler->create(
             $organizerId,
             $data['template'] ?? null,
-            $this->getAuthenticatedUser()->getLocale(),
+            $data['locale'] ?? App::getLocale(),
         );
 
         return $this->resourceResponse(OrganizerDocumentResource::class, $document, Response::HTTP_CREATED);

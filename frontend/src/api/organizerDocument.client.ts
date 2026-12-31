@@ -1,4 +1,5 @@
 import {JSONContent} from "@tiptap/core";
+import {i18n} from "@lingui/core";
 import {api} from "./client";
 import {publicApi} from "./public-client.ts";
 import {IdParam} from "../types.ts";
@@ -94,7 +95,7 @@ export const organizerDocumentClient = {
     },
 
     create: async (organizerId: IdParam, template: DocumentTemplateKey | null) => {
-        const response = await api.post<{ data: OrganizerDocument }>(`organizers/${organizerId}/documents`, {template});
+        const response = await api.post<{ data: OrganizerDocument }>(`organizers/${organizerId}/documents`, {template, locale: i18n.locale});
         return response.data.data;
     },
 
