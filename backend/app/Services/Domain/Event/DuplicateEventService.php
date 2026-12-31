@@ -23,6 +23,7 @@ use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\AffiliateRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\ImageRepositoryInterface;
+use HiEvents\Repository\Interfaces\OrganizerDocumentRepositoryInterface;
 use HiEvents\Services\Domain\CapacityAssignment\CreateCapacityAssignmentService;
 use HiEvents\Services\Domain\CheckInList\CreateCheckInListService;
 use HiEvents\Services\Domain\CreateWebhookService;
@@ -39,21 +40,22 @@ use Throwable;
 class DuplicateEventService
 {
     public function __construct(
-        private readonly EventRepositoryInterface        $eventRepository,
-        private readonly CreateEventService              $createEventService,
-        private readonly CreateProductService            $createProductService,
-        private readonly CreateQuestionService           $createQuestionService,
-        private readonly CreatePromoCodeService          $createPromoCodeService,
-        private readonly CreateCapacityAssignmentService $createCapacityAssignmentService,
-        private readonly CreateCheckInListService        $createCheckInListService,
-        private readonly ImageRepositoryInterface        $imageRepository,
-        private readonly DatabaseManager                 $databaseManager,
-        private readonly HtmlPurifierService             $purifier,
-        private readonly CreateProductCategoryService    $createProductCategoryService,
-        private readonly CreateWebhookService            $createWebhookService,
-        private readonly AffiliateRepositoryInterface    $affiliateRepository,
-        private readonly RecurringEventDateService       $recurringEventDateService,
-        private readonly EventRouteFileService           $eventRouteFileService,
+        private readonly EventRepositoryInterface             $eventRepository,
+        private readonly CreateEventService                   $createEventService,
+        private readonly CreateProductService                 $createProductService,
+        private readonly CreateQuestionService                $createQuestionService,
+        private readonly CreatePromoCodeService               $createPromoCodeService,
+        private readonly CreateCapacityAssignmentService      $createCapacityAssignmentService,
+        private readonly CreateCheckInListService             $createCheckInListService,
+        private readonly ImageRepositoryInterface             $imageRepository,
+        private readonly DatabaseManager                      $databaseManager,
+        private readonly HtmlPurifierService                  $purifier,
+        private readonly CreateProductCategoryService         $createProductCategoryService,
+        private readonly CreateWebhookService                 $createWebhookService,
+        private readonly AffiliateRepositoryInterface         $affiliateRepository,
+        private readonly RecurringEventDateService            $recurringEventDateService,
+        private readonly EventRouteFileService                $eventRouteFileService,
+        private readonly OrganizerDocumentRepositoryInterface $organizerDocumentRepository,
     )
     {
     }
@@ -139,6 +141,8 @@ class DuplicateEventService
             }
 
             $this->duplicateRouteFiles($event, $newEvent);
+
+            $this->organizerDocumentRepository->copyEventLinks($event->getId(), $newEvent->getId());
 
             $this->databaseManager->commit();
 

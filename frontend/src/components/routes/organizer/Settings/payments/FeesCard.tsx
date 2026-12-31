@@ -6,6 +6,7 @@ import {formatCurrency} from "../../../../../utilites/currency.ts";
 import {intlLocale} from "../../../../../utilites/intlLocale.ts";
 import {useSectionAutosave} from "../../../../layouts/AppLayout/PageStatus.tsx";
 import {SettingsCard, Tag} from "../SettingsUi.tsx";
+import {ApplyToEvents} from "../ApplyToEvents.tsx";
 import classes from "../Settings.module.scss";
 
 export const SAMPLE_PRICE = 50;
@@ -142,6 +143,11 @@ export const FeesCard = ({organizerId, account, settings, currency}: FeesCardPro
         stripeFixed: Number(account.stripe_processing_fees?.fixed ?? 0),
     };
 
+    const feeSettings = (value: FeeChoice) => ({
+        default_pass_platform_fee_to_buyer: value === 'pass',
+        default_pass_processing_fee_to_buyer: value === 'pass',
+    });
+
     const storedChoice = (): FeeChoice | null => {
         const processing = !!settings.default_pass_processing_fee_to_buyer;
         if (!hasPlatformFee) {
@@ -162,10 +168,7 @@ export const FeesCard = ({organizerId, account, settings, currency}: FeesCardPro
             return;
         }
         setChoice(value);
-        queue({
-            default_pass_platform_fee_to_buyer: value === 'pass',
-            default_pass_processing_fee_to_buyer: value === 'pass',
-        });
+        queue(feeSettings(value));
     };
 
     const stripeFees = feeText(Number(account.stripe_processing_fees?.percentage ?? 0), rates.stripeFixed, currency);
@@ -174,6 +177,10 @@ export const FeesCard = ({organizerId, account, settings, currency}: FeesCardPro
         <SettingsCard title={t`Ticketing fees`} subtitle={feesSubtitle(hasPlatformFee, platformFees, stripeFees)}>
             <FeeChoiceGroup choice={choice} onChoose={choose} rates={rates} currency={currency}/>
             <p className={classes.softHint}>{t`Default value. Can be changed for each event. Estimated amounts.`}</p>
+            {choice && (
+                <ApplyToEvents organizerId={organizerId} group="FEES" values={feeSettings(choice)}
+                               question={t`Apply this choice to all your upcoming events? Orders already placed do not change.`}/>
+            )}
         </SettingsCard>
     );
 };

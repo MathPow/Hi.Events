@@ -7,9 +7,7 @@ use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\Status\EventStatus;
 use HiEvents\Exceptions\RecurringEventValidationException;
 use HiEvents\Exceptions\ResourceNotFoundException;
-use HiEvents\DomainObjects\OrganizerDocumentDomainObject;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
-use HiEvents\Repository\Interfaces\OrganizerDocumentRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Event\DTO\RepeatEventDTO;
 use HiEvents\Services\Application\Handlers\Event\RepeatEventHandler;
 use HiEvents\Services\Domain\Event\DuplicateEventService;
@@ -26,7 +24,6 @@ class RepeatEventHandlerTest extends TestCase
 {
     private EventRepositoryInterface $eventRepository;
     private DuplicateEventService $duplicateEventService;
-    private OrganizerDocumentRepositoryInterface $organizerDocumentRepository;
     private DatabaseManager $databaseManager;
     private LoggerInterface $logger;
     private RepeatEventHandler $handler;
@@ -39,8 +36,6 @@ class RepeatEventHandlerTest extends TestCase
 
         $this->eventRepository = m::mock(EventRepositoryInterface::class);
         $this->duplicateEventService = m::mock(DuplicateEventService::class);
-        $this->organizerDocumentRepository = m::mock(OrganizerDocumentRepositoryInterface::class);
-        $this->organizerDocumentRepository->shouldReceive('findForEvent')->with(10)->andReturn(collect())->byDefault();
         $this->databaseManager = m::mock(DatabaseManager::class);
         $this->logger = m::mock(LoggerInterface::class);
 
@@ -48,7 +43,6 @@ class RepeatEventHandlerTest extends TestCase
             $this->eventRepository,
             $this->duplicateEventService,
             new RecurringEventDateService(),
-            $this->organizerDocumentRepository,
             $this->databaseManager,
             $this->logger,
         );
@@ -81,22 +75,6 @@ class RepeatEventHandlerTest extends TestCase
         $this->assertSame([10, 10], $result->createdEvents->map(fn(EventDomainObject $event) => $event->getSeriesId())->all());
         $this->assertSame(EventStatus::LIVE->name, $result->createdEvents->first()->getStatus());
         $this->assertNull($result->failedDate);
-    }
-
-    public function testTheNewDatesGetTheEventsDocumentsToSign(): void
-    {
-        $waiver = (new OrganizerDocumentDomainObject())->setId(7)->setEventIds([10, 3]);
-        $this->eventRepository->shouldReceive('findFirstWhere')->once()->andReturn($this->event(seriesId: 4));
-        $this->databaseManager->shouldReceive('beginTransaction')->once();
-        $this->databaseManager->shouldReceive('commit')->once();
-        $this->expectDuplicate('2026-11-03 18:00:00', '2026-11-03 20:00:00', newEventId: 11);
-        $this->eventRepository->shouldReceive('updateWhere')->once();
-        $this->organizerDocumentRepository->shouldReceive('findForEvent')->once()->with(10)->andReturn(collect([$waiver]));
-        $this->organizerDocumentRepository->shouldReceive('syncEvents')->once()->with(7, [10, 3, 11]);
-
-        $result = $this->handler->handle(new RepeatEventDTO(eventId: 10, accountId: 3, dates: ['2026-11-03']));
-
-        $this->assertCount(1, $result->createdEvents);
     }
 
     public function testRepeatingAMemberOfASeriesKeepsItsSeriesId(): void

@@ -208,6 +208,7 @@ use HiEvents\Http\Actions\Users\Push\CreatePushSubscriptionAction;
 use HiEvents\Http\Actions\Users\Push\DeletePushSubscriptionAction;
 use HiEvents\Http\Actions\Users\Push\GetWebPushPublicKeyAction;
 use HiEvents\Http\Actions\Organizers\Settings\GetOrganizerSettingsAction;
+use HiEvents\Http\Actions\Organizers\Settings\ApplyOrganizerDefaultsToEventsAction;
 use HiEvents\Http\Actions\Organizers\Settings\PartialUpdateOrganizerSettingsAction;
 use HiEvents\Http\Actions\Organizers\Achievements\GetOrganizerAchievementsAction;
 use HiEvents\Http\Actions\Organizers\Achievements\MarkOrganizerAchievementsSeenAction;
@@ -449,6 +450,7 @@ $router->middleware(['auth:api'])->group(
         $router->get('/organizers/{organizer_id}/orders/export', ExportOrganizerOrdersAction::class);
         $router->get('/organizers/{organizer_id}/settings', GetOrganizerSettingsAction::class);
         $router->patch('/organizers/{organizer_id}/settings', PartialUpdateOrganizerSettingsAction::class);
+        $router->post('/organizers/{organizer_id}/settings/apply-to-events', ApplyOrganizerDefaultsToEventsAction::class);
         $router->get('/organizers/{organizer_id}/reports/{report_type}', GetOrganizerReportAction::class);
         $router->get('/organizers/{organizer_id}/reports/{report_type}/export', ExportOrganizerReportAction::class);
         $router->post('/organizers/{organizer_id}/webhooks', CreateOrganizerWebhookAction::class);

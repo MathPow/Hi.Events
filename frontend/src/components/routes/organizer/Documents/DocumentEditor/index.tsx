@@ -94,6 +94,7 @@ const toDraft = (document: OrganizerDocument): DocumentDraft => ({
     signing_mode: document.signing_mode,
     audience: document.audience,
     audience_age: document.audience_age,
+    all_events: document.all_events,
     event_ids: document.event_ids,
 });
 
@@ -707,39 +708,51 @@ const SortableBlock = ({
 /**
  * Figma « Documents · Éditeur »: the linked events in a dropdown of checkboxes (like the Types
  * filter of the directory), upcoming events only; « Appliquer » links the ones ticked. An event
- * already linked stays in the list after it has passed, so it can be unlinked.
+ * already linked stays in the list after it has passed, so it can be unlinked. The first box is for
+ * every event, the ones created later too: unticking one event leaves that choice.
  */
-const LinkedEventsMenu = ({events, value, onChange}: {
+const LinkedEventsMenu = ({events, value, allEvents, onChange}: {
     events: { id: number, title: string }[],
     value: number[],
-    onChange: (ids: number[]) => void,
+    allEvents: boolean,
+    onChange: (changes: { all_events: boolean, event_ids: number[] }) => void,
 }) => {
     const [opened, setOpened] = useState(false);
-    const [picked, setPicked] = useState<number[]>(value);
     const allIds = events.map(event => event.id);
-    const allPicked = allIds.length > 0 && allIds.every(id => picked.includes(id));
+    const linkedIds = allEvents ? allIds : value;
+    const [picked, setPicked] = useState<number[]>(linkedIds);
+    const [allPicked, setAllPicked] = useState(allEvents);
     const count = value.length;
 
     const open = (next: boolean) => {
         if (next) {
-            setPicked(value);
+            setPicked(linkedIds);
+            setAllPicked(allEvents);
         }
         setOpened(next);
     };
 
-    const toggle = (id: number) =>
+    const toggle = (id: number) => {
+        setAllPicked(false);
         setPicked(current => current.includes(id) ? current.filter(item => item !== id) : [...current, id]);
+    };
 
-    const label = count === 0
-        ? t`No event`
-        : count === allIds.length && count > 1 ? t`All upcoming events` : t`${count} events`;
+    const toggleAll = () => {
+        setAllPicked(!allPicked);
+        setPicked(allPicked ? [] : allIds);
+    };
+
+    const only = !allEvents && count === 1 ? events.find(event => event.id === value[0])?.title : undefined;
+    const label = allEvents
+        ? t`All my events`
+        : only ?? (count === 0 ? t`No event` : t`${count} events`);
 
     return (
         <Popover opened={opened} onChange={open} position="bottom-start" width="target" offset={6} trapFocus
                  classNames={{dropdown: classes.eventsDropdown}}>
             <Popover.Target>
                 <UnstyledButton className={classes.eventsTrigger} aria-expanded={opened} onClick={() => open(!opened)}>
-                    <span>{count === 1 ? (events.find(event => event.id === value[0])?.title ?? label) : label}</span>
+                    <span>{label}</span>
                     <IconChevronDown size={18} stroke={2}/>
                 </UnstyledButton>
             </Popover.Target>
@@ -747,8 +760,8 @@ const LinkedEventsMenu = ({events, value, onChange}: {
                 <div role="group" aria-label={t`Linked events`} className={classes.eventsOptions}>
                     <label className={classes.eventsOption} data-checked={allPicked || undefined}>
                         <input type="checkbox" checked={allPicked} className={classes.eventsInput}
-                               onChange={() => setPicked(allPicked ? [] : allIds)}/>
-                        <span>{t`All upcoming events`}</span>
+                               onChange={toggleAll}/>
+                        <span>{t`All my events, including future ones`}</span>
                         <span className={classes.eventsBox} aria-hidden>{allPicked && <IconCheck size={14} stroke={3}/>}</span>
                     </label>
                     {events.map(event => {
@@ -764,7 +777,7 @@ const LinkedEventsMenu = ({events, value, onChange}: {
                     })}
                 </div>
                 <Button className={classes.eventsApply} onClick={() => {
-                    onChange(picked);
+                    onChange({all_events: allPicked, event_ids: picked});
                     setOpened(false);
                 }}>
                     {t`Apply`}
@@ -848,14 +861,15 @@ const DocumentSettings = ({draft, onChange, onExport}: {
 
             <h3 className={classes.settingsTitle}>{t`Linked events`}</h3>
             {eventsQuery.isLoading && <Skeleton height={80} radius="md"/>}
-            {!eventsQuery.isLoading && events.length === 0 && (
-                <p className={classes.panelHint}>{t`No events yet. Link this document once you create one.`}</p>
-            )}
-            {events.length > 0 && (
+            {!eventsQuery.isLoading && (
                 <>
-                    <LinkedEventsMenu events={events} value={draft.event_ids}
-                                      onChange={(ids) => onChange({event_ids: ids})}/>
-                    <p className={classes.panelHint}>{t`Only upcoming events.`}</p>
+                    <LinkedEventsMenu events={events} value={draft.event_ids} allEvents={draft.all_events}
+                                      onChange={onChange}/>
+                    <p className={classes.panelHint}>
+                        {draft.all_events
+                            ? t`Every event you create will have this document too.`
+                            : t`Only upcoming events.`}
+                    </p>
                 </>
             )}
 

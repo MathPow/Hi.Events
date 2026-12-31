@@ -151,6 +151,19 @@ class EventRepository extends BaseRepository implements EventRepositoryInterface
         };
     }
 
+    public function findUpcomingEventIdsForOrganizer(int $organizerId): array
+    {
+        $eventIds = $this->model
+            ->where(EventDomainObjectAbstract::ORGANIZER_ID, $organizerId)
+            ->where(EventDomainObjectAbstract::STATUS, '!=', EventStatus::ARCHIVED->name)
+            ->whereRaw('COALESCE(end_date, start_date) > ?', [now()])
+            ->pluck(EventDomainObjectAbstract::ID)
+            ->all();
+        $this->resetModel();
+
+        return $eventIds;
+    }
+
     public function getUpcomingEventsForAdmin(int $perPage): LengthAwarePaginator
     {
         $now = now();

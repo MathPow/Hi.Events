@@ -6,6 +6,7 @@ use HiEvents\DomainObjects\Enums\DocumentAudience;
 use HiEvents\DomainObjects\Enums\DocumentSigningMode;
 use HiEvents\DomainObjects\Generated\OrganizerDocumentDomainObjectAbstract;
 use HiEvents\DomainObjects\OrganizerDocumentDomainObject;
+use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrganizerDocumentRepositoryInterface;
 use HiEvents\Services\Domain\Document\DocumentBlocks;
 use HiEvents\Services\Domain\Document\DocumentTemplates;
@@ -26,6 +27,7 @@ class OrganizerDocumentHandler
 
     public function __construct(
         private readonly OrganizerDocumentRepositoryInterface $documentRepository,
+        private readonly EventRepositoryInterface             $eventRepository,
         private readonly DatabaseManager                      $databaseManager,
     )
     {
@@ -84,7 +86,8 @@ class OrganizerDocumentHandler
     }
 
     /**
-     * Saves what changed: any of title, blocks, signing_mode, audience, audience_age, event_ids.
+     * Saves what changed: any of title, blocks, signing_mode, audience, audience_age, all_events,
+     * event_ids. With all_events, every upcoming event is linked now, and the next ones at their creation.
      *
      * @throws ValidationException|Throwable
      */
@@ -120,6 +123,17 @@ class OrganizerDocumentHandler
         $eventIds = array_key_exists('event_ids', $changes)
             ? $this->organizerEventIds($organizerId, (array)$changes['event_ids'])
             : null;
+
+        if (array_key_exists('all_events', $changes)) {
+            $attributes[OrganizerDocumentDomainObjectAbstract::ALL_EVENTS] = (bool)$changes['all_events'];
+
+            if ($changes['all_events']) {
+                $eventIds = [
+                    ...($eventIds ?? $document->getEventIds()),
+                    ...$this->eventRepository->findUpcomingEventIdsForOrganizer($organizerId),
+                ];
+            }
+        }
 
         $this->databaseManager->transaction(function () use ($document, $attributes, $eventIds) {
             // Saved even with nothing new, so "modified on" follows the last change of events too.

@@ -4,6 +4,7 @@ import {AttendeeDetailsCollectionMethod, IdParam, OrganizerSettings} from "../..
 import {useUpdateOrganizerSettings} from "../../../../../mutations/useUpdateOrganizerSettings.ts";
 import {useSectionAutosave} from "../../../../layouts/AppLayout/PageStatus.tsx";
 import {SettingsCard, ToggleRow} from "../SettingsUi.tsx";
+import {ApplyToEvents} from "../ApplyToEvents.tsx";
 import {PillChoice} from "../../../../common/Pill";
 import classes from "../Settings.module.scss";
 
@@ -61,6 +62,8 @@ export const EventDefaultsCard = ({organizerId, settings}: { organizerId: IdPara
                 checked={values.default_allow_attendee_self_edit}
                 onChange={(checked) => change({default_allow_attendee_self_edit: checked})}
             />
+            <ApplyToEvents organizerId={organizerId} group="EVENT_DEFAULTS" values={values}
+                           question={t`Apply these three choices to all your upcoming events?`}/>
         </SettingsCard>
     );
 };

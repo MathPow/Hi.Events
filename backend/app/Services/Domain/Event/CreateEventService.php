@@ -17,6 +17,7 @@ use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventSettingsRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventStatisticRepositoryInterface;
 use HiEvents\Repository\Interfaces\ImageRepositoryInterface;
+use HiEvents\Repository\Interfaces\OrganizerDocumentRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrganizerRepositoryInterface;
 use HiEvents\Services\Infrastructure\HtmlPurifier\HtmlPurifierService;
 use Illuminate\Config\Repository;
@@ -27,15 +28,16 @@ use Throwable;
 class CreateEventService
 {
     public function __construct(
-        private readonly EventRepositoryInterface          $eventRepository,
-        private readonly EventSettingsRepositoryInterface  $eventSettingsRepository,
-        private readonly OrganizerRepositoryInterface      $organizerRepository,
-        private readonly DatabaseManager                   $databaseManager,
-        private readonly EventStatisticRepositoryInterface $eventStatisticsRepository,
-        private readonly HtmlPurifierService               $purifier,
-        private readonly ImageRepositoryInterface          $imageRepository,
-        private readonly Repository                        $config,
-        private readonly FilesystemManager                 $filesystemManager,
+        private readonly EventRepositoryInterface             $eventRepository,
+        private readonly EventSettingsRepositoryInterface     $eventSettingsRepository,
+        private readonly OrganizerRepositoryInterface         $organizerRepository,
+        private readonly DatabaseManager                      $databaseManager,
+        private readonly EventStatisticRepositoryInterface    $eventStatisticsRepository,
+        private readonly HtmlPurifierService                  $purifier,
+        private readonly ImageRepositoryInterface             $imageRepository,
+        private readonly Repository                           $config,
+        private readonly FilesystemManager                    $filesystemManager,
+        private readonly OrganizerDocumentRepositoryInterface $organizerDocumentRepository,
     )
     {
     }
@@ -66,6 +68,8 @@ class CreateEventService
             );
 
             $this->createEventStatistics($event);
+
+            $this->organizerDocumentRepository->linkNewEvent($eventData->getOrganizerId(), $event->getId());
 
             return $event;
         });

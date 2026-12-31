@@ -6,6 +6,7 @@ use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\Repository\Interfaces\AffiliateRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\ImageRepositoryInterface;
+use HiEvents\Repository\Interfaces\OrganizerDocumentRepositoryInterface;
 use HiEvents\Services\Domain\CapacityAssignment\CreateCapacityAssignmentService;
 use HiEvents\Services\Domain\CheckInList\CreateCheckInListService;
 use HiEvents\Services\Domain\CreateWebhookService;
@@ -63,6 +64,9 @@ class DuplicateEventServiceRouteFilesTest extends TestCase
         $recurringEventDateService->shouldReceive('keepRelatedDates')->once()->with($source);
         $recurringEventDateService->shouldNotReceive('shiftRelatedDates');
 
+        $documentRepository = m::mock(OrganizerDocumentRepositoryInterface::class);
+        $documentRepository->shouldReceive('copyEventLinks')->once()->with(12, 34);
+
         $service = new DuplicateEventService(
             eventRepository: $eventRepository,
             createEventService: $createEventService,
@@ -79,6 +83,7 @@ class DuplicateEventServiceRouteFilesTest extends TestCase
             affiliateRepository: m::mock(AffiliateRepositoryInterface::class),
             recurringEventDateService: $recurringEventDateService,
             eventRouteFileService: $routeFileService,
+            organizerDocumentRepository: $documentRepository,
         );
 
         $result = $service->duplicateEvent(

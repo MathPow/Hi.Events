@@ -35,4 +35,14 @@ interface OrganizerDocumentRepositoryInterface extends RepositoryInterface
      * @param int[] $eventIds
      */
     public function syncEvents(int $documentId, array $eventIds): void;
+
+    /**
+     * Links a new event to the organizer's documents that are for all its events.
+     */
+    public function linkNewEvent(int $organizerId, int $eventId): void;
+
+    /**
+     * Links an event to the documents of another one.
+     */
+    public function copyEventLinks(int $fromEventId, int $toEventId): void;
 }

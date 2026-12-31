@@ -22,6 +22,7 @@ class OrganizerDocumentResource extends JsonResource
             'audience' => $this->getAudience(),
             'audience_age' => $this->getAudienceAge(),
             'template' => $this->getTemplate(),
+            'all_events' => $this->getAllEvents(),
             'event_ids' => $this->getEventIds(),
             'created_at' => $this->getCreatedAt(),
             'updated_at' => $this->getUpdatedAt(),

@@ -6,9 +6,7 @@ use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\Generated\EventDomainObjectAbstract;
 use HiEvents\Exceptions\RecurringEventValidationException;
 use HiEvents\Exceptions\ResourceNotFoundException;
-use HiEvents\DomainObjects\OrganizerDocumentDomainObject;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
-use HiEvents\Repository\Interfaces\OrganizerDocumentRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Event\DTO\RepeatEventDTO;
 use HiEvents\Services\Application\Handlers\Event\DTO\RepeatEventResultDTO;
 use HiEvents\Services\Domain\Event\DuplicateEventService;
@@ -20,18 +18,16 @@ use Throwable;
 
 /**
  * « Répéter cet événement »: one full copy of the event per chosen date, one after the other,
- * all in the event's series, with the event's documents to sign. Stops at the first date that
- * fails and says which ones were created.
+ * all in the event's series. Stops at the first date that fails and says which ones were created.
  */
 class RepeatEventHandler
 {
     public function __construct(
-        private readonly EventRepositoryInterface             $eventRepository,
-        private readonly DuplicateEventService                $duplicateEventService,
-        private readonly RecurringEventDateService            $recurringEventDateService,
-        private readonly OrganizerDocumentRepositoryInterface $organizerDocumentRepository,
-        private readonly DatabaseManager                      $databaseManager,
-        private readonly LoggerInterface                      $logger,
+        private readonly EventRepositoryInterface  $eventRepository,
+        private readonly DuplicateEventService     $duplicateEventService,
+        private readonly RecurringEventDateService $recurringEventDateService,
+        private readonly DatabaseManager           $databaseManager,
+        private readonly LoggerInterface           $logger,
     )
     {
     }
@@ -99,12 +95,6 @@ class RepeatEventHandler
                 ],
                 where: [EventDomainObjectAbstract::ID => $newEvent->getId()],
             );
-
-            $this->organizerDocumentRepository->findForEvent($event->getId())
-                ->each(fn(OrganizerDocumentDomainObject $document) => $this->organizerDocumentRepository->syncEvents(
-                    $document->getId(),
-                    [...$document->getEventIds(), $newEvent->getId()],
-                ));
 
             if ($event->getSeriesId() === null) {
                 $this->eventRepository->updateWhere(

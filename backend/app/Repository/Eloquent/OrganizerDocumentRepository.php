@@ -69,13 +69,45 @@ class OrganizerDocumentRepository extends BaseRepository implements OrganizerDoc
             ->when($eventIds, fn($query) => $query->whereNotIn('event_id', $eventIds))
             ->delete();
 
+        $this->link(array_map(static fn(int $eventId) => [$documentId, $eventId], $eventIds));
+    }
+
+    public function linkNewEvent(int $organizerId, int $eventId): void
+    {
+        $documentIds = $this->model
+            ->where('organizer_id', $organizerId)
+            ->where('all_events', true)
+            ->pluck('id')
+            ->all();
+        $this->resetModel();
+
+        $this->link(array_map(static fn(int $documentId) => [$documentId, $eventId], $documentIds));
+    }
+
+    public function copyEventLinks(int $fromEventId, int $toEventId): void
+    {
+        $documentIds = $this->model
+            ->whereIn('id', DB::table(self::PIVOT)->select('organizer_document_id')->where('event_id', $fromEventId))
+            ->pluck('id')
+            ->all();
+        $this->resetModel();
+
+        $this->link(array_map(static fn(int $documentId) => [$documentId, $toEventId], $documentIds));
+    }
+
+    /**
+     * @param array<int, array{int, int}> $links [document, event] pairs; the ones already there stay as they are.
+     */
+    private function link(array $links): void
+    {
         $now = now();
-        DB::table(self::PIVOT)->insertOrIgnore(array_map(static fn(int $eventId) => [
-            'organizer_document_id' => $documentId,
-            'event_id' => $eventId,
+
+        DB::table(self::PIVOT)->insertOrIgnore(array_map(static fn(array $link) => [
+            'organizer_document_id' => $link[0],
+            'event_id' => $link[1],
             'created_at' => $now,
             'updated_at' => $now,
-        ], $eventIds));
+        ], $links));
     }
 
     /**
