@@ -156,10 +156,8 @@ export const ImagePicker = ({kind, label, recommendation, image, onChange, disab
             className={`${classes.dropzone} ${kind === 'logo' ? classes.logoDropzone : ''}`}
         >
             <div className={classes.dropzoneEmpty}>
-                {allowVideo ? t`Add an image or a video` : t`Add an image`}
-                <span className={classes.dropzoneHint}>
-                    {allowVideo ? t`Image up to 30MB · Video up to 95MB` : t`Images only · Max 30MB`}
-                </span>
+                {allowVideo ? t`Photo and video` : t`Add an image`}
+                {!allowVideo && <span className={classes.dropzoneHint}>{t`Images only · Max 30MB`}</span>}
             </div>
         </Dropzone>
     );
