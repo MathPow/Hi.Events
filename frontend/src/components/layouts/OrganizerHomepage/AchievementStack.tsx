@@ -5,6 +5,7 @@ import {OrganizerEarnedAchievement} from "../../../types.ts";
 import {achievementDefinition} from "../../common/OrganizerAchievements/achievements.ts";
 import {roughButtonPath} from "../../../hooks/useRoughButton.ts";
 import classes from "./AchievementStack.module.scss";
+import {LIST_FADE_PX, useScrollFade} from "../../../hooks/useScrollFade.ts";
 
 const SHOWN = 3;
 
@@ -78,6 +79,7 @@ const Disc = ({achievement, className}: { achievement: OrganizerEarnedAchievemen
  */
 export const AchievementStack = ({achievements}: { achievements: OrganizerEarnedAchievement[] }) => {
     const [opened, setOpened] = useState(false);
+    const listRef = useScrollFade<HTMLUListElement>(opened, LIST_FADE_PX);
     const closeTimer = useRef<number | undefined>(undefined);
     const lastPointer = useRef<string>('');
 
@@ -143,7 +145,7 @@ export const AchievementStack = ({achievements}: { achievements: OrganizerEarned
                     {t`Achievements earned`}
                     <span className={classes.count}>{achievements.length}</span>
                 </p>
-                <ul className={classes.list}>
+                <ul ref={listRef} className={classes.list}>
                     {achievements.map((achievement) => {
                         const definition = achievementDefinition(achievement.key);
 

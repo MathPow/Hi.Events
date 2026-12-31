@@ -1,3 +1,4 @@
+@use "../../../styles/mixins";
 // Figma « Scanner (lien bénévole) » (552:3772) and « Scanner · Entrer le NIP » (555:3120).
 $ink: #372721;
 $panel: #634a40;
@@ -466,6 +467,7 @@ $display: FatFrank, 'Arial Black', sans-serif;
   flex: 1 1 0;
   min-height: 0;
   overflow-y: auto;
+  @include mixins.scroll-fade;
   overscroll-behavior: contain;
 }
 

@@ -287,3 +287,19 @@ $breakpoints: (
     }
   }
 }
+
+// Fades a scrolling list at the edges it continues past; the useScrollFade hook sets how much. A mask
+// also fades the element's own background, so the list must sit on a parent's. The padding keeps a row
+// reached with the keyboard clear of the fade.
+@mixin scroll-fade {
+  $fade: linear-gradient(
+    to bottom,
+    transparent,
+    #000 var(--scroll-fade-top, 0px),
+    #000 calc(100% - var(--scroll-fade-bottom, 0px)),
+    transparent
+  );
+  -webkit-mask-image: $fade;
+  mask-image: $fade;
+  scroll-padding-block: 3.5rem;
+}

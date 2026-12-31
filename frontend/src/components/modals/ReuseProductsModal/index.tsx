@@ -14,6 +14,7 @@ import {getCurrencySymbol} from "../../../utilites/currency.ts";
 import {intlLocale} from "../../../utilites/intlLocale.ts";
 import {showError, showSuccess} from "../../../utilites/notifications.tsx";
 import classes from "./ReuseProductsModal.module.scss";
+import {LIST_FADE_PX, useScrollFade} from "../../../hooks/useScrollFade.ts";
 
 const ICONS = '/interface/admin/produits';
 // Fewer products than that fit on the screen: nothing to search.
@@ -56,6 +57,7 @@ const ProductIcon = ({product}: { product: Product }) => (
  * typing them. First which ones, then the price and the quantity of this time.
  */
 export const ReuseProductsModal = ({event, currentProducts, onClose}: ReuseProductsModalProps) => {
+    const listRef = useScrollFade<HTMLUListElement>(true, LIST_FADE_PX);
     const {data: reusable, isError} = useGetReusableProducts(event.id);
     const reuseMutation = useReuseProducts();
     const hideMutation = useHideReusableProduct();
@@ -185,7 +187,7 @@ export const ReuseProductsModal = ({event, currentProducts, onClose}: ReuseProdu
                     aria-label={t`Search a product or an event`}
                 />
             )}
-            <ul className={classes.list}>
+            <ul ref={listRef} className={classes.list}>
                 {found.map((item) => {
                     const {product, event: pastEvent} = item;
                     const id = product.id as number;

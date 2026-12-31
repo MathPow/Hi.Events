@@ -381,22 +381,7 @@ $orders-list: 759px;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: rgb(55 39 33 / 0.2) transparent;
-}
-
-.fade {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 5rem;
-  background: linear-gradient(to bottom, rgb(255 252 248 / 0), $card);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
-}
-
-.fadeVisible {
-  opacity: 1;
+  @include mixins.scroll-fade;
 }
 
 // Événements

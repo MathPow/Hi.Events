@@ -48,6 +48,7 @@ import {Place, PlaceInput} from "./PlaceInput.tsx";
 import {useCourseEditor} from "./useCourseEditor.ts";
 import {intlLocale} from "../../../../utilites/intlLocale.ts";
 import classes from "./Courses.module.scss";
+import {LIST_FADE_PX, useScrollFade} from "../../../../hooks/useScrollFade.ts";
 
 export interface CourseToEdit {
     routeFile: EventRouteFile;
@@ -166,6 +167,7 @@ const Step = ({number, title, done, action, children}: {
 );
 
 export const CourseMaker = ({eventId, eventPlace, editing, setup, savedLabel, full, onDone, onDirtyChange, onSetupChange}: CourseMakerProps) => {
+    const panelBodyRef = useScrollFade<HTMLDivElement>(true, LIST_FADE_PX);
     const container = useRef<HTMLDivElement>(null);
     const [map, setMap] = useState<MapLibreMap | null>(null);
     const maplibre = useRef<typeof import('maplibre-gl') | null>(null);
@@ -1127,7 +1129,7 @@ export const CourseMaker = ({eventId, eventPlace, editing, setup, savedLabel, fu
         <div className={classes.makerShadow}>
         <section className={classes.maker} data-rough>
             <div className={classes.panel}>
-                <div className={classes.panelBody}>
+                <div ref={panelBodyRef} className={classes.panelBody}>
                     {editing && (
                         <div className={classes.editingHead} data-rough>
                             <span className={classes.editingTag} data-rough><IconPencil size={14}/>{t`Editing`}</span>

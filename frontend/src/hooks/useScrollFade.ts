@@ -1,21 +1,21 @@
-import {useEffect, useRef} from "react";
+import {useEffect, useState} from "react";
 
-const MAX_FADE_PX = 56;
+const NAV_FADE_PX = 56;
+export const LIST_FADE_PX = 40;
 
-// Pairs with the scroll-fade mixin (_nav.scss): a list fades out at the edges it continues past, and
-// the fade shrinks to nothing as the list reaches that edge.
-export const useScrollFade = <T extends HTMLElement>(active = true) => {
-    const ref = useRef<T>(null);
+// Pairs with the scroll-fade mixin (mixins.scss): a list fades out at the edges it continues past, and
+// the fade shrinks to nothing as the list reaches that edge. Returns a callback ref, so a list that
+// mounts later (a popover, search results) is picked up too.
+export const useScrollFade = <T extends HTMLElement>(active = true, maxFade = NAV_FADE_PX) => {
+    const [element, setElement] = useState<T | null>(null);
 
     useEffect(() => {
-        const element = ref.current;
-
         if (!active || !element) {
             return;
         }
 
         const setFade = (edge: 'top' | 'bottom', distance: number) => {
-            const fade = Math.min(Math.max(distance, 0), MAX_FADE_PX);
+            const fade = Math.min(Math.max(distance, 0), maxFade);
             element.style.setProperty(`--scroll-fade-${edge}`, `${fade}px`);
         };
 
@@ -42,7 +42,7 @@ export const useScrollFade = <T extends HTMLElement>(active = true) => {
             mutationObserver.disconnect();
             resizeObserver.disconnect();
         };
-    }, [active]);
+    }, [active, element, maxFade]);
 
-    return ref;
+    return setElement;
 };

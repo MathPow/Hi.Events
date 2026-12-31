@@ -25,6 +25,7 @@ import {SearchBar} from "../../common/SearchBar";
 import {SkeletonCircle, SkeletonLine, SkeletonLines, SkeletonPill} from "../../common/Skeletons";
 import {StatusTag} from "../../common/StatusTag";
 import classes from "./messages.module.scss";
+import {LIST_FADE_PX, useScrollFade} from "../../../hooks/useScrollFade.ts";
 
 const MessagePreview = ({message, eventId, onBack, eventTimezone}: { message: Message; eventId: string; onBack: () => void; eventTimezone: string }) => {
     const [recipientsOpen, {open: openRecipients, close: closeRecipients}] = useDisclosure(false);
@@ -146,7 +147,12 @@ export const Messages = () => {
     const [searchValue, setSearchValue] = useState(searchParams.query || '');
     const [mobileShowPreview, setMobileShowPreview] = useState(false);
     const prevMessagesRef = useRef<Message[] | undefined>(undefined);
-    const listBodyRef = useRef<HTMLDivElement>(null);
+    const listBodyRef = useRef<HTMLDivElement | null>(null);
+    const fadeListBody = useScrollFade<HTMLDivElement>(true, LIST_FADE_PX);
+    const listBodyCallbackRef = useCallback((element: HTMLDivElement | null) => {
+        listBodyRef.current = element;
+        fadeListBody(element);
+    }, [fadeListBody]);
     const previewRef = useRef<HTMLDivElement>(null);
     const searchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -310,7 +316,7 @@ export const Messages = () => {
                 <div className={`${classes.mailLayout} ${mobileShowPreview ? classes.mobilePreviewActive : ''}`}>
                     <section className={classes.listPanel}>
                         {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions */}
-                        <div className={classes.listBody} ref={listBodyRef} onKeyDown={handleKeyDown}>
+                        <div className={classes.listBody} ref={listBodyCallbackRef} onKeyDown={handleKeyDown}>
                             <MessageList
                                 messages={messages}
                                 selectedId={selectedMessage?.id}

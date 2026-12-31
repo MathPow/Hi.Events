@@ -2,6 +2,7 @@ import {ReactNode, useEffect, useRef, useState} from "react";
 import {t} from "@lingui/macro";
 import QrScanner from "qr-scanner";
 import classes from "./Scanner.module.scss";
+import {LIST_FADE_PX, useScrollFade} from "../../../hooks/useScrollFade.ts";
 
 const ICONS = '/interface/admin/scanner';
 
@@ -61,6 +62,7 @@ export const PhoneScanner = ({
     const [cameraFailed, setCameraFailed] = useState(false);
     const [attempt, setAttempt] = useState(0);
     const searching = query.trim().length > 0;
+    const searchResultsRef = useScrollFade<HTMLDivElement>(searching, LIST_FADE_PX);
     const percentage = total > 0 ? Math.min(100, Math.round(checkedIn / total * 100)) : 0;
 
     useEffect(() => {
@@ -183,7 +185,7 @@ export const PhoneScanner = ({
                     )}
                 </label>
 
-                {searching && <div className={classes.searchResults}>{searchResults}</div>}
+                {searching && <div ref={searchResultsRef} className={classes.searchResults}>{searchResults}</div>}
 
                 {!searching && onSell && (
                     <button type="button" className={classes.sell} onClick={onSell}>

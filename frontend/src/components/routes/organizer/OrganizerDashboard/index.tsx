@@ -1,4 +1,4 @@
-import {ReactNode, useEffect, useLayoutEffect, useRef, useState} from 'react';
+import {ReactNode, useEffect, useState} from 'react';
 import {NavLink, useParams} from "react-router";
 import {Button, Menu, Skeleton, UnstyledButton} from '@mantine/core';
 import {IconCalendarEvent, IconPlus} from '@tabler/icons-react';
@@ -18,6 +18,7 @@ import {formatNumber, getInitials} from "../../../../utilites/helpers.ts";
 import {getEventQueryFilters} from "../../../../utilites/eventsPageFiltersHelper.ts";
 import {Event, Order, QueryFilters} from '../../../../types';
 import {currenciesMap} from "../../../../../data/currencies.ts";
+import {LIST_FADE_PX, useScrollFade} from "../../../../hooks/useScrollFade.ts";
 import {CreateEventModal} from "../../../modals/CreateEventModal";
 import {StripeConnectButton} from "../../../common/StripeConnectButton";
 import {DashboardNotification, useDashboardNotifications} from "./dashboardData.ts";
@@ -82,34 +83,15 @@ export const readPeriod = (): number | null => {
     }
 };
 
-// A list that scrolls inside its card, with a fade while there is more below (also on the event's dashboard).
+// A list that scrolls inside its card, faded at the edges it continues past (also on the event's dashboard).
 export const ScrollList = ({children, className}: { children: ReactNode, className?: string }) => {
-    const ref = useRef<HTMLDivElement>(null);
-    const [moreBelow, setMoreBelow] = useState(false);
-
-    useLayoutEffect(() => {
-        const element = ref.current;
-        if (!element) {
-            return;
-        }
-        const update = () => setMoreBelow(element.scrollTop + element.clientHeight < element.scrollHeight - 4);
-        update();
-        element.addEventListener('scroll', update, {passive: true});
-        const observer = new ResizeObserver(update);
-        observer.observe(element);
-        Array.from(element.children).forEach((child) => observer.observe(child));
-        return () => {
-            element.removeEventListener('scroll', update);
-            observer.disconnect();
-        };
-    }, [children]);
+    const ref = useScrollFade<HTMLDivElement>(true, LIST_FADE_PX);
 
     return (
         <div className={classNames(classes.scrollWrap, className)}>
             <div ref={ref} className={classes.scroll}>
                 {children}
             </div>
-            <div className={classNames(classes.fade, {[classes.fadeVisible]: moreBelow})} aria-hidden/>
         </div>
     );
 };
