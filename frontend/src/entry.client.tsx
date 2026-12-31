@@ -6,6 +6,7 @@ import {App} from "./App";
 import {queryClient} from "./utilites/queryClient";
 import {dynamicActivateLocale, getClientLocale, getSupportedLocale,} from "./locales.ts";
 import {captureInstallPrompt} from "./utilites/installPrompt.ts";
+import {retryBrokenImages} from "./utilites/retryBrokenImages.ts";
 
 declare global {
     interface Window {
@@ -39,6 +40,8 @@ window.addEventListener('vite:preloadError', (event) => {
     Promise.all(files.map((file) => fetch(file, {cache: 'reload'}).catch(() => null)))
         .finally(() => window.location.reload());
 });
+
+retryBrokenImages();
 
 async function initClientApp() {
     captureInstallPrompt();
