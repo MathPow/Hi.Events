@@ -33,6 +33,7 @@ import {Editor} from "../../common/Editor";
 import {InputGroup} from "../../common/InputGroup";
 import {CharitySplitInput} from "./CharitySplitInput";
 import {SizedProductForm} from "./SizedProductForm";
+import {ProductImageField} from "./ProductImageField";
 import {showError} from "../../../utilites/notifications.tsx";
 import classNames from "classnames";
 import {DateTimeField} from "../../common/DateTimeField";
@@ -47,6 +48,8 @@ interface ProductFormProps {
     form: UseFormReturnType<Product>,
     product?: Product,
     event?: Event,
+    pendingImage?: File | null,
+    onPendingImageChange?: (file: File | null) => void,
 }
 
 const ProductPriceTierForm = ({form, product, event}: ProductFormProps) => {
@@ -137,7 +140,7 @@ type Visibility = 'visible' | 'hidden' | 'code';
  * calendar, visibility, order limits. The rest (description, taxes, deposit, display rules…) under
  * « Plus d'options ».
  */
-export const ProductForm = ({form, product}: ProductFormProps) => {
+export const ProductForm = ({form, product, pendingImage, onPendingImageChange}: ProductFormProps) => {
     const {eventId} = useParams();
     const [moreOpen, {toggle: toggleMore, open: openMore}] = useDisclosure(false);
     const [taxFeeModalOpen, {open: openTaxFeeModal, close: closeTaxFeeModal}] = useDisclosure(false);
@@ -262,6 +265,14 @@ export const ProductForm = ({form, product}: ProductFormProps) => {
                 placeholder={form.values.product_type === 'TICKET' ? t`VIP Ticket` : t`T-shirt`}
                 required
             />
+
+            {form.values.product_type === ProductType.General && (product?.id || onPendingImageChange) && (
+                <ProductImageField
+                    product={product}
+                    pendingFile={pendingImage}
+                    onPendingFileChange={onPendingImageChange}
+                />
+            )}
 
             <div className={classes.group}>
                 <p className={settings.fieldLabel}>{t`Price type`}</p>

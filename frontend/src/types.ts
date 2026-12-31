@@ -206,7 +206,7 @@ export interface Image {
     lqip_base64?: string | null;
 }
 
-export type ImageType = 'EVENT_COVER' | 'EVENT_GALLERY' | 'EDITOR_IMAGE' | 'ORGANIZER_LOGO' | 'ORGANIZER_COVER' | 'ORGANIZER_IMAGE' | 'TICKET_LOGO';
+export type ImageType = 'EVENT_COVER' | 'EVENT_GALLERY' | 'EDITOR_IMAGE' | 'ORGANIZER_LOGO' | 'ORGANIZER_COVER' | 'ORGANIZER_IMAGE' | 'TICKET_LOGO' | 'PRODUCT_IMAGE';
 
 export type PaymentProvider = 'STRIPE' | 'OFFLINE';
 
@@ -695,6 +695,7 @@ export interface Product {
     team_size?: number | null;
     has_waiting_entries?: boolean;
     waitlist_entry_count?: number;
+    image?: Image | null;
 }
 
 /** A product of one of the organizer's other events, its latest version. */

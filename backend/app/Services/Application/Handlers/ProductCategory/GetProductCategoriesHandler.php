@@ -2,6 +2,7 @@
 
 namespace HiEvents\Services\Application\Handlers\ProductCategory;
 
+use HiEvents\DomainObjects\ImageDomainObject;
 use HiEvents\DomainObjects\Generated\ProductCategoryDomainObjectAbstract;
 use HiEvents\DomainObjects\Generated\ProductDomainObjectAbstract;
 use HiEvents\DomainObjects\ProductDomainObject;
@@ -30,6 +31,7 @@ class GetProductCategoriesHandler
                 nested: [
                     new Relationship(ProductPriceDomainObject::class),
                     new Relationship(TaxAndFeesDomainObject::class),
+                    new Relationship(ImageDomainObject::class),
                 ],
                 orderAndDirections: [
                     new OrderAndDirection(

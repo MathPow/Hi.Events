@@ -708,8 +708,18 @@ const SelectProducts = (props: SelectProductsProps) => {
                                                          })}
                                                          data-rough="stroke">
                                                         {highlightMessage}
-                                                        <div className={collapsibleCards ? 'hi-product-head hi-product-head-toggle' : 'hi-product-head'}
+                                                        <div className={classNames('hi-product-head', {
+                                                                 'hi-product-head-toggle': collapsibleCards,
+                                                                 'hi-product-head-with-image': !!product.image?.url,
+                                                             })}
                                                              onClick={onHeadClick}>
+                                                            {product.image?.url && (
+                                                                <img className={'hi-product-image'}
+                                                                     src={product.image.url}
+                                                                     alt=""
+                                                                     loading="lazy"
+                                                                     style={product.image.avg_colour ? {backgroundColor: product.image.avg_colour} : undefined}/>
+                                                            )}
                                                             <div className={'hi-product-text'}>
                                                                 <div className={'hi-product-heading'}>
                                                                     <h3>

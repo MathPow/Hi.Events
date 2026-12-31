@@ -321,7 +321,7 @@ $deplie: 0.45s cubic-bezier(0.33, 1, 0.68, 1);
       &:not(.hi-product-collapsed):not(:has(.button-input)), &.hi-product-collapsed.hi-product-unavailable {
         background: var(--dehors-carte);
 
-        h3, .hi-product-head-price, .hi-price-tier-label, .hi-price-tier-price, .hi-sized-price, .hi-product-description-row, .hi-product-description-short {
+        h3, .hi-product-head-price, .hi-price-tier-label, .hi-price-tier-price, .hi-sized-price, .hi-product-description-row, .hi-product-description-short, .hi-product-image {
           opacity: 0.4;
         }
       }
@@ -356,6 +356,38 @@ $deplie: 0.45s cubic-bezier(0.33, 1, 0.68, 1);
 
         .hi-product-description-row, .hi-product-description-short {
           grid-column: 1 / -1;
+        }
+      }
+
+      // La photo du produit, a gauche du titre et de la description.
+      .hi-product-head-with-image {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+
+        .hi-product-heading {
+          grid-column: 2;
+        }
+
+        .hi-product-description-row, .hi-product-description-short {
+          grid-column: 2 / -1;
+        }
+
+        .hi-product-head-side {
+          grid-column: 3;
+        }
+      }
+
+      .hi-product-image {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        width: 72px;
+        height: 72px;
+        border-radius: 14px;
+        object-fit: cover;
+
+        @include mixins.respond-below(md) {
+          width: 60px;
+          height: 60px;
+          border-radius: 12px;
         }
       }
 

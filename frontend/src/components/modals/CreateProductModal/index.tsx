@@ -5,11 +5,15 @@ import {useParams} from "react-router";
 import {DehorsPopup} from "../../common/DehorsPopup";
 import formClasses from "../../forms/ProductForm/ProductForm.module.scss";
 import {ProductForm} from "../../forms/ProductForm";
-import {useEffect} from "react";
+import {useEffect, useState} from "react";
 import {useGetTaxesAndFees} from "../../../queries/useGetTaxesAndFees.ts";
 import {t} from "@lingui/macro";
 import {useCreateProduct} from "../../../mutations/useCreateProduct.ts";
 import {showError, showSuccess} from "../../../utilites/notifications.tsx";
+import {useUploadImage} from "../../../mutations/useUploadImage.ts";
+import {queryClient} from "../../../utilites/queryClient.ts";
+import {GET_EVENT_PRODUCT_CATEGORIES_QUERY_KEY} from "../../../queries/useGetProductCategories.ts";
+import {GET_PRODUCTS_QUERY_KEY} from "../../../queries/useGetProducts.ts";
 
 interface CreateProductModalProps extends GenericModalProps {
     selectedCategoryId?: IdParam;
@@ -25,6 +29,8 @@ export const CreateProductModal = ({
     const {eventId} = useParams();
     const {data: taxesAndFees, isFetched: taxesAndFeesLoaded} = useGetTaxesAndFees();
     const createProductMutation = useCreateProduct();
+    const uploadImage = useUploadImage();
+    const [pendingImage, setPendingImage] = useState<File | null>(null);
     const form = useForm<Product>({
         initialValues: {
             title: '',
@@ -61,7 +67,18 @@ export const CreateProductModal = ({
 
     const handleCreateProduct = (values: Product) => {
         createProductMutation.mutate({eventId, productData: values}, {
-            onSuccess: () => {
+            onSuccess: async ({data: product}) => {
+                if (pendingImage && product?.id && values.product_type === ProductType.General) {
+                    try {
+                        await uploadImage.mutateAsync({image: pendingImage, imageType: 'PRODUCT_IMAGE', entityId: product.id});
+                        await Promise.all([
+                            queryClient.invalidateQueries({queryKey: [GET_EVENT_PRODUCT_CATEGORIES_QUERY_KEY, eventId]}),
+                            queryClient.invalidateQueries({queryKey: [GET_PRODUCTS_QUERY_KEY]}),
+                        ]);
+                    } catch {
+                        showError(t`The product was created, but its photo could not be uploaded. Add it again from the product.`);
+                    }
+                }
                 showSuccess(t`Successfully Created Product`);
                 form.reset();
                 onClose();
@@ -90,9 +107,9 @@ export const CreateProductModal = ({
     return (
         <DehorsPopup onClose={onClose} title={isTicket ? t`Add a ticket` : t`Add a product`}>
             <form onSubmit={form.onSubmit((values) => handleCreateProduct(values))} className={formClasses.form}>
-                <ProductForm form={form}/>
+                <ProductForm form={form} pendingImage={pendingImage} onPendingImageChange={setPendingImage}/>
                 <div className={formClasses.actions} data-end>
-                    <Button type="submit" loading={createProductMutation.isPending}>
+                    <Button type="submit" loading={createProductMutation.isPending || uploadImage.isPending}>
                         {isTicket ? t`Add the ticket` : t`Add the product`}
                     </Button>
                 </div>

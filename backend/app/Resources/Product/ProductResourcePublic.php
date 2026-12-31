@@ -2,6 +2,7 @@
 
 namespace HiEvents\Resources\Product;
 
+use HiEvents\Resources\Image\ImageResource;
 use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\Resources\Tax\TaxAndFeeResource;
 use Illuminate\Http\Request;
@@ -59,6 +60,10 @@ class ProductResourcePublic extends JsonResource
             'option_heading' => $this->getOptionHeading(),
             'team_type' => $this->getTeamType(),
             'team_size' => $this->getTeamSize(),
+            'image' => $this->when(
+                (bool)$this->getImage(),
+                fn() => new ImageResource($this->getImage()),
+            ),
         ];
     }
 }

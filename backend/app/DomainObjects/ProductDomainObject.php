@@ -3,6 +3,7 @@
 namespace HiEvents\DomainObjects;
 
 use Carbon\Carbon;
+use HiEvents\DomainObjects\Enums\ImageType;
 use HiEvents\DomainObjects\Enums\ProductPriceType;
 use HiEvents\Constants;
 use HiEvents\DomainObjects\Interfaces\IsSortable;
@@ -16,11 +17,31 @@ class ProductDomainObject extends Generated\ProductDomainObjectAbstract implemen
 
     private ?Collection $prices = null;
 
+    private ?Collection $images = null;
+
     private ?string $offSaleReason = null;
 
     private ?int $quantityAvailable = null;
 
     private bool $isSellingFast = false;
+
+    public function setImages(?Collection $images): self
+    {
+        $this->images = $images;
+        return $this;
+    }
+
+    public function getImages(): ?Collection
+    {
+        return $this->images;
+    }
+
+    public function getImage(): ?ImageDomainObject
+    {
+        return $this->images?->first(
+            fn(ImageDomainObject $image) => $image->getType() === ImageType::PRODUCT_IMAGE->name
+        );
+    }
 
     public static function getDefaultSort(): string
     {
