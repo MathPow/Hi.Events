@@ -171,13 +171,15 @@ $danger-ink: #a63a2b;
 
 .cardHead {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   gap: 1rem;
 }
 
+// Le titre garde au moins 14rem: plus etroit, le bouton de l'en-tete passe dessous.
 .cardHeadText {
   display: flex;
-  flex: 1;
+  flex: 1 1 14rem;
   flex-direction: column;
   gap: 0.25rem;
   min-width: 0;
@@ -1137,8 +1139,19 @@ $danger-ink: #a63a2b;
   border-radius: 1.125rem;
   background: $row;
 
+  // Telephone: le nom et le courriel prennent la ligne a cote de l'avatar, les etiquettes
+  // passent dessous et le menu reste au bout.
   @include mixins.respond-below(sm) {
     flex-wrap: wrap;
+    row-gap: 0.5rem;
+
+    .listRowText {
+      flex-basis: calc(100% - 3.375rem);
+    }
+
+    > .iconButton:last-child {
+      margin-left: auto;
+    }
   }
 }
 
