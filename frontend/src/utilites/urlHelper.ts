@@ -66,7 +66,9 @@ export const eventCoverImage = (event: Event): Image | undefined => {
 export const eventGalleryImages = (event: Event): Image[] => {
     return (event?.images ?? [])
         .filter((image) => image.type === 'EVENT_GALLERY')
-        .sort((a, b) => Number(a.id) - Number(b.id));
+        // In the order chosen by dragging; the photos added since then follow, oldest first.
+        .sort((a, b) => (a.position ?? Number.MAX_SAFE_INTEGER) - (b.position ?? Number.MAX_SAFE_INTEGER)
+            || Number(a.id) - Number(b.id));
 }
 
 export const imageUrl = (imageType: ImageType, images?: Image[], fallbackUrl?: string) => {

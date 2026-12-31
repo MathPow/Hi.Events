@@ -368,7 +368,7 @@ class DuplicateEventService
     {
         $event->getImages()
             ?->filter(fn(ImageDomainObject $image) => $image->getType() === ImageType::EVENT_GALLERY->name)
-            ->sortBy(fn(ImageDomainObject $image) => $image->getId())
+            ->sortBy(fn(ImageDomainObject $image) => [$image->getPosition() ?? PHP_INT_MAX, $image->getId()])
             ->each(fn(ImageDomainObject $image) => $this->imageRepository->create([
                 'account_id' => $image->getAccountId(),
                 'entity_id' => $newEventId,
@@ -383,6 +383,7 @@ class DuplicateEventService
                 'height' => $image->getHeight(),
                 'avg_colour' => $image->getAvgColour(),
                 'lqip_base64' => $image->getLqipBase64(),
+                'position' => $image->getPosition(),
             ]));
     }
 

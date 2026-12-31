@@ -27,6 +27,7 @@ abstract class ImageDomainObjectAbstract extends \HiEvents\DomainObjects\Abstrac
     final public const HEIGHT = 'height';
     final public const AVG_COLOUR = 'avg_colour';
     final public const LQIP_BASE64 = 'lqip_base64';
+    final public const POSITION = 'position';
 
     protected int $id;
     protected ?int $account_id = null;
@@ -45,6 +46,7 @@ abstract class ImageDomainObjectAbstract extends \HiEvents\DomainObjects\Abstrac
     protected ?int $height = null;
     protected ?string $avg_colour = null;
     protected ?string $lqip_base64 = null;
+    protected ?int $position = null;
 
     public function toArray(): array
     {
@@ -66,6 +68,7 @@ abstract class ImageDomainObjectAbstract extends \HiEvents\DomainObjects\Abstrac
                     'height' => $this->height ?? null,
                     'avg_colour' => $this->avg_colour ?? null,
                     'lqip_base64' => $this->lqip_base64 ?? null,
+                    'position' => $this->position ?? null,
                 ];
     }
 
@@ -254,5 +257,16 @@ abstract class ImageDomainObjectAbstract extends \HiEvents\DomainObjects\Abstrac
     public function getLqipBase64(): ?string
     {
         return $this->lqip_base64;
+    }
+
+    public function setPosition(?int $position): self
+    {
+        $this->position = $position;
+        return $this;
+    }
+
+    public function getPosition(): ?int
+    {
+        return $this->position;
     }
 }

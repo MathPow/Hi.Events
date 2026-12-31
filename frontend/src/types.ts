@@ -206,6 +206,8 @@ export interface Image {
     height?: number | null;
     avg_colour?: string | null;
     lqip_base64?: string | null;
+    // The place of a gallery photo, chosen by dragging it; null for a photo added since.
+    position?: number | null;
 }
 
 export type ImageType = 'EVENT_COVER' | 'EVENT_COVER_VIDEO' | 'EVENT_GALLERY' | 'EDITOR_IMAGE' | 'ORGANIZER_LOGO' | 'ORGANIZER_COVER' | 'ORGANIZER_IMAGE' | 'TICKET_LOGO' | 'PRODUCT_IMAGE';

@@ -71,6 +71,7 @@ use HiEvents\Http\Actions\EventChange\Public\GetRefundRequestPublicAction;
 use HiEvents\Http\Actions\EventChange\Public\SubmitRefundRequestPublicAction;
 use HiEvents\Http\Actions\Events\Images\CreateEventImageAction;
 use HiEvents\Http\Actions\Events\Images\DeleteEventImageAction;
+use HiEvents\Http\Actions\Events\Images\ReorderEventGalleryAction;
 use HiEvents\Http\Actions\Events\Images\GetEventImagesAction;
 use HiEvents\Http\Actions\Events\Stats\GetEventStatsAction;
 use HiEvents\Http\Actions\Events\Stats\GetEventCheckInStatsAction;
@@ -569,6 +570,7 @@ $router->middleware(['auth:api'])->group(
         $router->post('/events/{event_id}/images', CreateEventImageAction::class);
         $router->get('/events/{event_id}/images', GetEventImagesAction::class);
         $router->delete('/events/{event_id}/images/{image_id}', DeleteEventImageAction::class);
+        $router->put('/events/{event_id}/images/order', ReorderEventGalleryAction::class);
 
         // GPX courses, downloaded by participants from their ticket
         $router->get('/events/{event_id}/route-files', GetEventRouteFilesAction::class);
