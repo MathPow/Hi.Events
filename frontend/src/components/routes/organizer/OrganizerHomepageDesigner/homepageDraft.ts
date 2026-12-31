@@ -4,9 +4,10 @@ import {OrganizerPageSuggestion} from "../../../../api/organizer.client.ts";
 
 // « Ma page » edits a local draft; nothing reaches the public page before « Publier les changements ».
 
+// videoUrl: a cover sent as a video; url is then its first frame.
 export type DraftImage =
-    | { kind: 'saved', id: IdParam, url: string }
-    | { kind: 'new', file: File, url: string }
+    | { kind: 'saved', id: IdParam, url: string, videoUrl?: string }
+    | { kind: 'new', file: File, url: string, videoUrl?: string }
     | null;
 
 export interface DraftSocialLink {

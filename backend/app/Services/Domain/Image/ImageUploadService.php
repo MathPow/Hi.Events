@@ -8,6 +8,7 @@ use HiEvents\Services\Infrastructure\Image\Exception\CouldNotUploadImageExceptio
 use HiEvents\Services\Infrastructure\Image\ImageMetadataService;
 use HiEvents\Services\Infrastructure\Image\ImageOptimizationService;
 use HiEvents\Services\Infrastructure\Image\ImageStorageService;
+use HiEvents\Services\Infrastructure\Image\DTO\TranscodedVideoDTO;
 use Illuminate\Http\UploadedFile;
 
 class ImageUploadService
@@ -18,6 +19,49 @@ class ImageUploadService
         private readonly ImageMetadataService     $imageMetadataService,
         private readonly ImageOptimizationService $imageOptimizationService,
     ) {
+    }
+
+    /**
+     * A cover sent as a video: the web video, and its first frame as the cover image that
+     * cards, link previews and emails show.
+     *
+     * @return ImageDomainObject The cover image.
+     * @throws CouldNotUploadImageException
+     */
+    public function uploadVideoCover(
+        TranscodedVideoDTO $transcoded,
+        int          $entityId,
+        string       $entityType,
+        string       $coverType,
+        string       $videoType,
+        int          $accountId,
+    ): ImageDomainObject
+    {
+        try {
+            $storedVideo = $this->imageStorageService->store($transcoded->video, $videoType);
+            $cover = $this->upload($transcoded->poster, $entityId, $entityType, $coverType, $accountId);
+        } finally {
+            @unlink($transcoded->video->getRealPath());
+            @unlink($transcoded->poster->getRealPath());
+        }
+
+        $this->imageRepository->create([
+            'account_id' => $accountId,
+            'entity_id' => $entityId,
+            'entity_type' => $entityType,
+            'type' => $videoType,
+            'filename' => $storedVideo->filename,
+            'disk' => $storedVideo->disk,
+            'path' => $storedVideo->path,
+            'size' => $storedVideo->size,
+            'mime_type' => 'video/mp4',
+            'width' => $cover->getWidth(),
+            'height' => $cover->getHeight(),
+            'avg_colour' => $cover->getAvgColour(),
+            'lqip_base64' => $cover->getLqipBase64(),
+        ]);
+
+        return $cover;
     }
 
     /**

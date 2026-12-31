@@ -1,4 +1,4 @@
-import {useRef, useState} from "react";
+import {useEffect, useRef, useState} from "react";
 import {t} from "@lingui/macro";
 import {Image} from "../../../../types.ts";
 import {PublicIcon} from "../../../common/PublicIcon";
@@ -14,10 +14,44 @@ interface CoverPhotosProps {
     photos: Image[];
     title: string;
     onOpen: (index: number) => void;
+    // The cover sent as a video: it plays in a loop in place of its first frame.
+    coverVideoUrl?: string;
 }
 
+// Silent and looping. React doesn't render « muted » on the server, and a browser only autoplays a
+// muted video: it is set, and play() asked, once in the browser.
+const CoverVideo = ({url, poster, title, className}: { url: string, poster: string, title: string, className: string }) => {
+    const videoRef = useRef<HTMLVideoElement>(null);
+
+    useEffect(() => {
+        const video = videoRef.current;
+        if (!video) {
+            return;
+        }
+        video.muted = true;
+        if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+            video.play().catch(() => undefined);
+        }
+    }, [url]);
+
+    return (
+        <video
+            ref={videoRef}
+            src={url}
+            poster={poster}
+            className={className}
+            aria-label={title}
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            disablePictureInPicture
+        />
+    );
+};
+
 // The cover, then the event's photos, swiped sideways in the same frame.
-export const CoverPhotos = ({photos, title, onOpen}: CoverPhotosProps) => {
+export const CoverPhotos = ({photos, title, onOpen, coverVideoUrl}: CoverPhotosProps) => {
     const trackRef = useRef<HTMLDivElement>(null);
     const [index, setIndex] = useState(0);
 
@@ -26,7 +60,9 @@ export const CoverPhotos = ({photos, title, onOpen}: CoverPhotosProps) => {
         return (
             <>
                 {photo.lqip_base64 && <img src={photo.lqip_base64} alt="" aria-hidden className={page.coverLqip}/>}
-                <img src={photo.url} alt={title} className={page.coverImage}/>
+                {coverVideoUrl
+                    ? <CoverVideo url={coverVideoUrl} poster={photo.url} title={title} className={page.coverImage}/>
+                    : <img src={photo.url} alt={title} className={page.coverImage}/>}
             </>
         );
     }
@@ -61,13 +97,17 @@ export const CoverPhotos = ({photos, title, onOpen}: CoverPhotosProps) => {
                             aria-label={t`See photo ${number} of ${total}`}
                         >
                             {photo.lqip_base64 && <img src={photo.lqip_base64} alt="" aria-hidden className={page.coverLqip}/>}
-                            <img
-                                src={photo.url}
-                                alt={photoIndex === 0 ? title : ''}
-                                className={page.coverImage}
-                                loading={photoIndex === 0 ? undefined : 'lazy'}
-                                draggable={false}
-                            />
+                            {photoIndex === 0 && coverVideoUrl ? (
+                                <CoverVideo url={coverVideoUrl} poster={photo.url} title={title} className={page.coverImage}/>
+                            ) : (
+                                <img
+                                    src={photo.url}
+                                    alt={photoIndex === 0 ? title : ''}
+                                    className={page.coverImage}
+                                    loading={photoIndex === 0 ? undefined : 'lazy'}
+                                    draggable={false}
+                                />
+                            )}
                         </button>
                     );
                 })}

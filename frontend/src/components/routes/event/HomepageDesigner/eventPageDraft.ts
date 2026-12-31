@@ -17,8 +17,9 @@ export interface EventPageDraft {
 
 export const publishedEventDraft = (event: Event, settings: EventSettings, images: Image[] = []): EventPageDraft => {
     const cover = images.find(image => image.type === 'EVENT_COVER');
+    const coverVideo = images.find(image => image.type === 'EVENT_COVER_VIDEO');
     return {
-        cover: cover?.id ? {kind: 'saved', id: cover.id, url: cover.url} : null,
+        cover: cover?.id ? {kind: 'saved', id: cover.id, url: cover.url, videoUrl: coverVideo?.url} : null,
         gallery: eventGalleryImages({images} as Event)
             .map((image): GalleryDraftImage => ({kind: 'saved', id: image.id, url: image.url})),
         accent: settings.homepage_theme_settings?.accent || DEFAULT_ACCENT,

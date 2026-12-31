@@ -7,17 +7,22 @@ import {EventNotAvailable} from "../EventHomepage/EventNotAvailable";
 import EventHomepage from "../EventHomepage";
 import {EVENT_PREVIEW_MESSAGE, EVENT_PREVIEW_READY, EventPreviewDraft} from "./previewMessages.ts";
 
-// The cover as it will be published: replaced, removed or added.
-const previewImages = (images: Image[] = [], cover: EventPreviewDraft['cover']): Image[] => {
+// The cover as it will be published: replaced, removed or added, a picture or a video.
+const previewImages = (images: Image[] = [], cover: EventPreviewDraft['cover'], coverVideo: EventPreviewDraft['coverVideo']): Image[] => {
     if (cover === undefined) {
         return images;
     }
-    const others = images.filter(image => image.type !== 'EVENT_COVER');
+    const others = images.filter(image => image.type !== 'EVENT_COVER' && image.type !== 'EVENT_COVER_VIDEO');
     if (cover === null) {
         return others;
     }
     const current = images.find(image => image.type === 'EVENT_COVER');
-    return [...others, current?.url === cover ? current : {...current, type: 'EVENT_COVER', url: cover, lqip_base64: undefined} as Image];
+    const video = coverVideo ? [{id: Number.MAX_SAFE_INTEGER, type: 'EVENT_COVER_VIDEO', url: coverVideo} as Image] : [];
+    return [
+        ...others,
+        current?.url === cover ? current : {...current, type: 'EVENT_COVER', url: cover, lqip_base64: undefined} as Image,
+        ...video,
+    ];
 };
 
 // The photos as they will be published; the new ones come after the saved ones, as on the page.
@@ -63,7 +68,7 @@ const EventHomepagePreview = () => {
     const previewEvent: Event = draft ? {
         ...event,
         ...draft.event,
-        images: previewGallery(previewImages(event.images, draft.cover), draft.gallery),
+        images: previewGallery(previewImages(event.images, draft.cover, draft.coverVideo), draft.gallery),
         settings: event.settings && {
             ...event.settings,
             homepage_theme_settings: {

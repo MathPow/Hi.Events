@@ -16,6 +16,8 @@ enum ImageType
 
     // Event images
     case EVENT_COVER;
+    // The looping video of a cover sent as a video; the EVENT_COVER is then its first frame.
+    case EVENT_COVER_VIDEO;
     case EVENT_GALLERY;
     case TICKET_LOGO;
 
@@ -30,9 +32,18 @@ enum ImageType
     {
         return [
             self::EVENT_COVER,
+            self::EVENT_COVER_VIDEO,
             self::EVENT_GALLERY,
             self::TICKET_LOGO,
         ];
+    }
+
+    /**
+     * The types an upload may name: a cover video is only made from an EVENT_COVER upload.
+     */
+    public static function uploadableValues(): array
+    {
+        return array_values(array_diff(self::valuesArray(), [self::EVENT_COVER_VIDEO->name]));
     }
 
     public static function organizerImageTypes(): array

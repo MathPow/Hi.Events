@@ -48,6 +48,12 @@ class DeleteEventImageHandler
             'id' => $deleteEventImageDTO->imageId,
         ]);
 
+        $this->imageRepository->deleteWhere([
+            'entity_id' => $deleteEventImageDTO->eventId,
+            'entity_type' => EventDomainObject::class,
+            'type' => ImageType::EVENT_COVER_VIDEO->name,
+        ]);
+
         $this->databaseManager->commit();
     }
 }

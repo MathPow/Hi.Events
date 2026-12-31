@@ -17,6 +17,11 @@ class CreateImageDTO
     {
     }
 
+    public function isVideo(): bool
+    {
+        return str_starts_with((string)$this->image->getMimeType(), 'video/');
+    }
+
     public function isGeneric(): bool
     {
         return $this->imageType === null && $this->entityId === null;

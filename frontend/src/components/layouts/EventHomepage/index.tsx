@@ -8,6 +8,7 @@ import {IconHeart, IconWorld} from "@tabler/icons-react";
 import {EventDocumentHead} from "../../common/EventDocumentHead";
 import {
     eventCoverImage,
+    eventCoverVideoUrl,
     eventGalleryImages,
     eventHomepageUrl,
     EventPageBackState,
@@ -169,6 +170,7 @@ const EventHomepage = ({event, promoCodeValid, promoCode}: EventHomepageProps) =
     } : undefined) as React.CSSProperties | undefined;
 
     const coverImage = eventCoverImage(event);
+    const coverVideoUrl = coverImage ? eventCoverVideoUrl(event) : undefined;
     const galleryImages = eventGalleryImages(event);
     const photos = coverImage ? [coverImage, ...galleryImages] : galleryImages;
     const galleryOffset = photos.length - galleryImages.length;
@@ -312,7 +314,7 @@ const EventHomepage = ({event, promoCodeValid, promoCode}: EventHomepageProps) =
                                             '--cover-ratio': `${framePhoto.width} / ${framePhoto.height}`,
                                         } as React.CSSProperties : undefined}
                                     >
-                                        <CoverPhotos photos={photos} title={event.title} onOpen={setViewerIndex}/>
+                                        <CoverPhotos photos={photos} title={event.title} onOpen={setViewerIndex} coverVideoUrl={coverVideoUrl}/>
 
                                         {/* Sur mobile, le retour et le partage passent sur l'image. */}
                                         <div className={classes.coverActions}>

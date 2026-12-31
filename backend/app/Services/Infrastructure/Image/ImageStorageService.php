@@ -12,7 +12,7 @@ use Psr\Log\LoggerInterface;
 
 class ImageStorageService
 {
-    private const ALLOWED_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
+    private const ALLOWED_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'mp4'];
 
     public function __construct(
         private readonly FilesystemManager $filesystemManager,

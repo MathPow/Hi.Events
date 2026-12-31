@@ -16,6 +16,7 @@ use HiEvents\Repository\Interfaces\ProductRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Images\DTO\CreateImageDTO;
 use HiEvents\Services\Domain\Image\ImageUploadService;
 use HiEvents\Services\Infrastructure\Image\Exception\CouldNotUploadImageException;
+use HiEvents\Services\Infrastructure\Image\VideoTranscodingService;
 
 class CreateImageHandler
 {
@@ -35,6 +36,7 @@ class CreateImageHandler
         private readonly EventRepositoryInterface     $eventRepository,
         private readonly ImageRepositoryInterface     $imageRepository,
         private readonly ProductRepositoryInterface   $productRepository,
+        private readonly VideoTranscodingService      $videoTranscodingService,
     )
     {
     }
@@ -66,7 +68,23 @@ class CreateImageHandler
 
         $this->ensureGalleryHasRoom($imageData, $entityType);
 
+        // Transcoded before the current cover is removed: a video that can't be read leaves it in place.
+        $transcoded = $imageData->imageType === ImageType::EVENT_COVER && $imageData->isVideo()
+            ? $this->videoTranscodingService->transcode($imageData->image)
+            : null;
+
         $this->deleteExistingImages($imageData, $entityType);
+
+        if ($transcoded !== null) {
+            return $this->imageUploadService->uploadVideoCover(
+                transcoded: $transcoded,
+                entityId: $imageData->entityId,
+                entityType: $entityType,
+                coverType: ImageType::EVENT_COVER->name,
+                videoType: ImageType::EVENT_COVER_VIDEO->name,
+                accountId: $imageData->accountId,
+            );
+        }
 
         return $this->imageUploadService->upload(
             image: $imageData->image,
@@ -136,6 +154,15 @@ class CreateImageHandler
                 'entity_id' => $imageData->entityId,
                 'entity_type' => $entityType,
                 'type' => $imageData->imageType->name,
+            ]);
+        }
+
+        // A new cover, picture or video, replaces the previous cover's video too.
+        if ($imageData->imageType === ImageType::EVENT_COVER) {
+            $this->imageRepository->deleteWhere([
+                'entity_id' => $imageData->entityId,
+                'entity_type' => $entityType,
+                'type' => ImageType::EVENT_COVER_VIDEO->name,
             ]);
         }
     }

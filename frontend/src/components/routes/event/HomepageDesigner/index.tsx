@@ -122,6 +122,7 @@ const HomepageDesigner = () => {
         event: {title: draft.title, description: cleanDescription(draft.description)},
         accent: draft.accent,
         cover: draft.cover?.url ?? null,
+        coverVideo: draft.cover?.videoUrl ?? null,
         gallery: draft.gallery.map(image => image.url),
         continue_button_text: draft.buttonText,
     } : {}, [draft]);
@@ -132,6 +133,7 @@ const HomepageDesigner = () => {
         const previous = current?.cover;
         if (previous?.kind === 'new' && previous.url !== cover?.url) {
             URL.revokeObjectURL(previous.url);
+            previous.videoUrl && URL.revokeObjectURL(previous.videoUrl);
         }
         return current && {...current, cover};
     });
@@ -149,6 +151,7 @@ const HomepageDesigner = () => {
     const replaceDraft = (next: EventPageDraft | null) => {
         if (draft?.cover?.kind === 'new') {
             URL.revokeObjectURL(draft.cover.url);
+            draft.cover.videoUrl && URL.revokeObjectURL(draft.cover.videoUrl);
         }
         draft?.gallery.forEach(image => image.kind === 'new' && URL.revokeObjectURL(image.url));
         setDraft(next);
@@ -294,9 +297,10 @@ const HomepageDesigner = () => {
                         <ImagePicker
                             kind="cover"
                             label={t`Cover Image`}
-                            recommendation={t`We recommend dimensions of 1950px by 650px, a ratio of 3:1, and a maximum file size of 30MB`}
+                            recommendation={t`An image of 1950 × 650 px (3:1), up to 30 MB, or a video of up to 95 MB: its first 30 seconds play in a loop, without sound.`}
                             image={draft.cover}
                             onChange={setCover}
+                            allowVideo
                             disabled={publishing}
                         />
                         <GalleryPicker images={draft.gallery} onChange={setGallery} disabled={publishing}/>

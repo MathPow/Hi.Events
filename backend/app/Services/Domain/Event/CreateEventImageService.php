@@ -41,6 +41,11 @@ class CreateEventImageService
                     'entity_type' => EventDomainObject::class,
                     'type' => ImageType::EVENT_COVER->name,
                 ]);
+                $this->imageRepository->deleteWhere([
+                    'entity_id' => $eventId,
+                    'entity_type' => EventDomainObject::class,
+                    'type' => ImageType::EVENT_COVER_VIDEO->name,
+                ]);
             }
 
             return $this->imageUploadService->upload(
