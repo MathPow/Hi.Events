@@ -3,6 +3,7 @@
 namespace HiEvents\Services\Domain\Product;
 
 use HiEvents\DomainObjects\EventDomainObject;
+use HiEvents\DomainObjects\ImageDomainObject;
 use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\ProductPriceDomainObject;
 use HiEvents\DomainObjects\TaxAndFeesDomainObject;
@@ -32,6 +33,7 @@ class ReusableProductFetchService
         $products = $this->productRepository
             ->loadRelation(ProductPriceDomainObject::class)
             ->loadRelation(TaxAndFeesDomainObject::class)
+            ->loadRelation(ImageDomainObject::class)
             ->findReusableProducts(
                 organizerId: $event->getOrganizerId(),
                 accountId: $event->getAccountId(),

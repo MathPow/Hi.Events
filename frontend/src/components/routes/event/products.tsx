@@ -139,6 +139,10 @@ export const Products = () => {
             {creating && (
                 <CreateProductModal
                     productType={creating === 'ticket' ? ProductType.Ticket : ProductType.General}
+                    onReuse={() => {
+                        setCreating(null);
+                        setReusing(true);
+                    }}
                     onClose={() => setCreating(null)}
                     isOpen
                 />
