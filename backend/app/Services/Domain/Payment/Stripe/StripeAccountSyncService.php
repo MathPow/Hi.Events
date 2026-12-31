@@ -7,10 +7,12 @@ use HiEvents\DomainObjects\Enums\CountryCode;
 use HiEvents\DomainObjects\Generated\AccountStripePlatformDomainObjectAbstract;
 use HiEvents\DomainObjects\Generated\AccountVatSettingDomainObjectAbstract;
 use HiEvents\Helper\Url;
+use HiEvents\Jobs\Payment\RegisterStripePaymentMethodDomainJob;
 use HiEvents\Repository\Interfaces\AccountRepositoryInterface;
 use HiEvents\Repository\Interfaces\AccountStripePlatformRepositoryInterface;
 use HiEvents\Repository\Interfaces\AccountVatSettingRepositoryInterface;
 use Illuminate\Config\Repository;
+use Illuminate\Contracts\Bus\Dispatcher;
 use Psr\Log\LoggerInterface;
 use Stripe\Account;
 use Stripe\StripeClient;
@@ -24,6 +26,7 @@ class StripeAccountSyncService
         private readonly AccountStripePlatformRepositoryInterface $accountStripePlatformRepository,
         private readonly AccountVatSettingRepositoryInterface     $vatSettingRepository,
         private readonly Repository                               $config,
+        private readonly Dispatcher                               $dispatcher,
     )
     {
     }
@@ -76,6 +79,10 @@ class StripeAccountSyncService
 
         $this->updateAccountStatusAndDetails($stripeAccount, isAccountSetupCompleted: true);
         $this->updateAccountCountryAndVerificationStatus($accountStripePlatform, $stripeAccount);
+        $this->dispatcher->dispatch(new RegisterStripePaymentMethodDomainJob(
+            stripeAccountId: $stripeAccount->id,
+            stripePlatform: $accountStripePlatform->getStripeConnectPlatform(),
+        ));
         $this->createVatSettingIfMissing($accountStripePlatform);
     }
 

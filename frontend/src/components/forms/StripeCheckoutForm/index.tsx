@@ -1,5 +1,5 @@
 import {useEffect, useRef, useState} from "react";
-import {PaymentElement, useElements, useStripe} from "@stripe/react-stripe-js";
+import {ExpressCheckoutElement, PaymentElement, useElements, useStripe} from "@stripe/react-stripe-js";
 import {useParams} from "react-router";
 import * as stripeJs from "@stripe/stripe-js";
 import {Alert, Skeleton} from "@mantine/core";
@@ -7,6 +7,40 @@ import {t} from "@lingui/macro";
 import classes from './StripeCheckoutForm.module.scss';
 import {LoadingMask} from "../../common/LoadingMask";
 import {useGetOrderPublic} from "../../../queries/useGetOrderPublic.ts";
+
+// Les types de @stripe/stripe-js 1.x ne connaissent pas encore `paymentMethods`, que Stripe.js v3 accepte.
+type ExpressCheckoutOptions = stripeJs.StripeExpressCheckoutElementOptions & {
+    paymentMethods?: Record<string, 'auto' | 'always' | 'never'>;
+};
+
+/* eslint-disable lingui/no-unlocalized-strings */
+// Apple Pay et Google Pay seulement, en un geste au-dessus du formulaire de carte.
+const expressCheckoutOptions: ExpressCheckoutOptions = {
+    paymentMethods: {
+        applePay: 'auto',
+        googlePay: 'auto',
+        link: 'never',
+        paypal: 'never',
+        amazonPay: 'never',
+        klarna: 'never',
+    },
+    buttonType: {applePay: 'buy', googlePay: 'buy'},
+    buttonTheme: {applePay: 'black', googlePay: 'black'},
+    buttonHeight: 50,
+    layout: {maxColumns: 2, maxRows: 1, overflow: 'never'},
+};
+
+// Les portefeuilles passent par les boutons express: le formulaire de carte ne les repete pas.
+const paymentElementOptions: stripeJs.StripePaymentElementOptions = {
+    layout: {
+        type: "accordion",
+        defaultCollapsed: false,
+        radios: false,
+        spacedAccordionItems: false,
+    },
+    wallets: {applePay: 'never', googlePay: 'never'},
+};
+/* eslint-enable lingui/no-unlocalized-strings */
 
 export default function StripeCheckoutForm({setSubmitHandler}: {
     setSubmitHandler: (submitHandler: () => () => Promise<void>) => void
@@ -17,10 +51,13 @@ export default function StripeCheckoutForm({setSubmitHandler}: {
     const [message, setMessage] = useState<string | undefined>('');
     // « Payer » reste inactif tant que le formulaire de carte n'est pas pret.
     const [isElementReady, setIsElementReady] = useState(false);
+    // Les boutons Apple Pay / Google Pay n'apparaissent que si l'appareil en offre un.
+    const [isExpressAvailable, setIsExpressAvailable] = useState(false);
     const messageRef = useRef<HTMLDivElement>(null);
     const {data: order, isFetched: isOrderFetched} = useGetOrderPublic(eventId, orderShortId, ['event']);
 
-    const handleSubmit = async () => {
+    // Carte ou portefeuille: la meme confirmation, le meme retour et les memes messages d'erreur.
+    const confirmPayment = async () => {
         if (!stripe || !elements) {
             return;
         }
@@ -39,6 +76,17 @@ export default function StripeCheckoutForm({setSubmitHandler}: {
         } else {
             setMessage(t`An unexpected error occurred.`);
         }
+    };
+
+    const handleExpressConfirm = async (event: stripeJs.StripeExpressCheckoutElementConfirmEvent) => {
+        await confirmPayment();
+        // Sans redirection, le paiement a echoue: la feuille Apple Pay / Google Pay se ferme sur un echec.
+        event.paymentFailed({reason: 'fail'});
+    };
+
+    const handleExpressReady = (event: stripeJs.StripeExpressCheckoutElementReadyEvent) => {
+        const available = event.availablePaymentMethods;
+        setIsExpressAvailable(!!available && (available.applePay || available.googlePay));
     };
 
     useEffect(() => {
@@ -74,7 +122,7 @@ export default function StripeCheckoutForm({setSubmitHandler}: {
 
     useEffect(() => {
         if (setSubmitHandler && stripe && elements && isElementReady) {
-            setSubmitHandler(() => handleSubmit);
+            setSubmitHandler(() => confirmPayment);
         }
     }, [setSubmitHandler, stripe, elements, isElementReady]);
 
@@ -90,15 +138,6 @@ export default function StripeCheckoutForm({setSubmitHandler}: {
         return <Skeleton height={300} radius={22}/>;
     }
 
-    const paymentElementOptions: stripeJs.StripePaymentElementOptions = {
-        layout: {
-            type: "accordion",
-            defaultCollapsed: false,
-            radios: false,
-            spacedAccordionItems: false,
-        },
-    };
-
     return (
         <form id="payment-form">
             <>
@@ -108,6 +147,19 @@ export default function StripeCheckoutForm({setSubmitHandler}: {
 
                 {message !== '' && <Alert ref={messageRef} mb={20} role={'alert'}>{message}</Alert>}
                 <LoadingMask/>
+                {/* Masque sans display:none: Stripe doit pouvoir rendre les boutons pour savoir s'ils sont offerts. */}
+                <div className={isExpressAvailable ? classes.express : `${classes.express} ${classes.expressPending}`}>
+                    <ExpressCheckoutElement
+                        id="express-checkout-element"
+                        options={expressCheckoutOptions}
+                        onReady={handleExpressReady}
+                        onConfirm={handleExpressConfirm}
+                        onLoadError={() => setIsExpressAvailable(false)}
+                    />
+                    <div className={classes.divider}>
+                        <span>{t`or pay by card`}</span>
+                    </div>
+                </div>
                 <PaymentElement
                     className={classes.stripeForElement}
                     id="payment-element"
