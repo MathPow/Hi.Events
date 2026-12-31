@@ -147,7 +147,9 @@ $erreur: #c0392b;
     align-items: center;
   }
 
+  // Fixed size: a label on two lines must not squeeze the box.
   .mantine-Checkbox-inner {
+    flex-shrink: 0;
     width: 24px;
     height: 24px;
 
