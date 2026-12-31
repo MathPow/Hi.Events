@@ -309,6 +309,20 @@ export const CollectInformation = () => {
     // rattacher la contribution, donc on ne la demande pas.
     const canContribute = order?.is_payment_required === true
         && event?.organizer?.settings?.platform_support_enabled !== false;
+    const isContributionOffered = canContribute && !isEditing && platformSupportEnabled();
+    const savedContribution = order?.platform_contribution ?? 0;
+    // Un don envoye, puis ramene a 0 $ apres un envoi refuse, doit etre retire de la commande.
+    const wasContributionSent = useRef(false);
+
+    // Le don choisi n'est enregistre qu'a l'envoi: le total affiche le compte deja, comme l'etape
+    // du paiement, a la place de celui que la commande porte peut-etre d'un envoi precedent.
+    const displayedOrder = order && isContributionOffered
+        ? {
+            ...order,
+            platform_contribution: platformContribution,
+            total_gross: order.total_gross - savedContribution + platformContribution,
+        }
+        : order;
 
     const mutation = useMutation({
         mutationFn: (orderData: FinaliseOrderPayload) => orderClientPublic.finaliseOrder(Number(eventId), String(orderShortId), orderData),
@@ -439,7 +453,8 @@ export const CollectInformation = () => {
     }
 
     const handleSubmit = async (values: any) => {
-        if (canContribute && !isEditing && platformSupportEnabled() && platformContribution > 0) {
+        if (isContributionOffered && (platformContribution > 0 || savedContribution > 0 || wasContributionSent.current)) {
+            wasContributionSent.current = true;
             try {
                 await orderClientPublic.setPlatformContribution(Number(eventId), String(orderShortId), platformContribution);
             } catch {
@@ -874,19 +889,19 @@ export const CollectInformation = () => {
         });
     }) ?? [];
 
-    const totalAmount = order?.total_refunded
-        ? order.total_gross - order.total_refunded
-        : order?.total_gross ?? 0;
+    const totalAmount = displayedOrder?.total_refunded
+        ? displayedOrder.total_gross - displayedOrder.total_refunded
+        : displayedOrder?.total_gross ?? 0;
 
     return (
         <form onSubmit={form.onSubmit(handleSubmit, () => {
             shouldScrollToError.current = true;
         })}>
             <CheckoutColumns
-                panel={(event && order) && (
+                panel={(event && displayedOrder) && (
                     <CheckoutOrderPanel
                         event={event}
-                        order={order}
+                        order={displayedOrder}
                         notice={<ProductInfoNotice settings={event.settings}/>}
                         onPromoCodeChange={isEditing ? undefined : handlePromoCodeChange}
                         isPromoCodePending={promoCodeMutation.isPending}
@@ -1059,7 +1074,7 @@ export const CollectInformation = () => {
                     </div>
                 )}
 
-                {canContribute && !isEditing && platformSupportEnabled() && (
+                {isContributionOffered && (
                     <PlatformSupportInput
                         value={platformContribution}
                         onChange={setPlatformContribution}
