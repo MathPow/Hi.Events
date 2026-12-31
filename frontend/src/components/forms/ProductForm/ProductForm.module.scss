@@ -17,6 +17,12 @@ $ink: var(--dehors-brun);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
+
+  // Sur telephone, cote a cote, la description passait sur trois lignes.
+  @media (max-width: 30em) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
 }
 
 .tile {
