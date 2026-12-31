@@ -15,6 +15,7 @@ use HiEvents\DomainObjects\Status\AttendeeStatus;
 use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\Exceptions\ResourceNotFoundException;
 use HiEvents\Exceptions\WalletPassUnavailableException;
+use HiEvents\Repository\Interfaces\AttendeeRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Services\Domain\Mail\EventEmailBrandingService;
@@ -27,6 +28,7 @@ use Tests\TestCase;
 class WalletPassDataServiceTest extends TestCase
 {
     private OrderRepositoryInterface&MockInterface $orderRepository;
+    private AttendeeRepositoryInterface&MockInterface $attendeeRepository;
     private WalletPassDataService $service;
 
     protected function setUp(): void
@@ -39,9 +41,11 @@ class WalletPassDataServiceTest extends TestCase
         $this->orderRepository = m::mock(OrderRepositoryInterface::class);
         $this->orderRepository->shouldReceive('loadRelation')->andReturnSelf();
 
+        $this->attendeeRepository = m::mock(AttendeeRepositoryInterface::class);
         $this->service = new WalletPassDataService(
             $this->orderRepository,
             new EventEmailBrandingService(app(Repository::class), m::mock(EventRepositoryInterface::class)),
+            $this->attendeeRepository,
         );
     }
 
@@ -72,6 +76,42 @@ class WalletPassDataServiceTest extends TestCase
         $this->assertSame('cover.webp', $event->cover?->getPath());
         // The language comes back to the request's after.
         $this->assertSame('en', app()->getLocale());
+    }
+
+    public function testOneTicketAloneFromItsOwnLink(): void
+    {
+        $order = $this->order();
+        $mine = $this->attendee('A-MINE', AttendeeStatus::ACTIVE)->setId(77)->setOrderId(5);
+        $order->setAttendees(collect([$this->attendee('A-OTHER', AttendeeStatus::ACTIVE)->setId(76), $mine]));
+        $this->attendeeRepository->shouldReceive('findFirstWhere')
+            ->with(['event_id' => 11, 'short_id' => 'a_mine'])->andReturn($mine);
+        $this->orderRepository->shouldReceive('findFirstWhere')
+            ->with(['id' => 5, 'event_id' => 11])->andReturn($order);
+
+        $wallet = $this->service->forAttendee(11, 'a_mine');
+
+        $this->assertCount(1, $wallet->tickets);
+        $this->assertSame('A-MINE', $wallet->tickets[0]->publicId);
+    }
+
+    public function testACancelledTicketHasNoPassEvenWhenTheOrderHasOthers(): void
+    {
+        $order = $this->order();
+        $gone = $this->attendee('A-GONE', AttendeeStatus::CANCELLED)->setId(78)->setOrderId(5);
+        $order->setAttendees(collect([$this->attendee('A-OTHER', AttendeeStatus::ACTIVE)->setId(76), $gone]));
+        $this->attendeeRepository->shouldReceive('findFirstWhere')->andReturn($gone);
+        $this->orderRepository->shouldReceive('findFirstWhere')->andReturn($order);
+
+        $this->expectException(WalletPassUnavailableException::class);
+        $this->service->forAttendee(11, 'a_gone');
+    }
+
+    public function testAnUnknownTicketIsNotFound(): void
+    {
+        $this->attendeeRepository->shouldReceive('findFirstWhere')->andReturnNull();
+
+        $this->expectException(ResourceNotFoundException::class);
+        $this->service->forAttendee(11, 'a_nope');
     }
 
     public function testAnOrderOfAnotherEventIsNotFound(): void

@@ -40,6 +40,7 @@ import {useEditAttendeePublic} from "../../../../mutations/useEditAttendeePublic
 import {useEditOrderPublic} from "../../../../mutations/useEditOrderPublic";
 import {useResendAttendeeTicketPublic} from "../../../../mutations/useResendAttendeeTicketPublic";
 import {useResendOrderConfirmationPublic} from "../../../../mutations/useResendOrderConfirmationPublic";
+import {usePhoneWallet} from "../../../../hooks/usePhoneWallet.ts";
 import {useAddToGoogleWallet} from "../../../../mutations/useAddToGoogleWallet";
 
 import {Attendee, Event, Invoice, Order, OrganizerStatus} from "../../../../types.ts";
@@ -68,20 +69,6 @@ const refundStatusLabel = (order: Order): string | null => {
     };
 
     return order.refund_status ? refundStatuses[order.refund_status] || null : null;
-};
-
-type WalletPlatform = 'apple' | 'google';
-
-// Le portefeuille du telephone: Apple Wallet sur iPhone, Google Wallet sur Android, rien ailleurs.
-const phoneWallet = (): WalletPlatform | null => {
-    const userAgent = window.navigator.userAgent;
-    if (/iPhone|iPod/.test(userAgent)) {
-        return 'apple';
-    }
-    if (/Android/i.test(userAgent)) {
-        return 'google';
-    }
-    return null;
 };
 
 // La pastille du recapitulatif (« Paye » dans la maquette), selon l'etat de la commande.
@@ -120,10 +107,12 @@ const HtmlCard = ({title, html}: { title: string, html: string }) => (
 
 // Les trois boutons de la maquette: dans l'en-tete sur ordinateur, sous le billet sur mobile. La page de
 // l'evenement en premier, en couleur; le calendrier reste dans la carte « L'evenement ».
-const ConfirmationActions = ({event, order, ticketsUrl, mapsUrl, className}: {
+const ConfirmationActions = ({event, order, ticketsUrl, appleWalletUrl, mapsUrl, className}: {
     event: Event,
     order: Order,
     ticketsUrl: string | null,
+    // Sur iPhone, a la place du PDF (qui reste dans « Imprimer les billets »).
+    appleWalletUrl: string | null,
     mapsUrl: string | null,
     className: string,
 }) => {
@@ -137,9 +126,15 @@ const ConfirmationActions = ({event, order, ticketsUrl, mapsUrl, className}: {
                 <PublicIcon name={'info'} size={20}/>
                 {t`View Event`}
             </a>
-            {(ticketsUrl || mapsUrl) && (
+            {(appleWalletUrl || ticketsUrl || mapsUrl) && (
                 <div className={classes.secondaryActions}>
-                    {ticketsUrl && (
+                    {appleWalletUrl && (
+                        <a className={`${classes.button} ${classes.buttonOutline}`} data-rough="button" href={appleWalletUrl}>
+                            <PublicIcon name={'portefeuille'} size={20}/>
+                            {t`Add to Apple Wallet`}
+                        </a>
+                    )}
+                    {!appleWalletUrl && ticketsUrl && (
                         <a className={`${classes.button} ${classes.buttonOutline}`} data-rough="button" href={ticketsUrl} target="_blank" rel="noreferrer">
                             <PublicIcon name={'telecharger'} size={20}/>
                             <span className={classes.desktopOnly}>{t`Download tickets`}</span>
@@ -383,10 +378,8 @@ export const OrderSummaryAndProducts = () => {
     const [editingAttendee, setEditingAttendee] = useState<Attendee | null>(null);
     const [transferringAttendee, setTransferringAttendee] = useState<Attendee | null>(null);
     const [editOrderModalOpened, setEditOrderModalOpened] = useState(false);
-    const [wallet, setWallet] = useState<WalletPlatform | null>(null);
+    const wallet = usePhoneWallet();
     const [contactOpened, setContactOpened] = useState(false);
-
-    useEffect(() => setWallet(phoneWallet()), []);
 
     useEffect(() => {
         if (eventId && order && (order.status === 'COMPLETED' || order.status === 'AWAITING_OFFLINE_PAYMENT')) {
@@ -623,6 +616,9 @@ export const OrderSummaryAndProducts = () => {
     // Comme sur la page de l'evenement: seulement un organisateur en ligne recoit les messages.
     const organizerIsLive = event.organizer?.status === OrganizerStatus.LIVE;
     const canAddToWallet = isCompleted && activeAttendees.length > 0 && !!wallet && !!order.wallet_passes?.[wallet];
+    const appleWalletUrl = canAddToWallet && wallet === 'apple'
+        ? orderClientPublic.appleWalletPassUrl(eventId!, orderShortId!)
+        : null;
     const showResendTicket = canSelfEdit && activeAttendees.length > 0
         && (activeAttendees.length > 1 || activeAttendees[0].email !== order.email);
     const canTransfer = isCompleted && activeAttendees.length > 0 && !!event.settings?.allow_ticket_transfer
@@ -641,15 +637,6 @@ export const OrderSummaryAndProducts = () => {
         : isCancelled ? t`Your order has been cancelled` : t`Your order is awaiting payment`;
 
     const manageActions = [
-        canAddToWallet && wallet === 'apple' && (
-            <ManageAction
-                key="apple-wallet"
-                icon={'portefeuille'}
-                label={t`Add to Apple Wallet`}
-                href={orderClientPublic.appleWalletPassUrl(eventId!, orderShortId!)}
-                newTab={false}
-            />
-        ),
         canAddToWallet && wallet === 'google' && (
             <ManageAction
                 key="google-wallet"
@@ -763,6 +750,7 @@ export const OrderSummaryAndProducts = () => {
                             event={event}
                             order={order}
                             ticketsUrl={ticketsUrl}
+                            appleWalletUrl={appleWalletUrl}
                             mapsUrl={venue?.mapsUrl || null}
                             className={classes.desktopOnly}
                         />
@@ -788,6 +776,7 @@ export const OrderSummaryAndProducts = () => {
                             event={event}
                             order={order}
                             ticketsUrl={ticketsUrl}
+                            appleWalletUrl={appleWalletUrl}
                             mapsUrl={venue?.mapsUrl || null}
                             className={classes.mobileOnly}
                         />

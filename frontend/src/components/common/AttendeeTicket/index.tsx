@@ -8,6 +8,9 @@ import {imageUrl} from "../../../utilites/urlHelper.ts";
 import {formatAddress} from "../../../utilites/addressUtilities.ts";
 import {PoweredByFooter} from "../PoweredByFooter";
 import {ConfirmationTicket} from "../../routes/product-widget/OrderSummaryAndProducts/ConfirmationTicket";
+import {PublicIcon} from "../PublicIcon";
+import {usePhoneWallet} from "../../../hooks/usePhoneWallet.ts";
+import {orderClientPublic} from "../../../api/order.client.ts";
 import shell from "../../layouts/OrganizerHomepage/OrganizerHomepage.module.scss";
 import classes from './AttendeeTicket.module.scss';
 
@@ -31,6 +34,7 @@ export const AttendeeTicket = ({
                                    hideButtons = false,
                                    showPoweredBy = false,
                                }: AttendeeTicketProps) => {
+    const canAddToAppleWallet = usePhoneWallet() === 'apple' && !!attendee.apple_wallet_pass;
     const productPrice = getAttendeeProductPrice(attendee, product);
     const location = event?.settings?.location_details;
     const hasVenue = location?.venue_name || location?.address_line_1;
@@ -55,12 +59,18 @@ export const AttendeeTicket = ({
 
             {!hideButtons && (
                 <div className={classes.actions}>
-                    <button type="button" className={`${shell.button} ${shell.buttonOutline} ${classes.action}`}
+                    {canAddToAppleWallet ? (
+                        <a className={`${shell.button} ${shell.buttonOutline} ${classes.action}`} data-rough="button"
+                           href={orderClientPublic.attendeeAppleWalletPassUrl(event.id, attendee.short_id)}>
+                            <PublicIcon name={'portefeuille'} size={18}/>
+                            {t`Add to Apple Wallet`}
+                        </a>
+                    ) : <button type="button" className={`${shell.button} ${shell.buttonOutline} ${classes.action}`}
                             data-rough="button"
                             onClick={() => window?.open(`/product/${event.id}/${attendee.short_id}/print`, '_blank')}>
                         <IconPrinter size={18}/>
                         {t`Print to PDF`}
-                    </button>
+                    </button>}
                     <CopyButton value={`${window?.location.origin}/product/${event.id}/${attendee.short_id}`}>
                         {({copied, copy}) => (
                             <button type="button" className={`${shell.button} ${shell.buttonOutline} ${classes.action}`}

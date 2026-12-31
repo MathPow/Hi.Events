@@ -65,7 +65,7 @@ class RouteServiceProvider extends ServiceProvider
 
         // Each wallet pass is built and signed on the fly (and written to Google): a few per order.
         RateLimiter::for('wallet-pass', function (Request $request) {
-            return Limit::perHour(30)->by($request->route('order_short_id') ?? $request->ip());
+            return Limit::perHour(30)->by($request->route('order_short_id') ?? $request->route('attendee_short_id') ?? $request->ip());
         });
 
         // The check-in endpoints are unauthenticated, so cap how fast anyone holding (or guessing)

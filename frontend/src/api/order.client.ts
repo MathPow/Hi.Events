@@ -263,6 +263,10 @@ export const orderClientPublic = {
     appleWalletPassUrl: (eventId: IdParam, orderShortId: IdParam): string =>
         `${getConfig('VITE_API_URL_CLIENT')}/public/events/${eventId}/order/${orderShortId}/wallet/apple`,
 
+    // One ticket alone, from its own link.
+    attendeeAppleWalletPassUrl: (eventId: IdParam, attendeeShortId: IdParam): string =>
+        `${getConfig('VITE_API_URL_CLIENT')}/public/events/${eventId}/attendees/${attendeeShortId}/wallet/apple`,
+
     getGoogleWalletSaveUrl: async (eventId: IdParam, orderShortId: IdParam): Promise<string> => {
         const response = await publicApi.get<{ save_url: string }>(`events/${eventId}/order/${orderShortId}/wallet/google`);
         return response.data.save_url;
