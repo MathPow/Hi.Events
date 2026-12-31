@@ -63,6 +63,14 @@ $publiques: 'body:not(.dehors-app)';
   --loader-color: var(--dehors-brun);
 }
 
+// Mantine coupe ce qui depasse du texte: un bouton contour (le renvoi du courriel de
+// confirmation) y perdait son trait repeint a gauche, et sa croissance au survol.
+.mantine-Notification-body,
+.mantine-Notification-description {
+  min-width: 0;
+  overflow: visible;
+}
+
 .mantine-Notification-title {
   font-family: FatFrank, 'Arial Black', sans-serif;
   font-weight: 400;
