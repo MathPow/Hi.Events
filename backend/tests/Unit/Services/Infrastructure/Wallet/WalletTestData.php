@@ -19,7 +19,7 @@ trait WalletTestData
         return [$certificatePem, $keyPem, $key, $certificate];
     }
 
-    private function walletOrder(int $tickets = 1, string $title = 'Backyard Boréal'): WalletOrderDTO
+    private function walletOrder(int $tickets = 1, string $title = 'Backyard Boréal', string $organizer = 'Boréal'): WalletOrderDTO
     {
         return new WalletOrderDTO(
             orderPublicId: 'O-123',
@@ -27,7 +27,7 @@ trait WalletTestData
             event: new WalletEventDTO(
                 eventId: 11,
                 title: $title,
-                organizerName: 'Boréal',
+                organizerName: $organizer,
                 supportEmail: 'info@boreal.ca',
                 eventUrl: 'https://billets.example.com/event/11/backyard-boreal',
                 backgroundColor: '#1d6fd8',
@@ -36,6 +36,7 @@ trait WalletTestData
                 startDate: '2030-10-26T08:00:00-04:00',
                 endDate: '2030-10-26T16:00:00-04:00',
                 shortDate: 'Sam. 26 oct.',
+                dayAndMonth: '26 oct.',
                 timeLine: '08:00',
                 dateLine: 'Samedi 26 octobre 2030 · 08:00 → 16:00',
                 timezoneLine: 'Heure de l’Est (HAE)',

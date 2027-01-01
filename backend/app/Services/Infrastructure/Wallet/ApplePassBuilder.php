@@ -31,8 +31,10 @@ class ApplePassBuilder
     // Close enough to a square to be cut in a circle without losing any of the logo.
     private const ROUND_LOGO_RATIOS = [0.8, 1.25];
 
-    // A longer name would run into the date, which Wallet does not prevent.
-    private const LOGO_TEXT_MAX_LENGTH = 20;
+    // A longer name would run into the date, which Wallet does not prevent: past the first length the
+    // day of the week gives its room, past the second the name is cut.
+    private const NAME_LENGTH_BESIDE_WEEKDAY = 20;
+    private const NAME_LENGTH_MAX = 24;
 
     // The card of the platform's tickets: cream, brown text; the photo and the accent color are in the strip.
     private const CARD = '#fffcf8';
@@ -58,8 +60,7 @@ class ApplePassBuilder
         $ratio = $order->event->logo ? $this->images->aspectRatio($order->event->logo) : null;
         $images = $this->images($order->event, $strip, $ratio);
         // The organizer's name beside the logo when it fits (no logo, or a squarish one).
-        $withLogoText = mb_strwidth($order->event->organizerName) <= self::LOGO_TEXT_MAX_LENGTH
-            && ($order->event->logo === null || ($ratio !== null && $ratio <= self::LOGO_TEXT_MAX_RATIO));
+        $withLogoText = $order->event->logo === null || ($ratio !== null && $ratio <= self::LOGO_TEXT_MAX_RATIO);
 
         $passes = array_map(
             fn(WalletTicketDTO $ticket) => $this->pass($order, $ticket, $withLogoText, $strip !== null, $images, $credentials),
@@ -88,6 +89,7 @@ class ApplePassBuilder
     {
         $event = $order->event;
         $webServiceUrl = $this->config->appleWebServiceUrl();
+        $hasLongName = $withLogoText && mb_strwidth($event->organizerName) > self::NAME_LENGTH_BESIDE_WEEKDAY;
 
         return array_filter([
             'formatVersion' => 1,
@@ -99,7 +101,7 @@ class ApplePassBuilder
             'serialNumber' => $ticket->publicId,
             'organizationName' => $event->organizerName,
             'description' => __('Ticket for :event', ['event' => $event->title]),
-            'logoText' => $withLogoText ? $event->organizerName : null,
+            'logoText' => $withLogoText ? mb_strimwidth($event->organizerName, 0, self::NAME_LENGTH_MAX, '…') : null,
             'backgroundColor' => $this->rgb($withStrip ? self::CARD : $event->backgroundColor),
             'foregroundColor' => $this->rgb($withStrip ? self::CARD_TEXT : $event->foregroundColor),
             'labelColor' => $this->rgb($withStrip ? self::CARD_LABEL : $event->labelColor),
@@ -112,7 +114,7 @@ class ApplePassBuilder
             ]],
             $withStrip ? 'storeCard' : 'eventTicket' => array_filter([
                 'headerFields' => $this->fields([
-                    ['key' => 'date', 'label' => $event->shortDate ?? __('Date'), 'value' => $event->timeLine],
+                    ['key' => 'date', 'label' => ($hasLongName ? $event->dayAndMonth : $event->shortDate) ?? __('Date'), 'value' => $event->timeLine],
                 ]),
                 'primaryFields' => $withStrip ? [] : $this->fields([
                     ['key' => 'event', 'label' => __('Event'), 'value' => $event->title],
