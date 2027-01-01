@@ -15,10 +15,11 @@ type ExpressCheckoutOptions = stripeJs.StripeExpressCheckoutElementOptions & {
 
 /* eslint-disable lingui/no-unlocalized-strings */
 // Apple Pay et Google Pay seulement, en un geste au-dessus du formulaire de carte.
+// 'always': sans lui, Apple Pay ne s'affiche que dans Safari, et Google Pay jamais dans Firefox.
 const expressCheckoutOptions: ExpressCheckoutOptions = {
     paymentMethods: {
-        applePay: 'auto',
-        googlePay: 'auto',
+        applePay: 'always',
+        googlePay: 'always',
         link: 'never',
         paypal: 'never',
         amazonPay: 'never',
