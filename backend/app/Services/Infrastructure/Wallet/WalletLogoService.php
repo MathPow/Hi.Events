@@ -12,7 +12,8 @@ use Throwable;
 
 /**
  * The logo with the organizer's name beside it on two lines, in one image: Wallet writes a name on a
- * single line, which runs into the date when it is long.
+ * single line, which runs into the date when both are long. In Inter, close to the iPhone's own font
+ * (which cannot be used outside Apple's apps).
  */
 class WalletLogoService
 {
@@ -25,13 +26,35 @@ class WalletLogoService
     private const MAX_FONT_SIZE = 16;
     private const MIN_FONT_SIZE = 11;
     private const LINE_HEIGHT = 1.12;
-    private const CAP_HEIGHT = 0.7;
+    private const CAP_HEIGHT = 0.73;
+
+    // Measured on an iPhone: the room from the name to the right edge of the date, and the sizes at
+    // which Inter is as wide as Wallet's texts.
+    private const HEADER_WIDTH = 271;
+    private const HEADER_GAP = 12;
+    private const WALLET_NAME_SIZE = 17.4;
+    private const WALLET_LABEL_SIZE = 11.4;
+    private const WALLET_VALUE_SIZE = 18.0;
+
+    private const WRITABLE = '/^[\p{Latin}\p{Greek}\p{Cyrillic}\p{M}\p{Nd} !-\/:-@\[-`{-~’‘“”«»…·•–—°]+$/u';
 
     public function __construct(
-        private readonly WalletFont      $font,
         private readonly LoggerInterface $logger,
     )
     {
+    }
+
+    /** Whether the name, written by Wallet on one line beside a square logo, would touch the date. */
+    public function touchesDate(string $name, ?string $label, ?string $value): bool
+    {
+        $canvas = new Imagick();
+        $date = max(
+            $this->widest($canvas, [mb_strtoupper((string)$label)], self::WALLET_LABEL_SIZE),
+            $this->widest($canvas, [(string)$value], self::WALLET_VALUE_SIZE),
+        );
+
+        return ($this->widest($canvas, [$name], self::WALLET_NAME_SIZE) + $date) / self::SCALE
+            > self::HEADER_WIDTH - self::HEADER_GAP;
     }
 
     /**
@@ -40,8 +63,8 @@ class WalletLogoService
      */
     public function withName(string $logo, string $name, string $color): ?array
     {
-        $name = $this->font->drawable($name);
-        if ($name === null) {
+        $name = trim((string)preg_replace('/\s+/u', ' ', $name));
+        if (!preg_match(self::WRITABLE, $name)) {
             return null;
         }
 
@@ -117,15 +140,15 @@ class WalletLogoService
         if ($this->widest($canvas, [$line], $size) <= $width) {
             return $line;
         }
-        while ($line !== '' && $this->widest($canvas, [$line . '...'], $size) > $width) {
+        while ($line !== '' && $this->widest($canvas, [$line . '…'], $size) > $width) {
             $line = rtrim(mb_substr($line, 0, -1));
         }
 
-        return $line . '...';
+        return $line . '…';
     }
 
     /** @param string[] $lines */
-    private function widest(Imagick $canvas, array $lines, int $size): float
+    private function widest(Imagick $canvas, array $lines, float $size): float
     {
         return max(array_map(
             fn(string $line) => $canvas->queryFontMetrics($this->text($size), $line, false)['textWidth'],
@@ -133,10 +156,10 @@ class WalletLogoService
         ));
     }
 
-    private function text(int $size, string $color = '#000000'): ImagickDraw
+    private function text(float $size, string $color = '#000000'): ImagickDraw
     {
         $text = new ImagickDraw();
-        $text->setFont($this->font->path());
+        $text->setFont(resource_path('wallet/Inter-Medium.ttf'));
         $text->setFontSize($size * self::SCALE);
         $text->setFillColor(new ImagickPixel($color));
         $text->setTextAntialias(true);

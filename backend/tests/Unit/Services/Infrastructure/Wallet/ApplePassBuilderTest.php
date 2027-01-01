@@ -84,7 +84,7 @@ class ApplePassBuilderTest extends TestCase
     {
         foreach ([
             ['La Classique St-Nic', 'La Classique St-Nic', 150],
-            ['La Clinique Du Coureur', null, 480],
+            ['Willi Filli Illi Trilli', 'Willi Filli Illi Trilli', 150],
             ['Association québécoise des coureurs en sentier', null, 480],
             ['山のランニングクラブ東京都大会', '山のランニングクラ…', 150],
         ] as [$name, $logoText, $logoWidth]) {

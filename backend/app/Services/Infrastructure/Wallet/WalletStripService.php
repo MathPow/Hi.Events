@@ -67,16 +67,19 @@ class WalletStripService
 
     private const LINE_HEIGHT = 1.04;
 
+    private const FATFRANK_TEXT = '/^[ !-$&-?A-Z\[\]_a-z|À-ÂÄ-ÏÑ-ÖØ-Ýßà-âä-ïñ-öø-ýÿŒœŸ–—]+$/u';
+
+    private const REPLACED = ['’' => "'", '‘' => "'", '“' => '"', '”' => '"', '«' => '"', '»' => '"', '…' => '...', '·' => '-', '•' => '-'];
+
     public function __construct(
         private readonly WalletImageService $images,
-        private readonly WalletFont $font,
         private readonly LoggerInterface $logger,
     ) {}
 
     /** @return array<int, string>|null scale => PNG */
     public function render(WalletEventDTO $event): ?array
     {
-        $title = $this->font->drawable($event->title);
+        $title = $this->drawable($event->title);
         if ($title === null) {
             return null;
         }
@@ -109,13 +112,21 @@ class WalletStripService
     /** Whether the band carries the place too, or the pass has to show it in a field. */
     public function showsPlace(WalletEventDTO $event): bool
     {
-        return $event->placeLine !== null && $this->font->drawable($event->placeLine) !== null;
+        return $event->placeLine !== null && $this->drawable($event->placeLine) !== null;
+    }
+
+    private function drawable(string $title): ?string
+    {
+        $title = preg_replace('/[\p{Extended_Pictographic}\x{FE0F}\x{200D}\x{1F3FB}-\x{1F3FF}]/u', '', $title) ?? '';
+        $title = strtr(trim(preg_replace('/\s+/u', ' ', $title) ?? ''), self::REPLACED);
+
+        return preg_match(self::FATFRANK_TEXT, $title) === 1 ? $title : null;
     }
 
     private function draw(WalletEventDTO $event, string $title): Imagick
     {
         $canvas = $this->layer($event->backgroundColor);
-        $text = $this->layout($canvas, $title, $this->showsPlace($event) ? $this->font->drawable($event->placeLine) : null);
+        $text = $this->layout($canvas, $title, $this->showsPlace($event) ? $this->drawable($event->placeLine) : null);
 
         $cover = $this->images->cover($event->cover, $this->px(self::WIDTH), $this->px(self::HEIGHT));
         if ($cover !== null) {
@@ -301,7 +312,7 @@ class WalletStripService
     private function font(int $size, string $color = '#000000'): ImagickDraw
     {
         $text = new ImagickDraw;
-        $text->setFont($this->font->path());
+        $text->setFont(resource_path('wallet/fatfrank.otf'));
         $text->setFontSize($this->px($size));
         $text->setFillColor(new ImagickPixel($color));
         $text->setTextAntialias(true);
