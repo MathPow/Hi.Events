@@ -36,7 +36,6 @@ trait WalletTestData
                 startDate: '2030-10-26T08:00:00-04:00',
                 endDate: '2030-10-26T16:00:00-04:00',
                 shortDate: 'Sam. 26 oct.',
-                dayAndMonth: '26 oct.',
                 timeLine: '08:00',
                 dateLine: 'Samedi 26 octobre 2030 · 08:00 → 16:00',
                 timezoneLine: 'Heure de l’Est (HAE)',

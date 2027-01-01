@@ -80,18 +80,20 @@ class ApplePassBuilderTest extends TestCase
         $this->assertSame('山のレース', $pass['eventTicket']['primaryFields'][0]['value']);
     }
 
-    public function testALongOrganizerNameKeepsClearOfTheDate(): void
+    public function testALongOrganizerNameIsDrawnInTheLogo(): void
     {
         foreach ([
-            ['La Classique St-Nic', 'La Classique St-Nic', 'Sam. 26 oct.'],
-            ['La Clinique Du Coureur', 'La Clinique Du Coureur', '26 oct.'],
-            ['Association des coureurs de Québec', 'Association des coureurs…', '26 oct.'],
-        ] as [$name, $shown, $date]) {
-            $pass = app(ApplePassBuilder::class)->passJson($order = $this->walletOrder(organizer: $name), $order->tickets[0], true, true);
+            ['La Classique St-Nic', 'La Classique St-Nic', 150],
+            ['La Clinique Du Coureur', null, 480],
+            ['Association québécoise des coureurs en sentier', null, 480],
+            ['山のランニングクラブ東京都大会', '山のランニングクラ…', 150],
+        ] as [$name, $logoText, $logoWidth]) {
+            $files = $this->unzip(app(ApplePassBuilder::class)->build($this->walletOrder(organizer: $name))->content);
+            $pass = json_decode($files['pass.json'], true);
 
-            $this->assertSame($date, $pass['storeCard']['headerFields'][0]['label']);
-            $this->assertLessThanOrEqual(24, mb_strwidth($pass['logoText']));
-            $this->assertStringStartsWith(mb_substr($shown, 0, 20), $pass['logoText']);
+            $this->assertSame($logoText, $pass['logoText'] ?? null);
+            $this->assertSame([$logoWidth, 150], array_slice(getimagesizefromstring($files['logo@3x.png']), 0, 2));
+            $this->assertSame('Sam. 26 oct.', $pass['storeCard']['headerFields'][0]['label']);
         }
     }
 
