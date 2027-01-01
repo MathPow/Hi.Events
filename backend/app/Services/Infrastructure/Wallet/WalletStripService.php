@@ -27,7 +27,8 @@ class WalletStripService
 
     private const PADDING = 16;
 
-    private const CORNER = 20;
+    /** The corners of the card itself. */
+    private const CORNER = 12;
 
     private const TEXT_BOTTOM = 127;
 
@@ -41,6 +42,8 @@ class WalletStripService
 
     /** The text keeps to the left, where the accent color is; the photo clears on the right. */
     private const TEXT_WIDTH = 236;
+
+    private const VEIL_FADE = 60;
 
     private const LINE_HEIGHT = 1.04;
 
@@ -122,14 +125,15 @@ class WalletStripService
         return $canvas;
     }
 
-    /** The accent color from the left, strong behind the text, gone at the right edge of the photo. */
+    /** A tint of the accent color from the left, enough to read the text, gone soon after it: the photo stays visible. */
     private function addVeil(Imagick $canvas, string $accent, float $textRight): void
     {
         [$r, $g, $b] = sscanf($accent, '#%02x%02x%02x');
         $color = fn (float $opacity) => "rgba($r,$g,$b,$opacity)";
         $end = $this->px($textRight);
+        $clear = min($this->px(self::WIDTH), $end + $this->px(self::VEIL_FADE));
 
-        foreach ([[0, $end, 1, 0.72], [$end, $this->px(self::WIDTH), 0.72, 0]] as [$from, $to, $left, $right]) {
+        foreach ([[0, $end, 0.86, 0.4], [$end, $clear, 0.4, 0]] as [$from, $to, $left, $right]) {
             // Drawn from top to bottom, then turned: the first color ends up on the left.
             $veil = new Imagick;
             $veil->newPseudoImage($this->px(self::HEIGHT), $to - $from, 'gradient:'.$color($left).'-'.$color($right));
