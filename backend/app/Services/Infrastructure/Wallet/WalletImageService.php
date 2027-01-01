@@ -66,7 +66,7 @@ class WalletImageService
         return $canvas->getImageBlob();
     }
 
-    /** Between a circle and a square, with a slight waver; drawn four times larger for smooth edges. */
+    /** Between a circle and a square, with an uneven edge like paper cut by hand; drawn four times larger for smooth edges. */
     private function roughCircleMask(int $size): Imagick
     {
         $large = $size * 4;
@@ -74,7 +74,9 @@ class WalletImageService
         for ($degrees = 0; $degrees < 360; $degrees += 2) {
             $angle = deg2rad($degrees);
             $squareness = (abs(cos($angle)) ** 2.35 + abs(sin($angle)) ** 2.35) ** (-1 / 2.35);
-            $radius = $large * 0.485 * $squareness * (1 + 0.012 * sin(3 * $angle + 1) + 0.01 * sin(5 * $angle + 2));
+            $waver = 0.012 * sin(3 * $angle + 1) + 0.01 * sin(5 * $angle + 2)
+                + 0.007 * sin(8 * $angle + 0.6) + 0.004 * sin(13 * $angle + 2.4) + 0.002 * sin(23 * $angle);
+            $radius = $large * 0.48 * $squareness * (1 + $waver);
             $points[] = ['x' => $large / 2 + $radius * cos($angle), 'y' => $large / 2 + $radius * sin($angle)];
         }
 
