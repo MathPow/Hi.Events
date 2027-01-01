@@ -9,6 +9,7 @@ use HiEvents\Helper\Url;
 use Illuminate\Config\Repository;
 use Illuminate\Filesystem\FilesystemManager;
 use Imagick;
+use ImagickDraw;
 use ImagickPixel;
 use Psr\Log\LoggerInterface;
 use Throwable;
@@ -46,6 +47,46 @@ class WalletImageService
     public function contain(?ImageDomainObject $image, int $width, int $height): ?string
     {
         return $this->render($image, fn(Imagick $imagick) => $imagick->thumbnailImage($width, $height, true), 'png32');
+    }
+
+    /** A squarish logo in a rounded shape cut by hand, like on the organizer's page. */
+    public function roughCircle(?ImageDomainObject $image, int $size): ?string
+    {
+        $logo = $this->cover($image, $size, $size);
+        if ($logo === null) {
+            return null;
+        }
+
+        $canvas = new Imagick();
+        $canvas->readImageBlob($logo);
+        $canvas->setImageAlphaChannel(Imagick::ALPHACHANNEL_SET);
+        $canvas->compositeImage($this->roughCircleMask($size), Imagick::COMPOSITE_DSTIN, 0, 0);
+        $canvas->setImageFormat('png32');
+
+        return $canvas->getImageBlob();
+    }
+
+    /** Between a circle and a square, with a slight waver; drawn four times larger for smooth edges. */
+    private function roughCircleMask(int $size): Imagick
+    {
+        $large = $size * 4;
+        $points = [];
+        for ($degrees = 0; $degrees < 360; $degrees += 2) {
+            $angle = deg2rad($degrees);
+            $squareness = (abs(cos($angle)) ** 2.35 + abs(sin($angle)) ** 2.35) ** (-1 / 2.35);
+            $radius = $large * 0.485 * $squareness * (1 + 0.012 * sin(3 * $angle + 1) + 0.01 * sin(5 * $angle + 2));
+            $points[] = ['x' => $large / 2 + $radius * cos($angle), 'y' => $large / 2 + $radius * sin($angle)];
+        }
+
+        $shape = new ImagickDraw();
+        $shape->setFillColor(new ImagickPixel('#ffffff'));
+        $shape->polygon($points);
+        $mask = new Imagick();
+        $mask->newImage($large, $large, new ImagickPixel('transparent'), 'png32');
+        $mask->drawImage($shape);
+        $mask->resizeImage($size, $size, Imagick::FILTER_LANCZOS, 1);
+
+        return $mask;
     }
 
     /** Width / height, to know whether the organizer's name fits beside the logo. */

@@ -25,6 +25,9 @@ class ApplePassBuilder
 
     private const LOGO_TEXT_MAX_RATIO = 1.6;
 
+    // Close enough to a square to be cut in a circle without losing any of the logo.
+    private const ROUND_LOGO_RATIOS = [0.8, 1.25];
+
     // The card of the platform's tickets: cream, brown text; the photo and the accent color are in the strip.
     private const CARD = '#fffcf8';
     private const CARD_TEXT = '#352924';
@@ -45,9 +48,9 @@ class ApplePassBuilder
     {
         $credentials = $this->config->appleSigningCredentials();
         $strip = $this->strips->render($order->event);
-        $images = $this->images($order->event, $strip);
         $baseName = Str::slug($order->event->title) ?: 'billets';
         $ratio = $order->event->logo ? $this->images->aspectRatio($order->event->logo) : null;
+        $images = $this->images($order->event, $strip, $ratio);
         // The organizer's name beside the logo when it fits (no logo, or a squarish one).
         $withLogoText = $order->event->logo === null || ($ratio !== null && $ratio <= self::LOGO_TEXT_MAX_RATIO);
 
@@ -128,17 +131,21 @@ class ApplePassBuilder
      * @param array<int, string>|null $strip
      * @return array<string, string> file name => PNG
      */
-    private function images(WalletEventDTO $event, ?array $strip): array
+    private function images(WalletEventDTO $event, ?array $strip, ?float $logoRatio): array
     {
+        [$narrowest, $widest] = self::ROUND_LOGO_RATIOS;
+        $isRound = $logoRatio !== null && $logoRatio >= $narrowest && $logoRatio <= $widest;
         $images = [];
         foreach ([1 => 'icon.png', 2 => 'icon@2x.png', 3 => 'icon@3x.png'] as $scale => $name) {
             $images[$name] = $this->images->platformIcon(29 * $scale);
         }
 
         foreach ([1 => 'logo.png', 2 => 'logo@2x.png', 3 => 'logo@3x.png'] as $scale => $name) {
-            $logo = $event->logo
-                ? $this->images->contain($event->logo, 160 * $scale, 50 * $scale)
-                : $this->images->platformIcon(50 * $scale);
+            $logo = match (true) {
+                $event->logo === null => $this->images->platformIcon(50 * $scale),
+                $isRound => $this->images->roughCircle($event->logo, 50 * $scale),
+                default => $this->images->contain($event->logo, 160 * $scale, 50 * $scale),
+            };
             if ($logo !== null) {
                 $images[$name] = $logo;
             }
