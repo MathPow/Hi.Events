@@ -23,8 +23,6 @@ class WalletEventDTO extends BaseDataObject
         public readonly ?string            $endDate,
         /** « Sam. 27 févr. », without the year: the top of the pass has little room. */
         public readonly ?string            $shortDate,
-        /** « 27 févr. », when the organizer's name needs the room. */
-        public readonly ?string            $dayAndMonth,
         public readonly ?string            $timeLine,
         public readonly ?string            $dateLine,
         public readonly ?string            $timezoneLine,

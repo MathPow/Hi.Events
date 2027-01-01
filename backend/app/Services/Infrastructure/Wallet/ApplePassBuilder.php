@@ -31,10 +31,9 @@ class ApplePassBuilder
     // Close enough to a square to be cut in a circle without losing any of the logo.
     private const ROUND_LOGO_RATIOS = [0.8, 1.25];
 
-    // A longer name would run into the date, which Wallet does not prevent: past the first length the
-    // day of the week gives its room, past the second the name is cut.
-    private const NAME_LENGTH_BESIDE_WEEKDAY = 20;
-    private const NAME_LENGTH_MAX = 24;
+    // A longer name would run into the date, which Wallet does not prevent: it is drawn on two lines
+    // in the logo, or cut when our font cannot write it.
+    private const LOGO_TEXT_MAX_LENGTH = 20;
 
     // The card of the platform's tickets: cream, brown text; the photo and the accent color are in the strip.
     private const CARD = '#fffcf8';
@@ -45,6 +44,7 @@ class ApplePassBuilder
         private readonly WalletConfig       $config,
         private readonly WalletImageService $images,
         private readonly WalletStripService $strips,
+        private readonly WalletLogoService  $logos,
     )
     {
     }
@@ -58,9 +58,14 @@ class ApplePassBuilder
         $strip = $this->strips->render($order->event);
         $baseName = Str::slug($order->event->title) ?: 'billets';
         $ratio = $order->event->logo ? $this->images->aspectRatio($order->event->logo) : null;
-        $images = $this->images($order->event, $strip, $ratio);
         // The organizer's name beside the logo when it fits (no logo, or a squarish one).
         $withLogoText = $order->event->logo === null || ($ratio !== null && $ratio <= self::LOGO_TEXT_MAX_RATIO);
+        $images = $this->images($order->event, $strip, $ratio);
+        $named = $withLogoText ? $this->logoWithLongName($order->event, $images, $strip !== null) : null;
+        if ($named !== null) {
+            $images = [...$images, ...$named];
+            $withLogoText = false;
+        }
 
         $passes = array_map(
             fn(WalletTicketDTO $ticket) => $this->pass($order, $ticket, $withLogoText, $strip !== null, $images, $credentials),
@@ -89,7 +94,6 @@ class ApplePassBuilder
     {
         $event = $order->event;
         $webServiceUrl = $this->config->appleWebServiceUrl();
-        $hasLongName = $withLogoText && mb_strwidth($event->organizerName) > self::NAME_LENGTH_BESIDE_WEEKDAY;
 
         return array_filter([
             'formatVersion' => 1,
@@ -101,7 +105,7 @@ class ApplePassBuilder
             'serialNumber' => $ticket->publicId,
             'organizationName' => $event->organizerName,
             'description' => __('Ticket for :event', ['event' => $event->title]),
-            'logoText' => $withLogoText ? mb_strimwidth($event->organizerName, 0, self::NAME_LENGTH_MAX, '…') : null,
+            'logoText' => $withLogoText ? mb_strimwidth($event->organizerName, 0, self::LOGO_TEXT_MAX_LENGTH, '…') : null,
             'backgroundColor' => $this->rgb($withStrip ? self::CARD : $event->backgroundColor),
             'foregroundColor' => $this->rgb($withStrip ? self::CARD_TEXT : $event->foregroundColor),
             'labelColor' => $this->rgb($withStrip ? self::CARD_LABEL : $event->labelColor),
@@ -114,7 +118,7 @@ class ApplePassBuilder
             ]],
             $withStrip ? 'storeCard' : 'eventTicket' => array_filter([
                 'headerFields' => $this->fields([
-                    ['key' => 'date', 'label' => ($hasLongName ? $event->dayAndMonth : $event->shortDate) ?? __('Date'), 'value' => $event->timeLine],
+                    ['key' => 'date', 'label' => $event->shortDate ?? __('Date'), 'value' => $event->timeLine],
                 ]),
                 'primaryFields' => $withStrip ? [] : $this->fields([
                     ['key' => 'event', 'label' => __('Event'), 'value' => $event->title],
@@ -138,6 +142,24 @@ class ApplePassBuilder
                 ]),
             ]),
         ], fn($value) => $value !== null);
+    }
+
+    /**
+     * @param array<string, string> $images
+     * @return array<string, string>|null the logo with the name in it; null when the name fits beside it
+     */
+    private function logoWithLongName(WalletEventDTO $event, array $images, bool $withStrip): ?array
+    {
+        if (mb_strwidth($event->organizerName) <= self::LOGO_TEXT_MAX_LENGTH) {
+            return null;
+        }
+
+        $square = $event->logo !== null ? $this->images->roughCircle($event->logo, 150) : $images['logo@3x.png'] ?? null;
+        $logos = $square !== null
+            ? $this->logos->withName($square, $event->organizerName, $withStrip ? self::CARD_TEXT : $event->foregroundColor)
+            : null;
+
+        return $logos === null ? null : ['logo.png' => $logos[1], 'logo@2x.png' => $logos[2], 'logo@3x.png' => $logos[3]];
     }
 
     /**

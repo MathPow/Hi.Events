@@ -190,7 +190,6 @@ class WalletPassDataService
             startDate: $start?->toIso8601String(),
             endDate: $end?->toIso8601String(),
             shortDate: $start ? $this->capitalize($start->isoFormat('ddd') . ' ' . $this->withoutYear($start)) : null,
-            dayAndMonth: $start ? $this->withoutYear($start) : null,
             timeLine: $start?->isoFormat('LT'),
             dateLine: $branding->dateLine,
             timezoneLine: $branding->timezoneLine,
