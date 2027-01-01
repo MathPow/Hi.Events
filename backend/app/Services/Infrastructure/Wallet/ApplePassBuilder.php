@@ -21,7 +21,7 @@ use ZipArchive;
 class ApplePassBuilder
 {
     /** To raise when the look of the pass changes: the passes already in wallets then take the new one. */
-    public const DESIGN_VERSION = 1;
+    public const DESIGN_VERSION = 2;
 
     public const MIME_PASS = 'application/vnd.apple.pkpass';
     public const MIME_BUNDLE = 'application/vnd.apple.pkpasses';
@@ -31,8 +31,7 @@ class ApplePassBuilder
     // Close enough to a square to be cut in a circle without losing any of the logo.
     private const ROUND_LOGO_RATIOS = [0.8, 1.25];
 
-    // A longer name would run into the date, which Wallet does not prevent: it is drawn on two lines
-    // in the logo, or cut when our font cannot write it.
+    // When the name cannot be drawn on two lines, cut before it runs into the date.
     private const LOGO_TEXT_MAX_LENGTH = 20;
 
     // The card of the platform's tickets: cream, brown text; the photo and the accent color are in the strip.
@@ -105,7 +104,7 @@ class ApplePassBuilder
             'serialNumber' => $ticket->publicId,
             'organizationName' => $event->organizerName,
             'description' => __('Ticket for :event', ['event' => $event->title]),
-            'logoText' => $withLogoText ? mb_strimwidth($event->organizerName, 0, self::LOGO_TEXT_MAX_LENGTH, '…') : null,
+            'logoText' => $withLogoText ? $this->logoText($event) : null,
             'backgroundColor' => $this->rgb($withStrip ? self::CARD : $event->backgroundColor),
             'foregroundColor' => $this->rgb($withStrip ? self::CARD_TEXT : $event->foregroundColor),
             'labelColor' => $this->rgb($withStrip ? self::CARD_LABEL : $event->labelColor),
@@ -144,13 +143,20 @@ class ApplePassBuilder
         ], fn($value) => $value !== null);
     }
 
+    private function logoText(WalletEventDTO $event): string
+    {
+        return $this->logos->touchesDate($event->organizerName, $event->shortDate, $event->timeLine)
+            ? mb_strimwidth($event->organizerName, 0, self::LOGO_TEXT_MAX_LENGTH, '…')
+            : $event->organizerName;
+    }
+
     /**
      * @param array<string, string> $images
-     * @return array<string, string>|null the logo with the name in it; null when the name fits beside it
+     * @return array<string, string>|null the logo with the name in it; null when Wallet can write it beside
      */
     private function logoWithLongName(WalletEventDTO $event, array $images, bool $withStrip): ?array
     {
-        if (mb_strwidth($event->organizerName) <= self::LOGO_TEXT_MAX_LENGTH) {
+        if (!$this->logos->touchesDate($event->organizerName, $event->shortDate, $event->timeLine)) {
             return null;
         }
 
