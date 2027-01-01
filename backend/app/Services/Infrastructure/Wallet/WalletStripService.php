@@ -30,7 +30,23 @@ class WalletStripService
     /** The corners of the card itself. */
     private const CORNER = 12;
 
-    private const TEXT_BOTTOM = 127;
+    /** How far the crest under the photo rises, at its summit. */
+    private const CREST_HEIGHT = 26;
+
+    /**
+     * The crest between two sections of dehorsqc.com (section-creme-tuile.svg), from its summit (0) to its
+     * hollows (91), at even steps; the summit comes on the right, clear of the title.
+     */
+    private const CREST = [
+        53, 52, 53, 55, 57, 57, 57, 57, 57, 56, 56, 59, 63, 67, 70, 72, 74, 75,
+        76, 78, 85, 90, 91, 90, 90, 89, 88, 87, 87, 86, 86, 88, 89, 86, 81, 78,
+        77, 76, 75, 75, 74, 74, 74, 75, 78, 81, 81, 82, 82, 81, 80, 79, 77, 73,
+        69, 67, 65, 63, 60, 57, 53, 50, 46, 42, 39, 36, 33, 28, 23, 19, 17, 16,
+        14, 11, 9, 7, 6, 5, 4, 2, 0, 0, 2, 2, 3, 5, 6, 6, 7, 9,
+        11, 14, 18, 24, 30, 36, 40, 43, 46, 46, 45, 44, 46, 48, 51, 52, 53,
+    ];
+
+    private const TEXT_BOTTOM = 117;
 
     private const MAX_FONT_SIZE = 34;
 
@@ -192,16 +208,17 @@ class WalletStripService
         ));
     }
 
-    /** Rounded corners at the top, and a bottom edge that wavers, like paper cut by hand. */
+    /** Rounded corners at the top, and the crest of the site's sections at the bottom. */
     private function cutEdges(Imagick $canvas): void
     {
         $points = $this->corner(self::CORNER, 180);
-        array_unshift($points, ['x' => 0, 'y' => $this->px(self::HEIGHT - 5)]);
+        array_unshift($points, ['x' => 0, 'y' => $this->px(self::HEIGHT - self::CREST_HEIGHT)]);
         array_push($points, ...$this->corner(self::WIDTH - self::CORNER, 270));
-        for ($x = self::WIDTH; $x >= 0; $x -= 1.5) {
+        $last = count(self::CREST) - 1;
+        for ($i = $last; $i >= 0; $i--) {
             $points[] = [
-                'x' => $x * self::SCALE,
-                'y' => (self::HEIGHT - 5 + 2.2 * sin($x / 21) + 1.3 * sin($x / 8)) * self::SCALE,
+                'x' => $this->px(self::WIDTH) * $i / $last,
+                'y' => self::SCALE * (self::HEIGHT - 1 - self::CREST_HEIGHT * (1 - self::CREST[$i] / 91)),
             ];
         }
 
