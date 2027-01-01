@@ -13,7 +13,7 @@ use Throwable;
 
 /**
  * The band of the Apple pass: the event's photo over the full width, its bottom edge cut by hand, and the
- * title in FatFrank on a veil of the accent color. Without a cover, mountain ridges of the event's own.
+ * title and the place in FatFrank on a veil of the accent color. Without a cover, mountain ridges of the event's own.
  * Null when the title cannot be written in FatFrank: the pass then keeps Wallet's own layout.
  */
 class WalletStripService
@@ -49,7 +49,12 @@ class WalletStripService
         11, 14, 18, 24, 30, 36, 40, 43, 46, 46, 45, 44, 46, 48, 51, 52, 53,
     ];
 
-    private const TEXT_BOTTOM = 106;
+    /** Well above the crest: the text never touches it. */
+    private const TEXT_BOTTOM = 101;
+
+    private const PLACE_FONT_SIZE = 14;
+
+    private const PLACE_GAP = 11;
 
     private const MAX_FONT_SIZE = 34;
 
@@ -104,6 +109,12 @@ class WalletStripService
         }
     }
 
+    /** Whether the band carries the place too, or the pass has to show it in a field. */
+    public function showsPlace(WalletEventDTO $event): bool
+    {
+        return $event->placeLine !== null && $this->drawable($event->placeLine) !== null;
+    }
+
     private function drawable(string $title): ?string
     {
         $title = preg_replace('/[\p{Extended_Pictographic}\x{FE0F}\x{200D}\x{1F3FB}-\x{1F3FF}]/u', '', $title) ?? '';
@@ -115,7 +126,7 @@ class WalletStripService
     private function draw(WalletEventDTO $event, string $title): Imagick
     {
         $canvas = $this->layer($event->backgroundColor);
-        $text = $this->layout($canvas, $title);
+        $text = $this->layout($canvas, $title, $this->showsPlace($event) ? $this->drawable($event->placeLine) : null);
 
         $cover = $this->images->cover($event->cover, $this->px(self::WIDTH), $this->px(self::HEIGHT));
         if ($cover !== null) {
@@ -243,11 +254,11 @@ class WalletStripService
     }
 
     /**
-     * The title as large as fits, at the bottom left of the band.
+     * The title as large as fits, standing on the place, at the bottom left of the band.
      *
-     * @return array{lines: string[], size: int, baseline: float, right: float}
+     * @return array{lines: string[], size: int, baseline: float, right: float, place: ?string}
      */
-    private function layout(Imagick $canvas, string $title): array
+    private function layout(Imagick $canvas, string $title, ?string $place): array
     {
         $width = $this->px(self::TEXT_WIDTH);
 
@@ -264,25 +275,37 @@ class WalletStripService
             }
         }
 
-        $first = self::TEXT_BOTTOM - (count($lines) - 1) * $size * self::LINE_HEIGHT;
+        if ($place !== null) {
+            $place = $this->shorten($canvas, $this->font(self::PLACE_FONT_SIZE), [$place], 1, $width)[0];
+        }
 
-        $widest = $this->widest($canvas, $this->font($size), $lines);
+        $last = self::TEXT_BOTTOM - ($place !== null ? self::PLACE_FONT_SIZE * 0.7 + self::PLACE_GAP : 0);
+        $first = $last - (count($lines) - 1) * $size * self::LINE_HEIGHT;
+
+        $widest = max(
+            $this->widest($canvas, $this->font($size), $lines),
+            $place !== null ? $this->widest($canvas, $this->font(self::PLACE_FONT_SIZE), [$place]) : 0,
+        );
 
         return [
             'lines' => $lines,
             'size' => $size,
             'baseline' => $first,
             'right' => self::PADDING + $widest / self::SCALE,
+            'place' => $place,
         ];
     }
 
-    /** @param array{lines: string[], size: int, baseline: float, right: float} $text */
+    /** @param array{lines: string[], size: int, baseline: float, right: float, place: ?string} $text */
     private function write(Imagick $canvas, array $text, string $color): void
     {
         $left = $this->px(self::PADDING);
         foreach ($text['lines'] as $index => $line) {
             $baseline = $text['baseline'] + $index * $text['size'] * self::LINE_HEIGHT;
             $canvas->annotateImage($this->font($text['size'], $color), $left, $this->px($baseline), 0, $line);
+        }
+        if ($text['place'] !== null) {
+            $canvas->annotateImage($this->font(self::PLACE_FONT_SIZE, $color), $left, $this->px(self::TEXT_BOTTOM), 0, $text['place']);
         }
     }
 

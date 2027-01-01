@@ -25,6 +25,7 @@ class GoogleWalletService
     private const TOKEN_URL = 'https://oauth2.googleapis.com/token';
     private const API_URL = 'https://walletobjects.googleapis.com/walletobjects/v1';
     private const SAVE_URL = 'https://pay.google.com/gp/v/save/';
+    private const NOTIFY_ON_UPDATE = 'NOTIFY_ON_UPDATE';
     private const SCOPE = 'https://www.googleapis.com/auth/wallet_object.issuer';
 
     public function __construct(
@@ -65,6 +66,25 @@ class GoogleWalletService
             ], $account->privateKey);
     }
 
+    /**
+     * Brings a ticket already saved up to date, and tells its holder when Google thinks it matters
+     * (a new date, a new place). The event is written only when asked: its tickets share it.
+     *
+     * @throws WalletPassFailedException
+     */
+    public function refresh(WalletOrderDTO $order, bool $withEvent): void
+    {
+        $token = $this->accessToken($this->config->googleServiceAccount());
+        $class = $this->eventClass($order);
+        if ($withEvent) {
+            $this->upsert('eventTicketClass', [...$class, 'notifyPreference' => self::NOTIFY_ON_UPDATE], $token);
+        }
+
+        foreach ($order->tickets as $ticket) {
+            $this->upsert('eventTicketObject', $this->ticketObject($order, $ticket, $class['id']), $token);
+        }
+    }
+
     public function eventClass(WalletOrderDTO $order): array
     {
         $event = $order->event;
@@ -99,7 +119,7 @@ class GoogleWalletService
         return array_filter([
             'id' => $this->resourceId('ticket-' . $ticket->attendeeId),
             'classId' => $classId,
-            'state' => 'ACTIVE',
+            'state' => $ticket->isVoided ? 'INACTIVE' : 'ACTIVE',
             'ticketHolderName' => $ticket->holderName ?: null,
             'ticketNumber' => $ticket->publicId,
             'ticketType' => $ticket->ticketName ? $this->localized($ticket->ticketName, $order->locale) : null,

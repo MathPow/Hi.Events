@@ -45,6 +45,23 @@ class WalletConfig
     }
 
     /**
+     * Where iPhones ask for the pass again when it changes. Wallet refuses a pass whose address is not
+     * https: without one, the pass is simply not updated.
+     */
+    public function appleWebServiceUrl(): ?string
+    {
+        $url = $this->frontendUrl();
+
+        return str_starts_with($url, 'https://') ? $url . '/api/public/wallet/apple' : null;
+    }
+
+    /** Known only to the pass and to us: the iPhone sends it back with each request about this pass. */
+    public function appleAuthenticationToken(string $serialNumber): string
+    {
+        return hash_hmac('sha256', 'apple-wallet-pass:' . $serialNumber, (string)$this->config->get('app.key'));
+    }
+
+    /**
      * The certificate of the pass type: a .p12 or a PEM (certificate + key), in base64 or as is.
      *
      * @throws WalletPassFailedException

@@ -40,6 +40,22 @@ class GoogleWalletServiceTest extends TestCase
         app()->setLocale('fr');
     }
 
+    public function testASavedTicketIsBroughtUpToDateAndItsHolderIsTold(): void
+    {
+        Http::fake([
+            'oauth2.googleapis.com/token' => Http::response(['access_token' => 'token-1', 'expires_in' => 3600]),
+            self::API . '/*' => Http::response(['id' => 'ok']),
+        ]);
+
+        app(GoogleWalletService::class)->refresh($this->walletOrder(), withEvent: true);
+        app(GoogleWalletService::class)->refresh($this->walletOrder(), withEvent: false);
+
+        $classes = Http::recorded(fn(Request $request) => str_contains($request->url(), '/eventTicketClass'));
+        $this->assertCount(1, $classes);
+        $this->assertSame('NOTIFY_ON_UPDATE', $classes->first()[0]['notifyPreference']);
+        $this->assertCount(2, Http::recorded(fn(Request $request) => str_contains($request->url(), '/eventTicketObject')));
+    }
+
     public function testWritesTheEventAndTheTicketsThenSignsTheLink(): void
     {
         Http::fake([

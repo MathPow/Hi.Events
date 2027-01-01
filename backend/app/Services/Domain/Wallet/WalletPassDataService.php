@@ -19,6 +19,7 @@ use HiEvents\DomainObjects\OrganizerSettingDomainObject;
 use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\Status\AttendeeStatus;
 use HiEvents\DomainObjects\Status\OrderStatus;
+use HiEvents\DomainObjects\WalletPassDomainObject;
 use HiEvents\Exceptions\ResourceNotFoundException;
 use HiEvents\Exceptions\WalletPassUnavailableException;
 use HiEvents\Repository\Eloquent\Value\Relationship;
@@ -83,6 +84,50 @@ class WalletPassDataService
     }
 
     /**
+     * The passes already in a wallet, as they should look now. A ticket cancelled, or transferred to
+     * someone else (it then has a new number), comes back voided, without the new holder's name.
+     *
+     * @param Collection<int, WalletPassDomainObject> $passes
+     * @return array<int, WalletOrderDTO> pass id => its ticket; a pass whose order or event is gone is left out
+     */
+    public function forPasses(Collection $passes): array
+    {
+        $orders = $this->orders()
+            ->findWhereIn('id', $passes->map(fn(WalletPassDomainObject $pass) => $pass->getOrderId())->unique()->values()->all())
+            ->keyBy(fn(OrderDomainObject $order) => $order->getId());
+
+        $tickets = [];
+        foreach ($passes as $pass) {
+            $order = $orders->get($pass->getOrderId());
+            $attendee = $order?->getAttendees()?->first(
+                fn(AttendeeDomainObject $attendee) => $attendee->getId() === $pass->getAttendeeId(),
+            );
+            if ($attendee === null || $order->getEvent() === null) {
+                continue;
+            }
+
+            $locale = $order->getLocale() ?: app()->getLocale();
+            $isTransferred = $attendee->getPublicId() !== $pass->getSerialNumber();
+            $tickets[$pass->getId()] = $this->withLocale($locale, fn() => new WalletOrderDTO(
+                orderPublicId: $order->getPublicId(),
+                locale: $locale,
+                event: $this->event($order->getEvent()),
+                tickets: [new WalletTicketDTO(
+                    attendeeId: $attendee->getId(),
+                    publicId: $pass->getSerialNumber(),
+                    holderName: $isTransferred ? '' : $this->holderName($attendee),
+                    ticketName: $attendee->getProduct()?->getTitle(),
+                    isVoided: $isTransferred
+                        || $attendee->getStatus() !== AttendeeStatus::ACTIVE->name
+                        || $order->getStatus() !== OrderStatus::COMPLETED->name,
+                )],
+            ));
+        }
+
+        return $tickets;
+    }
+
+    /**
      * @throws ResourceNotFoundException
      * @throws WalletPassUnavailableException
      */
@@ -114,10 +159,15 @@ class WalletPassDataService
             tickets: $attendees->map(fn(AttendeeDomainObject $attendee) => new WalletTicketDTO(
                 attendeeId: $attendee->getId(),
                 publicId: $attendee->getPublicId(),
-                holderName: trim($attendee->getFirstName() . ' ' . $attendee->getLastName()),
+                holderName: $this->holderName($attendee),
                 ticketName: $attendee->getProduct()?->getTitle(),
             ))->all(),
         ));
+    }
+
+    private function holderName(AttendeeDomainObject $attendee): string
+    {
+        return trim($attendee->getFirstName() . ' ' . $attendee->getLastName());
     }
 
     private function event(EventDomainObject $event): WalletEventDTO
@@ -139,8 +189,7 @@ class WalletPassDataService
             labelColor: $this->mix($branding->accentTextColor, $branding->accentColor, 0.72),
             startDate: $start?->toIso8601String(),
             endDate: $end?->toIso8601String(),
-            shortDate: $start ? $this->capitalize($start->isoFormat('ll')) : null,
-            weekday: $start ? $this->capitalize($start->isoFormat('dddd')) : null,
+            shortDate: $start ? $this->capitalize($start->isoFormat('ddd') . ' ' . $this->withoutYear($start)) : null,
             timeLine: $start?->isoFormat('LT'),
             dateLine: $branding->dateLine,
             timezoneLine: $branding->timezoneLine,
@@ -194,6 +243,18 @@ class WalletPassDataService
         return vsprintf('#%02x%02x%02x', array_map(
             fn(int $i) => (int)round($a[$i] * $weight + $b[$i] * (1 - $weight)),
             [0, 1, 2],
+        ));
+    }
+
+    /** The day and the month in the order of the language: « 27 févr. », « Feb 27 », « 2月27日 ». */
+    private function withoutYear(Carbon $date): string
+    {
+        $year = $date->format('Y');
+
+        return trim((string)preg_replace(
+            ["/^{$year}[.年]?\\s*/u", "/[,\\s]+(de |năm )?{$year}.*$/u"],
+            '',
+            $date->isoFormat('ll'),
         ));
     }
 

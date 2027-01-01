@@ -21,8 +21,8 @@ class WalletEventDTO extends BaseDataObject
         public readonly string             $labelColor,
         public readonly ?string            $startDate,
         public readonly ?string            $endDate,
+        /** « Sam. 27 févr. », without the year: the top of the pass has little room. */
         public readonly ?string            $shortDate,
-        public readonly ?string            $weekday,
         public readonly ?string            $timeLine,
         public readonly ?string            $dateLine,
         public readonly ?string            $timezoneLine,

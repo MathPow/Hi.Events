@@ -14,6 +14,7 @@ class WalletTicketDTO extends BaseDataObject
         public readonly string  $publicId,
         public readonly string  $holderName,
         public readonly ?string $ticketName,
+        public readonly bool    $isVoided = false,
     )
     {
     }
