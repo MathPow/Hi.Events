@@ -4,7 +4,9 @@ import {useEffect, useState} from "react";
 import {Appearance, loadStripe, Stripe} from "@stripe/stripe-js";
 import {useGetEventPublic} from "../../../../../../queries/useGetEventPublic.ts";
 import {t} from "@lingui/macro";
+import {useLingui} from "@lingui/react";
 import {eventHomepagePath} from "../../../../../../utilites/urlHelper.ts";
+import {mixHexColors, toHexColor} from "../../../../../../utilites/themeUtils.ts";
 import {LoadingMask} from "../../../../../common/LoadingMask";
 import {Elements} from "@stripe/react-stripe-js";
 import StripeCheckoutForm from "../../../../../forms/StripeCheckoutForm";
@@ -20,67 +22,79 @@ interface StripePaymentMethodProps {
 
 /* eslint-disable lingui/no-unlocalized-strings */
 const ENCRE = '#372721';
+const CREME = '#fff7e9';
 const CHAMP = 'rgba(227, 173, 146, 0.3)';
 
-// Le Payment Element aux couleurs de la maquette: champs sur fond sable, libelles gras, coins de 14px.
+// Le Payment Element suit les champs de l'inscription (CheckoutColumns): memes libelles, memes coins,
+// et les teintes de --public-champ, calculees ici car l'iframe de Stripe ne lit pas nos variables CSS.
 // Apple Pay et Google Pay passent par les boutons express de StripeCheckoutForm.
-const stripeAppearance = (accent: string): Appearance => ({
-    theme: 'stripe',
-    variables: {
-        colorPrimary: accent,
-        colorBackground: '#fffcf8',
-        colorText: ENCRE,
-        colorTextSecondary: 'rgba(55, 39, 33, 0.7)',
-        colorTextPlaceholder: 'rgba(55, 39, 33, 0.5)',
-        colorDanger: '#c0392b',
-        fontFamily: 'Allotrope, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-        fontSizeBase: '16px',
-        borderRadius: '14px',
-        spacingUnit: '4px',
-    },
-    rules: {
-        '.Label': {
-            color: ENCRE,
-            fontSize: '15px',
-            fontWeight: '700',
-            marginBottom: '8px',
+const stripeAppearance = (organizerAccent?: string): Appearance => {
+    const accent = toHexColor(organizerAccent);
+    const champ = accent ? mixHexColors(accent, CREME, 0.16) : CHAMP;
+    const champSurvol = accent ? mixHexColors(accent, CREME, 0.26) : 'rgba(227, 173, 146, 0.46)';
+
+    return {
+        theme: 'stripe',
+        variables: {
+            colorPrimary: ENCRE,
+            colorBackground: '#fffcf8',
+            colorText: ENCRE,
+            colorTextSecondary: 'rgba(55, 39, 33, 0.7)',
+            colorTextPlaceholder: 'rgba(55, 39, 33, 0.5)',
+            colorDanger: '#c0392b',
+            fontFamily: 'Allotrope, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+            fontSizeBase: '16px',
+            borderRadius: '14px',
+            spacingUnit: '4px',
         },
-        '.Input': {
-            padding: '16px 18px',
-            border: '1.5px solid transparent',
-            boxShadow: 'none',
-            backgroundColor: CHAMP,
-            fontSize: '17px',
+        rules: {
+            '.Label': {
+                color: ENCRE,
+                fontSize: '15px',
+                fontWeight: '700',
+                marginBottom: '8px',
+            },
+            '.Input': {
+                padding: '16px 18px',
+                border: '1.5px solid transparent',
+                boxShadow: 'none',
+                backgroundColor: champ,
+                fontSize: '17px',
+            },
+            '.Input:hover': {
+                backgroundColor: champSurvol,
+            },
+            '.Input:focus': {
+                borderColor: ENCRE,
+                boxShadow: 'none',
+            },
+            '.Input--invalid': {
+                borderColor: '#c0392b',
+                boxShadow: 'none',
+            },
+            '.AccordionItem': {
+                border: 'none',
+                boxShadow: 'none',
+                backgroundColor: CREME,
+                padding: '18px 22px',
+            },
+            '.Tab': {
+                border: 'none',
+                boxShadow: 'none',
+                backgroundColor: champ,
+            },
+            '.Tab--selected': {
+                color: CREME,
+                backgroundColor: ENCRE,
+            },
         },
-        '.Input:focus': {
-            borderColor: accent,
-            boxShadow: 'none',
-        },
-        '.Input--invalid': {
-            borderColor: '#c0392b',
-            boxShadow: 'none',
-        },
-        '.AccordionItem': {
-            border: 'none',
-            boxShadow: 'none',
-            backgroundColor: '#fff6ed',
-            padding: '18px 22px',
-        },
-        '.Tab': {
-            border: 'none',
-            boxShadow: 'none',
-            backgroundColor: CHAMP,
-        },
-        '.Tab--selected': {
-            color: '#fff6ed',
-            backgroundColor: ENCRE,
-        },
-    },
-});
+    };
+};
 /* eslint-enable lingui/no-unlocalized-strings */
 
 export const StripePaymentMethod = ({enabled, setSubmitHandler, onUnavailableChange}: StripePaymentMethodProps) => {
     const {eventId, orderShortId} = useParams();
+    const {i18n} = useLingui();
     const {
         data: stripeData,
         isFetched: isStripeFetched,
@@ -134,9 +148,6 @@ export const StripePaymentMethod = ({enabled, setSubmitHandler, onUnavailableCha
         return <LoadingMask/>;
     }
 
-    // Toujours le theme clair: la caisse suit la maquette Dehors, seule la couleur principale change.
-    const accent = event?.settings?.homepage_theme_settings?.accent || '#fa7853';
-
     return (
         <>
             {(!stripePromise) && <LoadingMask/>}
@@ -145,7 +156,9 @@ export const StripePaymentMethod = ({enabled, setSubmitHandler, onUnavailableCha
                 <Elements options={{
                     clientSecret: stripeData?.client_secret,
                     loader: 'always',
-                    appearance: stripeAppearance(accent),
+                    // eslint-disable-next-line lingui/no-unlocalized-strings
+                    locale: i18n.locale.startsWith('fr') ? 'fr-CA' : 'en',
+                    appearance: stripeAppearance(event?.settings?.homepage_theme_settings?.accent),
                 }} stripe={stripePromise}>
                     <StripeCheckoutForm setSubmitHandler={setSubmitHandler} />
                 </Elements>
