@@ -25,9 +25,9 @@ const expressCheckoutOptions: ExpressCheckoutOptions = {
         amazonPay: 'never',
         klarna: 'never',
     },
-    buttonType: {applePay: 'buy', googlePay: 'buy'},
+    buttonType: {applePay: 'plain', googlePay: 'plain'},
     buttonTheme: {applePay: 'black', googlePay: 'black'},
-    buttonHeight: 50,
+    buttonHeight: 44,
     layout: {maxColumns: 2, maxRows: 0, overflow: 'never'},
 };
 
