@@ -36,10 +36,6 @@ class WalletStripService
 
     private const MIN_FONT_SIZE = 16;
 
-    private const PLACE_FONT_SIZE = 14;
-
-    private const PLACE_GAP = 9;
-
     /** The text keeps to the left, where the accent color is; the photo clears on the right. */
     private const TEXT_WIDTH = 236;
 
@@ -89,12 +85,6 @@ class WalletStripService
         }
     }
 
-    /** Whether the band carries the place too, or the pass has to show it in a field. */
-    public function showsPlace(WalletEventDTO $event): bool
-    {
-        return $event->placeLine !== null && $this->drawable($event->placeLine) !== null;
-    }
-
     private function drawable(string $title): ?string
     {
         $title = preg_replace('/[\p{Extended_Pictographic}\x{FE0F}\x{200D}\x{1F3FB}-\x{1F3FF}]/u', '', $title) ?? '';
@@ -106,8 +96,7 @@ class WalletStripService
     private function draw(WalletEventDTO $event, string $title): Imagick
     {
         $canvas = $this->layer($event->backgroundColor);
-        $place = $this->showsPlace($event) ? $this->drawable($event->placeLine) : null;
-        $text = $this->layout($canvas, $title, $place);
+        $text = $this->layout($canvas, $title);
 
         $cover = $this->images->cover($event->cover, $this->px(self::WIDTH), $this->px(self::HEIGHT));
         if ($cover !== null) {
@@ -234,11 +223,11 @@ class WalletStripService
     }
 
     /**
-     * The title as large as fits, standing on the place, at the bottom left of the band.
+     * The title as large as fits, at the bottom left of the band.
      *
-     * @return array{lines: string[], size: int, baseline: float, right: float, place: ?string}
+     * @return array{lines: string[], size: int, baseline: float, right: float}
      */
-    private function layout(Imagick $canvas, string $title, ?string $place): array
+    private function layout(Imagick $canvas, string $title): array
     {
         $width = $this->px(self::TEXT_WIDTH);
 
@@ -255,38 +244,25 @@ class WalletStripService
             }
         }
 
-        if ($place !== null) {
-            $place = $this->shorten($canvas, $this->font(self::PLACE_FONT_SIZE), [$place], 1, $width)[0];
-        }
+        $first = self::TEXT_BOTTOM - (count($lines) - 1) * $size * self::LINE_HEIGHT;
 
-        $last = self::TEXT_BOTTOM - ($place !== null ? self::PLACE_FONT_SIZE * 0.7 + self::PLACE_GAP : 0);
-        $first = $last - (count($lines) - 1) * $size * self::LINE_HEIGHT;
-
-        $widest = max(
-            $this->widest($canvas, $this->font($size), $lines),
-            $place !== null ? $this->widest($canvas, $this->font(self::PLACE_FONT_SIZE), [$place]) : 0,
-        );
+        $widest = $this->widest($canvas, $this->font($size), $lines);
 
         return [
             'lines' => $lines,
             'size' => $size,
             'baseline' => $first,
             'right' => self::PADDING + $widest / self::SCALE,
-            'place' => $place,
         ];
     }
 
-    /** @param array{lines: string[], size: int, baseline: float, right: float, place: ?string} $text */
+    /** @param array{lines: string[], size: int, baseline: float, right: float} $text */
     private function write(Imagick $canvas, array $text, string $color): void
     {
         $left = $this->px(self::PADDING);
         foreach ($text['lines'] as $index => $line) {
             $baseline = $text['baseline'] + $index * $text['size'] * self::LINE_HEIGHT;
             $canvas->annotateImage($this->font($text['size'], $color), $left, $this->px($baseline), 0, $line);
-        }
-
-        if ($text['place'] !== null) {
-            $canvas->annotateImage($this->font(self::PLACE_FONT_SIZE, $color), $left, $this->px(self::TEXT_BOTTOM), 0, $text['place']);
         }
     }
 
