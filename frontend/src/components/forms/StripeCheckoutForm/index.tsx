@@ -28,7 +28,7 @@ const expressCheckoutOptions: ExpressCheckoutOptions = {
     buttonType: {applePay: 'buy', googlePay: 'buy'},
     buttonTheme: {applePay: 'black', googlePay: 'black'},
     buttonHeight: 50,
-    layout: {maxColumns: 2, maxRows: 1, overflow: 'auto'},
+    layout: {maxColumns: 2, maxRows: 0, overflow: 'never'},
 };
 
 // Les portefeuilles passent par les boutons express: le formulaire de carte ne les repete pas.
