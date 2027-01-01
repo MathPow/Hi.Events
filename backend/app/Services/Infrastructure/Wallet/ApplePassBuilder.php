@@ -20,6 +20,9 @@ use ZipArchive;
  */
 class ApplePassBuilder
 {
+    /** To raise when the look of the pass changes: the passes already in wallets then take the new one. */
+    public const DESIGN_VERSION = 1;
+
     public const MIME_PASS = 'application/vnd.apple.pkpass';
     public const MIME_BUNDLE = 'application/vnd.apple.pkpasses';
 
@@ -27,6 +30,9 @@ class ApplePassBuilder
 
     // Close enough to a square to be cut in a circle without losing any of the logo.
     private const ROUND_LOGO_RATIOS = [0.8, 1.25];
+
+    // A longer name would run into the date, which Wallet does not prevent.
+    private const LOGO_TEXT_MAX_LENGTH = 20;
 
     // The card of the platform's tickets: cream, brown text; the photo and the accent color are in the strip.
     private const CARD = '#fffcf8';
@@ -52,7 +58,8 @@ class ApplePassBuilder
         $ratio = $order->event->logo ? $this->images->aspectRatio($order->event->logo) : null;
         $images = $this->images($order->event, $strip, $ratio);
         // The organizer's name beside the logo when it fits (no logo, or a squarish one).
-        $withLogoText = $order->event->logo === null || ($ratio !== null && $ratio <= self::LOGO_TEXT_MAX_RATIO);
+        $withLogoText = mb_strwidth($order->event->organizerName) <= self::LOGO_TEXT_MAX_LENGTH
+            && ($order->event->logo === null || ($ratio !== null && $ratio <= self::LOGO_TEXT_MAX_RATIO));
 
         $passes = array_map(
             fn(WalletTicketDTO $ticket) => $this->pass($order, $ticket, $withLogoText, $strip !== null, $images, $credentials),
@@ -73,15 +80,20 @@ class ApplePassBuilder
 
     /**
      * pass.json: the front shows the event, the date, the place, the attendee and the QR code.
+     * A store card puts all its fields on a single row: only the attendee and the ticket go there.
      * With a strip, the title is drawn in it and the card is cream: a store card, whose strip is
      * half as tall again as an event ticket's. Without, an event ticket on the accent color.
      */
     public function passJson(WalletOrderDTO $order, WalletTicketDTO $ticket, bool $withLogoText, bool $withStrip): array
     {
         $event = $order->event;
+        $webServiceUrl = $this->config->appleWebServiceUrl();
 
         return array_filter([
             'formatVersion' => 1,
+            'webServiceURL' => $webServiceUrl,
+            'authenticationToken' => $webServiceUrl ? $this->config->appleAuthenticationToken($ticket->publicId) : null,
+            'voided' => $ticket->isVoided ? true : null,
             'passTypeIdentifier' => $this->config->applePassTypeIdentifier(),
             'teamIdentifier' => $this->config->appleTeamIdentifier(),
             'serialNumber' => $ticket->publicId,
@@ -100,7 +112,7 @@ class ApplePassBuilder
             ]],
             $withStrip ? 'storeCard' : 'eventTicket' => array_filter([
                 'headerFields' => $this->fields([
-                    ['key' => 'date', 'label' => $event->weekday ?? __('Date'), 'value' => $event->shortDate],
+                    ['key' => 'date', 'label' => $event->shortDate ?? __('Date'), 'value' => $event->timeLine],
                 ]),
                 'primaryFields' => $withStrip ? [] : $this->fields([
                     ['key' => 'event', 'label' => __('Event'), 'value' => $event->title],
@@ -109,14 +121,13 @@ class ApplePassBuilder
                     ['key' => 'attendee', 'label' => __('Attendee'), 'value' => $ticket->holderName],
                     ['key' => 'ticket', 'label' => __('Ticket'), 'value' => $ticket->ticketName, 'textAlignment' => 'PKTextAlignmentRight'],
                 ]),
-                'auxiliaryFields' => $this->fields([
-                    ['key' => 'time', 'label' => __('Time'), 'value' => $event->timeLine],
-                    ['key' => 'where', 'label' => __('Where'), 'value' => $event->placeLine, 'textAlignment' => 'PKTextAlignmentRight'],
+                'auxiliaryFields' => $withStrip && $this->strips->showsPlace($event) ? [] : $this->fields([
+                    ['key' => 'where', 'label' => __('Where'), 'value' => $event->placeLine],
                 ]),
                 'backFields' => $this->fields([
                     ['key' => 'event-name', 'label' => __('Event'), 'value' => $event->title],
-                    ['key' => 'date-full', 'label' => __('Date'), 'value' => $this->lines($event->dateLine, $event->timezoneLine)],
-                    ['key' => 'address', 'label' => __('Address'), 'value' => $this->lines($event->placeLine, $event->addressLine)],
+                    ['key' => 'date-full', 'label' => __('Date'), 'value' => $this->lines($event->dateLine, $event->timezoneLine), 'changeMessage' => __('New date: %@')],
+                    ['key' => 'address', 'label' => __('Address'), 'value' => $this->lines($event->placeLine, $event->addressLine), 'changeMessage' => __('New place: %@')],
                     ['key' => 'ticket-number', 'label' => __('Ticket number'), 'value' => $ticket->publicId],
                     ['key' => 'order', 'label' => __('Order'), 'value' => $order->orderPublicId],
                     ['key' => 'organizer', 'label' => __('Organizer'), 'value' => $this->lines($event->organizerName, $event->supportEmail)],

@@ -68,6 +68,11 @@ class RouteServiceProvider extends ServiceProvider
             return Limit::perHour(30)->by($request->route('order_short_id') ?? $request->route('attendee_short_id') ?? $request->ip());
         });
 
+        // A phone asks for each of its passes when one changes.
+        RateLimiter::for('wallet-web-service', function (Request $request) {
+            return Limit::perMinute(120)->by('wallet-web-service:' . $request->ip());
+        });
+
         // The check-in endpoints are unauthenticated, so cap how fast anyone holding (or guessing)
         // a check-in link can hammer them. A busy door scans a few times a second at most.
         RateLimiter::for('check-in', function (Request $request) {

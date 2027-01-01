@@ -7,6 +7,7 @@ use HiEvents\Services\Application\Handlers\Wallet\GetAppleWalletPassPublicHandle
 use HiEvents\Services\Application\Handlers\Wallet\GetGoogleWalletPassPublicHandler;
 use HiEvents\Services\Domain\Wallet\DTO\WalletOrderDTO;
 use HiEvents\Services\Domain\Wallet\WalletPassDataService;
+use HiEvents\Services\Domain\Wallet\WalletPassUpdateService;
 use HiEvents\Services\Infrastructure\Wallet\ApplePassBuilder;
 use HiEvents\Services\Infrastructure\Wallet\DTO\WalletFileDTO;
 use HiEvents\Services\Infrastructure\Wallet\GoogleWalletService;
@@ -44,7 +45,10 @@ class WalletPassPublicHandlersTest extends TestCase
             fn(WalletOrderDTO $order) => 'https://pay.google.com/gp/v/save/' . app()->getLocale(),
         );
 
-        $url = (new GetGoogleWalletPassPublicHandler($config, $data, $google))->handle(11, 'o_abc');
+        $updates = m::mock(WalletPassUpdateService::class);
+        $updates->shouldReceive('trackGooglePasses')->once()->with($order);
+
+        $url = (new GetGoogleWalletPassPublicHandler($config, $data, $google, $updates))->handle(11, 'o_abc');
 
         $this->assertSame('https://pay.google.com/gp/v/save/fr', $url);
         $this->assertSame('en', app()->getLocale());

@@ -56,12 +56,12 @@ class ApplePassBuilderTest extends TestCase
         $this->assertSame('Billet pour Backyard Boréal', $pass['description']);
         $this->assertArrayNotHasKey('eventTicket', $pass);
         $this->assertArrayNotHasKey('primaryFields', $pass['storeCard']);
-        $this->assertSame('Samedi', $pass['storeCard']['headerFields'][0]['label']);
-        $this->assertSame('26 oct. 2030', $pass['storeCard']['headerFields'][0]['value']);
+        $this->assertSame('Sam. 26 oct.', $pass['storeCard']['headerFields'][0]['label']);
+        $this->assertSame('08:00', $pass['storeCard']['headerFields'][0]['value']);
         $this->assertSame([375, 144], array_slice(getimagesizefromstring($files['strip.png']), 0, 2));
         $this->assertSame([1125, 432], array_slice(getimagesizefromstring($files['strip@3x.png']), 0, 2));
-        $this->assertSame('08:00', $pass['storeCard']['auxiliaryFields'][0]['value']);
-        $this->assertSame('Mont Orford', $pass['storeCard']['auxiliaryFields'][1]['value']);
+        $this->assertSame([], $pass['storeCard']['auxiliaryFields'] ?? []);
+        $this->assertCount(2, $pass['storeCard']['secondaryFields']);
         $this->assertSame('Léa Tremblay 1', $pass['storeCard']['secondaryFields'][0]['value']);
         $this->assertSame('Participant', $pass['storeCard']['secondaryFields'][0]['label']);
 

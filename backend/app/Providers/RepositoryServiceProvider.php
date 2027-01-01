@@ -25,6 +25,8 @@ use HiEvents\Repository\Eloquent\EventRepository;
 use HiEvents\Repository\Eloquent\EventRouteFileRepository;
 use HiEvents\Repository\Eloquent\LiveTrackPointRepository;
 use HiEvents\Repository\Eloquent\LiveTrackRepository;
+use HiEvents\Repository\Eloquent\WalletPassDeviceRepository;
+use HiEvents\Repository\Eloquent\WalletPassRepository;
 use HiEvents\Repository\Eloquent\TeamRepository;
 use HiEvents\Repository\Eloquent\EventSettingsRepository;
 use HiEvents\Repository\Eloquent\EventStatisticRepository;
@@ -93,6 +95,8 @@ use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventRouteFileRepositoryInterface;
 use HiEvents\Repository\Interfaces\LiveTrackPointRepositoryInterface;
 use HiEvents\Repository\Interfaces\LiveTrackRepositoryInterface;
+use HiEvents\Repository\Interfaces\WalletPassDeviceRepositoryInterface;
+use HiEvents\Repository\Interfaces\WalletPassRepositoryInterface;
 use HiEvents\Repository\Interfaces\TeamRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventSettingsRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventStatisticRepositoryInterface;
@@ -154,6 +158,8 @@ class RepositoryServiceProvider extends ServiceProvider
         EventRepositoryInterface::class => EventRepository::class,
         EventRouteFileRepositoryInterface::class => EventRouteFileRepository::class,
         LiveTrackRepositoryInterface::class => LiveTrackRepository::class,
+        WalletPassRepositoryInterface::class => WalletPassRepository::class,
+        WalletPassDeviceRepositoryInterface::class => WalletPassDeviceRepository::class,
         LiveTrackPointRepositoryInterface::class => LiveTrackPointRepository::class,
         TeamRepositoryInterface::class => TeamRepository::class,
         ProductRepositoryInterface::class => ProductRepository::class,

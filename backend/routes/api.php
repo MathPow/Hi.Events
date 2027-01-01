@@ -324,6 +324,11 @@ use HiEvents\Http\Actions\Waitlist\Organizer\GetWaitlistStatsAction;
 use HiEvents\Http\Actions\Waitlist\Organizer\OfferWaitlistEntryAction;
 use HiEvents\Http\Actions\Waitlist\Public\CancelWaitlistEntryActionPublic;
 use HiEvents\Http\Actions\Waitlist\Public\CreateWaitlistEntryActionPublic;
+use HiEvents\Http\Actions\Wallet\AppleWebService\GetLatestAppleWalletPassAction;
+use HiEvents\Http\Actions\Wallet\AppleWebService\GetUpdatedAppleWalletPassesAction;
+use HiEvents\Http\Actions\Wallet\AppleWebService\LogAppleWalletErrorsAction;
+use HiEvents\Http\Actions\Wallet\AppleWebService\RegisterAppleWalletDeviceAction;
+use HiEvents\Http\Actions\Wallet\AppleWebService\UnregisterAppleWalletDeviceAction;
 use HiEvents\Http\Actions\Wallet\GetAppleWalletPassPublicAction;
 use HiEvents\Http\Actions\Wallet\GetAttendeeAppleWalletPassPublicAction;
 use HiEvents\Http\Actions\Wallet\GetGoogleWalletPassPublicAction;
@@ -858,6 +863,15 @@ $router->prefix('/public')->group(
             ->middleware('throttle:wallet-pass');
         $router->get('/events/{event_id}/order/{order_short_id}/wallet/google', GetGoogleWalletPassPublicAction::class)
             ->middleware('throttle:wallet-pass');
+
+        // What iPhones call to keep a pass up to date; the paths after the prefix are Apple's.
+        $router->prefix('/wallet/apple/v1')->middleware('throttle:wallet-web-service')->group(function (Router $router): void {
+            $router->get('/devices/{device_library_identifier}/registrations/{pass_type_identifier}', GetUpdatedAppleWalletPassesAction::class);
+            $router->post('/devices/{device_library_identifier}/registrations/{pass_type_identifier}/{serial_number}', RegisterAppleWalletDeviceAction::class);
+            $router->delete('/devices/{device_library_identifier}/registrations/{pass_type_identifier}/{serial_number}', UnregisterAppleWalletDeviceAction::class);
+            $router->get('/passes/{pass_type_identifier}/{serial_number}', GetLatestAppleWalletPassAction::class);
+            $router->post('/log', LogAppleWalletErrorsAction::class);
+        });
 
         // Ticket Lookup
         $router->post('/ticket-lookup', SendTicketLookupEmailAction::class);

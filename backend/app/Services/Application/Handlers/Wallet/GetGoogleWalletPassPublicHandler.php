@@ -8,6 +8,7 @@ use HiEvents\Exceptions\ResourceNotFoundException;
 use HiEvents\Exceptions\WalletPassFailedException;
 use HiEvents\Exceptions\WalletPassUnavailableException;
 use HiEvents\Services\Domain\Wallet\WalletPassDataService;
+use HiEvents\Services\Domain\Wallet\WalletPassUpdateService;
 use HiEvents\Services\Infrastructure\Wallet\GoogleWalletService;
 use HiEvents\Services\Infrastructure\Wallet\WalletConfig;
 use Illuminate\Support\Traits\Localizable;
@@ -20,6 +21,7 @@ class GetGoogleWalletPassPublicHandler
         private readonly WalletConfig          $walletConfig,
         private readonly WalletPassDataService $walletPassDataService,
         private readonly GoogleWalletService   $googleWalletService,
+        private readonly WalletPassUpdateService $walletPassUpdateService,
     )
     {
     }
@@ -39,6 +41,9 @@ class GetGoogleWalletPassPublicHandler
 
         $order = $this->walletPassDataService->forOrder($eventId, $orderShortId);
 
-        return $this->withLocale($order->locale, fn() => $this->googleWalletService->saveUrl($order));
+        $saveUrl = $this->withLocale($order->locale, fn() => $this->googleWalletService->saveUrl($order));
+        $this->walletPassUpdateService->trackGooglePasses($order);
+
+        return $saveUrl;
     }
 }
