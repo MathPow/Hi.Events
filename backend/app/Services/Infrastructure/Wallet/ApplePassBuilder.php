@@ -25,7 +25,7 @@ class ApplePassBuilder
 
     private const LOGO_TEXT_MAX_RATIO = 1.6;
 
-    // The card of the platform's tickets: cream, brown text; the accent color is in the strip.
+    // The card of the platform's tickets: cream, brown text; the photo and the accent color are in the strip.
     private const CARD = '#fffcf8';
     private const CARD_TEXT = '#352924';
     private const CARD_LABEL = '#80766f';
@@ -70,7 +70,8 @@ class ApplePassBuilder
 
     /**
      * pass.json: the front shows the event, the date, the place, the attendee and the QR code.
-     * With a strip, the title is drawn in it and the card is cream; without, Wallet writes it on the accent color.
+     * With a strip, the title and the place are drawn in it and the card is cream: a store card, whose strip is
+     * half as tall again as an event ticket's. Without, an event ticket on the accent color.
      */
     public function passJson(WalletOrderDTO $order, WalletTicketDTO $ticket, bool $withLogoText, bool $withStrip): array
     {
@@ -94,21 +95,8 @@ class ApplePassBuilder
                 'messageEncoding' => 'iso-8859-1',
                 'altText' => $ticket->publicId,
             ]],
-            'eventTicket' => array_filter([
-                'headerFields' => $this->fields([
-                    ['key' => 'date', 'label' => $event->weekday ?? __('Date'), 'value' => $event->shortDate],
-                ]),
-                'primaryFields' => $withStrip ? [] : $this->fields([
-                    ['key' => 'event', 'label' => __('Event'), 'value' => $event->title],
-                ]),
-                'secondaryFields' => $this->fields([
-                    ['key' => 'time', 'label' => __('Time'), 'value' => $event->timeLine],
-                    ['key' => 'where', 'label' => __('Where'), 'value' => $event->placeLine, 'textAlignment' => 'PKTextAlignmentRight'],
-                ]),
-                'auxiliaryFields' => $this->fields([
-                    ['key' => 'attendee', 'label' => __('Attendee'), 'value' => $ticket->holderName],
-                    ['key' => 'ticket', 'label' => __('Ticket'), 'value' => $ticket->ticketName, 'textAlignment' => 'PKTextAlignmentRight'],
-                ]),
+            $withStrip ? 'storeCard' : 'eventTicket' => array_filter([
+                ...($withStrip ? $this->frontUnderStrip($event, $ticket) : $this->front($event, $ticket)),
                 'backFields' => $this->fields([
                     ['key' => 'event-name', 'label' => __('Event'), 'value' => $event->title],
                     ['key' => 'date-full', 'label' => __('Date'), 'value' => $this->lines($event->dateLine, $event->timezoneLine)],
@@ -121,6 +109,43 @@ class ApplePassBuilder
                 ]),
             ]),
         ], fn($value) => $value !== null);
+    }
+
+    /** Wallet puts all these fields on one row, above the QR code: only what the strip does not say. */
+    private function frontUnderStrip(WalletEventDTO $event, WalletTicketDTO $ticket): array
+    {
+        $day = implode(' · ', array_filter([$event->weekday, $event->timeLine]));
+
+        return [
+            'headerFields' => $this->fields([
+                ['key' => 'date', 'label' => $day ?: __('Date'), 'value' => $event->shortDate],
+            ]),
+            'secondaryFields' => $this->fields([
+                ['key' => 'attendee', 'label' => __('Attendee'), 'value' => $ticket->holderName],
+                ['key' => 'where', 'label' => __('Where'), 'value' => $this->strips->showsPlace($event) ? null : $event->placeLine],
+                ['key' => 'ticket', 'label' => __('Ticket'), 'value' => $ticket->ticketName, 'textAlignment' => 'PKTextAlignmentRight'],
+            ]),
+        ];
+    }
+
+    private function front(WalletEventDTO $event, WalletTicketDTO $ticket): array
+    {
+        return [
+            'headerFields' => $this->fields([
+                ['key' => 'date', 'label' => $event->weekday ?? __('Date'), 'value' => $event->shortDate],
+            ]),
+            'primaryFields' => $this->fields([
+                ['key' => 'event', 'label' => __('Event'), 'value' => $event->title],
+            ]),
+            'secondaryFields' => $this->fields([
+                ['key' => 'time', 'label' => __('Time'), 'value' => $event->timeLine],
+                ['key' => 'where', 'label' => __('Where'), 'value' => $event->placeLine, 'textAlignment' => 'PKTextAlignmentRight'],
+            ]),
+            'auxiliaryFields' => $this->fields([
+                ['key' => 'attendee', 'label' => __('Attendee'), 'value' => $ticket->holderName],
+                ['key' => 'ticket', 'label' => __('Ticket'), 'value' => $ticket->ticketName, 'textAlignment' => 'PKTextAlignmentRight'],
+            ]),
+        ];
     }
 
     /**

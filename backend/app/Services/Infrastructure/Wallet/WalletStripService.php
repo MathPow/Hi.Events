@@ -12,37 +12,32 @@ use Psr\Log\LoggerInterface;
 use Throwable;
 
 /**
- * The band of the Apple pass, drawn like the platform's tickets: a hand-cut ticket in the accent
- * color with a mountain ridge of the event's own, the title in FatFrank, and the cover as the stub past the perforation.
+ * The band of the Apple pass: the event's photo over the full width, its bottom edge cut by hand, and the
+ * title in FatFrank on a veil of the accent color. Without a cover, mountain ridges of the event's own.
  * Null when the title cannot be written in FatFrank: the pass then keeps Wallet's own layout.
  */
 class WalletStripService
 {
     private const WIDTH = 375;
 
-    private const HEIGHT = 98;
+    /** The tallest band Wallet shows: the one of store cards (event tickets stop at 98). */
+    private const HEIGHT = 144;
 
     private const SCALE = 3;
 
-    private const LEFT = 12;
+    private const PADDING = 16;
 
-    private const RIGHT = 363;
+    private const TEXT_BOTTOM = 127;
 
-    private const TOP = 3;
+    private const MAX_FONT_SIZE = 34;
 
-    private const BOTTOM = 95;
+    private const MIN_FONT_SIZE = 16;
 
-    private const CORNER = 15;
+    private const PLACE_FONT_SIZE = 14;
 
-    private const NOTCH = 9;
+    private const PLACE_GAP = 9;
 
-    private const STUB = 250;
-
-    private const PADDING = 18;
-
-    private const MAX_FONT_SIZE = 32;
-
-    private const MIN_FONT_SIZE = 15;
+    private const VEIL_FADE = 34;
 
     private const LINE_HEIGHT = 1.04;
 
@@ -58,7 +53,7 @@ class WalletStripService
     /** @return array<int, string>|null scale => PNG */
     public function render(WalletEventDTO $event): ?array
     {
-        $title = $this->drawableTitle($event->title);
+        $title = $this->drawable($event->title);
         if ($title === null) {
             return null;
         }
@@ -88,7 +83,13 @@ class WalletStripService
         }
     }
 
-    private function drawableTitle(string $title): ?string
+    /** Whether the band carries the place too, or the pass has to show it in a field. */
+    public function showsPlace(WalletEventDTO $event): bool
+    {
+        return $event->placeLine !== null && $this->drawable($event->placeLine) !== null;
+    }
+
+    private function drawable(string $title): ?string
     {
         $title = preg_replace('/[\p{Extended_Pictographic}\x{FE0F}\x{200D}\x{1F3FB}-\x{1F3FF}]/u', '', $title) ?? '';
         $title = strtr(trim(preg_replace('/\s+/u', ' ', $title) ?? ''), self::REPLACED);
@@ -98,25 +99,42 @@ class WalletStripService
 
     private function draw(WalletEventDTO $event, string $title): Imagick
     {
-        $canvas = $this->layer();
-        $ticket = new ImagickDraw;
-        $ticket->setFillColor(new ImagickPixel($event->backgroundColor));
-        $ticket->polygon($this->outline());
-        $canvas->drawImage($ticket);
-        $this->addLandscape($canvas, $event);
+        $canvas = $this->layer($event->backgroundColor);
+        $place = $this->showsPlace($event) ? $this->drawable($event->placeLine) : null;
+        $text = $this->layout($canvas, $title, $place);
 
-        $cover = $this->images->cover(
-            $event->cover,
-            $this->px(self::WIDTH - self::STUB),
-            $this->px(self::HEIGHT),
-        );
+        $cover = $this->images->cover($event->cover, $this->px(self::WIDTH), $this->px(self::HEIGHT));
         if ($cover !== null) {
-            $this->addStub($canvas, $cover);
+            $photo = new Imagick;
+            $photo->readImageBlob($cover);
+            $canvas->compositeImage($photo, Imagick::COMPOSITE_OVER, 0, 0);
+            $this->addVeil($canvas, $event->backgroundColor, $text['top']);
+        } else {
+            $this->addLandscape($canvas, $event);
         }
 
-        $this->write($canvas, $title, $event->foregroundColor, ($cover !== null ? self::STUB : self::RIGHT) - self::PADDING);
+        $this->write($canvas, $text, $event->foregroundColor);
+        $this->cutBottomEdge($canvas);
 
         return $canvas;
+    }
+
+    /** The accent color rises behind the text, and leaves the top of the photo clear. */
+    private function addVeil(Imagick $canvas, string $accent, float $textTop): void
+    {
+        [$r, $g, $b] = sscanf($accent, '#%02x%02x%02x');
+        $color = fn (float $opacity) => "rgba($r,$g,$b,$opacity)";
+        $solid = max(0, $this->px($textTop - 4));
+        $start = max(0, $solid - $this->px(self::VEIL_FADE));
+
+        foreach ([[$start, $solid, 0, 0.6], [$solid, $this->px(self::HEIGHT), 0.6, 0.96]] as [$from, $to, $above, $below]) {
+            if ($to <= $from) {
+                continue;
+            }
+            $veil = new Imagick;
+            $veil->newPseudoImage($this->px(self::WIDTH), $to - $from, 'gradient:'.$color($above).'-'.$color($below));
+            $canvas->compositeImage($veil, Imagick::COMPOSITE_OVER, 0, $from);
+        }
     }
 
     /** Two mountain ridges, tone on tone; they move away from the color of the title, so it stays readable. */
@@ -127,14 +145,13 @@ class WalletStripService
         $away = $darkTitle ? 255 : 0;
         $layer = $this->layer();
 
-        foreach ([[1, 58, 0.1], [2, 38, 0.22]] as [$ridge, $height, $strength]) {
+        foreach ([[1, 104, 0.1], [2, 70, 0.22]] as [$ridge, $height, $strength]) {
             $mountains = new ImagickDraw;
             $mountains->setFillColor(new ImagickPixel($this->mix($accent, $away, $strength)));
             $mountains->polygon($this->ridge($event->eventId * 10 + $ridge, $height));
             $layer->drawImage($mountains);
         }
 
-        $this->cutToTicket($layer);
         $canvas->compositeImage($layer, Imagick::COMPOSITE_OVER, 0, 0);
     }
 
@@ -160,7 +177,7 @@ class WalletStripService
                 fn (array $summit) => $summit[1] / (1 + (abs($x - $summit[0]) / $summit[2]) ** 1.7),
                 $summits,
             ));
-            $points[] = ['x' => $x * self::SCALE, 'y' => (self::BOTTOM - $rise) * self::SCALE];
+            $points[] = ['x' => $x * self::SCALE, 'y' => (self::HEIGHT - $rise) * self::SCALE];
         }
         $points[] = ['x' => $this->px(self::WIDTH), 'y' => $this->px(self::HEIGHT)];
 
@@ -180,51 +197,37 @@ class WalletStripService
         ));
     }
 
-    private function cutToTicket(Imagick $layer): void
+    /** The card shows under a bottom edge that wavers, like paper cut by hand. */
+    private function cutBottomEdge(Imagick $canvas): void
     {
+        $points = [['x' => 0, 'y' => 0]];
+        for ($x = 0; $x <= self::WIDTH; $x += 1.5) {
+            $points[] = [
+                'x' => $x * self::SCALE,
+                'y' => (self::HEIGHT - 5 + 2.2 * sin($x / 21) + 1.3 * sin($x / 8)) * self::SCALE,
+            ];
+        }
+        $points[] = ['x' => $this->px(self::WIDTH), 'y' => 0];
+
         $mask = $this->layer();
         $shape = new ImagickDraw;
         $shape->setFillColor(new ImagickPixel('#ffffff'));
-        $shape->polygon($this->outline());
+        $shape->polygon($points);
         $mask->drawImage($shape);
-        $layer->compositeImage($mask, Imagick::COMPOSITE_DSTIN, 0, 0);
+        $canvas->compositeImage($mask, Imagick::COMPOSITE_DSTIN, 0, 0);
     }
 
-    /** The cover, cut by the outline of the ticket and by the perforation. */
-    private function addStub(Imagick $canvas, string $cover): void
+    /**
+     * The title as large as fits, standing on the place, at the bottom of the band.
+     *
+     * @return array{lines: string[], size: int, baseline: float, top: float, place: ?string}
+     */
+    private function layout(Imagick $canvas, string $title, ?string $place): array
     {
-        $photo = new Imagick;
-        $photo->readImageBlob($cover);
-
-        $layer = $this->layer();
-        $layer->compositeImage($photo, Imagick::COMPOSITE_OVER, $this->px(self::STUB), 0);
-
-        $this->cutToTicket($layer);
-
-        $teeth = new ImagickDraw;
-        $teeth->setFillColor(new ImagickPixel('#ffffff'));
-        for ($y = self::TOP + 4; $y < self::BOTTOM; $y += 7) {
-            $teeth->circle($this->px(self::STUB), $this->px($y), $this->px(self::STUB + 2.4), $this->px($y));
-        }
-        $perforation = $this->layer();
-        $perforation->drawImage($teeth);
-        $layer->compositeImage($perforation, Imagick::COMPOSITE_DSTOUT, 0, 0);
-
-        $canvas->compositeImage($layer, Imagick::COMPOSITE_OVER, 0, 0);
-    }
-
-    private function write(Imagick $canvas, string $title, string $color, float $right): void
-    {
-        $left = self::LEFT + self::PADDING;
-        $width = $this->px($right - $left);
-
-        $text = new ImagickDraw;
-        $text->setFont(resource_path('wallet/fatfrank.otf'));
-        $text->setFillColor(new ImagickPixel($color));
-        $text->setTextAntialias(true);
+        $width = $this->px(self::WIDTH - 2 * self::PADDING);
 
         for ($size = self::MAX_FONT_SIZE; ; $size--) {
-            $text->setFontSize($this->px($size));
+            $text = $this->font($size);
             $lines = $this->wrap($canvas, $text, $title, $width);
             $maxLines = $size > 24 ? 2 : 3;
             if (count($lines) <= $maxLines && $this->widest($canvas, $text, $lines) <= $width) {
@@ -236,12 +239,39 @@ class WalletStripService
             }
         }
 
-        $lineHeight = $size * self::LINE_HEIGHT;
-        $capHeight = $size * 0.7;
-        $baseline = (self::HEIGHT - $lineHeight * (count($lines) - 1) + $capHeight) / 2;
-        foreach ($lines as $index => $line) {
-            $canvas->annotateImage($text, $this->px($left), $this->px($baseline + $index * $lineHeight), 0, $line);
+        if ($place !== null) {
+            $place = $this->shorten($canvas, $this->font(self::PLACE_FONT_SIZE), [$place], 1, $width)[0];
         }
+
+        $last = self::TEXT_BOTTOM - ($place !== null ? self::PLACE_FONT_SIZE * 0.7 + self::PLACE_GAP : 0);
+        $first = $last - (count($lines) - 1) * $size * self::LINE_HEIGHT;
+
+        return ['lines' => $lines, 'size' => $size, 'baseline' => $first, 'top' => $first - $size * 0.75, 'place' => $place];
+    }
+
+    /** @param array{lines: string[], size: int, baseline: float, top: float, place: ?string} $text */
+    private function write(Imagick $canvas, array $text, string $color): void
+    {
+        $left = $this->px(self::PADDING);
+        foreach ($text['lines'] as $index => $line) {
+            $baseline = $text['baseline'] + $index * $text['size'] * self::LINE_HEIGHT;
+            $canvas->annotateImage($this->font($text['size'], $color), $left, $this->px($baseline), 0, $line);
+        }
+
+        if ($text['place'] !== null) {
+            $canvas->annotateImage($this->font(self::PLACE_FONT_SIZE, $color), $left, $this->px(self::TEXT_BOTTOM), 0, $text['place']);
+        }
+    }
+
+    private function font(int $size, string $color = '#000000'): ImagickDraw
+    {
+        $text = new ImagickDraw;
+        $text->setFont(resource_path('wallet/fatfrank.otf'));
+        $text->setFontSize($this->px($size));
+        $text->setFillColor(new ImagickPixel($color));
+        $text->setTextAntialias(true);
+
+        return $text;
     }
 
     /** @return string[] */
@@ -249,7 +279,7 @@ class WalletStripService
     {
         $lines = [];
         $line = '';
-        foreach (explode(' ', $title) as $word) {
+        foreach (preg_split('/ (?![:;!?])/', $title) as $word) {
             $longer = $line === '' ? $word : "$line $word";
             if ($line !== '' && $this->widest($canvas, $text, [$longer]) > $width) {
                 $lines[] = $line;
@@ -294,54 +324,10 @@ class WalletStripService
         ));
     }
 
-    /**
-     * The outline of the Dehors ticket: rounded corners, a notch on each side, edges that waver a little.
-     *
-     * @return array<int, array{x: float, y: float}>
-     */
-    private function outline(): array
-    {
-        $middle = (self::TOP + self::BOTTOM) / 2;
-        $points = [
-            ...$this->arc(self::LEFT + self::CORNER, self::TOP + self::CORNER, self::CORNER, 180, 270),
-            ...$this->arc(self::RIGHT - self::CORNER, self::TOP + self::CORNER, self::CORNER, 270, 360),
-            ...$this->arc(self::RIGHT, $middle, self::NOTCH, 270, 90),
-            ...$this->arc(self::RIGHT - self::CORNER, self::BOTTOM - self::CORNER, self::CORNER, 0, 90),
-            ...$this->arc(self::LEFT + self::CORNER, self::BOTTOM - self::CORNER, self::CORNER, 90, 180),
-            ...$this->arc(self::LEFT, $middle, self::NOTCH, 90, -90),
-        ];
-
-        $outline = [];
-        foreach ($points as $index => [$x, $y]) {
-            [$nextX, $nextY] = $points[($index + 1) % count($points)];
-            $steps = max(1, (int) ceil(hypot($nextX - $x, $nextY - $y) / 3));
-            for ($step = 0; $step < $steps; $step++) {
-                $px = $x + ($nextX - $x) * $step / $steps;
-                $py = $y + ($nextY - $y) * $step / $steps;
-                $outline[] = [
-                    'x' => self::SCALE * ($px + 0.9 * sin($py / 11 + $px / 90)),
-                    'y' => self::SCALE * ($py + 1.1 * sin($px / 31 + $py / 40) + 0.6 * sin($px / 13)),
-                ];
-            }
-        }
-
-        return $outline;
-    }
-
-    /** @return array<int, array{float, float}> */
-    private function arc(float $x, float $y, float $radius, int $from, int $to): array
-    {
-        return array_map(function (int $step) use ($x, $y, $radius, $from, $to) {
-            $angle = deg2rad($from + ($to - $from) * $step / 16);
-
-            return [$x + $radius * cos($angle), $y + $radius * sin($angle)];
-        }, range(0, 16));
-    }
-
-    private function layer(): Imagick
+    private function layer(string $color = 'transparent'): Imagick
     {
         $layer = new Imagick;
-        $layer->newImage($this->px(self::WIDTH), $this->px(self::HEIGHT), new ImagickPixel('transparent'), 'png32');
+        $layer->newImage($this->px(self::WIDTH), $this->px(self::HEIGHT), new ImagickPixel($color), 'png32');
 
         return $layer;
     }
