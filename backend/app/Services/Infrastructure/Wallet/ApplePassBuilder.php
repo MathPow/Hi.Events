@@ -106,12 +106,12 @@ class ApplePassBuilder
                     ['key' => 'event', 'label' => __('Event'), 'value' => $event->title],
                 ]),
                 'secondaryFields' => $this->fields([
-                    ['key' => 'time', 'label' => __('Time'), 'value' => $event->timeLine],
-                    ['key' => 'where', 'label' => __('Where'), 'value' => $event->placeLine, 'textAlignment' => 'PKTextAlignmentRight'],
-                ]),
-                'auxiliaryFields' => $this->fields([
                     ['key' => 'attendee', 'label' => __('Attendee'), 'value' => $ticket->holderName],
                     ['key' => 'ticket', 'label' => __('Ticket'), 'value' => $ticket->ticketName, 'textAlignment' => 'PKTextAlignmentRight'],
+                ]),
+                'auxiliaryFields' => $this->fields([
+                    ['key' => 'time', 'label' => __('Time'), 'value' => $event->timeLine],
+                    ['key' => 'where', 'label' => __('Where'), 'value' => $event->placeLine, 'textAlignment' => 'PKTextAlignmentRight'],
                 ]),
                 'backFields' => $this->fields([
                     ['key' => 'event-name', 'label' => __('Event'), 'value' => $event->title],

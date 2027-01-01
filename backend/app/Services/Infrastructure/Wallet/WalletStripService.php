@@ -208,12 +208,13 @@ class WalletStripService
         ));
     }
 
-    /** Rounded corners at the top, and the crest of the site's sections at the bottom. */
+    /** The header above ends in rounded corners that the photo rises around, and the crest of the site's sections at the bottom. */
     private function cutEdges(Imagick $canvas): void
     {
-        $points = $this->corner(self::CORNER, 180);
-        array_unshift($points, ['x' => 0, 'y' => $this->px(self::HEIGHT - self::CREST_HEIGHT)]);
-        array_push($points, ...$this->corner(self::WIDTH - self::CORNER, 270));
+        $points = [
+            ...$this->corner(self::CORNER, 180, 90),
+            ...$this->corner(self::WIDTH - self::CORNER, 90, 0),
+        ];
         $last = count(self::CREST) - 1;
         for ($i = $last; $i >= 0; $i--) {
             $points[] = [
@@ -231,12 +232,12 @@ class WalletStripService
     }
 
     /** @return array<int, array{x: float, y: float}> */
-    private function corner(float $centerX, int $from): array
+    private function corner(float $centerX, int $from, int $to): array
     {
         return array_map(fn (int $degrees) => [
             'x' => self::SCALE * ($centerX + self::CORNER * cos(deg2rad($degrees))),
-            'y' => self::SCALE * self::CORNER * (1 + sin(deg2rad($degrees))),
-        ], range($from, $from + 90, 5));
+            'y' => self::SCALE * self::CORNER * sin(deg2rad($degrees)),
+        ], range($from, $to, 5));
     }
 
     /**
