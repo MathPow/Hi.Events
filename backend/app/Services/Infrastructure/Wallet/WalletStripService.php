@@ -49,7 +49,7 @@ class WalletStripService
         11, 14, 18, 24, 30, 36, 40, 43, 46, 46, 45, 44, 46, 48, 51, 52, 53,
     ];
 
-    private const TEXT_BOTTOM = 112;
+    private const TEXT_BOTTOM = 106;
 
     private const MAX_FONT_SIZE = 34;
 
