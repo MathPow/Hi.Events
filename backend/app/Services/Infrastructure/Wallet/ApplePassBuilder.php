@@ -114,13 +114,12 @@ class ApplePassBuilder
     /** Wallet puts all these fields on one row, above the QR code: only what the strip does not say. */
     private function frontUnderStrip(WalletEventDTO $event, WalletTicketDTO $ticket): array
     {
-        $day = implode(' · ', array_filter([$event->weekday, $event->timeLine]));
-
         return [
             'headerFields' => $this->fields([
-                ['key' => 'date', 'label' => $day ?: __('Date'), 'value' => $event->shortDate],
+                ['key' => 'date', 'label' => $event->weekday ?? __('Date'), 'value' => $event->shortDate],
             ]),
             'secondaryFields' => $this->fields([
+                ['key' => 'time', 'label' => __('Time'), 'value' => $event->timeLine],
                 ['key' => 'attendee', 'label' => __('Attendee'), 'value' => $ticket->holderName],
                 ['key' => 'where', 'label' => __('Where'), 'value' => $this->strips->showsPlace($event) ? null : $event->placeLine],
                 ['key' => 'ticket', 'label' => __('Ticket'), 'value' => $ticket->ticketName, 'textAlignment' => 'PKTextAlignmentRight'],
