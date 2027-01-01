@@ -30,6 +30,9 @@ class WalletStripService
     /** The corners of the card itself. */
     private const CORNER = 12;
 
+    /** Left empty under the crest: Wallet sets the first line of text right below the band. */
+    private const BOTTOM_GAP = 6;
+
     /** How far the crest under the photo rises, at its summit. */
     private const CREST_HEIGHT = 26;
 
@@ -46,7 +49,7 @@ class WalletStripService
         11, 14, 18, 24, 30, 36, 40, 43, 46, 46, 45, 44, 46, 48, 51, 52, 53,
     ];
 
-    private const TEXT_BOTTOM = 117;
+    private const TEXT_BOTTOM = 112;
 
     private const MAX_FONT_SIZE = 34;
 
@@ -218,7 +221,7 @@ class WalletStripService
         for ($i = $last; $i >= 0; $i--) {
             $points[] = [
                 'x' => $this->px(self::WIDTH) * $i / $last,
-                'y' => self::SCALE * (self::HEIGHT - 1 - self::CREST_HEIGHT * (1 - self::CREST[$i] / 91)),
+                'y' => self::SCALE * (self::HEIGHT - self::BOTTOM_GAP - self::CREST_HEIGHT * (1 - self::CREST[$i] / 91)),
             ];
         }
 
