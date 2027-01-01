@@ -80,6 +80,21 @@ class ApplePassBuilderTest extends TestCase
         $this->assertSame('山のレース', $pass['eventTicket']['primaryFields'][0]['value']);
     }
 
+    public function testALongOrganizerNameKeepsClearOfTheDate(): void
+    {
+        foreach ([
+            ['La Classique St-Nic', 'La Classique St-Nic', 'Sam. 26 oct.'],
+            ['La Clinique Du Coureur', 'La Clinique Du Coureur', '26 oct.'],
+            ['Association des coureurs de Québec', 'Association des coureurs…', '26 oct.'],
+        ] as [$name, $shown, $date]) {
+            $pass = app(ApplePassBuilder::class)->passJson($order = $this->walletOrder(organizer: $name), $order->tickets[0], true, true);
+
+            $this->assertSame($date, $pass['storeCard']['headerFields'][0]['label']);
+            $this->assertLessThanOrEqual(24, mb_strwidth($pass['logoText']));
+            $this->assertStringStartsWith(mb_substr($shown, 0, 20), $pass['logoText']);
+        }
+    }
+
     public function testSeveralTicketsComeInOneBundle(): void
     {
         $file = app(ApplePassBuilder::class)->build($this->walletOrder(tickets: 2));
