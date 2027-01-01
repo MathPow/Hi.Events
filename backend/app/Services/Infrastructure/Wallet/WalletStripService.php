@@ -27,6 +27,8 @@ class WalletStripService
 
     private const PADDING = 16;
 
+    private const CORNER = 20;
+
     private const TEXT_BOTTOM = 127;
 
     private const MAX_FONT_SIZE = 34;
@@ -37,7 +39,8 @@ class WalletStripService
 
     private const PLACE_GAP = 9;
 
-    private const VEIL_FADE = 34;
+    /** The text keeps to the left, where the accent color is; the photo clears on the right. */
+    private const TEXT_WIDTH = 236;
 
     private const LINE_HEIGHT = 1.04;
 
@@ -108,32 +111,31 @@ class WalletStripService
             $photo = new Imagick;
             $photo->readImageBlob($cover);
             $canvas->compositeImage($photo, Imagick::COMPOSITE_OVER, 0, 0);
-            $this->addVeil($canvas, $event->backgroundColor, $text['top']);
+            $this->addVeil($canvas, $event->backgroundColor, $text['right']);
         } else {
             $this->addLandscape($canvas, $event);
         }
 
         $this->write($canvas, $text, $event->foregroundColor);
-        $this->cutBottomEdge($canvas);
+        $this->cutEdges($canvas);
 
         return $canvas;
     }
 
-    /** The accent color rises behind the text, and leaves the top of the photo clear. */
-    private function addVeil(Imagick $canvas, string $accent, float $textTop): void
+    /** The accent color from the left, strong behind the text, gone at the right edge of the photo. */
+    private function addVeil(Imagick $canvas, string $accent, float $textRight): void
     {
         [$r, $g, $b] = sscanf($accent, '#%02x%02x%02x');
         $color = fn (float $opacity) => "rgba($r,$g,$b,$opacity)";
-        $solid = max(0, $this->px($textTop - 4));
-        $start = max(0, $solid - $this->px(self::VEIL_FADE));
+        $end = $this->px($textRight);
 
-        foreach ([[$start, $solid, 0, 0.6], [$solid, $this->px(self::HEIGHT), 0.6, 0.96]] as [$from, $to, $above, $below]) {
-            if ($to <= $from) {
-                continue;
-            }
+        foreach ([[0, $end, 1, 0.72], [$end, $this->px(self::WIDTH), 0.72, 0]] as [$from, $to, $left, $right]) {
+            // Drawn from top to bottom, then turned: the first color ends up on the left.
             $veil = new Imagick;
-            $veil->newPseudoImage($this->px(self::WIDTH), $to - $from, 'gradient:'.$color($above).'-'.$color($below));
-            $canvas->compositeImage($veil, Imagick::COMPOSITE_OVER, 0, $from);
+            $veil->newPseudoImage($this->px(self::HEIGHT), $to - $from, 'gradient:'.$color($left).'-'.$color($right));
+            $veil->rotateImage(new ImagickPixel('transparent'), -90);
+            $veil->setImagePage(0, 0, 0, 0);
+            $canvas->compositeImage($veil, Imagick::COMPOSITE_OVER, $from, 0);
         }
     }
 
@@ -197,17 +199,18 @@ class WalletStripService
         ));
     }
 
-    /** The card shows under a bottom edge that wavers, like paper cut by hand. */
-    private function cutBottomEdge(Imagick $canvas): void
+    /** Rounded corners at the top, and a bottom edge that wavers, like paper cut by hand. */
+    private function cutEdges(Imagick $canvas): void
     {
-        $points = [['x' => 0, 'y' => 0]];
-        for ($x = 0; $x <= self::WIDTH; $x += 1.5) {
+        $points = $this->corner(self::CORNER, 180);
+        array_unshift($points, ['x' => 0, 'y' => $this->px(self::HEIGHT - 5)]);
+        array_push($points, ...$this->corner(self::WIDTH - self::CORNER, 270));
+        for ($x = self::WIDTH; $x >= 0; $x -= 1.5) {
             $points[] = [
                 'x' => $x * self::SCALE,
                 'y' => (self::HEIGHT - 5 + 2.2 * sin($x / 21) + 1.3 * sin($x / 8)) * self::SCALE,
             ];
         }
-        $points[] = ['x' => $this->px(self::WIDTH), 'y' => 0];
 
         $mask = $this->layer();
         $shape = new ImagickDraw;
@@ -217,14 +220,23 @@ class WalletStripService
         $canvas->compositeImage($mask, Imagick::COMPOSITE_DSTIN, 0, 0);
     }
 
+    /** @return array<int, array{x: float, y: float}> */
+    private function corner(float $centerX, int $from): array
+    {
+        return array_map(fn (int $degrees) => [
+            'x' => self::SCALE * ($centerX + self::CORNER * cos(deg2rad($degrees))),
+            'y' => self::SCALE * self::CORNER * (1 + sin(deg2rad($degrees))),
+        ], range($from, $from + 90, 5));
+    }
+
     /**
-     * The title as large as fits, standing on the place, at the bottom of the band.
+     * The title as large as fits, standing on the place, at the bottom left of the band.
      *
-     * @return array{lines: string[], size: int, baseline: float, top: float, place: ?string}
+     * @return array{lines: string[], size: int, baseline: float, right: float, place: ?string}
      */
     private function layout(Imagick $canvas, string $title, ?string $place): array
     {
-        $width = $this->px(self::WIDTH - 2 * self::PADDING);
+        $width = $this->px(self::TEXT_WIDTH);
 
         for ($size = self::MAX_FONT_SIZE; ; $size--) {
             $text = $this->font($size);
@@ -246,10 +258,21 @@ class WalletStripService
         $last = self::TEXT_BOTTOM - ($place !== null ? self::PLACE_FONT_SIZE * 0.7 + self::PLACE_GAP : 0);
         $first = $last - (count($lines) - 1) * $size * self::LINE_HEIGHT;
 
-        return ['lines' => $lines, 'size' => $size, 'baseline' => $first, 'top' => $first - $size * 0.75, 'place' => $place];
+        $widest = max(
+            $this->widest($canvas, $this->font($size), $lines),
+            $place !== null ? $this->widest($canvas, $this->font(self::PLACE_FONT_SIZE), [$place]) : 0,
+        );
+
+        return [
+            'lines' => $lines,
+            'size' => $size,
+            'baseline' => $first,
+            'right' => self::PADDING + $widest / self::SCALE,
+            'place' => $place,
+        ];
     }
 
-    /** @param array{lines: string[], size: int, baseline: float, top: float, place: ?string} $text */
+    /** @param array{lines: string[], size: int, baseline: float, right: float, place: ?string} $text */
     private function write(Imagick $canvas, array $text, string $color): void
     {
         $left = $this->px(self::PADDING);
